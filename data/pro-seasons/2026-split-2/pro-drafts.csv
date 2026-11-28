@@ -1155,3 +1155,7 @@ mpl_sg_s12_po_8_g3,mpl_sg_s12_po_8,mpl_sg,Season 12,3,az,evil,Lylia;Masha;Cici;L
 mpl_sg_s12_po_8_g4,mpl_sg_s12_po_8,mpl_sg,Season 12,4,evil,az,Carmilla;Freya;Belerick;Uranus;Marcel,Masha;Lylia;Cici;Lukas;Brody,Barats;Hirara;Zhuxin;Atlas;Obsidia,Kalea;Nolan;Kimmy;Gatotkaca;Paquito,0,evil,2.2.16,Healing Turtle,14:00,Venn
 mpl_sg_s12_po_8_g5,mpl_sg_s12_po_8,mpl_sg,Season 12,5,az,evil,Cici;Lylia;Masha;Esmeralda;Lukas,Carmilla;Uranus;Belerick;Nolan;Aulus,Badang;Paquito;Zhuxin;Atlas;Freya,Alice;Hirara;Valir;Marcel;Kimmy,0,az,2.2.16,Golden Turret,17:59,Rayyan
 mpl_sg_s12_po_8_g6,mpl_sg_s12_po_8,mpl_sg,Season 12,6,evil,az,Carmilla;Esmeralda;Belerick;Estes;Rafaela,Lylia;Freya;Masha;Gatotkaca;Nolan,Cici;Aulus;Zhuxin;Kalea;Obsidia,Uranus;Paquito;Kimmy;Atlas;Moskov,0,evil,2.2.16,Golden Turret,10:55,Stowm
+# China Master Season 3
+cnm_s3_w1_d1_m1_g1,cnm_s3_w1_d1_m1,cnm,Season 3,1,dfyg,gzg,Atlas;Barats;Belerick;Freya;Brody,Marcel;Hirara;Melissa;Selena;Zetian,Uranus;Paquito;Valentina;Mathilda;Miya,Carmilla;Suyou;Rafaela;Hilda;Hanabi,,gzg,,Broken Walls,17:47,Xying
+cnm_s3_w1_d1_m1_g2,cnm_s3_w1_d1_m1,cnm,Season 3,2,dfyg,gzg,Atlas;Belerick;Barats;Freya;Carmilla,Marcel;Hirara;Paquito;Chou;Uranus,Alice;Nolan;Selena;Gloo;Melissa,Yu Zhong;Suyou;Rafaela;Hilda;Hanabi,,dfyg,,Broken Walls,13:56,Loong
+cnm_s3_w1_d1_m1_g3,cnm_s3_w1_d1_m1,cnm,Season 3,3,gzg,dfyg,Marcel;Melissa;Paquito;Miya;Uranus,Rafaela;Atlas;Hirara;Hanabi;Brody,Barats;Nolan;Lylia;Gloo;Granger,Alice;Suyou;Selena;Belerick;Clint,,dfyg,,Dangerous Grass,16:38,zaoshui
