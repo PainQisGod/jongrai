@@ -1,2 +1,13 @@
 # National teams template
 # team_id, event_id, country_code, country_name, team_name, coach, status
+cam,asian_games_2026,KH,Cambodia,Cambodia,,active
+phi,asian_games_2026,PH,Philippines,Philippines,,active
+idn,asian_games_2026,ID,Indonesia,Indonesia,,active
+mya,asian_games_2026,MM,Myanmar,Myanmar,,active
+mas,asian_games_2026,MY,Malaysia,Malaysia,,active
+ksa,asian_games_2026,SA,Saudi Arabia,Saudi Arabia,,active
+jor,asian_games_2026,JO,Jordan,Jordan,,active
+kaz,asian_games_2026,KZ,Kazakhstan,Kazakhstan,,active
+uzb,asian_games_2026,UZ,Uzbekistan,Uzbekistan,,active
+mgl,asian_games_2026,MN,Mongolia,Mongolia,,active
+hkg,asian_games_2026,HK,Hong Kong,Hong Kong,,active
