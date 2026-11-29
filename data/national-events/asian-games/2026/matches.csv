@@ -1,0 +1,4 @@
+# National event matches template
+# match_id, event_id, season, stage, round, match_number, team1_id, team2_id, team1_score, team2_score, status, scheduled_time, completed_time, best_of, winner_team_id, mvp
+# stage: group, playoff
+# status: scheduled, live, completed, forfeit, postponed, cancelled
