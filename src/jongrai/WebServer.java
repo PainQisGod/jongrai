@@ -726,7 +726,7 @@ public class WebServer {
         Path root = home.resolve(dir).normalize();
         Path file = root.resolve(name).normalize();
         // Apostrophes and spaces are allowed: several asset names carry one (Item_Athena's_Shield.png).
-        if (!name.matches("[A-Za-z0-9._' -]+") || name.contains("..") || !file.startsWith(root) || !Files.isRegularFile(file)) {
+        if (!name.matches("[A-Za-z0-9._' /-]+") || name.contains("..") || !file.startsWith(root) || !Files.isRegularFile(file)) {
             send(ex, 404, "text/plain", "Not found");
             return;
         }
@@ -818,6 +818,7 @@ public class WebServer {
         if (n.endsWith(".html")) return "text/html; charset=utf-8";
         if (n.endsWith(".js")) return "application/javascript; charset=utf-8";
         if (n.endsWith(".json")) return "application/json; charset=utf-8";
+        if (n.endsWith(".csv")) return "text/csv; charset=utf-8";
         return "application/octet-stream";
     }
 
