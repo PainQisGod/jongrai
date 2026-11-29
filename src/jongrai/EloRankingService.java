@@ -32,7 +32,7 @@ public final class EloRankingService {
     private static final DateTimeFormatter LOCAL_SECONDS = DateTimeFormatter.ofPattern("yyyy-MM-dd H:mm:ss", Locale.ROOT);
     private static final Map<String, ZoneOffset> TIME_ZONES = Map.of(
             "ICT", ZoneOffset.ofHours(7), "WIB", ZoneOffset.ofHours(7),
-            "PHT", ZoneOffset.ofHours(8), "MYT", ZoneOffset.ofHours(8), "SGT", ZoneOffset.ofHours(8),
+            "PHT", ZoneOffset.ofHours(8), "MYT", ZoneOffset.ofHours(8), "SGT", ZoneOffset.ofHours(8), "CST", ZoneOffset.ofHours(8),
             "MMT", ZoneOffset.ofHoursMinutes(6, 30), "TRT", ZoneOffset.ofHours(3), "AST", ZoneOffset.ofHours(3));
 
     public Result calculate(ProLeagueRepository repository, Instant now) {

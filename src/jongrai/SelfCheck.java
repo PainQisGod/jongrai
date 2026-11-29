@@ -305,9 +305,9 @@ public final class SelfCheck {
 
     private static void pro(Path home) throws Exception {
         ProLeagueRepository pro = ProLeagueRepository.load(home.resolve("data"));
-        check(pro.leagues().size() == 8 && pro.allDrafts().size() == 1113
-                && pro.currentDrafts().size() == 1113,
-                "all seven 2026 Split 2 leagues load from the season archive");
+        check(pro.leagues().size() == 10 && pro.allDrafts().size() == 1208
+                && pro.currentDrafts().size() == 1208,
+                "all ten 2026 league seasons load from the season archive");
         ProLeagueRepository.ProStanding mtcTop = pro.standings("mtc", "Season 8").get(0);
         check(mtcTop.teamId().equals("aur") && mtcTop.won() == 13 && mtcTop.points() == 37,
                 "MTC S8 applies 3 points for 2-0 and 2 points for 2-1 wins: " + mtcTop);
