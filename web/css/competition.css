@@ -15,3 +15,43 @@
 .competition-tabs .tab.active{color:var(--gold);border-bottom-color:var(--gold)}
 .competition-panel[hidden]{display:none}
 .competition-ranking-link{margin:14px 0 0}
+
+/* National event data panels */
+.competition-data-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:4px 0 14px}
+.competition-data-heading h2{font:700 21px var(--display);margin:0;color:var(--ink)}
+.competition-data-heading>span{color:var(--ink-3);font-size:11px}
+.competition-table-wrap{overflow-x:auto;border:1px solid var(--hair);border-radius:var(--r-md);background:var(--stone-1)}
+.competition-table{width:100%;border-collapse:collapse;min-width:560px;font-size:13px}
+.competition-table th{padding:12px 14px;text-align:left;color:var(--ink-3);font:600 10px var(--display);letter-spacing:.1em;border-bottom:1px solid var(--hair);white-space:nowrap}
+.competition-table td{padding:13px 14px;border-bottom:1px solid var(--hair);color:var(--ink-2)}
+.competition-table tr:last-child td{border-bottom:0}
+.competition-table td:first-child{width:42px;color:var(--ink-3)}
+.competition-rank{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:6px;background:var(--gold-wash);color:var(--gold-hi)}
+.competition-win{color:#22c55e!important;font-weight:700}
+.competition-footnote{color:var(--ink-3);font-size:11px;line-height:1.6;margin:12px 2px}
+.competition-match-section{margin:18px 0}
+.competition-match-section h3,.competition-draft-match h3{font:600 13px var(--display);letter-spacing:.08em;color:var(--gold);margin:0 0 10px;text-transform:uppercase}
+.competition-match-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.competition-match{padding:14px 16px;border:1px solid var(--hair);border-radius:var(--r-md);background:var(--stone-1)}
+.competition-match-meta{display:flex;justify-content:space-between;gap:10px;color:var(--ink-3);font-size:10px;margin-bottom:12px}
+.competition-match-score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;text-align:center;font-size:12px;color:var(--ink-2)}
+.competition-match-score strong{font:700 17px var(--display);color:var(--ink);white-space:nowrap}
+.competition-match-score b{font-weight:600}
+.competition-match-score b:last-child{text-align:right}
+.competition-match-score b:first-child{text-align:left}
+.competition-match-score .winner{color:var(--gold-hi)}
+.competition-match-mvp{margin-top:10px;padding-top:8px;border-top:1px solid var(--hair);font-size:11px;color:var(--ink-3)}
+.competition-team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.competition-team-card{display:flex;align-items:center;gap:12px;padding:15px;border:1px solid var(--hair);border-radius:var(--r-md);background:var(--stone-1)}
+.competition-country-code{display:grid;place-items:center;width:42px;height:42px;border-radius:8px;background:var(--gold-wash);border:1px solid var(--gold-lo);color:var(--gold-hi);font:700 12px var(--display)}
+.competition-team-card h3{margin:0;color:var(--ink);font:600 14px var(--display)}
+.competition-team-card p{margin:4px 0 0;color:var(--ink-3);font-size:11px}
+.competition-team-status{margin-left:auto;color:var(--ink-3);font-size:10px}
+.competition-draft-match{margin:18px 0}
+.competition-draft-games{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.competition-draft-game{padding:14px;border:1px solid var(--hair);border-radius:var(--r-md);background:var(--stone-1)}
+.competition-draft-game> b{color:var(--gold);font:600 11px var(--display)}
+.competition-draft-game small{display:block;color:var(--ink-3);font-size:10px;margin-top:10px}
+.competition-draft-game p{margin:4px 0 0;color:var(--ink-2);font-size:12px;line-height:1.5}
+.competition-draft-game footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--hair);font-size:10px;color:var(--gold-hi)}
+@media(max-width:700px){.competition-match-list{grid-template-columns:1fr}.competition-data-heading{align-items:flex-start;flex-direction:column}.competition-match-score{gap:6px;font-size:11px}.competition-match-score strong{font-size:15px}}
