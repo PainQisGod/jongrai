@@ -11,4 +11,13 @@ This folder is the archive for the Asian Games 2026 main event only. Qualifiers 
 
 ## Status
 
+The event metadata, 11 national teams, and 17 match records are populated. The National Tournament page reads these CSV files directly through the local web server.
+
+- Standings tab: calculated summary of completed group-stage results (not official group tables; group assignments are not represented in the current match schema).
+- Matches tab: group-stage and playoff records.
+- Teams tab: participating national teams.
+- Drafts and Heroes tabs: populate automatically when game rows are added to `drafts.csv`.
+- Qualifiers remain separate from this main-event archive.
+
+
 These are starter templates. No match results, participants, schedules, or draft data have been populated yet. This archive is not wired into the application loader or rankings; that requires a separate code change after the data format is agreed and validated.
