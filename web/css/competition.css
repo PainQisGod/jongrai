@@ -7,3 +7,11 @@
 .competition-bar .league-btn.active{background:var(--gold-wash);border-color:var(--gold);color:var(--gold-hi);font-weight:600}
 .competition-edition-bar{margin-bottom:18px}
 @media(max-width:640px){.competition-bar .league-btn{font-size:11px;padding:4px 8px}}
+
+/* Content tabs mirror the League's Standings / Matches / Teams / Drafts / Heroes navigation. */
+.competition-tabs{display:flex;gap:4px;margin:0 0 16px;border-bottom:1px solid var(--hair);overflow-x:auto}
+.competition-tabs .tab{flex:none;background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--ink-3);padding:10px 16px;margin:0 0 -1px;font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.competition-tabs .tab:hover{color:var(--ink)}
+.competition-tabs .tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.competition-panel[hidden]{display:none}
+.competition-ranking-link{margin:14px 0 0}
