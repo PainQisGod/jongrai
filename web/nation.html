@@ -3,8 +3,15 @@
 <main class="wrap competition-page page">
   <p class="eyebrow">NATIONAL MLBB COMPETITIONS</p>
   <div class="competition-heading"><div><h1>National Tournament</h1><p>National competitions and country-based team match records, kept separate from professional club results.</p></div><span class="competition-mark">NATIONAL</span></div>
+  <div class="competition-bar" id="nationalEventBar" aria-label="National competitions">
+    <button type="button" class="league-btn active" aria-pressed="true">Asian Games</button>
+  </div>
+  <div class="season-bar competition-edition-bar" id="nationalEditionBar" aria-label="Event editions">
+    <span class="season-lbl">Edition</span>
+    <button type="button" class="season-btn active" aria-pressed="true">2026</button>
+  </div>
   <div class="competition-note"><strong>Independent Nation ELO.</strong> National competition results will use their own rating history, starting at 1500 with K = 16 per map. They will not change Club ELO.</div>
-  <section class="competition-card competition-empty-state"><span class="competition-kicker">NATIONAL COMPETITION</span><h2>Competition Archive</h2><p>No national competition data has been added yet. This section is ready for national tournaments and their match records.</p><a class="competition-link" href="/league/elo/nation">View Nation ELO Ranking ↗</a></section>
+  <section class="competition-card competition-empty-state"><span class="competition-kicker">ASIAN GAMES · 2026</span><h2>Competition Archive</h2><p>The Asian Games 2026 event archive has been created. Match and draft records will appear here when the national tournament data is connected to the website.</p><a class="competition-link" href="/league/elo/nation">View Nation ELO Ranking ↗</a></section>
 </main>
 <footer><span>Project Jongrai</span><span>National competition archive</span><span class="sp">Independent from Club ELO</span></footer>
 <script src="/app.js"></script><script src="/kit.js"></script><script>i18nReady().then(()=>shell('/league/nation'));</script>
