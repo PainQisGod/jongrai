@@ -488,3 +488,11 @@ cnm_s3_w2_d2_m3,cnm,Season 3,2,2,dfyg,ae,2,0,finished,2026-09-19 - 20:00 CST,,re
 cnm_s3_w2_d3_m1,cnm,Season 3,2,3,qtg,tk,2,0,finished,2026-09-20 - 17:00 CST,,regular,3
 cnm_s3_w2_d3_m2,cnm,Season 3,2,3,dfyg,kbg,2,0,finished,2026-09-20 - 18:30 CST,,regular,3
 cnm_s3_w2_d3_m3,cnm,Season 3,2,3,ae,gzg,1,2,finished,2026-09-20 - 20:00 CST,,regular,3
+cnm_s3_po_1,cnm,Season 3,3,1,gzg,tk,3,0,finished,2026-10-08 - 17:00 CST,,upper quarterfinal,5
+cnm_s3_po_2,cnm,Season 3,3,1,ae,kbg,3,0,finished,2026-10-08 - 19:30 CST,,upper quarterfinal,5
+cnm_s3_po_3,cnm,Season 3,3,2,qtg,gzg,0,3,finished,2026-10-09 - 17:00 CST,,upper semifinal,5
+cnm_s3_po_4,cnm,Season 3,3,2,dfyg,ae,3,0,finished,2026-10-09 - 19:30 CST,,upper semifinal,5
+cnm_s3_po_5,cnm,Season 3,3,3,qtg,ae,0,3,finished,2026-10-10 - 17:00 CST,,lower semifinal,5
+cnm_s3_po_6,cnm,Season 3,3,3,gzg,dfyg,1,3,finished,2026-10-10 - 19:30 CST,,upper final,5
+cnm_s3_po_7,cnm,Season 3,3,4,gzg,ae,3,0,finished,2026-10-11 - 17:00 CST,,lower final,5
+cnm_s3_po_8,cnm,Season 3,3,4,dfyg,gzg,4,0,finished,2026-10-11 - 19:30 CST,,grand final,7
