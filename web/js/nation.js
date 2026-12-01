@@ -20,6 +20,11 @@ const num=v=>Number.parseInt(v,10)||0;
 const list=v=>String(v||'').split(';').map(x=>x.trim()).filter(Boolean);
 function panelMessage(id,title,message){$n(id).innerHTML='<div class="competition-card competition-empty-state"><h2>'+escN(title)+'</h2><p>'+escN(message)+'</p></div>'}
 function teamName(id){return nationalTeams[id]?.country_name||nationalTeams[id]?.team_name||id||'TBD'}
+function countryFlag(id){
+ const team=nationalTeams[id],code=String(team?.country_code||'').toLowerCase();
+ return code?'<img class="competition-flag" src="https://flagcdn.com/24x18/'+escN(code)+'.png" srcset="https://flagcdn.com/48x36/'+escN(code)+'.png 2x" alt="" loading="lazy" width="24" height="18">':'';
+}
+function countryLabel(id){return '<span class="competition-country-label">'+countryFlag(id)+'<b>'+escN(teamName(id))+'</b></span>'}
 let nationalTeams={},nationalMatches=[],nationalDrafts=[];
 function renderNationalStandings(){
  const stats={};
@@ -31,7 +36,7 @@ function renderNationalStandings(){
   if(m.team1_score>m.team2_score){a.w++;b.l++}else if(m.team2_score>m.team1_score){b.w++;a.l++}
  });
  const rows=Object.values(stats).filter(s=>s.played).sort((a,b)=>b.w-a.w||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||teamName(a.id).localeCompare(teamName(b.id)));
- $n('standingsPanel').innerHTML='<div class="competition-data-heading"><h2>Group-stage results</h2><span>'+rows.length+' teams with matches</span></div><div class="competition-table-wrap"><table class="competition-table"><thead><tr><th>#</th><th>Country</th><th>P</th><th>W</th><th>L</th><th>GF</th><th>GA</th><th>GD</th></tr></thead><tbody>'+rows.map((s,i)=>'<tr><td><b class="competition-rank">'+(i+1)+'</b></td><td><b>'+escN(teamName(s.id))+'</b></td><td>'+s.played+'</td><td class="competition-win">'+s.w+'</td><td>'+s.l+'</td><td>'+s.gf+'</td><td>'+s.ga+'</td><td>'+(s.gf-s.ga>0?'+':'')+(s.gf-s.ga)+'</td></tr>').join('')+'</tbody></table></div><p class="competition-footnote">Calculated from completed group-stage matches only. This is an overall results summary, not official group standings, because group assignments are not included in the current CSV.</p>';
+ $n('standingsPanel').innerHTML='<div class="competition-data-heading"><h2>Group-stage results</h2><span>'+rows.length+' teams with matches</span></div><div class="competition-table-wrap"><table class="competition-table"><thead><tr><th>#</th><th>Country</th><th>P</th><th>W</th><th>L</th><th>GF</th><th>GA</th><th>GD</th></tr></thead><tbody>'+rows.map((s,i)=>'<tr><td><b class="competition-rank">'+(i+1)+'</b></td><td>'+countryLabel(s.id)+'</td><td>'+s.played+'</td><td class="competition-win">'+s.w+'</td><td>'+s.l+'</td><td>'+s.gf+'</td><td>'+s.ga+'</td><td>'+(s.gf-s.ga>0?'+':'')+(s.gf-s.ga)+'</td></tr>').join('')+'</tbody></table></div><p class="competition-footnote">Calculated from completed group-stage matches only. This is an overall results summary, not official group standings, because group assignments are not included in the current CSV.</p>';
 }
 function renderNationalMatches(){
  const order={group:0,playoff:1};
@@ -41,13 +46,13 @@ function renderNationalMatches(){
   const matches=rows.filter(m=>m.stage===stage);if(!matches.length)return'';
   return '<section class="competition-match-section"><h3>'+(stage==='group'?'Group Stage':'Playoffs')+'</h3><div class="competition-match-list">'+matches.map(m=>{
    const done=m.status==='completed',s1=m.team1_score,s2=m.team2_score;
-   return '<article class="competition-match"><div class="competition-match-meta"><span>'+(done?'Completed':escN(m.status))+'</span><span>'+escN(m.scheduled_time)+(m.best_of?' · Bo'+m.best_of:'')+'</span></div><div class="competition-match-score"><b class="'+(done&&s1>s2?'winner':'')+'">'+escN(teamName(m.team1_id))+'</b><strong>'+ (done?s1+' : '+s2:'vs')+'</strong><b class="'+(done&&s2>s1?'winner':'')+'">'+escN(teamName(m.team2_id))+'</b></div>'+(m.mvp?'<div class="competition-match-mvp">MVP: '+escN(m.mvp)+'</div>':'')+'</article>';
+   return '<article class="competition-match"><div class="competition-match-meta"><span>'+(done?'Completed':escN(m.status))+'</span><span>'+escN(m.scheduled_time)+(m.best_of?' · Bo'+m.best_of:'')+'</span></div><div class="competition-match-score"><b class="'+(done&&s1>s2?'winner':'')+'">'+countryLabel(m.team1_id)+'</b><strong>'+ (done?s1+' : '+s2:'vs')+'</strong><b class="'+(done&&s2>s1?'winner':'')+'">'+countryLabel(m.team2_id)+'</b></div>'+(m.mvp?'<div class="competition-match-mvp">MVP: '+escN(m.mvp)+'</div>':'')+'</article>';
   }).join('')+'</div></section>';
  }).join('');
 }
 function renderNationalTeams(){
  const teams=Object.values(nationalTeams).sort((a,b)=>a.country_name.localeCompare(b.country_name));
- $n('teamsPanel').innerHTML='<div class="competition-data-heading"><h2>Participating teams</h2><span>'+teams.length+' national teams</span></div><div class="competition-team-grid">'+teams.map(t=>'<article class="competition-team-card"><span class="competition-country-code">'+escN(t.country_code)+'</span><div><h3>'+escN(t.country_name)+'</h3><p>'+escN(t.team_name)+'</p></div><span class="competition-team-status">'+escN(t.status)+'</span></article>').join('')+'</div>';
+ $n('teamsPanel').innerHTML='<div class="competition-data-heading"><h2>Participating teams</h2><span>'+teams.length+' national teams</span></div><div class="competition-team-grid">'+teams.map(t=>'<article class="competition-team-card"><img class="competition-flag competition-team-flag" src="https://flagcdn.com/40x30/'+escN(String(t.country_code).toLowerCase())+'.png" srcset="https://flagcdn.com/80x60/'+escN(String(t.country_code).toLowerCase())+'.png 2x" alt="'+escN(t.country_name)+' flag" loading="lazy" width="40" height="30"><div><h3>'+escN(t.country_name)+'</h3><p>'+escN(t.team_name)+'</p></div><span class="competition-team-status">'+escN(t.status)+'</span></article>').join('')+'</div>';
 }
 function renderNationalDrafts(){
  if(!nationalDrafts.length){panelMessage('draftsPanel','Drafts','No game draft records have been added yet. Add one row per game to drafts.csv and this section will display picks, bans, winners and MVPs.');return}
