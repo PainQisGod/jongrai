@@ -55,3 +55,9 @@
 .competition-draft-game p{margin:4px 0 0;color:var(--ink-2);font-size:12px;line-height:1.5}
 .competition-draft-game footer{margin-top:12px;padding-top:9px;border-top:1px solid var(--hair);font-size:10px;color:var(--gold-hi)}
 @media(max-width:700px){.competition-match-list{grid-template-columns:1fr}.competition-data-heading{align-items:flex-start;flex-direction:column}.competition-match-score{gap:6px;font-size:11px}.competition-match-score strong{font-size:15px}}
+
+/* Country flags used consistently across national standings, matches and team cards. */
+.competition-country-label{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+.competition-flag{display:inline-block;width:24px;height:18px;object-fit:cover;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.competition-match-score .competition-country-label{font-size:12px}
+.competition-team-flag{width:40px;height:30px;border-radius:3px}
