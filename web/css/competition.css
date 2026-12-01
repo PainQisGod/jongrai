@@ -2,7 +2,7 @@
 
 /* National and international tournament selectors reuse the League button and edition-pill language. */
 .competition-bar{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0;padding:12px 0;border-top:1px solid var(--hair-2)}
-.competition-bar .league-btn{background:var(--stone-2);border:1px solid var(--hair-2);border-radius:6px;padding:6px 12px;font-size:12px;color:var(--ink-2);cursor:pointer;transition:all .15s}
+.competition-bar .league-btn{display:inline-flex;align-items:center;gap:7px;min-height:38px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:12px;color:var(--tx);cursor:pointer;transition:all .15s}
 .competition-bar .league-btn:hover{border-color:var(--gold-lo);color:var(--ink)}
 .competition-bar .league-btn.active{background:var(--gold-wash);border-color:var(--gold);color:var(--gold-hi);font-weight:600}
 .competition-edition-bar{margin-bottom:18px}
