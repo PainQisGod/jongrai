@@ -64,3 +64,25 @@
 
 /* Match the event logo sizing used by the professional league selector. */
 .competition-bar .league-btn img{width:24px;height:24px;object-fit:contain;flex:none}
+
+/* Competition standings follow the Professional League table palette. */
+.competition-table-wrap{max-width:940px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.competition-table{min-width:600px;font-size:13px;font-variant-numeric:tabular-nums}
+.competition-table th{padding:11px 8px;text-align:center;color:var(--mut);font:600 11px var(--display);letter-spacing:1px;background:var(--stone-1);border-bottom:1px solid var(--line)}
+.competition-table td{padding:10px 8px;text-align:center;vertical-align:middle;color:var(--tx);border-bottom:1px solid var(--hair)}
+.competition-table td:nth-child(2),.competition-table th:nth-child(2){text-align:left}
+.competition-table tbody tr:hover td{background:var(--stone-3)}
+.competition-table tbody tr:last-child td{border-bottom:0}
+.competition-table td:first-child{width:56px;color:var(--mut);padding-left:14px}
+.competition-rank{display:inline-flex;align-items:center;justify-content:center;width:26px;min-width:26px;height:26px;border-radius:7px;background:transparent;color:var(--mut);font-weight:700;font-size:12px}
+.competition-table tbody tr:nth-child(1) .competition-rank{background:rgba(245,197,24,.16);color:#f5c518}
+.competition-table tbody tr:nth-child(2) .competition-rank{background:rgba(203,213,225,.12);color:#cbd5e1}
+.competition-table tbody tr:nth-child(3) .competition-rank{background:rgba(205,127,50,.16);color:#e0a060}
+.competition-win{color:#22c55e!important;font-weight:700}
+.competition-loss{color:#ef4444!important}
+.competition-draw{color:#f5c518!important}
+.competition-gd-positive{color:#22c55e!important;font-weight:700}
+.competition-gd-negative{color:#ef4444!important;font-weight:700}
+.competition-points{display:inline-block;min-width:34px;padding:3px 9px;border-radius:6px;background:rgba(245,197,24,.12);color:var(--gold2);font-weight:700}
+.competition-country-label{gap:12px}
+@media(max-width:640px){.competition-table{min-width:600px}}
