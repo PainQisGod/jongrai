@@ -33,6 +33,7 @@ public final class SelfCheck {
         analysis(pool);
         sessions(pool);
         auth();
+        nationalEvents(home);
         pro(home);
         System.out.println("SelfCheck: " + checks + " checks passed");
     }
@@ -301,6 +302,32 @@ public final class SelfCheck {
                 for (Path path : paths.sorted(java.util.Comparator.reverseOrder()).toList()) Files.deleteIfExists(path);
             }
         }
+    }
+
+
+    /** National event matches and drafts share the professional CSV column layouts. */
+    private static void nationalEvents(Path home) throws Exception {
+        Path dir = home.resolve("data/national-events/asian-games/2026");
+        Path matchesFile = dir.resolve("matches.csv");
+        Path draftsFile = dir.resolve("drafts.csv");
+        List<String> matchHeader = Csv.split(Files.readAllLines(matchesFile).stream()
+                .filter(line -> !line.isBlank() && !line.startsWith("#")).findFirst().orElseThrow());
+        List<String> draftHeader = Csv.split(Files.readAllLines(draftsFile).stream()
+                .filter(line -> !line.isBlank() && !line.startsWith("#")).findFirst().orElseThrow());
+        check(matchHeader.equals(List.of("match_id", "league_id", "season", "week", "day", "team1_id",
+                "team2_id", "team1_score", "team2_score", "status", "scheduled_time", "completed_time",
+                "match_type", "best_of", "mvp")), "national matches use the exact pro-matches.csv columns");
+        check(draftHeader.equals(List.of("draft_id", "match_id", "league_id", "season", "game_number",
+                "blue_team_id", "red_team_id", "blue_bans", "red_bans", "blue_picks", "red_picks",
+                "blue_side", "winner_team_id", "patch", "map", "duration", "mvp")),
+                "national drafts use the exact pro-drafts.csv columns");
+        List<Csv.Row> matches = Csv.read(matchesFile, 14);
+        check(matches.size() == 17, "all 17 Asian Games matches load using the shared match schema");
+        check(matches.stream().allMatch(r -> r.text(1).equals("asian_games_2026")
+                && (r.text(12).equals("group") || r.text(12).equals("playoff"))),
+                "national match rows identify the event and group/playoff stage in shared fields");
+        List<Csv.Row> drafts = Csv.read(draftsFile, 16);
+        check(drafts.isEmpty(), "national draft CSV loads using the shared draft schema");
     }
 
     private static void pro(Path home) throws Exception {
