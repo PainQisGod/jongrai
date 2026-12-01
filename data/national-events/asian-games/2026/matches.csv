@@ -1,21 +1,22 @@
-# National event matches template
-# match_id, event_id, season, stage, round, match_number, team1_id, team2_id, team1_score, team2_score, status, scheduled_time, completed_time, best_of, winner_team_id, mvp
-# stage: group, playoff
-# status: scheduled, live, completed, forfeit, postponed, cancelled
-asian_games_2026_gs_1,asian_games_2026,2026,group,1,1,idn,mas,0,2,completed,2026-09-29 09:00 JST,,3,mas,
-asian_games_2026_gs_2,asian_games_2026,2026,group,1,2,mya,uzb,2,0,completed,2026-09-29 09:00 JST,,3,mya,
-asian_games_2026_gs_3,asian_games_2026,2026,group,1,3,mas,ksa,2,0,completed,2026-09-29 10:55 JST,,3,mas,
-asian_games_2026_gs_4,asian_games_2026,2026,group,1,4,uzb,hkg,1,2,completed,2026-09-29 10:55 JST,,3,hkg,
-asian_games_2026_gs_5,asian_games_2026,2026,group,1,5,mya,hkg,2,0,completed,2026-09-29 12:50 JST,,3,mya,
-asian_games_2026_gs_6,asian_games_2026,2026,group,1,6,idn,ksa,2,0,completed,2026-09-29 12:50 JST,,3,idn,
-asian_games_2026_gs_7,asian_games_2026,2026,group,1,7,cam,mgl,0,2,completed,2026-09-29 15:00 JST,,3,mgl,
-asian_games_2026_gs_8,asian_games_2026,2026,group,1,8,phi,jor,2,0,completed,2026-09-29 15:00 JST,,3,phi,
-asian_games_2026_gs_9,asian_games_2026,2026,group,1,9,jor,kaz,2,1,completed,2026-09-29 16:55 JST,,3,jor,
-asian_games_2026_gs_10,asian_games_2026,2026,group,1,10,phi,kaz,2,0,completed,2026-09-29 18:50 JST,,3,phi,
-asian_games_2026_po_1,asian_games_2026,2026,playoff,2,1,mya,cam,2,1,completed,2026-09-30 09:00 JST,,3,mya,
-asian_games_2026_po_2,asian_games_2026,2026,playoff,2,2,mas,jor,2,0,completed,2026-09-30 10:55 JST,,3,mas,
-asian_games_2026_po_3,asian_games_2026,2026,playoff,2,3,phi,idn,1,2,completed,2026-09-30 12:50 JST,,3,idn,
-asian_games_2026_po_4,asian_games_2026,2026,playoff,2,4,mgl,hkg,2,0,completed,2026-09-30 14:45 JST,,3,mgl,
-asian_games_2026_po_5,asian_games_2026,2026,playoff,3,5,mya,mas,2,0,completed,2026-09-30 17:00 JST,,3,mya,
-asian_games_2026_po_6,asian_games_2026,2026,playoff,3,6,idn,mgl,2,0,completed,2026-09-30 18:35 JST,,3,idn,
-asian_games_2026_po_7,asian_games_2026,2026,playoff,4,7,mya,idn,4,0,completed,2026-10-01 14:00 JST,,7,mya,
+# National event matches use the same columns as pro-matches.csv.
+# match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp
+# league_id contains the event_id; week is the round; day is the match number.
+# match_type: group for group-stage matches; playoff for knockout matches.
+# status: scheduled, live, finished, forfeit, postponed, cancelled.
+asian_games_2026_gs_1,asian_games_2026,2026,1,1,idn,mas,0,2,finished,2026-09-29 - 09:00 JST,,group,3,
+asian_games_2026_gs_2,asian_games_2026,2026,1,2,mya,uzb,2,0,finished,2026-09-29 - 09:00 JST,,group,3,
+asian_games_2026_gs_3,asian_games_2026,2026,1,3,mas,ksa,2,0,finished,2026-09-29 - 10:55 JST,,group,3,
+asian_games_2026_gs_4,asian_games_2026,2026,1,4,uzb,hkg,1,2,finished,2026-09-29 - 10:55 JST,,group,3,
+asian_games_2026_gs_5,asian_games_2026,2026,1,5,mya,hkg,2,0,finished,2026-09-29 - 12:50 JST,,group,3,
+asian_games_2026_gs_6,asian_games_2026,2026,1,6,idn,ksa,2,0,finished,2026-09-29 - 12:50 JST,,group,3,
+asian_games_2026_gs_7,asian_games_2026,2026,1,7,cam,mgl,0,2,finished,2026-09-29 - 15:00 JST,,group,3,
+asian_games_2026_gs_8,asian_games_2026,2026,1,8,phi,jor,2,0,finished,2026-09-29 - 15:00 JST,,group,3,
+asian_games_2026_gs_9,asian_games_2026,2026,1,9,jor,kaz,2,1,finished,2026-09-29 - 16:55 JST,,group,3,
+asian_games_2026_gs_10,asian_games_2026,2026,1,10,phi,kaz,2,0,finished,2026-09-29 - 18:50 JST,,group,3,
+asian_games_2026_po_1,asian_games_2026,2026,2,1,mya,cam,2,1,finished,2026-09-30 - 09:00 JST,,playoff,3,
+asian_games_2026_po_2,asian_games_2026,2026,2,2,mas,jor,2,0,finished,2026-09-30 - 10:55 JST,,playoff,3,
+asian_games_2026_po_3,asian_games_2026,2026,2,3,phi,idn,1,2,finished,2026-09-30 - 12:50 JST,,playoff,3,
+asian_games_2026_po_4,asian_games_2026,2026,2,4,mgl,hkg,2,0,finished,2026-09-30 - 14:45 JST,,playoff,3,
+asian_games_2026_po_5,asian_games_2026,2026,3,5,mya,mas,2,0,finished,2026-09-30 - 17:00 JST,,playoff,3,
+asian_games_2026_po_6,asian_games_2026,2026,3,6,idn,mgl,2,0,finished,2026-09-30 - 18:35 JST,,playoff,3,
+asian_games_2026_po_7,asian_games_2026,2026,4,7,mya,idn,4,0,finished,2026-10-01 - 14:00 JST,,playoff,7,
