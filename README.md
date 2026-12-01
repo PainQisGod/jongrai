@@ -20,6 +20,8 @@ Hero data is from **patch 2.2.23**.
 - **Google sign-in** (optional) with admin accounts.
 - **Console mode**: the same engine from the command line.
 
+- **National tournaments**: event metadata and country teams remain event-specific; national `matches.csv` and `drafts.csv` use the exact same column layouts as `pro-matches.csv` and `pro-drafts.csv`. `league_id` stores the event ID, `week` stores the round, `day` stores the match number, and `match_type` is `group` or `playoff`.
+
 ## Quick start
 
 Requires **Java 17 or newer**. Run everything from the project folder (the one that contains `src` and `data`).
