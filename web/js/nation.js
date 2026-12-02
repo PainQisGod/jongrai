@@ -53,11 +53,10 @@ function heroHtml(name,side=''){
  return h.slug?'<a class="hero-link" href="/heroes/'+escN(h.slug)+'" title="'+escN(name)+'">'+pic+'</a>':'<span class="hero-link" title="'+escN(name)+'">'+pic+'</span>';
 }
 function formatNationalDateTime(value){
- const m=/^([0-9]{4})-([0-9]{2})-([0-9]{2})(?:\s*-?\s*(.*))?$/.exec(String(value||'').trim());
+ const m=/^([0-9]{4}-[0-9]{2}-[0-9]{2})(.*)$/.exec(String(value||'').trim());
  if(!m)return String(value||'');
- const date=new Date(Date.UTC(Number(m[1]),Number(m[2])-1,Number(m[3])));
- const dateLabel=new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(date);
- return dateLabel+(m[4]?' - '+m[4]:'');
+ const suffix=m[2].replace(/^\s*-?\s*/, '');
+ return fmtDate(m[1])+(suffix?' - '+suffix:'');
 }
 function matchCountry(id,state){
  const team=nationalTeams[id]||{country_name:id,country_code:''};
@@ -103,7 +102,7 @@ function nationalMatchDraftCard(m,games){
  let rs=done?m.team2_score:games.filter(g=>g.winner_team_id===rightId).length;
  const patches=[...new Set(games.map(g=>g.patch).filter(Boolean))];
  const bo=m?.best_of?'Bo'+m.best_of:'';
- const schedule=m?.scheduled_time?'<div class="mc-when"><span>'+escN(m.scheduled_time)+'</span></div>':'';
+ const schedule=m?.scheduled_time?'<div class="mc-when"><span>'+escN(formatNationalDateTime(m.scheduled_time))+'</span></div>':'';
  const patch=patches.length?'<small class="pt">Patch '+patches.map(escN).join(' · ')+'</small>':'';
  const matchMvp=m?.mvp?'<div class="mc-mvp match">Match MVP: <b>'+escN(m.mvp)+'</b></div>':'';
  return '<details class="mc"><summary>'+schedule+'<div class="mc-head">'+teamBox(leftId,false)+'<div class="mc-score"><span class="'+(ls>rs?'w':'')+'">'+ls+'</span> : <span class="'+(rs>ls?'w':'')+'">'+rs+'</span>'+(bo?'<small>('+bo+')</small>':'')+patch+'</div>'+teamBox(rightId,true)+'</div><div class="mc-more" data-show="Show draft" data-hide="Hide draft"></div></summary><div class="mc-body">'+games.map(g=>gameBlock(g,leftId)).join('')+matchMvp+'</div></details>';
@@ -140,6 +139,7 @@ function renderNationalHeroes(){
  $n('heroesPanel').querySelectorAll('th[data-sort]').forEach(th=>th.addEventListener('click',()=>{const key=th.dataset.sort;nationalHeroSort=nationalHeroSort.key===key?{key,dir:-nationalHeroSort.dir}:{key,dir:key==='name'?1:-1};renderNationalHeroes()}));
 }
 async function loadNationalEvent(){
+ await i18nReady();
  try{
   const [teams,matches,drafts]=await Promise.all([csv('teams.csv'),csv('matches.csv'),csv('drafts.csv')]);
   nationalTeams=Object.fromEntries(teams.map(r=>[r[0],{team_id:r[0],event_id:r[1],country_code:r[2],country_name:r[3],team_name:r[4],coach:r[5],status:r[6],group:r[7]||''}]));
