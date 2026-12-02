@@ -75,7 +75,7 @@ function renderNationalMatches(){
    const score=done?'<div class="match-score"><span class="'+(s1>s2?'w':'')+'">'+s1+'</span> : <span class="'+(s2>s1?'w':'')+'">'+s2+'</span>'+(bo?'<small>('+bo+')</small>':'')+'</div>':'<div class="match-score vs">'+(m.status==='live'?'LIVE':t('pl.vs','vs'))+(bo?'<small>('+bo+')</small>':'')+'</div>';
    return '<article class="match-card"><div class="match-top"><span class="match-status '+(statusClass[m.status]||'')+'">'+escN(statusLabel(m.status))+'</span><span class="match-meta">'+(stage==='group'?t('nt.groupStage','Group Stage'):t('nt.playoffs','Playoffs'))+' · #'+m.match_number+'</span></div>'+(m.scheduled_time?'<div class="match-when"><span>'+escN(formatNationalDateTime(m.scheduled_time))+'</span></div>':'')+'<div class="match-body">'+matchCountry(m.team1_id,done&&s1<s2?'is-lose':'')+score+matchCountry(m.team2_id,done&&s2<s1?'is-lose':'')+'</div>'+(m.mvp?'<div class="mc-mvp">'+t('pl.matchMvp','Match MVP')+': <b>'+escN(m.mvp)+'</b></div>':'')+'</article>';
   }).join('')+'</div></section>';
- }).join('');
+ }).join('')+'</div>';
 }
 
 function renderNationalTeams(){
