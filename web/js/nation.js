@@ -117,7 +117,7 @@ function renderNationalDrafts(){
  nationalDrafts.forEach(d=>(groups[d.match_id]??=[]).push(d));
  $n('draftsPanel').innerHTML='<div class="competition-data-heading"><h2>'+t('nt.draftRecords','Draft records')+'</h2><span>'+nationalDrafts.length+' '+t('nt.games','games')+'</span></div><div id="draftsList">'+Object.entries(groups).map(([id,games])=>nationalMatchDraftCard(matchById[id],games.sort((a,b)=>a.game_number-b.game_number))).join('')+'</div>';
 }
-let nationalHeroSort={key:'presence',dir:-1};
+let nationalHeroSort={key:'presence',dir:-1},nationalHeroMin=5;
 function renderNationalHeroes(){
  if(!nationalDrafts.length){panelMessage('heroesPanel',t('nt.heroStats','Hero statistics'),t('nt.noHeroes','Hero statistics will appear once draft records are added.'));return}
  const h={};let games=0;
@@ -129,19 +129,22 @@ function renderNationalHeroes(){
   });
   [...list(d.blue_bans),...list(d.red_bans)].forEach(name=>{const x=h[name]??(h[name]={name,picks:0,bans:0,wins:0,decided:0});x.bans++});
  });
- const rows=Object.values(h).map(x=>({...x,pickRate:x.picks/games,banRate:x.bans/games,presence:(x.picks+x.bans)/games,winRate:x.decided?x.wins/x.decided:null}));
+ const rows=Object.values(h).map(x=>({...x,pickRate:x.picks/games,banRate:x.bans/games,presence:(x.picks+x.bans)/games,winRate:x.decided>=nationalHeroMin?x.wins/x.decided:null}));
  const {key,dir}=nationalHeroSort;
  rows.sort((a,b)=>{
   const av=key==='name'?a.name:a[key],bv=key==='name'?b.name:b[key];
-  if(av===null||av===undefined)return 1;if(bv===null||bv===undefined)return -1;
+  if(av===null||av===undefined)return bv===null||bv===undefined?a.name.localeCompare(b.name):1;
+  if(bv===null||bv===undefined)return -1;
   return dir*(key==='name'?av.localeCompare(bv):av-bv)||b.presence-a.presence||a.name.localeCompare(b.name);
  });
- const headers=[['name',t('nt.hero','Hero')],['picks',t('nt.picks','Picks')],['pickRate',t('nt.pickRate','Pick %')],['bans',t('nt.bans','Bans')],['banRate',t('nt.banRate','Ban %')],['presence',t('nt.presence','Presence')],['wins',t('nt.wins','Wins')],['winRate',t('nt.winRate','Win Rate')]];
- const head=headers.map(([key,label])=>'<th'+(key===nationalHeroSort.key?' class="sorted" data-dir="'+(dir<0?'▼':'▲')+'"':'')+' data-sort="'+key+'">'+label+'</th>').join('');
+ const headers=[['name',t('pl.col.hero','Hero')],['picks',t('pl.col.picks','Picks')],['pickRate',t('pl.col.pickPct','Pick %')],['bans',t('pl.col.bans','Bans')],['banRate',t('pl.col.banPct','Ban %')],['presence',t('pl.col.presence','Presence')],['wins',t('pl.col.heroWins','Wins')],['winRate',t('pl.col.winPct','Win %')]];
+ const head=headers.map(([key,label])=>'<th data-sort="'+key+'"'+(key===nationalHeroSort.key?' class="sorted" data-dir="'+(dir<0?'▼':'▲')+'"':'')+'>'+label+'</th>').join('');
  const pct=v=>v===null?'—':(v*100).toFixed(1)+'%';
- $n('heroesPanel').innerHTML='<div class="hs-controls"><span>'+games+' '+t('nt.gamesWithDraft','games with draft data')+'</span><span>'+t('nt.sortHint','Click a column heading to sort')+'</span></div><div class="stand-wrap"><table class="stand hs"><thead><tr><th class="c-pos">#</th>'+head+'</tr></thead><tbody>'+rows.map((x,i)=>'<tr><td class="c-pos">'+(i+1)+'</td><td class="c-team"><div class="hs-hero">'+heroHtml(x.name)+'<span class="team-name">'+escN(x.name)+'</span></div></td><td>'+x.picks+'</td><td>'+pct(x.pickRate)+'</td><td>'+x.bans+'</td><td>'+pct(x.banRate)+'</td><td><span class="pts">'+pct(x.presence)+'</span></td><td>'+x.wins+'</td><td>'+(x.winRate===null?'—':pct(x.winRate))+'</td></tr>').join('')+'</tbody></table></div><p class="hs-note">'+t('nt.winRateNote','Win rate = wins divided by games with a recorded winner in which the hero was picked.')+'</p>';
+ $n('heroesPanel').innerHTML='<div class="hs-controls"><label><span>'+t('pl.hs.min','Show win % from')+'</span> <select id="nationalHsMin">'+[1,3,5,10].map(n=>'<option value="'+n+'"'+(n===nationalHeroMin?' selected':'')+'>'+t('pl.hs.picksN','{n}+ picks',{n})+'</option>').join('')+'</select></label><span>'+t('pl.hs.games','{n} games',{n:games})+'</span></div><div class="stand-wrap"><table class="stand hs"><thead><tr><th class="c-pos">#</th>'+head+'</tr></thead><tbody>'+rows.map((x,i)=>'<tr><td class="c-pos">'+(i+1)+'</td><td class="c-team"><div class="hs-hero">'+heroHtml(x.name)+'<span class="team-name"><a class="hs-name" href="'+(heroIcons[String(x.name).toLowerCase()]?.slug?'/heroes/'+escN(heroIcons[String(x.name).toLowerCase()].slug):'#')+'">'+escN(x.name)+'</a></span></div></td><td>'+x.picks+'</td><td>'+pct(x.pickRate)+'</td><td>'+x.bans+'</td><td>'+pct(x.banRate)+'</td><td><span class="pts">'+pct(x.presence)+'</span></td><td>'+x.wins+'</td><td class="'+(x.winRate===null?'dim':x.winRate>.5?'win':x.winRate<.5?'loss':'')+'">'+pct(x.winRate)+'</td></tr>').join('')+'</tbody></table></div><p class="hs-note">'+t('pl.hs.note','Pick %, ban % and presence are shares of all games in this season. Win % is wins divided by picks and only shows once a hero has enough picks.')+'</p>';
+ $n('nationalHsMin').addEventListener('change',e=>{nationalHeroMin=Number(e.target.value)||5;renderNationalHeroes()});
  $n('heroesPanel').querySelectorAll('th[data-sort]').forEach(th=>th.addEventListener('click',()=>{const key=th.dataset.sort;nationalHeroSort=nationalHeroSort.key===key?{key,dir:-nationalHeroSort.dir}:{key,dir:key==='name'?1:-1};renderNationalHeroes()}));
 }
+
 async function loadNationalEvent(){
  await i18nReady();
  try{
