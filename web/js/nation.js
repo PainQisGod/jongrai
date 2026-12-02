@@ -194,3 +194,20 @@ async function loadNationalEvent(){
  }catch(e){console.error(e);['standingsPanel','matchesPanel','teamsPanel','draftsPanel','heroesPanel'].forEach(id=>panelMessage(id,t('nt.loadError','Could not load national event data'),e.message));}
 }
 
+
+/* Wire the national tournament tabs and start the event archive after the page markup exists. */
+document.querySelectorAll('#nationalTabs .tab').forEach(tab=>{
+ tab.addEventListener('click',()=>{
+  const name=tab.dataset.tab;
+  document.querySelectorAll('#nationalTabs .tab').forEach(item=>{
+   const active=item===tab;
+   item.classList.toggle('active',active);
+   item.setAttribute('aria-selected',String(active));
+  });
+  ['standings','matches','teams','drafts','heroes'].forEach(key=>{
+   const panel=$n(key+'Panel');
+   if(panel)panel.hidden=key!==name;
+  });
+ });
+});
+loadNationalEvent();
