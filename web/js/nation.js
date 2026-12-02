@@ -1,5 +1,6 @@
 /* National tournament archive UI. Reads the event CSV files served from data/national-events. */
-const EVENT_BASE='/national-data/asian-games/2026';
+let EVENT_BASE='/national-data/asian-games/2026';
+let nationalEvents=[],currentNationalGroup='',currentNationalEventId='';
 const $n=id=>document.getElementById(id);
 const escN=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function parseCsv(text){
@@ -15,7 +16,7 @@ function parseCsv(text){
   if(field.length||row.length){row.push(field);if(row.some(v=>v.trim())&&!row[0].trim().startsWith('#'))rows.push(row)}
   return rows;
 }
-async function csv(name){const r=await fetch(EVENT_BASE+'/'+name,{cache:'no-cache'});if(!r.ok)throw new Error(name+' could not load ('+r.status+')');return parseCsv(await r.text())}
+async function csv(name,base=EVENT_BASE){const r=await fetch(base+'/'+name,{cache:'no-cache'});if(!r.ok)throw new Error(name+' could not load ('+r.status+')');return parseCsv(await r.text())}
 const num=v=>Number.parseInt(v,10)||0;
 const list=v=>String(v||'').split(';').map(x=>x.trim()).filter(Boolean);
 function panelMessage(id,title,message){$n(id).innerHTML='<div class="competition-card competition-empty-state"><h2>'+escN(title)+'</h2><p>'+escN(message)+'</p></div>'}
@@ -26,6 +27,16 @@ function countryFlag(id){
 }
 function countryLabel(id){return '<span class="competition-country-label">'+countryFlag(id)+'<b>'+escN(teamName(id))+'</b></span>'}
 let nationalTeams={},nationalMatches=[],nationalDrafts=[];
+function renderNationalSelectors(){
+ const groups=[...new Set(nationalEvents.map(e=>e.event_group))];
+ const selected=nationalEvents.find(e=>e.event_id===currentNationalEventId)||nationalEvents[0];
+ $n('nationalEventBar').innerHTML=groups.map(group=>{const event=nationalEvents.find(e=>e.event_group===group);return '<button type="button" class="league-btn'+(group===currentNationalGroup?' active':'')+'" data-group="'+escN(group)+'" aria-pressed="'+(group===currentNationalGroup)+'">'+(event.logo?'<img src="/league/'+escN(event.logo)+'" alt="" width="24" height="24">':'')+escN(event.event_name)+'</button>'}).join('');
+ $n('nationalEventBar').querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{currentNationalGroup=btn.dataset.group;const choices=nationalEvents.filter(e=>e.event_group===currentNationalGroup).sort((a,b)=>String(b.edition).localeCompare(String(a.edition),undefined,{numeric:true}));currentNationalEventId=choices[0]?.event_id||'';renderNationalSelectors();loadNationalEventData()}));
+ const editions=nationalEvents.filter(e=>e.event_group===currentNationalGroup).sort((a,b)=>String(b.edition).localeCompare(String(a.edition),undefined,{numeric:true}));
+ $n('nationalEditionBar').innerHTML='<span class="season-lbl">'+t('nt.edition','Edition')+'</span>'+editions.map(e=>'<button type="button" class="season-btn'+(e.event_id===currentNationalEventId?' active':'')+'" data-event="'+escN(e.event_id)+'" aria-pressed="'+(e.event_id===currentNationalEventId)+'">'+escN(e.edition)+'</button>').join('');
+ $n('nationalEditionBar').querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{currentNationalEventId=btn.dataset.event;renderNationalSelectors();loadNationalEventData()}));
+}
+
 function renderNationalStandings(){
  const stats={};
  Object.values(nationalTeams).forEach(team=>stats[team.team_id]={id:team.team_id,group:team.group||'',played:0,w:0,l:0,gf:0,ga:0});
@@ -145,20 +156,30 @@ function renderNationalHeroes(){
  $n('heroesPanel').querySelectorAll('th[data-sort]').forEach(th=>th.addEventListener('click',()=>{const key=th.dataset.sort;nationalHeroSort=nationalHeroSort.key===key?{key,dir:-nationalHeroSort.dir}:{key,dir:key==='name'?1:-1};renderNationalHeroes()}));
 }
 
-async function loadNationalEvent(){
- await i18nReady();
+async function loadNationalEventData(){
+ const event=nationalEvents.find(e=>e.event_id===currentNationalEventId);
+ if(!event)return;
+ EVENT_BASE='/national-data/'+event.data_path;
+ ['standingsPanel','matchesPanel','teamsPanel','draftsPanel','heroesPanel'].forEach(id=>panelMessage(id,t('nt.loading','Loading'),t('nt.loadingData','Loading event data…')));
  try{
   const [teams,matches,drafts]=await Promise.all([csv('teams.csv'),csv('matches.csv'),csv('drafts.csv')]);
   nationalTeams=Object.fromEntries(teams.map(r=>[r[0],{team_id:r[0],event_id:r[1],country_code:r[2],country_name:r[3],team_name:r[4],coach:r[5],status:r[6],group:r[7]||''}]));
   nationalMatches=matches.map(r=>({match_id:r[0],event_id:r[1],season:r[2],round:num(r[3]),match_number:num(r[4]),team1_id:r[5],team2_id:r[6],team1_score:num(r[7]),team2_score:num(r[8]),status:r[9],scheduled_time:r[10],completed_time:r[11],stage:r[12],best_of:num(r[13]),mvp:r[14]||''}));
   nationalDrafts=drafts.map(r=>({draft_id:r[0],match_id:r[1],event_id:r[2],season:r[3],game_number:num(r[4]),blue_team_id:r[5],red_team_id:r[6],blue_bans:r[7],red_bans:r[8],blue_picks:r[9],red_picks:r[10],blue_side:r[11],winner_team_id:r[12],patch:r[13],map:r[14],duration:r[15],mvp:r[16]}));
-  try{const heroes=await fetch('/api/heroes').then(r=>r.ok?r.json():[]);if(Array.isArray(heroes))heroes.forEach(h=>heroIcons[String(h.name).toLowerCase()]={icon:h.icon||'',slug:h.slug||''})}catch(e){}
   renderNationalStandings();renderNationalMatches();renderNationalTeams();renderNationalDrafts();renderNationalHeroes();
- }catch(e){['standingsPanel','matchesPanel','teamsPanel','draftsPanel','heroesPanel'].forEach(id=>panelMessage(id,'Could not load national event data',e.message));}
+ }catch(e){console.error(e);['standingsPanel','matchesPanel','teamsPanel','draftsPanel','heroesPanel'].forEach(id=>panelMessage(id,t('nt.loadError','Could not load national event data'),e.message));}
 }
-document.querySelectorAll('#nationalTabs .tab').forEach(button=>button.addEventListener('click',()=>{
- const tab=button.dataset.tab;
- document.querySelectorAll('#nationalTabs .tab').forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-selected',String(active))});
- document.querySelectorAll('.competition-panel').forEach(panel=>panel.hidden=panel.id!==tab+'Panel');
-}));
-loadNationalEvent();
+async function loadNationalEvent(){
+ await i18nReady();
+ try{
+  const rows=await csv('events.csv','/national-data');
+  nationalEvents=rows.map(r=>({event_id:r[0],event_group:r[1],event_name:r[2],edition:r[3],host:r[4],start_date:r[5],end_date:r[6],status:r[7],data_path:r[8],logo:r[9]||''}));
+  if(!nationalEvents.length)throw new Error('No national events are listed in events.csv');
+  currentNationalGroup=nationalEvents[0].event_group;
+  const choices=nationalEvents.filter(e=>e.event_group===currentNationalGroup).sort((a,b)=>String(b.edition).localeCompare(String(a.edition),undefined,{numeric:true}));
+  currentNationalEventId=choices[0]?.event_id||'';
+  renderNationalSelectors();
+  await loadNationalEventData();
+ }catch(e){console.error(e);['standingsPanel','matchesPanel','teamsPanel','draftsPanel','heroesPanel'].forEach(id=>panelMessage(id,t('nt.loadError','Could not load national event data'),e.message));}
+}
+
