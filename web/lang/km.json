@@ -586,5 +586,11 @@
   "nt.matchResults": "លទ្ធផលការប្រកួត",
   "nt.matchMvp": "MVP ប្រកួត",
   "nt.showDraft": "បង្ហាញ Draft",
-  "nt.hideDraft": "លាក់ Draft"
+  "nt.hideDraft": "លាក់ Draft",
+  "it.eyebrow": "ការប្រកួត MLBB អន្តរជាតិ",
+  "elo.eyebrow": "ចំណាត់ថ្នាក់ក្លឹបអាជីព",
+  "elo.version": "កំណែទី ១",
+  "ne.eyebrow": "ចំណាត់ថ្នាក់ក្រុមជម្រើសជាតិ",
+  "nt.eyebrow": "ការប្រកួត MLBB ថ្នាក់ជាតិ",
+  "nt.footer": "បណ្ណសារការប្រកួតថ្នាក់ជាតិ"
 }
