@@ -570,5 +570,21 @@
   "ne.start": "ពិន្ទុចាប់ផ្ដើម",
   "ne.k": "K-factor",
   "ne.scope": "វិសាលភាព",
-  "ne.nationOnly": "តែជាតិ"
+  "ne.nationOnly": "តែជាតិ",
+  "subnav.league": "លីគ",
+  "subnav.elo": "ចំណាត់ថ្នាក់ ELO",
+  "subnav.international": "ការប្រកួតអន្តរជាតិ",
+  "subnav.national": "ការប្រកួតថ្នាក់ជាតិ",
+  "subnav.clubElo": "Club ELO",
+  "subnav.nationElo": "Nation ELO",
+  "it.shared": "Club ELO រួមតែមួយ។",
+  "it.sharedDesc": "រាល់ផែនទីអន្តរជាតិដែលបានបញ្ចប់ នឹងបញ្ចូលក្នុង Club ELO ដូចគ្នា ដោយប្រើ K-factor 16។",
+  "it.footer": "បណ្ណសារការប្រកួតអន្តរជាតិ",
+  "ne.footer": "ចំណាត់ថ្នាក់ឯករាជ្យ",
+  "nt.group": "ពូល",
+  "nt.games": "ហ្គេម",
+  "nt.matchResults": "លទ្ធផលការប្រកួត",
+  "nt.matchMvp": "MVP ប្រកួត",
+  "nt.showDraft": "បង្ហាញ Draft",
+  "nt.hideDraft": "លាក់ Draft"
 }
