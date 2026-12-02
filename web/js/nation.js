@@ -28,20 +28,18 @@ function countryLabel(id){return '<span class="competition-country-label">'+coun
 let nationalTeams={},nationalMatches=[],nationalDrafts=[];
 function renderNationalStandings(){
  const stats={};
- Object.values(nationalTeams).forEach(t=>stats[t.team_id]={id:t.team_id,group:t.group||'',played:0,w:0,l:0,gf:0,ga:0});
- nationalMatches.filter(m=>m.stage==='group'&&(m.status==='finished'||m.status==='completed')).forEach(m=>{
+ Object.values(nationalTeams).forEach(team=>stats[team.team_id]={id:team.team_id,group:team.group||'',played:0,w:0,l:0,gf:0,ga:0});
+ nationalMatches.filter(m=>m.stage==='group'&&(m.status==='finished'||m.status==='completed'||m.status==='forfeit')).forEach(m=>{
   const a=stats[m.team1_id]||(stats[m.team1_id]={id:m.team1_id,group:nationalTeams[m.team1_id]?.group||'',played:0,w:0,l:0,gf:0,ga:0});
   const b=stats[m.team2_id]||(stats[m.team2_id]={id:m.team2_id,group:nationalTeams[m.team2_id]?.group||'',played:0,w:0,l:0,gf:0,ga:0});
   a.played++;b.played++;a.gf+=m.team1_score;a.ga+=m.team2_score;b.gf+=m.team2_score;b.ga+=m.team1_score;
   if(m.team1_score>m.team2_score){a.w++;b.l++}else if(m.team2_score>m.team1_score){b.w++;a.l++}
  });
- const groups=[...new Set(Object.values(stats).map(s=>s.group).filter(Boolean))].sort();
+ const groups=[...new Set(Object.values(stats).map(x=>x.group).filter(Boolean))].sort();
  const sortRows=rows=>rows.sort((a,b)=>b.w-a.w||((b.gf-b.ga)-(a.gf-a.ga))||b.gf-a.gf||teamName(a.id).localeCompare(teamName(b.id)));
- const table=rows=>'<div class="competition-table-wrap"><table class="competition-table"><thead><tr><th>#</th><th>'+t('nt.country','Country')+'</th><th>P</th><th>W</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>PTS</th></tr></thead><tbody>'+rows.map((s,i)=>'<tr><td><b class="competition-rank">'+(i+1)+'</b></td><td>'+countryLabel(s.id)+'</td><td>'+s.played+'</td><td class="competition-win">'+s.w+'</td><td class="competition-loss">'+s.l+'</td><td>'+s.gf+'</td><td>'+s.ga+'</td><td class="'+(s.gf-s.ga>0?'competition-gd-positive':s.gf-s.ga<0?'competition-gd-negative':'')+'">'+(s.gf-s.ga>0?'+':'')+(s.gf-s.ga)+'</td><td><b class="competition-points">'+s.w+'</b></td></tr>').join('')+'</tbody></table></div>';
- $n('standingsPanel').innerHTML='<div class="competition-data-heading"><h2>'+t('nt.groupStandings','Group-stage standings')+'</h2><span>'+Object.keys(stats).length+' teams · 4 groups</span></div>'+groups.map(group=>{
-  const rows=sortRows(Object.values(stats).filter(s=>s.group===group));
-  return '<section class="group-standing"><h3>'+t('nt.group','Group')+' '+escN(group)+'</h3>'+table(rows)+'</section>';
- }).join('')+'<p class="competition-footnote">'+t('nt.standingsNote','Standings are calculated from completed group-stage matches. Points: 1 per series win.')+'</p>';
+ const table=rows=>'<div class="stand-wrap"><table class="stand group-table"><thead><tr><th class="c-pos">#</th><th class="c-team">'+t('pl.col.team','Team')+'</th><th title="Matches played">'+t('pl.col.p','P')+'</th><th title="Wins">'+t('pl.col.w','W')+'</th><th title="Losses">'+t('pl.col.l','L')+'</th><th title="Draws">'+t('pl.col.d','D')+'</th><th title="Games won">GF</th><th title="Games lost">GA</th><th title="Game difference">GD</th><th title="Points">'+t('pl.col.pts','Pts')+'</th></tr></thead><tbody>'+rows.map((x,i)=>'<tr><td class="c-pos"><span class="rank'+(i<3?' r'+(i+1):'')+'">'+(i+1)+'</span></td><td class="c-team"><div class="team-cell">'+countryFlag(x.id)+'<div><div class="team-name">'+escN(teamName(x.id))+'</div><div class="team-short">'+escN(nationalTeams[x.id]?.team_name||nationalTeams[x.id]?.country_code||'')+'</div></div></div></td><td>'+x.played+'</td><td class="win'+(!x.w?' dim':'')+'">'+x.w+'</td><td class="loss'+(!x.l?' dim':'')+'">'+x.l+'</td><td class="draw dim">0</td><td>'+x.gf+'</td><td>'+x.ga+'</td><td class="'+(x.gf-x.ga>0?'win':x.gf-x.ga<0?'loss':'dim')+'">'+(x.gf-x.ga>0?'+':'')+(x.gf-x.ga)+'</td><td><span class="pts">'+x.w+'</span></td></tr>').join('')+'</tbody></table></div>';
+ const total=Object.keys(stats).length;
+ $n('standingsPanel').innerHTML='<div class="competition-data-heading"><h2>'+t('nt.groupStandings','Group-stage standings')+'</h2><span>'+total+' '+t('nt.nationalTeams','national teams')+' · '+groups.length+' '+t('nt.groups','groups')+'</span></div>'+groups.map(group=>'<section class="group-standing"><h3>'+t('nt.group','Group')+' '+escN(group)+'</h3>'+table(sortRows(Object.values(stats).filter(x=>x.group===group)))+'</section>').join('')+'<p class="hs-note">'+t('nt.standingsNote','Standings are calculated from completed group-stage matches. Points: 1 per series win.')+'</p>';
 }
 
 const heroIcons={};
