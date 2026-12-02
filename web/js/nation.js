@@ -52,6 +52,13 @@ function heroHtml(name,side=''){
  const pic=h.icon?'<img class="hero-ic '+side+'" src="/icons/'+escN(h.icon)+'" alt="'+escN(name)+'" loading="lazy" onerror="heroFallback(this)">':'<span class="hero-ic hero-ic-miss '+side+'">'+escN(String(name).slice(0,2))+'</span>';
  return h.slug?'<a class="hero-link" href="/heroes/'+escN(h.slug)+'" title="'+escN(name)+'">'+pic+'</a>':'<span class="hero-link" title="'+escN(name)+'">'+pic+'</span>';
 }
+function formatNationalDateTime(value){
+ const m=/^(\\d{4})-(\\d{2})-(\\d{2})(?:\\s*-?\\s*(.*))?$/.exec(String(value||'').trim());
+ if(!m)return String(value||'');
+ const date=new Date(Date.UTC(Number(m[1]),Number(m[2])-1,Number(m[3])));
+ const dateLabel=new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(date);
+ return dateLabel+(m[4]?' - '+m[4]:'');
+}
 function matchCountry(id,state){
  const team=nationalTeams[id]||{country_name:id,country_code:''};
  const flag=countryFlag(id);
@@ -67,7 +74,7 @@ function renderNationalMatches(){
   return '<section class="competition-match-section"><h3>'+(stage==='group'?'Group Stage':'Playoffs')+'</h3><div id="matchesList">'+matches.map(m=>{
    const done=m.status==='finished'||m.status==='completed',s1=m.team1_score,s2=m.team2_score;
    const score=done?'<div class="match-score"><span class="'+(s1>s2?'w':'')+'">'+s1+'</span> : <span class="'+(s2>s1?'w':'')+'">'+s2+'</span><small>'+(m.best_of?'Bo'+m.best_of:'')+'</small></div>':'<div class="match-score vs">VS'+(m.best_of?'<small>Bo'+m.best_of+'</small>':'')+'</div>';
-   return '<article class="match-card"><div class="match-top"><span class="match-status '+(done?'completed':escN(m.status))+'">'+(done?'Completed':escN(m.status))+'</span><span class="match-meta">'+escN(m.stage==='group'?'Group Stage':'Playoffs')+' · #'+m.match_number+'</span></div>'+(m.scheduled_time?'<div class="match-when"><span>'+escN(m.scheduled_time)+'</span></div>':'')+'<div class="match-body">'+matchCountry(m.team1_id,done&&s1<s2?'is-lose':'')+score+matchCountry(m.team2_id,done&&s2<s1?'is-lose':'')+'</div>'+(m.mvp?'<div class="mc-mvp">MVP: <b>'+escN(m.mvp)+'</b></div>':'')+'</article>';
+   return '<article class="match-card"><div class="match-top"><span class="match-status '+(done?'completed':escN(m.status))+'">'+(done?'Completed':escN(m.status))+'</span><span class="match-meta">'+escN(m.stage==='group'?'Group Stage':'Playoffs')+' · #'+m.match_number+'</span></div>'+(m.scheduled_time?'<div class="match-when"><span>'+escN(formatNationalDateTime(m.scheduled_time))+'</span></div>':'')+'<div class="match-body">'+matchCountry(m.team1_id,done&&s1<s2?'is-lose':'')+score+matchCountry(m.team2_id,done&&s2<s1?'is-lose':'')+'</div>'+(m.mvp?'<div class="mc-mvp">MVP: <b>'+escN(m.mvp)+'</b></div>':'')+'</article>';
   }).join('')+'</div></section>';
  }).join('');
 }
