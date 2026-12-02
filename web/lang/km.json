@@ -602,5 +602,12 @@
   "nt.rankingLink": "មើលចំណាត់ថ្នាក់ Nation ELO",
   "nt.independent": "ឯករាជ្យពី Club ELO",
   "it.resultsElo": "លទ្ធផលបញ្ចូលក្នុង Club ELO",
-  "nt.hero": "តួអង្គ"
+  "nt.hero": "តួអង្គ",
+  "nt.edition": "វគ្គប្រកួត",
+  "nt.groups": "ពូល",
+  "nt.thisEdition": "វគ្គប្រកួតនេះ",
+  "nt.allEvents": "ការប្រកួតថ្នាក់ជាតិទាំងអស់",
+  "nt.loading": "កំពុងផ្ទុក",
+  "nt.loadingData": "កំពុងផ្ទុកទិន្នន័យការប្រកួត…",
+  "nt.loadError": "មិនអាចផ្ទុកទិន្នន័យការប្រកួតថ្នាក់ជាតិបានទេ"
 }
