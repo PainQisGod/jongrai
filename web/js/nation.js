@@ -54,6 +54,7 @@ function renderNationalStandings(){
 }
 
 const heroIcons={};
+const mapIcon=m=>m&&!/^default/i.test(m)?'<img class="map-ic" src="/icons/'+encodeURIComponent(m.trim().replace(/ /g,'_'))+'.png" alt="" onerror="this.remove()">':'';
 const fmtDur=s=>{const n=Number(s)||0;return n>0?String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0'):String(s||'')};
 function heroFallback(img){const span=document.createElement('span');span.className=img.className+' hero-ic-miss';span.textContent=(img.alt||'').slice(0,2);img.replaceWith(span)}
 function heroHtml(name,side=''){
