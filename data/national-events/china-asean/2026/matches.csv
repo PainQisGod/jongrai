@@ -1,0 +1,6 @@
+# National event matches use the same columns as pro-matches.csv.
+# match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp
+# league_id contains the event_id; week is the round; day is the match number.
+# match_type: group for group-stage matches; playoff for knockout matches.
+# status: scheduled, live, finished, forfeit, postponed, cancelled.
+match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp

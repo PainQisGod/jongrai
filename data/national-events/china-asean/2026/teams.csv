@@ -1,0 +1,11 @@
+# National teams template
+# team_id, event_id, country_code, country_name, team_name, coach, status, group
+chn,caec_2026,CN,China,China,,active,B
+mya,caec_2026,MM,Myanmar,Myanmar,,active,A
+cam,caec_2026,KH,Cambodia,Cambodia,,active,A
+idn,caec_2026,ID,Indonesia,Indonesia,,active,B
+mas,caec_2026,MY,Malaysia,Malaysia,,active,A
+bru,caec_2026,BN,Brunei,Brunei,,active,A
+vie,caec_2026,VN,Vietnam,Vietnam,,active,B
+lao,caec_2026,LA,Laos,Laos,,active,B
+tha,caec_2026,TH,Thailand,Thailand,,active,B
