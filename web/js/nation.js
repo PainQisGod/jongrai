@@ -16,7 +16,7 @@ function parseCsv(text){
   if(field.length||row.length){row.push(field);if(row.some(v=>v.trim())&&!row[0].trim().startsWith('#'))rows.push(row)}
   return rows;
 }
-async function csv(name,base=EVENT_BASE){const r=await fetch(base+'/'+name,{cache:'no-cache'});if(!r.ok)throw new Error(name+' could not load ('+r.status+')');return parseCsv(await r.text())}
+async function csv(name,base=EVENT_BASE){const r=await fetch(base+'/'+name,{cache:'no-cache'});if(!r.ok)throw new Error(name+' could not load ('+r.status+')');const rows=parseCsv(await r.text());if(['event_id','team_id','match_id','draft_id'].includes(String(rows[0]?.[0]||'').trim().toLowerCase()))rows.shift();return rows}
 const num=v=>Number.parseInt(v,10)||0;
 const list=v=>String(v||'').split(';').map(x=>x.trim()).filter(Boolean);
 function panelMessage(id,title,message){$n(id).innerHTML='<div class="competition-card competition-empty-state"><h2>'+escN(title)+'</h2><p>'+escN(message)+'</p></div>'}
@@ -30,7 +30,7 @@ let nationalTeams={},nationalMatches=[],nationalDrafts=[];
 function renderNationalSelectors(){
  const groups=[...new Set(nationalEvents.map(e=>e.event_group))];
  const selected=nationalEvents.find(e=>e.event_id===currentNationalEventId)||nationalEvents[0];
- $n('nationalEventBar').innerHTML=groups.map(group=>{const event=nationalEvents.find(e=>e.event_group===group);return '<button type="button" class="league-btn'+(group===currentNationalGroup?' active':'')+'" data-group="'+escN(group)+'" aria-pressed="'+(group===currentNationalGroup)+'">'+(event.logo?'<img src="/league/'+escN(event.logo)+'" alt="" width="24" height="24">':'')+escN(event.event_name)+'</button>'}).join('');
+ $n('nationalEventBar').innerHTML=groups.map(group=>{const event=nationalEvents.find(e=>e.event_group===group);return '<button type="button" class="league-btn'+(group===currentNationalGroup?' active':'')+'" data-group="'+escN(group)+'" aria-pressed="'+(group===currentNationalGroup)+'">'+(event.logo?'<img src="https://raw.githubusercontent.com/PainQisGod/jongrai/main/web/league/'+encodeURIComponent(event.logo)+'" alt="" width="24" height="24" loading="lazy">':'')+escN(event.event_name)+'</button>'}).join('');
  $n('nationalEventBar').querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{currentNationalGroup=btn.dataset.group;const choices=nationalEvents.filter(e=>e.event_group===currentNationalGroup).sort((a,b)=>String(b.edition).localeCompare(String(a.edition),undefined,{numeric:true}));currentNationalEventId=choices[0]?.event_id||'';renderNationalSelectors();loadNationalEventData()}));
  const editions=nationalEvents.filter(e=>e.event_group===currentNationalGroup).sort((a,b)=>String(b.edition).localeCompare(String(a.edition),undefined,{numeric:true}));
  $n('nationalEditionBar').innerHTML='<span class="season-lbl">'+t('nt.edition','Edition')+'</span>'+editions.map(e=>'<button type="button" class="season-btn'+(e.event_id===currentNationalEventId?' active':'')+'" data-event="'+escN(e.event_id)+'" aria-pressed="'+(e.event_id===currentNationalEventId)+'">'+escN(e.edition)+'</button>').join('');
