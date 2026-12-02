@@ -35,10 +35,10 @@ async function shell(current) {
     document.querySelector('.bar').insertAdjacentHTML('afterend', `
       <div class="section-nav page" aria-label="League sections">
         <nav class="section-nav-inner">
-          <a href="/league" ${section === 'league' ? 'aria-current="page"' : ''}>League</a>
-          <a href="/league/elo" ${section === 'elo' ? 'aria-current="page"' : ''}>ELO Ranking</a>
-          <a href="/league/international" ${section === 'international' ? 'aria-current="page"' : ''}>International Tournament</a>
-          <a href="/league/nation" ${section === 'nation' ? 'aria-current="page"' : ''}>National Tournament</a>
+          <a href="/league" ${section === 'league' ? 'aria-current="page"' : ''}>${esc(t('subnav.league', 'League'))}</a>
+          <a href="/league/elo" ${section === 'elo' ? 'aria-current="page"' : ''}>${esc(t('subnav.elo', 'ELO Ranking'))}</a>
+          <a href="/league/international" ${section === 'international' ? 'aria-current="page"' : ''}>${esc(t('subnav.international', 'International Tournament'))}</a>
+          <a href="/league/nation" ${section === 'nation' ? 'aria-current="page"' : ''}>${esc(t('subnav.national', 'National Tournament'))}</a>
         </nav>
       </div>`);
     if (current === '/league/elo' || current === '/elo' || current === '/league/elo/nation') {
@@ -46,8 +46,8 @@ async function shell(current) {
       document.querySelector('.section-nav').insertAdjacentHTML('afterend', `
         <div class="section-nav page" aria-label="ELO ranking sections">
           <nav class="section-nav-inner">
-            <a href="/league/elo" ${eloSection === 'club' ? 'aria-current="page"' : ''}>Club ELO</a>
-            <a href="/league/elo/nation" ${eloSection === 'nation' ? 'aria-current="page"' : ''}>Nation ELO</a>
+            <a href="/league/elo" ${eloSection === 'club' ? 'aria-current="page"' : ''}>${esc(t('subnav.clubElo', 'Club ELO'))}</a>
+            <a href="/league/elo/nation" ${eloSection === 'nation' ? 'aria-current="page"' : ''}>${esc(t('subnav.nationElo', 'Nation ELO'))}</a>
           </nav>
         </div>`);
     }
