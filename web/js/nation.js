@@ -128,11 +128,19 @@ function renderNationalDrafts(){
  nationalDrafts.forEach(d=>(groups[d.match_id]??=[]).push(d));
  $n('draftsPanel').innerHTML='<div class="competition-data-heading"><h2>'+t('nt.draftRecords','Draft records')+'</h2><span>'+nationalDrafts.length+' '+t('nt.games','games')+'</span></div><div id="draftsList">'+Object.entries(groups).map(([id,games])=>nationalMatchDraftCard(matchById[id],games.sort((a,b)=>a.game_number-b.game_number))).join('')+'</div>';
 }
-let nationalHeroSort={key:'presence',dir:-1},nationalHeroMin=5;
+let nationalHeroSort={key:'presence',dir:-1},nationalHeroMin=5,nationalHeroScope='event',nationalAllDrafts=null;
+async function refreshNationalHeroes(){
+ if(nationalHeroScope==='all'&&!nationalAllDrafts){
+  const batches=await Promise.all(nationalEvents.map(async event=>{try{return await csv('drafts.csv','/national-data/'+event.data_path)}catch(e){return[]}}));
+  nationalAllDrafts=batches.flat().map(r=>({draft_id:r[0],match_id:r[1],event_id:r[2],season:r[3],game_number:num(r[4]),blue_team_id:r[5],red_team_id:r[6],blue_bans:r[7],red_bans:r[8],blue_picks:r[9],red_picks:r[10],blue_side:r[11],winner_team_id:r[12],patch:r[13],map:r[14],duration:r[15],mvp:r[16]}));
+ }
+ renderNationalHeroes();
+}
 function renderNationalHeroes(){
- if(!nationalDrafts.length){panelMessage('heroesPanel',t('nt.heroStats','Hero statistics'),t('nt.noHeroes','Hero statistics will appear once draft records are added.'));return}
+ const heroDrafts=nationalHeroScope==='all'?(nationalAllDrafts||[]):nationalDrafts;
+ if(!heroDrafts.length){panelMessage('heroesPanel',t('nt.heroStats','Hero statistics'),t('nt.noHeroes','Hero statistics will appear once draft records are added.'));return}
  const h={};let games=0;
- nationalDrafts.forEach(d=>{
+ heroDrafts.forEach(d=>{
   games++;
   const winner=d.winner_team_id;
   [[d.blue_picks,d.blue_team_id],[d.red_picks,d.red_team_id]].forEach(([picks,team])=>{
@@ -151,8 +159,9 @@ function renderNationalHeroes(){
  const headers=[['name',t('pl.col.hero','Hero')],['picks',t('pl.col.picks','Picks')],['pickRate',t('pl.col.pickPct','Pick %')],['bans',t('pl.col.bans','Bans')],['banRate',t('pl.col.banPct','Ban %')],['presence',t('pl.col.presence','Presence')],['wins',t('pl.col.heroWins','Wins')],['winRate',t('pl.col.winPct','Win %')]];
  const head=headers.map(([key,label])=>'<th data-sort="'+key+'"'+(key===nationalHeroSort.key?' class="sorted" data-dir="'+(dir<0?'▼':'▲')+'"':'')+'>'+label+'</th>').join('');
  const pct=v=>v===null?'—':(v*100).toFixed(1)+'%';
- $n('heroesPanel').innerHTML='<div class="hs-controls"><label><span>'+t('pl.hs.min','Show win % from')+'</span> <select id="nationalHsMin">'+[1,3,5,10].map(n=>'<option value="'+n+'"'+(n===nationalHeroMin?' selected':'')+'>'+t('pl.hs.picksN','{n}+ picks',{n})+'</option>').join('')+'</select></label><span>'+t('pl.hs.games','{n} games',{n:games})+'</span></div><div class="stand-wrap"><table class="stand hs"><thead><tr><th class="c-pos">#</th>'+head+'</tr></thead><tbody>'+rows.map((x,i)=>'<tr><td class="c-pos">'+(i+1)+'</td><td class="c-team"><div class="hs-hero">'+heroHtml(x.name)+'<span class="team-name"><a class="hs-name" href="'+(heroIcons[String(x.name).toLowerCase()]?.slug?'/heroes/'+escN(heroIcons[String(x.name).toLowerCase()].slug):'#')+'">'+escN(x.name)+'</a></span></div></td><td>'+x.picks+'</td><td>'+pct(x.pickRate)+'</td><td>'+x.bans+'</td><td>'+pct(x.banRate)+'</td><td><span class="pts">'+pct(x.presence)+'</span></td><td>'+x.wins+'</td><td class="'+(x.winRate===null?'dim':x.winRate>.5?'win':x.winRate<.5?'loss':'')+'">'+pct(x.winRate)+'</td></tr>').join('')+'</tbody></table></div><p class="hs-note">'+t('pl.hs.note','Pick %, ban % and presence are shares of all games in this season. Win % is wins divided by picks and only shows once a hero has enough picks.')+'</p>';
+ $n('heroesPanel').innerHTML='<div class="hs-controls"><label><span>'+t('pl.hs.scope','Data from')+'</span> <select id="nationalHsScope"><option value="event"'+(nationalHeroScope==='event'?' selected':'')+'>'+t('nt.thisEdition','This edition')+'</option><option value="all"'+(nationalHeroScope==='all'?' selected':'')+'>'+t('nt.allEvents','All national events')+'</option></select></label><label><span>'+t('pl.hs.min','Show win % from')+'</span> <select id="nationalHsMin">'+[1,3,5,10].map(n=>'<option value="'+n+'"'+(n===nationalHeroMin?' selected':'')+'>'+t('pl.hs.picksN','{n}+ picks',{n})+'</option>').join('')+'</select></label><span>'+t('pl.hs.games','{n} games',{n:games})+'</span></div><div class="stand-wrap"><table class="stand hs"><thead><tr><th class="c-pos">#</th>'+head+'</tr></thead><tbody>'+rows.map((x,i)=>'<tr><td class="c-pos">'+(i+1)+'</td><td class="c-team"><div class="hs-hero">'+heroHtml(x.name)+'<span class="team-name"><a class="hs-name" href="'+(heroIcons[String(x.name).toLowerCase()]?.slug?'/heroes/'+escN(heroIcons[String(x.name).toLowerCase()].slug):'#')+'">'+escN(x.name)+'</a></span></div></td><td>'+x.picks+'</td><td>'+pct(x.pickRate)+'</td><td>'+x.bans+'</td><td>'+pct(x.banRate)+'</td><td><span class="pts">'+pct(x.presence)+'</span></td><td>'+x.wins+'</td><td class="'+(x.winRate===null?'dim':x.winRate>.5?'win':x.winRate<.5?'loss':'')+'">'+pct(x.winRate)+'</td></tr>').join('')+'</tbody></table></div><p class="hs-note">'+t('pl.hs.note','Pick %, ban % and presence are shares of all games in this season. Win % is wins divided by picks and only shows once a hero has enough picks.')+'</p>';
  $n('nationalHsMin').addEventListener('change',e=>{nationalHeroMin=Number(e.target.value)||5;renderNationalHeroes()});
+ $n('nationalHsScope').addEventListener('change',e=>{nationalHeroScope=e.target.value;refreshNationalHeroes()});
  $n('heroesPanel').querySelectorAll('th[data-sort]').forEach(th=>th.addEventListener('click',()=>{const key=th.dataset.sort;nationalHeroSort=nationalHeroSort.key===key?{key,dir:-nationalHeroSort.dir}:{key,dir:key==='name'?1:-1};renderNationalHeroes()}));
 }
 
@@ -166,7 +175,8 @@ async function loadNationalEventData(){
   nationalTeams=Object.fromEntries(teams.map(r=>[r[0],{team_id:r[0],event_id:r[1],country_code:r[2],country_name:r[3],team_name:r[4],coach:r[5],status:r[6],group:r[7]||''}]));
   nationalMatches=matches.map(r=>({match_id:r[0],event_id:r[1],season:r[2],round:num(r[3]),match_number:num(r[4]),team1_id:r[5],team2_id:r[6],team1_score:num(r[7]),team2_score:num(r[8]),status:r[9],scheduled_time:r[10],completed_time:r[11],stage:r[12],best_of:num(r[13]),mvp:r[14]||''}));
   nationalDrafts=drafts.map(r=>({draft_id:r[0],match_id:r[1],event_id:r[2],season:r[3],game_number:num(r[4]),blue_team_id:r[5],red_team_id:r[6],blue_bans:r[7],red_bans:r[8],blue_picks:r[9],red_picks:r[10],blue_side:r[11],winner_team_id:r[12],patch:r[13],map:r[14],duration:r[15],mvp:r[16]}));
-  renderNationalStandings();renderNationalMatches();renderNationalTeams();renderNationalDrafts();renderNationalHeroes();
+  try{const heroes=await fetch('/api/heroes').then(r=>r.ok?r.json():[]);if(Array.isArray(heroes))heroes.forEach(h=>heroIcons[String(h.name).toLowerCase()]={icon:h.icon||'',slug:h.slug||''})}catch(e){}
+  renderNationalStandings();renderNationalMatches();renderNationalTeams();renderNationalDrafts();await refreshNationalHeroes();
  }catch(e){console.error(e);['standingsPanel','matchesPanel','teamsPanel','draftsPanel','heroesPanel'].forEach(id=>panelMessage(id,t('nt.loadError','Could not load national event data'),e.message));}
 }
 async function loadNationalEvent(){
