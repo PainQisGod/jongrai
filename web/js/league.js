@@ -215,7 +215,9 @@ function renderMatches(data){
  const list=$('#matchesList'), empty=$('#matchesEmpty');
  if(!data.length){list.innerHTML='';empty.hidden=false;return}
  empty.hidden=true;
- list.innerHTML=data.map(m=>{
+ const regular=data.filter(m=>m.matchType==='regular');
+ const playoffs=data.filter(m=>m.matchType!=='regular');
+ const card=m=>{
   const done=m.status==='completed'||m.status==='finished';
   const ls=m.team1Score, rs=m.team2Score, bo=boOf(m,ls,rs,done);
   const s1=done&&ls<rs?'is-lose':'', s2=done&&rs<ls?'is-lose':'';
@@ -227,7 +229,9 @@ function renderMatches(data){
    ${m.scheduledTime?`<div class="match-when"><span>${esc(fmtWhen(m.scheduledTime))}</span></div>`:''}
    <div class="match-body">${matchTeam(m.team1Id,s1)}${score}${matchTeam(m.team2Id,s2)}</div>
   </div>`;
- }).join('');
+ };
+ const section=(title,items)=>items.length?`<section class="match-stage-section"><h3>${esc(title)}</h3><div class="match-stage-list">${items.map(card).join('')}</div></section>`:'';
+ list.innerHTML=section(t('pl.regularStage','Regular Season'),regular)+section(t('pl.playoffs','Playoffs'),playoffs);
 }
 function renderTeams(data){
  const grid=$('#teamsGrid'), empty=$('#teamsEmpty');
