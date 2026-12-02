@@ -1,3 +1,3 @@
 # National event index
-# event_id,event_group,event_name,edition,host,start_date,end_date,status,data_path
-asian_games_2026,asian_games,Asian Games,2026,Japan,2026-09-29,2026-10-01,finished,asian-games/2026
+# event_id,event_group,event_name,edition,host,start_date,end_date,status,data_path,logo
+asian_games_2026,asian_games,Asian Games,2026,Japan,2026-09-29,2026-10-01,finished,asian-games/2026,Asian_Games_2026.png
