@@ -4,3 +4,23 @@
 # match_type: group for group-stage matches; playoff for knockout matches.
 # status: scheduled, live, finished, forfeit, postponed, cancelled.
 match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp
+caec_2026_gs_1,caec_2026,2026,1,1,cam,mas,1,0,finished,2026-11-06 - 10:00 CST,,group,1,
+caec_2026_gs_2,caec_2026,2026,1,1,mas,bru,1,0,finished,2026-11-06 - 10:30 CST,,group,1,
+caec_2026_gs_3,caec_2026,2026,1,1,mya,cam,0,1,finished,2026-11-06 - 11:00 CST,,group,1,
+caec_2026_gs_4,caec_2026,2026,1,1,bru,mya,0,1,finished,2026-11-06 - 11:30 CST,,group,1,
+caec_2026_gs_5,caec_2026,2026,1,1,chn,tha,1,0,finished,2026-11-06 - 13:00 CST,,group,1,
+caec_2026_gs_6,caec_2026,2026,1,1,tha,idn,0,1,finished,2026-11-06 - 13:30 CST,,group,1,
+caec_2026_gs_7,caec_2026,2026,1,1,vie,tha,1,0,finished,2026-11-06 - 14:00 CST,,group,1,
+caec_2026_gs_8,caec_2026,2026,1,1,idn,vie,1,0,finished,2026-11-06 - 14:30 CST,,group,1,
+caec_2026_gs_9,caec_2026,2026,1,1,lao,chn,0,1,finished,2026-11-06 - 15:00 CST,,group,1,
+caec_2026_gs_10,caec_2026,2026,1,1,idn,lao,1,0,finished,2026-11-06 - 15:30 CST,,group,1,
+caec_2026_gs_11,caec_2026,2026,1,2,cam,bru,1,0,finished,2026-11-07 - 10:00 CST,,group,1,
+caec_2026_gs_12,caec_2026,2026,1,2,mas,mya,0,1,finished,2026-11-07 - 10:30 CST,,group,1,
+caec_2026_gs_13,caec_2026,2026,1,2,chn,idn,1,0,finished,2026-11-07 - 11:00 CST,,group,1,
+caec_2026_gs_14,caec_2026,2026,1,2,vie,chn,0,1,finished,2026-11-07 - 11:30 CST,,group,1,
+caec_2026_gs_15,caec_2026,2026,1,2,tha,lao,1,0,finished,2026-11-07 - 13:00 CST,,group,1,
+caec_2026_gs_16,caec_2026,2026,1,2,lao,vie,0,1,finished,2026-11-07 - 13:30 CST,,group,1,
+caec_2026_po_1,caec_2026,2026,1,2,cam,idn,0,2,finished,2026-11-07 - 14:30 CST,,playoff,3,
+caec_2026_po_2,caec_2026,2026,1,2,chn,mya,0,2,finished,2026-11-07 - 16:00 CST,,playoff,3,
+caec_2026_po_3,caec_2026,2026,1,3,cam,chn,2,0,finished,2026-11-08 - 10:00 CST,,playoff,3,
+caec_2026_po_4,caec_2026,2026,1,3,chn,mya,0,2,finished,2026-11-08 - 13:00 CST,,playoff,3,
