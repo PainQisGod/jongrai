@@ -86,3 +86,10 @@
 .competition-points{display:inline-block;min-width:34px;padding:3px 9px;border-radius:6px;background:rgba(245,197,24,.12);color:var(--gold2);font-weight:700}
 .competition-country-label{gap:12px}
 @media(max-width:640px){.competition-table{min-width:600px}}
+
+/* National match cards and country teams use League component spacing. */
+.national-match-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px}
+.national-team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.national-team-card{text-align:center;padding:16px 12px}
+.national-team-flag{display:block;width:64px;height:48px;margin:0 auto 10px;object-fit:contain;border-radius:4px}
+.national-team-card .badge{display:inline-flex;margin-top:9px}
