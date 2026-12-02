@@ -67,7 +67,7 @@ function renderNationalMatches(){
   return '<section class="competition-match-section"><h3>'+(stage==='group'?'Group Stage':'Playoffs')+'</h3><div id="matchesList">'+matches.map(m=>{
    const done=m.status==='finished'||m.status==='completed',s1=m.team1_score,s2=m.team2_score;
    const score=done?'<div class="match-score"><span class="'+(s1>s2?'w':'')+'">'+s1+'</span> : <span class="'+(s2>s1?'w':'')+'">'+s2+'</span><small>'+(m.best_of?'Bo'+m.best_of:'')+'</small></div>':'<div class="match-score vs">VS'+(m.best_of?'<small>Bo'+m.best_of+'</small>':'')+'</div>';
-   return '<article class="match-card"><div class="match-top"><span class="match-status '+(done?'completed':escN(m.status))+'">'+(done?'Completed':escN(m.status))+'</span><span class="match-meta">'+escN(m.match_type==='group'?'Group Stage':m.match_type||'Playoffs')+' · #'+m.match_number+'</span></div>'+(m.scheduled_time?'<div class="match-when"><span>'+escN(m.scheduled_time)+'</span></div>':'')+'<div class="match-body">'+matchCountry(m.team1_id,done&&s1<s2?'is-lose':'')+score+matchCountry(m.team2_id,done&&s2<s1?'is-lose':'')+'</div>'+(m.mvp?'<div class="mc-mvp">MVP: <b>'+escN(m.mvp)+'</b></div>':'')+'</article>';
+   return '<article class="match-card"><div class="match-top"><span class="match-status '+(done?'completed':escN(m.status))+'">'+(done?'Completed':escN(m.status))+'</span><span class="match-meta">'+escN(m.stage==='group'?'Group Stage':'Playoffs')+' · #'+m.match_number+'</span></div>'+(m.scheduled_time?'<div class="match-when"><span>'+escN(m.scheduled_time)+'</span></div>':'')+'<div class="match-body">'+matchCountry(m.team1_id,done&&s1<s2?'is-lose':'')+score+matchCountry(m.team2_id,done&&s2<s1?'is-lose':'')+'</div>'+(m.mvp?'<div class="mc-mvp">MVP: <b>'+escN(m.mvp)+'</b></div>':'')+'</article>';
   }).join('')+'</div></section>';
  }).join('');
 }
@@ -99,6 +99,7 @@ function renderNationalDrafts(){
   return '<details class="mc"><summary><div class="mc-head">'+teamBox(left,false)+'<div class="mc-score">'+score+'<small>Asian Games 2026</small></div>'+teamBox(right,true)+'</div><div class="mc-more" data-show="Show draft" data-hide="Hide draft"></div></summary><div class="mc-body">'+games.map(g=>gameBlock(g,left)).join('')+'</div></details>';
  }).join('')+'</div>';
 }
+let nationalHeroSort={key:'presence',dir:-1};
 function renderNationalHeroes(){
  if(!nationalDrafts.length){panelMessage('heroesPanel','Hero statistics','Hero pick, ban and win statistics will appear once draft records are added.');return}
  const h={};let games=0;
@@ -107,8 +108,13 @@ function renderNationalHeroes(){
   list(d.red_picks).forEach(name=>{const x=h[name]??(h[name]={name,picks:0,bans:0,wins:0});x.picks++;if(redWon)x.wins++});
   [...list(d.blue_bans),...list(d.red_bans)].forEach(name=>{const x=h[name]??(h[name]={name,picks:0,bans:0,wins:0});x.bans++});
  });
- const rows=Object.values(h).sort((a,b)=>b.picks-a.picks||b.bans-a.bans||a.name.localeCompare(b.name));
- $n('heroesPanel').innerHTML='<div class="hs-controls"><span>'+games+' games with draft data</span></div><div class="stand-wrap"><table class="stand hs"><thead><tr><th class="c-pos">#</th><th class="c-team">Hero</th><th>Picks</th><th>Pick %</th><th>Bans</th><th>Ban %</th><th>Presence</th><th>Wins</th></tr></thead><tbody>'+rows.map((x,i)=>'<tr><td class="c-pos">'+(i+1)+'</td><td class="c-team"><div class="hs-hero">'+heroHtml(x.name)+'<span class="team-name">'+escN(x.name)+'</span></div></td><td>'+x.picks+'</td><td>'+((x.picks/games*100)||0).toFixed(1)+'%</td><td>'+x.bans+'</td><td>'+((x.bans/games*100)||0).toFixed(1)+'%</td><td><span class="pts">'+(((x.picks+x.bans)/games*100)||0).toFixed(1)+'%</span></td><td>'+x.wins+'</td></tr>').join('')+'</tbody></table></div><p class="hs-note">Pick %, ban % and presence are shares of games with draft data.</p>';
+ const rows=Object.values(h).map(x=>({...x,pickRate:x.picks/games,banRate:x.bans/games,presence:(x.picks+x.bans)/games}));
+ const {key,dir}=nationalHeroSort;
+ rows.sort((a,b)=>dir*(key==='name'?a.name.localeCompare(b.name):a[key]-b[key])||b.presence-a.presence||a.name.localeCompare(b.name));
+ const headers=[['name','Hero'],['picks','Picks'],['pickRate','Pick %'],['bans','Bans'],['banRate','Ban %'],['presence','Presence'],['wins','Wins']];
+ const head=headers.map(([key,label])=>'<th'+(key===nationalHeroSort.key?' class="sorted" data-dir="'+(dir<0?'▼':'▲')+'"':'')+' data-sort="'+key+'">'+label+'</th>').join('');
+ $n('heroesPanel').innerHTML='<div class="hs-controls"><span>'+games+' games with draft data</span><span>Click a column heading to sort</span></div><div class="stand-wrap"><table class="stand hs"><thead><tr><th class="c-pos">#</th>'+head+'</tr></thead><tbody>'+rows.map((x,i)=>'<tr><td class="c-pos">'+(i+1)+'</td><td class="c-team"><div class="hs-hero">'+heroHtml(x.name)+'<span class="team-name">'+escN(x.name)+'</span></div></td><td>'+x.picks+'</td><td>'+(x.pickRate*100).toFixed(1)+'%</td><td>'+x.bans+'</td><td>'+(x.banRate*100).toFixed(1)+'%</td><td><span class="pts">'+(x.presence*100).toFixed(1)+'%</span></td><td>'+x.wins+'</td></tr>').join('')+'</tbody></table></div><p class="hs-note">Pick %, ban % and presence are shares of games with draft data.</p>';
+ $n('heroesPanel').querySelectorAll('th[data-sort]').forEach(th=>th.addEventListener('click',()=>{const key=th.dataset.sort;nationalHeroSort=nationalHeroSort.key===key?{key,dir:-nationalHeroSort.dir}:{key,dir:key==='name'?1:-1};renderNationalHeroes()}));
 }
 async function loadNationalEvent(){
  try{
