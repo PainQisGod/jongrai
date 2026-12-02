@@ -62,19 +62,22 @@ function matchCountry(id,state){
  return '<div class="match-team '+state+'"><div class="match-logo">'+flag+'</div><span class="match-team-name">'+escN(team.country_name||id)+'</span></div>';
 }
 function renderNationalMatches(){
- const panel=$n('matchesPanel');
- const order={group:0,playoff:1};
+ const panel=$n('matchesPanel'),order={group:0,playoff:1};
  const rows=[...nationalMatches].sort((a,b)=>(order[a.stage]??9)-(order[b.stage]??9)||String(a.scheduled_time||'').localeCompare(String(b.scheduled_time||''))||a.match_number-b.match_number);
  if(!rows.length){panelMessage('matchesPanel',t('nt.matches','Matches'),t('nt.noMatches','No matches have been added to this event yet.'));return}
+ const statusClass={finished:'completed',completed:'completed',forfeit:'completed',scheduled:'scheduled',live:'live',postponed:'postponed',cancelled:'cancelled'};
+ const statusLabel=v=>t('pl.status.'+v,v);
  panel.innerHTML='<div class="competition-data-heading"><h2>'+t('nt.matchResults','Match results')+'</h2><span>'+rows.length+' '+t('nt.matches','matches')+'</span></div>'+['group','playoff'].map(stage=>{
   const matches=rows.filter(m=>m.stage===stage);if(!matches.length)return'';
-  return '<section class="competition-match-section"><h3>'+(stage==='group'?t('nt.groupStage','Group Stage'):t('nt.playoffs','Playoffs'))+'</h3><div class="national-match-list">'+matches.map(m=>{
-   const done=m.status==='finished'||m.status==='completed',s1=m.team1_score,s2=m.team2_score;
-   const score=done?'<div class="match-score"><span class="'+(s1>s2?'w':'')+'">'+s1+'</span> : <span class="'+(s2>s1?'w':'')+'">'+s2+'</span><small>'+(m.best_of?'Bo'+m.best_of:'')+'</small></div>':'<div class="match-score vs">VS'+(m.best_of?'<small>Bo'+m.best_of+'</small>':'')+'</div>';
-   return '<article class="match-card"><div class="match-top"><span class="match-status '+(done?'completed':escN(m.status))+'">'+(done?t('nt.completed','Completed'):escN(m.status))+'</span><span class="match-meta">'+escN(m.stage==='group'?t('nt.groupStage','Group Stage'):t('nt.playoffs','Playoffs'))+' · #'+m.match_number+'</span></div>'+(m.scheduled_time?'<div class="match-when"><span>'+escN(formatNationalDateTime(m.scheduled_time))+'</span></div>':'')+'<div class="match-body">'+matchCountry(m.team1_id,done&&s1<s2?'is-lose':'')+score+matchCountry(m.team2_id,done&&s2<s1?'is-lose':'')+'</div>'+(m.mvp?'<div class="mc-mvp">'+t('nt.mvp','MVP')+': <b>'+escN(m.mvp)+'</b></div>':'')+'</article>';
+  return '<section class="match-stage-section"><h3>'+ (stage==='group'?t('nt.groupStage','Group Stage'):t('nt.playoffs','Playoffs'))+'</h3><div class="match-stage-list">'+matches.map(m=>{
+   const done=['finished','completed','forfeit'].includes(m.status),s1=m.team1_score,s2=m.team2_score;
+   const bo=m.best_of?'Bo'+m.best_of:'';
+   const score=done?'<div class="match-score"><span class="'+(s1>s2?'w':'')+'">'+s1+'</span> : <span class="'+(s2>s1?'w':'')+'">'+s2+'</span>'+(bo?'<small>('+bo+')</small>':'')+'</div>':'<div class="match-score vs">'+(m.status==='live'?'LIVE':t('pl.vs','vs'))+(bo?'<small>('+bo+')</small>':'')+'</div>';
+   return '<article class="match-card"><div class="match-top"><span class="match-status '+(statusClass[m.status]||'')+'">'+escN(statusLabel(m.status))+'</span><span class="match-meta">'+(stage==='group'?t('nt.groupStage','Group Stage'):t('nt.playoffs','Playoffs'))+' · #'+m.match_number+'</span></div>'+(m.scheduled_time?'<div class="match-when"><span>'+escN(formatNationalDateTime(m.scheduled_time))+'</span></div>':'')+'<div class="match-body">'+matchCountry(m.team1_id,done&&s1<s2?'is-lose':'')+score+matchCountry(m.team2_id,done&&s2<s1?'is-lose':'')+'</div>'+(m.mvp?'<div class="mc-mvp">'+t('pl.matchMvp','Match MVP')+': <b>'+escN(m.mvp)+'</b></div>':'')+'</article>';
   }).join('')+'</div></section>';
  }).join('');
 }
+
 function renderNationalTeams(){
  const teams=Object.values(nationalTeams).sort((a,b)=>a.country_name.localeCompare(b.country_name));
  if(!teams.length){panelMessage('teamsPanel',t('nt.teams','Teams'),t('nt.noTeams','No teams have been added to this event yet.'));return}
