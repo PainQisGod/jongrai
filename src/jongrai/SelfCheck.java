@@ -327,7 +327,10 @@ public final class SelfCheck {
                 && (r.text(12).equals("group") || r.text(12).equals("playoff"))),
                 "national match rows identify the event and group/playoff stage in shared fields");
         List<Csv.Row> drafts = Csv.read(draftsFile, 16);
-        check(drafts.isEmpty(), "national draft CSV loads using the shared draft schema");
+        check(!drafts.isEmpty() && drafts.stream().allMatch(r ->
+                r.text(0).equals(r.text(1) + "_g" + r.text(4))
+                        && r.text(2).equals("asian_games_2026")),
+                "national draft CSV loads using the shared draft schema");
     }
 
     private static void pro(Path home) throws Exception {
