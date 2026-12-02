@@ -2,6 +2,7 @@
 # draft_id,match_id,league_id,season,game_number,blue_team_id,red_team_id,blue_bans,red_bans,blue_picks,red_picks,blue_side,winner_team_id,patch,map,duration,mvp
 # league_id contains the event_id. Picks and bans are semicolon-separated hero names in lane order: EXP, Jungle, Mid, Gold, Roam.
 # draft_id must equal match_id plus _g<game_number>; duration uses MM:SS or seconds.
+draft_id,match_id,league_id,season,game_number,blue_team_id,red_team_id,blue_bans,red_bans,blue_picks,red_picks,blue_side,winner_team_id,patch,map,duration,mvp
 asian_games_2026_gs_1_g1,asian_games_2026_gs_1,asian_games_2026,2026,1,mas,idn,Carmilla;Hirara;Fanny;Yi Sun-shin;Gloo,Freya;Atlas;Masha;Nolan;Brody,Esmeralda;Aulus;Eudora;Belerick;Obsidia,Uranus;Baxia;Kimmy;Minotaur;Paquito,,mas,2.2.16,Default Map,21:07,
 asian_games_2026_gs_1_g2,asian_games_2026_gs_1,asian_games_2026,2026,2,idn,mas,Minotaur;Selena;Fanny;Badang;Moskov,Freya;Masha;Aulus;Lylia;Zhuxin,Barats;Nolan;Cecilion;Carmilla;Obsidia,Uranus;Hirara;Eudora;Atlas;Claude,,mas,2.2.16,Default Map,16:06,
 asian_games_2026_gs_3_g1,asian_games_2026_gs_3,asian_games_2026,2026,1,ksa,mas,Hirara;Marcel;Freya;Paquito;Nolan,Masha;Atlas;Mathilda;Moskov;Angela,Esmeralda;Aulus;Odette;Minotaur;Miya,Uranus;Fanny;Rafaela;Carmilla;Obsidia,,ksa,2.2.16,Default Map,13:39,
