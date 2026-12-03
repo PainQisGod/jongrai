@@ -306,6 +306,8 @@ public class WebServer {
             case "/api/leagues" -> sendJson(ex, 200, leaguesJson());
             case "/api/elo" -> sendJson(ex, 200, eloRankingJson());
             case "/api/elo/history" -> sendJson(ex, 200, eloHistoryJson(q.getOrDefault("team", "")));
+            case "/api/nation-elo" -> sendJson(ex, 200, nationEloRankingJson());
+            case "/api/nation-elo/history" -> sendJson(ex, 200, nationEloHistoryJson(q.getOrDefault("country", "")));
             case "/api/teams" -> sendJson(ex, 200, teamsJson(q.getOrDefault("league", ""), q.getOrDefault("season", "")));
             case "/api/standings" -> sendJson(ex, 200, standingsJson(q.getOrDefault("league", ""), q.getOrDefault("season", "")));
             case "/api/matches" -> sendJson(ex, 200, matchesJson(q.getOrDefault("league", ""), q.getOrDefault("season", ""), q.getOrDefault("status", "")));
@@ -468,6 +470,38 @@ public class WebServer {
         return eloResult().history().getOrDefault(teamKey,List.of()).stream().map(h -> String.format(Locale.ROOT,
                 "{\"matchId\":%s,\"date\":%s,\"opponent\":%s,\"leagueName\":%s,\"leagueId\":%s,\"score\":%s,\"ratingBefore\":%.2f,\"ratingAfter\":%.2f,\"change\":%.2f,\"mapsWon\":%d,\"mapsLost\":%d}",
                 Json.str(h.matchId()),Json.str(h.date().toString()),Json.str(h.opponent()),Json.str(h.leagueName()),Json.str(h.leagueId()),Json.str(h.score()),h.ratingBefore(),h.ratingAfter(),h.change(),h.mapsWon(),h.mapsLost())).collect(Collectors.joining(",", "[", "]"));
+    }
+
+    private static NationEloRankingService.Result nationEloResult() throws IOException {
+        return new NationEloRankingService(home).calculate(Instant.now());
+    }
+    private static String nationEloRankingJson() {
+        try {
+            NationEloRankingService.Result result = nationEloResult();
+            String countries = result.countries().stream().map(c -> String.format(Locale.ROOT,
+                    "{\"countryCode\":%s,\"countryName\":%s,\"rating\":%.2f,\"mapWins\":%d,\"mapLosses\":%d,\"mapsPlayed\":%d,\"seriesPlayed\":%d,\"mapWinRate\":%.4f,\"lastMatch\":%s,\"status\":%s,\"qualified\":%b,\"rank\":%d}",
+                    Json.str(c.countryCode()), Json.str(c.countryName()), c.rating(), c.mapWins(), c.mapLosses(),
+                    c.mapsPlayed(), c.seriesPlayed(), c.mapWinRate(), Json.str(c.lastMatch()),
+                    Json.str(c.status()), c.qualified(), c.rank())).collect(Collectors.joining(",", "[", "]"));
+            return "{\"generatedAt\":"+Json.str(result.generatedAt().toString())+",\"includedMatches\":"+result.includedMatches()
+                    +",\"skippedMatches\":"+result.skippedMatches()+",\"countries\":"+countries+"}";
+        } catch (IOException e) {
+            return "{\"error\":"+Json.str("Nation ELO data error: "+e.getMessage())+"}";
+        }
+    }
+    private static String nationEloHistoryJson(String countryCode) {
+        if (countryCode == null || countryCode.isBlank()) return "[]";
+        try {
+            return nationEloResult().history().getOrDefault(countryCode.trim().toUpperCase(Locale.ROOT), List.of()).stream()
+                    .map(h -> String.format(Locale.ROOT,
+                            "{\"matchId\":%s,\"date\":%s,\"opponent\":%s,\"eventName\":%s,\"eventId\":%s,\"score\":%s,\"ratingBefore\":%.2f,\"ratingAfter\":%.2f,\"change\":%.2f,\"mapsWon\":%d,\"mapsLost\":%d}",
+                            Json.str(h.matchId()), Json.str(h.date().toString()), Json.str(h.opponent()),
+                            Json.str(h.eventName()), Json.str(h.eventId()), Json.str(h.score()),
+                            h.ratingBefore(), h.ratingAfter(), h.change(), h.mapsWon(), h.mapsLost()))
+                    .collect(Collectors.joining(",", "[", "]"));
+        } catch (IOException e) {
+            return "{\"error\":"+Json.str("Nation ELO data error: "+e.getMessage())+"}";
+        }
     }
 
     private static String leaguesJson() {
