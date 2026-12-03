@@ -22,8 +22,8 @@ const list=v=>String(v||'').split(';').map(x=>x.trim()).filter(Boolean);
 function panelMessage(id,title,message){$n(id).innerHTML='<div class="competition-card competition-empty-state"><h2>'+escN(title)+'</h2><p>'+escN(message)+'</p></div>'}
 function teamName(id){return nationalTeams[id]?.country_name||nationalTeams[id]?.team_name||id||'TBD'}
 function countryFlag(id){
- const team=nationalTeams[id],code=String(team?.country_code||'').toLowerCase();
- return code?'<img class="competition-flag" src="https://flagcdn.com/24x18/'+escN(code)+'.png" srcset="https://flagcdn.com/48x36/'+escN(code)+'.png 2x" alt="" loading="lazy" width="24" height="18">':'';
+ const team=nationalTeams[id],code=String(team?.country_code||'').trim();
+ return code?flagSvg(code,team?.country_name||team?.team_name||code,'competition-flag'):'';
 }
 function countryLabel(id){return '<span class="competition-country-label">'+countryFlag(id)+'<b>'+escN(teamName(id))+'</b></span>'}
 let nationalTeams={},nationalMatches=[],nationalDrafts=[];
@@ -97,7 +97,7 @@ function renderNationalMatches(){
 function renderNationalTeams(){
  const teams=Object.values(nationalTeams).sort((a,b)=>a.country_name.localeCompare(b.country_name));
  if(!teams.length){panelMessage('teamsPanel',t('nt.teams','Teams'),t('nt.noTeams','No teams have been added to this event yet.'));return}
- $n('teamsPanel').innerHTML='<div class="grid" id="teamsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px">'+teams.map(team=>'<div class="card" style="text-align:center"><img class="national-team-flag" src="https://flagcdn.com/80x60/'+escN(String(team.country_code).toLowerCase())+'.png" alt="" loading="lazy" style="display:block;width:64px;height:48px;margin:0 auto 8px;object-fit:contain" onerror="this.remove()"><div class="team-name">'+escN(team.country_name)+'</div><div class="team-short">'+escN(team.team_name||team.country_code)+'</div>'+(team.coach?'<div class="team-short" style="margin-top:4px">'+t('pl.coach','Coach: {c}',{c:escN(team.coach)})+'</div>':'')+(team.group?'<div class="team-short" style="margin-top:4px">'+t('nt.group','Group')+' '+escN(team.group)+'</div>':'')+'<div style="margin-top:8px"><span class="badge" style="background:'+ (team.status==='active'?'var(--blue)':'var(--mut)')+'">'+escN(t('pl.team.'+team.status,team.status))+'</span></div></div>').join('')+'</div>';
+ $n('teamsPanel').innerHTML='<div class="grid" id="teamsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px">'+teams.map(team=>'<div class="card" style="text-align:center">'+flagSvg(team.country_code,team.country_name,'national-team-flag')+'<div class="team-name">'+escN(team.country_name)+'</div><div class="team-short">'+escN(team.team_name||team.country_code)+'</div>'+(team.coach?'<div class="team-short" style="margin-top:4px">'+t('pl.coach','Coach: {c}',{c:escN(team.coach)})+'</div>':'')+(team.group?'<div class="team-short" style="margin-top:4px">'+t('nt.group','Group')+' '+escN(team.group)+'</div>':'')+'<div style="margin-top:8px"><span class="badge" style="background:'+ (team.status==='active'?'var(--blue)':'var(--mut)')+'">'+escN(t('pl.team.'+team.status,team.status))+'</span></div></div>').join('')+'</div>';
 }
 
 function teamBox(id,right){

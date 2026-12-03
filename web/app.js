@@ -5,6 +5,17 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g,
   c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
+/** Renders a country flag from the locally bundled ISO 3166-1 alpha-2 SVG assets. */
+function flagSvg(code, label = '', className = 'country-flag-svg') {
+  const iso = String(code || '').trim().toLowerCase();
+  const classes = String(className || 'country-flag-svg').split(/\s+/).filter(Boolean).map(esc).join(' ');
+  if (!/^[a-z]{2}$/.test(iso)) {
+    const fallback = iso.toUpperCase() || '—';
+    return `<span class="${classes} country-flag-fallback" aria-label="${esc(label || 'Unknown country')}">${esc(fallback)}</span>`;
+  }
+  return `<img class="${classes}" src="/flags/${iso}.svg" alt="${esc(label || iso.toUpperCase() + ' flag')}" loading="lazy" decoding="async">`;
+}
+
 const TIER_COLORS = {S: '#f5c518', A: '#22c55e', B: '#3b82f6', C: '#8b91a3', D: '#ef4444'};
 
 const LANE_ICONS = {

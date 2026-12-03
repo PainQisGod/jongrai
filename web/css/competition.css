@@ -58,7 +58,7 @@
 
 /* Country flags used consistently across national standings, matches and team cards. */
 .competition-country-label{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
-.competition-flag{display:inline-block;width:24px;height:18px;object-fit:cover;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.competition-flag{display:inline-block;width:24px;height:18px;object-fit:contain;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
 .competition-match-score .competition-country-label{font-size:12px}
 .competition-team-flag{width:40px;height:30px;border-radius:3px}
 
@@ -102,3 +102,7 @@
 .national-match-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%}
 @media(max-width:980px){.national-match-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.national-match-list{grid-template-columns:1fr}}
+
+
+/* Shared flag helper fallback for unknown country codes. */
+.country-flag-fallback{display:inline-grid;place-items:center;font:700 10px var(--display);color:var(--gold-hi);background:var(--gold-wash);border:1px solid var(--gold-lo);border-radius:3px;min-width:24px;min-height:18px}

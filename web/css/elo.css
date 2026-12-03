@@ -9,3 +9,9 @@
 .elo-sort{min-width:205px}
 .elo-sort select{width:100%}
 @media(max-width:700px){.elo-sort{width:100%}}
+
+
+/* Nation ELO uses the same locally hosted SVG country flags as tournament pages. */
+.elo-logo .elo-country-flag{display:block;width:100%;height:100%;object-fit:contain}
+.elo-provisional-card .elo-country-flag{display:block;width:36px;height:27px;object-fit:contain}
+.country-flag-fallback{display:inline-grid;place-items:center;font:700 10px var(--display);color:var(--gold-hi);background:var(--gold-wash);border:1px solid var(--gold-lo);border-radius:3px;min-width:24px;min-height:18px}
