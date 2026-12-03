@@ -325,8 +325,8 @@ public final class SelfCheck {
         List<Csv.Row> matches = Csv.read(matchesFile, 14);
         check(matches.size() == 17, "all 17 Asian Games matches load using the shared match schema");
         check(matches.stream().allMatch(r -> r.text(1).equals("asian_games_2026")
-                && (r.text(12).equals("group") || r.text(12).equals("playoff"))),
-                "national match rows identify the event and group/playoff stage in shared fields");
+                && Set.of("group", "playoff", "quarterfinal", "semifinal", "grand final", "third place").contains(r.text(12).toLowerCase(Locale.ROOT))),
+                "national match rows identify the event and supported group/playoff stage in shared fields");
         List<Csv.Row> drafts = Csv.read(draftsFile, 16);
         check(!drafts.isEmpty() && drafts.stream().allMatch(r ->
                 r.text(0).equals(r.text(1) + "_g" + r.text(4))
