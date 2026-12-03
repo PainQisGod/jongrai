@@ -74,18 +74,23 @@ function matchCountry(id,state){
  return '<div class="match-team '+state+'"><div class="match-logo">'+flag+'</div><span class="match-team-name">'+escN(team.country_name||id)+'</span></div>';
 }
 function renderNationalMatches(){
- const panel=$n('matchesPanel'),order={group:0,playoff:1};
- const rows=[...nationalMatches].sort((a,b)=>(order[a.stage]??9)-(order[b.stage]??9)||String(a.scheduled_time||'').localeCompare(String(b.scheduled_time||''))||a.match_number-b.match_number);
+ const panel=$n('matchesPanel');
+ const isGroup=m=>m.match_type==='group'||m.match_type==='regular';
+ const rows=[...nationalMatches].sort((a,b)=>(Number(!isGroup(a))-Number(!isGroup(b)))||String(a.scheduled_time||'').localeCompare(String(b.scheduled_time||''))||a.match_number-b.match_number);
  if(!rows.length){panelMessage('matchesPanel',t('nt.matches','Matches'),t('nt.noMatches','No matches have been added to this event yet.'));return}
  const statusClass={finished:'completed',completed:'completed',forfeit:'completed',scheduled:'scheduled',live:'live',postponed:'postponed',cancelled:'cancelled'};
  const statusLabel=v=>t('pl.status.'+v,v);
- panel.innerHTML='<div id="matchesList">'+['group','playoff'].map(stage=>{
-  const matches=rows.filter(m=>m.stage===stage);if(!matches.length)return'';
-  return '<section class="match-stage-section"><h3>'+ (stage==='group'?t('nt.groupStage','Group Stage'):t('nt.playoffs','Playoffs'))+'</h3><div class="match-stage-list">'+matches.map(m=>{
+ const roundNames={'upper quarterfinal':'Upper Bracket Quarterfinals','upper semifinal':'Upper Bracket Semifinals','upper final':'Upper Bracket Final','lower quarterfinal':'Lower Bracket Quarterfinals','lower semifinal':'Lower Bracket Semifinals','lower final':'Lower Bracket Final','play-in semifinal':'Play-in Semifinals','play-in final':'Play-in Final','play-in':'Play-in','last chance':'Last Chance','grand final':'Grand Final','quarterfinal':'Quarterfinals','semifinal':'Semifinals','final':'Final'};
+ const roundLabel=value=>{const key=String(value||'playoff').toLowerCase().replace(/\\s+/g,'-');return t('pl.round.'+key,roundNames[String(value||'').toLowerCase()]||String(value||'Playoffs').replace(/\\b\\w/g,c=>c.toUpperCase()))};
+ const groups=[{id:'group',title:t('nt.groupStage','Group Stage'),items:rows.filter(isGroup)},{id:'playoffs',title:t('nt.playoffs','Playoffs'),items:rows.filter(m=>!isGroup(m))}];
+ panel.innerHTML='<div id="matchesList">'+groups.map(group=>{
+  if(!group.items.length)return'';
+  return '<section class="match-stage-section"><h3>'+escN(group.title)+'</h3><div class="match-stage-list">'+group.items.map(m=>{
    const done=['finished','completed','forfeit'].includes(m.status),s1=m.team1_score,s2=m.team2_score;
    const bo=m.best_of?'Bo'+m.best_of:'';
    const score=done?'<div class="match-score"><span class="'+(s1>s2?'w':'')+'">'+s1+'</span> : <span class="'+(s2>s1?'w':'')+'">'+s2+'</span>'+(bo?'<small>('+bo+')</small>':'')+'</div>':'<div class="match-score vs">'+(m.status==='live'?'LIVE':t('pl.vs','vs'))+(bo?'<small>('+bo+')</small>':'')+'</div>';
-   return '<article class="match-card"><div class="match-top"><span class="match-status '+(statusClass[m.status]||'')+'">'+escN(statusLabel(m.status))+'</span><span class="match-meta">'+(stage==='group'?t('nt.groupStage','Group Stage'):t('nt.playoffs','Playoffs'))+' · #'+m.match_number+'</span></div>'+(m.scheduled_time?'<div class="match-when"><span>'+escN(formatNationalDateTime(m.scheduled_time))+'</span></div>':'')+'<div class="match-body">'+matchCountry(m.team1_id,done&&s1<s2?'is-lose':'')+score+matchCountry(m.team2_id,done&&s2<s1?'is-lose':'')+'</div>'+(m.mvp?'<div class="mc-mvp">'+t('pl.matchMvp','Match MVP')+': <b>'+escN(m.mvp)+'</b></div>':'')+'</article>';
+   const meta=isGroup(m)?t('nt.groupStage','Group Stage'):roundLabel(m.match_type);
+   return '<article class="match-card"><div class="match-top"><span class="match-status '+(statusClass[m.status]||'')+'">'+escN(statusLabel(m.status))+'</span><span class="match-meta">'+escN(meta)+' · #'+m.match_number+'</span></div>'+(m.scheduled_time?'<div class="match-when"><span>'+escN(formatNationalDateTime(m.scheduled_time))+'</span></div>':'')+'<div class="match-body">'+matchCountry(m.team1_id,done&&s1<s2?'is-lose':'')+score+matchCountry(m.team2_id,done&&s2<s1?'is-lose':'')+'</div>'+(m.mvp?'<div class="mc-mvp">'+t('pl.matchMvp','Match MVP')+': <b>'+escN(m.mvp)+'</b></div>':'')+'</article>';
   }).join('')+'</div></section>';
  }).join('')+'</div>';
 }
@@ -174,7 +179,7 @@ async function loadNationalEventData(){
  try{
   const [teams,matches,drafts]=await Promise.all([csv('teams.csv'),csv('matches.csv'),csv('drafts.csv')]);
   nationalTeams=Object.fromEntries(teams.map(r=>[r[0],{team_id:r[0],event_id:r[1],country_code:r[2],country_name:r[3],team_name:r[4],coach:r[5],status:r[6],group:r[7]||''}]));
-  nationalMatches=matches.map(r=>({match_id:r[0],event_id:r[1],season:r[2],round:num(r[3]),match_number:num(r[4]),team1_id:r[5],team2_id:r[6],team1_score:num(r[7]),team2_score:num(r[8]),status:r[9],scheduled_time:r[10],completed_time:r[11],stage:r[12],best_of:num(r[13]),mvp:r[14]||''}));
+  nationalMatches=matches.map(r=>({match_id:r[0],event_id:r[1],season:r[2],round:num(r[3]),match_number:num(r[4]),team1_id:r[5],team2_id:r[6],team1_score:num(r[7]),team2_score:num(r[8]),status:r[9],scheduled_time:r[10],completed_time:r[11],match_type:r[12],stage:r[12],best_of:num(r[13]),mvp:r[14]||''}));
   nationalDrafts=drafts.map(r=>({draft_id:r[0],match_id:r[1],event_id:r[2],season:r[3],game_number:num(r[4]),blue_team_id:r[5],red_team_id:r[6],blue_bans:r[7],red_bans:r[8],blue_picks:r[9],red_picks:r[10],blue_side:r[11],winner_team_id:r[12],patch:r[13],map:r[14],duration:r[15],mvp:r[16]}));
   try{const heroes=await fetch('/api/heroes').then(r=>r.ok?r.json():[]);if(Array.isArray(heroes))heroes.forEach(h=>heroIcons[String(h.name).toLowerCase()]={icon:h.icon||'',slug:h.slug||''})}catch(e){}
   renderNationalStandings();renderNationalMatches();renderNationalTeams();renderNationalDrafts();await refreshNationalHeroes();
