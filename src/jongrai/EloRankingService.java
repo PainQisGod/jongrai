@@ -199,7 +199,7 @@ public final class EloRankingService {
         return completed != null ? completed : parseTimestamp(match.scheduledTime());
     }
 
-    private static Instant parseTimestamp(String raw) {
+    static Instant parseTimestamp(String raw) {
         if (raw == null || raw.isBlank()) return null;
         String value = raw.trim();
         try { return Instant.parse(value); } catch (DateTimeParseException ignored) { /* try offset/local forms */ }
