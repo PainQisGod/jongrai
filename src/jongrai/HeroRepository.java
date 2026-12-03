@@ -21,7 +21,7 @@ public class HeroRepository {
     public static final String PATCH = "2.2.23";
 
     /** The day the hero stats (win, pick and ban rates) were taken, as yyyy-mm-dd. Update it with every data refresh. */
-    public static final String DATA_DATE = "2026-11-11";
+    public static final String DATA_DATE = "2026-12-03";
 
     private static final Set<String> TIERS = Set.of("S", "A", "B", "C", "D");
 
