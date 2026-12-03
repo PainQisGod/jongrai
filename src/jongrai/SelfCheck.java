@@ -337,7 +337,7 @@ public final class SelfCheck {
     private static void nationElo(Path home) throws Exception {
         NationEloRankingService.Result result = new NationEloRankingService(home)
                 .calculate(java.time.Instant.parse("2026-12-03T00:00:00Z"));
-        check(result.countries().size() == 16, "Nation ELO merges event registrations into 16 unique countries");
+        check(result.countries().size() == 16, "Nation ELO merges event registrations into 16 unique countries (got " + result.countries().size() + ": " + result.countries().stream().map(NationEloRankingService.CountryRating::countryCode).toList() + ")");
         check(result.includedMatches() == 37, "Nation ELO processes completed Asian Games and CAEC matches");
         NationEloRankingService.CountryRating cambodia = result.countries().stream()
                 .filter(c -> c.countryCode().equals("KH")).findFirst().orElseThrow();
