@@ -1,10 +1,25 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Nation ELO Ranking - Jongrai</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/kit.css"><link rel="stylesheet" href="/pages.css"><link rel="stylesheet" href="/css/competition.css"></head><body>
-<main class="wrap competition-page page">
+<html lang="en"><head><meta charset="utf-8"><title>Nation ELO Ranking - Jongrai</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/kit.css"><link rel="stylesheet" href="/pages.css"><link rel="stylesheet" href="/css/elo.css"></head><body>
+<main class="wrap elo-page page">
   <p class="eyebrow"><span data-i18n="ne.eyebrow">NATIONAL TEAM RATINGS</span></p>
-  <div class="competition-heading"><div><h1><span data-i18n="ne.title">Nation ELO Ranking</span></h1><p><span data-i18n="ne.description">An independent map-by-map rating for national teams. It does not share ratings or match history with professional clubs.</span></p></div><span class="competition-mark"><span data-i18n="ne.nationOnly">NATION ELO</span></span></div>
-  <section class="competition-card competition-empty-state"><span class="competition-kicker"><span data-i18n="ne.system">RATING SYSTEM</span></span><h2><span data-i18n="ne.waiting">Waiting for national match data</span></h2><p><span data-i18n="ne.waitingDesc">The Nation ELO system is reserved for national competitions only. Once national match records are added, rankings and rating histories will appear here.</span></p><div class="competition-spec"><span>Starting rating <b>1500</b></span><span>K-factor <b>16 per map</b></span><span>Rating scope <b><span data-i18n="ne.nationOnly">Nation only</span></b></span></div></section>
+  <div class="elo-heading"><div><h2><span data-i18n="ne.title">Nation ELO Ranking</span></h2><p class="elo-intro"><span data-i18n="ne.description">One global rating per country, carried across all national competitions.</span></p></div><span class="elo-version">JONGRAI NATION ELO · V1</span></div>
+  <section class="elo-stats">
+    <article class="elo-stat"><span>Ranked nations</span><strong id="nationRanked">—</strong></article>
+    <article class="elo-stat"><span>Provisional nations</span><strong id="nationProvisional">—</strong></article>
+    <article class="elo-stat"><span>Matches processed</span><strong id="nationMatches">—</strong></article>
+    <article class="elo-stat"><span>Highest rating</span><strong id="nationHighest">—</strong></article>
+  </section>
+  <section class="elo-controls">
+    <label class="elo-search"><span>Search countries</span><input id="nationSearch" type="search" placeholder="Country name or code..." autocomplete="off"></label>
+    <label class="elo-filter"><span>Show</span><select id="nationFilter"><option value="all">All nations</option><option value="ranked">Ranked only</option><option value="provisional">Provisional</option><option value="inactive">Inactive</option></select></label>
+    <label class="elo-sort"><span>Sort by</span><select id="nationSort"><option value="rating-desc">ELO: Highest first</option><option value="rating-asc">ELO: Lowest first</option><option value="win-desc">Win rate: Highest first</option><option value="maps-desc">Most maps played</option><option value="name-asc">Country: A–Z</option><option value="record-desc">Map record: Best first</option></select></label>
+  </section>
+  <section class="elo-section"><div class="elo-section-head"><div><h3>Global leaderboard</h3><p>Countries with at least 10 rated maps are ranked by current effective ELO.</p></div><span id="nationUpdated" class="elo-muted"></span></div>
+    <div class="elo-table-wrap"><table class="elo-table"><thead><tr><th>#</th><th data-sort="countryName" tabindex="0" role="button">Country</th><th data-sort="mapsPlayed" tabindex="0" role="button">Maps</th><th data-sort="mapWins" tabindex="0" role="button">Map record</th><th data-sort="mapWinRate" tabindex="0" role="button">Win rate</th><th class="right sorted" data-sort="rating" data-dir="▼" tabindex="0" role="button">ELO</th></tr></thead><tbody id="nationRows"><tr><td colspan="6" class="elo-empty">Loading nation ratings…</td></tr></tbody></table></div>
+  </section>
+  <section class="elo-section"><div class="elo-section-head"><div><h3>Country profile</h3><p>Select a country to inspect its rating history across competitions.</p></div></div><div id="nationDetail" class="elo-detail elo-empty">Choose a country from the leaderboard or provisional list.</div></section>
+  <section class="elo-section"><div class="elo-section-head"><div><h3>Provisional nations</h3><p>Countries with fewer than 10 rated maps. They are searchable but not yet ranked.</p></div></div><div id="nationProvisionalList" class="elo-provisional-list"></div></section>
+  <p class="elo-method">Nation ELO v1 · Starting rating 1500 · K-factor 16 per map · 365-day decay half-life · Inactive after 180 days. One rating per ISO country code across every national event. Club ELO remains completely separate.</p>
 </main>
-<footer><span>Project Jongrai</span><span>Nation ELO</span><span class="sp"><span data-i18n="ne.footer">Independent rating system</span></span></footer>
-<script src="/app.js"></script><script src="/kit.js"></script><script>i18nReady().then(()=>shell('/league/elo/nation'));</script>
-</body></html>
+<footer><span>Project Jongrai</span><span>Nation ELO</span><span class="sp">Calculated from archived national match results</span></footer>
+<script src="/app.js"></script><script src="/kit.js"></script><script src="/js/nation-elo.js"></script></body></html>
