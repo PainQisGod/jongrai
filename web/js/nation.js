@@ -63,10 +63,9 @@ function heroHtml(name,side=''){
  return h.slug?'<a class="hero-link" href="/heroes/'+escN(h.slug)+'" title="'+escN(name)+'">'+pic+'</a>':'<span class="hero-link" title="'+escN(name)+'">'+pic+'</span>';
 }
 function formatNationalDateTime(value){
- const m=/^([0-9]{4}-[0-9]{2}-[0-9]{2})(.*)$/.exec(String(value||'').trim());
- if(!m)return String(value||'');
- const suffix=m[2].replace(/^\s*-?\s*/, '');
- return fmtDate(m[1])+(suffix?' - '+suffix:'');
+ const m=/^([0-9]{4})-([0-9]{2})-([0-9]{2})\s*-?\s*(\d{1,2}:\d{2})\s*(\w+)?/.exec(String(value||''));
+ // Match the Professional League: English keeps the zone code; Khmer translates it via tz.<code>.
+ return m?fmtDate(`${m[1]}-${m[2]}-${m[3]}`)+` - ${m[4]}${m[5]?' '+t('tz.'+m[5],m[5]):''}`:String(value||'');
 }
 function matchCountry(id,state){
  const team=nationalTeams[id]||{country_name:id,country_code:''};
