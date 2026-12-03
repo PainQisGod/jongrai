@@ -1,6 +1,7 @@
 package jongrai;
 
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.time.Instant;
@@ -25,7 +26,7 @@ public final class NationEloRankingService {
         List<TimedMatch> ordered = new ArrayList<>();
         int skipped = 0;
 
-        for (Csv.Row event : Csv.read(dataRoot.resolve("events.csv"), 10)) {
+        for (Csv.Row event : readRecords(dataRoot.resolve("events.csv"), 10)) {
             String eventId = event.text(0);
             String eventName = event.text(2);
             String dataPath = event.text(8);
@@ -34,7 +35,7 @@ public final class NationEloRankingService {
             }
             Path folder = dataRoot.resolve(dataPath).normalize();
             Map<String, NationRegistration> eventTeams = new LinkedHashMap<>();
-            for (Csv.Row row : Csv.read(folder.resolve("teams.csv"), 8)) {
+            for (Csv.Row row : readRecords(folder.resolve("teams.csv"), 8)) {
                 String teamId = row.text(0), countryCode = row.text(2).toUpperCase(Locale.ROOT);
                 String countryName = row.text(3);
                 if (teamId.isBlank() || countryCode.length() != 2 || countryName.isBlank()) {
@@ -116,6 +117,25 @@ public final class NationEloRankingService {
         Map<String, List<HistoryEntry>> immutable = new LinkedHashMap<>();
         history.forEach((key, entries) -> immutable.put(key, List.copyOf(entries)));
         return new Result(now, List.copyOf(ranked), Map.copyOf(immutable), ordered.size(), skipped);
+    }
+
+    /** Event index and national team files use commented headers, so retain their first data row. */
+    private static List<Csv.Row> readRecords(Path file, int required) throws IOException {
+        List<Csv.Row> rows = new ArrayList<>();
+        int width = -1;
+        List<String> lines = Files.readAllLines(file);
+        for (int i = 0; i < lines.size(); i++) {
+            String line = lines.get(i);
+            if (i == 0 && line.startsWith("\uFEFF")) line = line.substring(1);
+            if (line.isBlank() || line.startsWith("#")) continue;
+            List<String> cells = Csv.split(line);
+            Csv.Row row = new Csv.Row(file, i + 1, List.copyOf(cells));
+            if (cells.size() < required) throw row.fail("expected at least " + required + " fields, found " + cells.size());
+            if (width < 0) width = cells.size();
+            if (cells.size() != width) throw row.fail("expected " + width + " fields, found " + cells.size());
+            rows.add(row);
+        }
+        return rows;
     }
 
     private static double effectiveAt(State state, Instant at) {
