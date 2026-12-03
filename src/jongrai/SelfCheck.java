@@ -342,7 +342,7 @@ public final class SelfCheck {
         NationEloRankingService.CountryRating cambodia = result.countries().stream()
                 .filter(c -> c.countryCode().equals("KH")).findFirst().orElseThrow();
         check(cambodia.mapsPlayed() == 10 && cambodia.seriesPlayed() == 7,
-                "Cambodia carries one rating and match history across Asian Games and CAEC");
+                "Cambodia carries one rating and match history across Asian Games and CAEC (maps=" + cambodia.mapsPlayed() + ", series=" + cambodia.seriesPlayed() + ", history=" + result.history().getOrDefault("KH", List.of()).size() + ")");
         check(result.history().get("KH").size() == 7
                 && result.history().get("KH").stream().map(NationEloRankingService.HistoryEntry::eventId).distinct().count() == 2,
                 "Cambodia's Nation ELO history includes both national competitions");
