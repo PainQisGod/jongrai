@@ -34,6 +34,7 @@ public final class SelfCheck {
         sessions(pool);
         auth();
         nationalEvents(home);
+        nationElo(home);
         pro(home);
         System.out.println("SelfCheck: " + checks + " checks passed");
     }
@@ -331,6 +332,22 @@ public final class SelfCheck {
                 r.text(0).equals(r.text(1) + "_g" + r.text(4))
                         && r.text(2).equals("asian_games_2026")),
                 "national draft CSV loads using the shared draft schema");
+    }
+
+    private static void nationElo(Path home) throws Exception {
+        NationEloRankingService.Result result = new NationEloRankingService(home)
+                .calculate(java.time.Instant.parse("2026-12-03T00:00:00Z"));
+        check(result.countries().size() == 16, "Nation ELO merges event registrations into 16 unique countries");
+        check(result.includedMatches() == 37, "Nation ELO processes completed Asian Games and CAEC matches");
+        NationEloRankingService.CountryRating cambodia = result.countries().stream()
+                .filter(c -> c.countryCode().equals("KH")).findFirst().orElseThrow();
+        check(cambodia.mapsPlayed() == 7 && cambodia.seriesPlayed() == 7,
+                "Cambodia carries one rating and match history across Asian Games and CAEC");
+        check(result.history().get("KH").size() == 7
+                && result.history().get("KH").stream().map(NationEloRankingService.HistoryEntry::eventId).distinct().count() == 2,
+                "Cambodia's Nation ELO history includes both national competitions");
+        check(result.countries().stream().allMatch(c -> c.rating() >= 1000 && c.rating() <= 2000),
+                "Nation ELO ratings remain finite and within a reasonable range for current archived results");
     }
 
     private static void pro(Path home) throws Exception {
