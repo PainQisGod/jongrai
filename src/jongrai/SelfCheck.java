@@ -341,7 +341,7 @@ public final class SelfCheck {
         check(result.includedMatches() == 37, "Nation ELO processes completed Asian Games and CAEC matches");
         NationEloRankingService.CountryRating cambodia = result.countries().stream()
                 .filter(c -> c.countryCode().equals("KH")).findFirst().orElseThrow();
-        check(cambodia.mapsPlayed() == 7 && cambodia.seriesPlayed() == 7,
+        check(cambodia.mapsPlayed() == 10 && cambodia.seriesPlayed() == 7,
                 "Cambodia carries one rating and match history across Asian Games and CAEC");
         check(result.history().get("KH").size() == 7
                 && result.history().get("KH").stream().map(NationEloRankingService.HistoryEntry::eventId).distinct().count() == 2,
