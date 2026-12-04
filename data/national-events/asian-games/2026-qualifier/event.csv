@@ -1,0 +1,3 @@
+# Event metadata template
+# event_id, name, game, edition, host, start_date, end_date, status
+asian_games_2026_qualifier,Asian Games 2026 Qualifier,Mobile Legends: Bang Bang,2026,Asia,2026-06-18,2026-06-21,completed
