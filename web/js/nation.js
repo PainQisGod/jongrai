@@ -43,8 +43,8 @@ function parseNationalPointsRule(text){
   const at=token.indexOf('=');
   if(at<1)return;
   const key=token.slice(0,at).trim().toLowerCase(),value=token.slice(at+1).trim();
-  if(['win','draw','loss'].includes(key)&&/^\\d{1,3}$/.test(value)){rule[key]=Number(value);return}
-  const score=/^(\\d+)-(\\d+)$/.exec(key),points=/^(\\d{1,3}):(\\d{1,3})$/.exec(value);
+  if(['win','draw','loss'].includes(key)&&/^\d{1,3}$/.test(value)){rule[key]=Number(value);return}
+  const score=/^(\d+)-(\d+)$/.exec(key),points=/^(\d{1,3}):(\d{1,3})$/.exec(value);
   if(score&&points&&Number(score[1])>Number(score[2]))rule.scores[key]=[Number(points[1]),Number(points[2])];
  });
  return rule;
