@@ -1,0 +1,24 @@
+# National event matches use the same columns as pro-matches.csv.
+# match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp
+# league_id contains the event_id; week is the round; day is the match number.
+# match_type: group for group-stage matches; playoff for knockout matches.
+# status: scheduled, live, finished, forfeit, postponed, cancelled.
+match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp
+sea_games_2025_women_gs_1,sea_games_2025_women,2025,1,1,tha,vie,0,2,finished,2025-12-14 - 10:30 ICT,,group,2,
+sea_games_2025_women_gs_2,sea_games_2025_women,2025,1,1,phi,lao,2,0,finished,2025-12-14 - 10:30 ICT,,group,2,
+sea_games_2025_women_gs_3,sea_games_2025_women,2025,1,1,idn,tls,2,0,finished,2025-12-14 - 12:00 ICT,,group,2,
+sea_games_2025_women_gs_4,sea_games_2025_women,2025,1,1,mas,mya,1,1,finished,2025-12-14 - 12:00 ICT,,group,2,
+sea_games_2025_women_gs_5,sea_games_2025_women,2025,1,1,tha,lao,1,1,finished,2025-12-14 - 13:30 ICT,,group,2,
+sea_games_2025_women_gs_6,sea_games_2025_women,2025,1,1,phi,vie,2,0,finished,2025-12-14 - 13:30 ICT,,group,2,
+sea_games_2025_women_gs_7,sea_games_2025_women,2025,1,1,idn,mya,2,0,finished,2025-12-14 - 15:00 ICT,,group,2,
+sea_games_2025_women_gs_8,sea_games_2025_women,2025,1,1,mas,tls,2,0,finished,2025-12-14 - 15:00 ICT,,group,2,
+sea_games_2025_women_gs_9,sea_games_2025_women,2025,1,1,lao,vie,1,1,finished,2025-12-14 - 17:30 ICT,,group,2,
+sea_games_2025_women_gs_10,sea_games_2025_women,2025,1,1,tha,phi,0,2,finished,2025-12-14 - 17:30 ICT,,group,2,
+sea_games_2025_women_gs_11,sea_games_2025_women,2025,1,1,mya,tls,2,0,finished,2025-12-14 - 19:00 ICT,,group,2,
+sea_games_2025_women_gs_12,sea_games_2025_women,2025,1,1,idn,mas,0,2,finished,2025-12-14 - 19:00 ICT,,group,2,
+sea_games_2025_women_po_1,sea_games_2025_women,2025,1,3,vie,mya,1,3,finished,2025-12-16 - 10:30 ICT,,quarterfinal,5,
+sea_games_2025_women_po_2,sea_games_2025_women,2025,1,3,idn,lao,3,0,finished,2025-12-16 - 10:30 ICT,,quarterfinal,5,
+sea_games_2025_women_po_3,sea_games_2025_women,2025,1,3,mas,mya,3,0,finished,2025-12-16 - 14:00 ICT,,semifinal,5,
+sea_games_2025_women_po_4,sea_games_2025_women,2025,1,3,phi,idn,3,1,finished,2025-12-16 - 14:00 ICT,,semifinal,5,
+sea_games_2025_women_po_5,sea_games_2025_women,2025,1,3,mya,idn,0,3,finished,2025-12-16 - 18:00 ICT,,Third Place,5,
+sea_games_2025_women_po_6,sea_games_2025_women,2025,1,4,mas,phi,4,3,finished,2025-12-17 - 15:30 ICT,,grand final,7,

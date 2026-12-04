@@ -1,0 +1,10 @@
+# National teams template
+# team_id, event_id, country_code, country_name, team_name, coach, status, group
+mya,sea_games_2025_women,MM,Myanmar,Myanmar,,active,B
+idn,sea_games_2025_women,ID,Indonesia,Indonesia,,active,B
+mas,sea_games_2025_women,MY,Malaysia,Malaysia,,active,B
+vie,sea_games_2025_women,VN,Vietnam,Vietnam,,active,A
+lao,sea_games_2025_women,LA,Laos,Laos,,active,A
+tha,sea_games_2025_women,TH,Thailand,Thailand,,active,A
+phi,sea_games_2025_women,PH,Philippines,Philippines,,active,A
+tls,sea_games_2025_women,TL,Timor-Leste,Timor-Leste,,active,B

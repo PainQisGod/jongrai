@@ -1,0 +1,11 @@
+# National teams template
+# team_id, event_id, country_code, country_name, team_name, coach, status, group
+mya,sea_games_2025_men,MM,Myanmar,Myanmar,,active,A
+idn,sea_games_2025_men,ID,Indonesia,Indonesia,,active,B
+mas,sea_games_2025_men,MY,Malaysia,Malaysia,,active,B
+vie,sea_games_2025_men,VN,Vietnam,Vietnam,,active,A
+lao,sea_games_2025_men,LA,Laos,Laos,,active,B
+tha,sea_games_2025_men,TH,Thailand,Thailand,,active,A
+phi,sea_games_2025_men,PH,Philippines,Philippines,,active,B
+sgp,sea_games_2025_men,SG,Singapore,Singapore,,active,B
+tls,sea_games_2025_men,TL,Timor-Leste,Timor-Leste,,active,A
