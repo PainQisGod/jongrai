@@ -20,7 +20,7 @@ Hero data is from **patch 2.2.23**.
 - **Google sign-in** (optional) with admin accounts.
 - **Console mode**: the same engine from the command line.
 
-- **National tournaments**: event metadata and country teams remain event-specific; national `matches.csv` and `drafts.csv` use the exact same column layouts as `pro-matches.csv` and `pro-drafts.csv`. `league_id` stores the event ID, `week` stores the round, `day` stores the match number, and `match_type` is `group` or `playoff`.
+- **National tournaments**: event metadata and country teams remain event-specific; national `matches.csv` and `drafts.csv` use the exact same column layouts as `pro-matches.csv` and `pro-drafts.csv`. Each event in `data/national-events/events.csv` has its own optional `points_rule`, using the same syntax as `pro-leagues.csv` (`win=3`, `draw=1`, `loss=0`, or score overrides such as `2-1=2:1`). Blank defaults to 1 point per series win. Group standings apply that rule and show W/L/D, GF/GA/GD and points. National team flags are bundled locally in `web/flags/` and shown in standings, match cards and team cards.
 
 ## Quick start
 
