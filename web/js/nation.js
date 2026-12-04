@@ -37,20 +37,39 @@ function renderNationalSelectors(){
  $n('nationalEditionBar').querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{currentNationalEventId=btn.dataset.event;renderNationalSelectors();loadNationalEventData()}));
 }
 
+function parseNationalPointsRule(text){
+ const rule={win:1,draw:0,loss:0,scores:{}};
+ String(text||'').split(';').map(x=>x.trim()).filter(Boolean).forEach(token=>{
+  const at=token.indexOf('=');
+  if(at<1)return;
+  const key=token.slice(0,at).trim().toLowerCase(),value=token.slice(at+1).trim();
+  if(['win','draw','loss'].includes(key)&&/^\\d{1,3}$/.test(value)){rule[key]=Number(value);return}
+  const score=/^(\\d+)-(\\d+)$/.exec(key),points=/^(\\d{1,3}):(\\d{1,3})$/.exec(value);
+  if(score&&points&&Number(score[1])>Number(score[2]))rule.scores[key]=[Number(points[1]),Number(points[2])];
+ });
+ return rule;
+}
 function renderNationalStandings(){
+ const rule=parseNationalPointsRule(nationalEvents.find(e=>e.event_id===currentNationalEventId)?.points_rule);
  const stats={};
- Object.values(nationalTeams).forEach(team=>stats[team.team_id]={id:team.team_id,group:team.group||'',played:0,w:0,l:0,gf:0,ga:0});
+ Object.values(nationalTeams).forEach(team=>stats[team.team_id]={id:team.team_id,group:team.group||'',played:0,w:0,l:0,d:0,gf:0,ga:0,points:0});
  nationalMatches.filter(m=>m.stage==='group'&&(m.status==='finished'||m.status==='completed'||m.status==='forfeit')).forEach(m=>{
-  const a=stats[m.team1_id]||(stats[m.team1_id]={id:m.team1_id,group:nationalTeams[m.team1_id]?.group||'',played:0,w:0,l:0,gf:0,ga:0});
-  const b=stats[m.team2_id]||(stats[m.team2_id]={id:m.team2_id,group:nationalTeams[m.team2_id]?.group||'',played:0,w:0,l:0,gf:0,ga:0});
-  a.played++;b.played++;a.gf+=m.team1_score;a.ga+=m.team2_score;b.gf+=m.team2_score;b.ga+=m.team1_score;
-  if(m.team1_score>m.team2_score){a.w++;b.l++}else if(m.team2_score>m.team1_score){b.w++;a.l++}
+  const a=stats[m.team1_id]||(stats[m.team1_id]={id:m.team1_id,group:nationalTeams[m.team1_id]?.group||'',played:0,w:0,l:0,d:0,gf:0,ga:0,points:0});
+  const b=stats[m.team2_id]||(stats[m.team2_id]={id:m.team2_id,group:nationalTeams[m.team2_id]?.group||'',played:0,w:0,l:0,d:0,gf:0,ga:0,points:0});
+  const s1=Number(m.team1_score)||0,s2=Number(m.team2_score)||0;
+  a.played++;b.played++;a.gf+=s1;a.ga+=s2;b.gf+=s2;b.ga+=s1;
+  if(s1===s2){a.d++;b.d++;a.points+=rule.draw;b.points+=rule.draw}
+  else{
+   const aWon=s1>s2,hi=Math.max(s1,s2),lo=Math.min(s1,s2),override=rule.scores[hi+'-'+lo];
+   if(aWon){a.w++;b.l++;a.points+=override?override[0]:rule.win;b.points+=override?override[1]:rule.loss}
+   else{b.w++;a.l++;b.points+=override?override[0]:rule.win;a.points+=override?override[1]:rule.loss}
+  }
  });
  const groups=[...new Set(Object.values(stats).map(x=>x.group).filter(Boolean))].sort();
- const sortRows=rows=>rows.sort((a,b)=>b.w-a.w||((b.gf-b.ga)-(a.gf-a.ga))||b.gf-a.gf||teamName(a.id).localeCompare(teamName(b.id)));
- const table=rows=>'<div class="stand-wrap"><table class="stand group-table"><thead><tr><th class="c-pos">#</th><th class="c-team">'+t('pl.col.team','Team')+'</th><th title="Matches played">'+t('pl.col.p','P')+'</th><th title="Wins">'+t('pl.col.w','W')+'</th><th title="Losses">'+t('pl.col.l','L')+'</th><th title="Draws">'+t('pl.col.d','D')+'</th><th title="Games won">GF</th><th title="Games lost">GA</th><th title="Game difference">GD</th><th title="Points">'+t('pl.col.pts','Pts')+'</th></tr></thead><tbody>'+rows.map((x,i)=>'<tr><td class="c-pos"><span class="rank'+(i<3?' r'+(i+1):'')+'">'+(i+1)+'</span></td><td class="c-team"><div class="team-cell">'+countryFlag(x.id).replace('competition-flag','team-logo')+'<div><div class="team-name">'+escN(teamName(x.id))+'</div><div class="team-short">'+escN(nationalTeams[x.id]?.team_name||nationalTeams[x.id]?.country_code||'')+'</div></div></div></td><td>'+x.played+'</td><td class="win'+(!x.w?' dim':'')+'">'+x.w+'</td><td class="loss'+(!x.l?' dim':'')+'">'+x.l+'</td><td class="draw dim">0</td><td>'+x.gf+'</td><td>'+x.ga+'</td><td class="'+(x.gf-x.ga>0?'win':x.gf-x.ga<0?'loss':'dim')+'">'+(x.gf-x.ga>0?'+':'')+(x.gf-x.ga)+'</td><td><span class="pts">'+x.w+'</span></td></tr>').join('')+'</tbody></table></div>';
- const total=Object.keys(stats).length;
- $n('standingsPanel').innerHTML=groups.map(group=>'<section class="group-standing"><h3>'+t('nt.group','Group')+' '+escN(group)+'</h3>'+table(sortRows(Object.values(stats).filter(x=>x.group===group)))+'</section>').join('')+'<p class="hs-note">'+t('nt.standingsNote','Standings are calculated from completed group-stage matches. Points: 1 per series win.')+'</p>';
+ const sortRows=rows=>rows.sort((a,b)=>b.points-a.points||b.w-a.w||((b.gf-b.ga)-(a.gf-a.ga))||b.gf-a.gf||teamName(a.id).localeCompare(teamName(b.id)));
+ const table=rows=>'<div class="stand-wrap"><table class="stand group-table"><thead><tr><th class="c-pos">#</th><th class="c-team">'+t('pl.col.team','Team')+'</th><th title="Matches played">'+t('pl.col.p','P')+'</th><th title="Wins">'+t('pl.col.w','W')+'</th><th title="Losses">'+t('pl.col.l','L')+'</th><th title="Draws">'+t('pl.col.d','D')+'</th><th title="Games won">GF</th><th title="Games lost">GA</th><th title="Game difference">GD</th><th title="Points">'+t('pl.col.pts','Pts')+'</th></tr></thead><tbody>'+rows.map((x,i)=>'<tr><td class="c-pos"><span class="rank'+(i<3?' r'+(i+1):'')+'">'+(i+1)+'</span></td><td class="c-team"><div class="team-cell">'+countryFlag(x.id).replace('competition-flag','team-logo')+'<div><div class="team-name">'+escN(teamName(x.id))+'</div><div class="team-short">'+escN(nationalTeams[x.id]?.team_name||nationalTeams[x.id]?.country_code||'')+'</div></div></div></td><td>'+x.played+'</td><td class="win'+(!x.w?' dim':'')+'">'+x.w+'</td><td class="loss'+(!x.l?' dim':'')+'">'+x.l+'</td><td class="draw'+(!x.d?' dim':'')+'">'+x.d+'</td><td>'+x.gf+'</td><td>'+x.ga+'</td><td class="'+(x.gf-x.ga>0?'win':x.gf-x.ga<0?'loss':'dim')+'">'+(x.gf-x.ga>0?'+':'')+(x.gf-x.ga)+'</td><td><span class="pts">'+x.points+'</span></td></tr>').join('')+'</tbody></table></div>';
+ const ruleLabel=String(nationalEvents.find(e=>e.event_id===currentNationalEventId)?.points_rule||'').trim()||'win=1; draw=0; loss=0';
+ $n('standingsPanel').innerHTML=groups.map(group=>'<section class="group-standing"><h3>'+t('nt.group','Group')+' '+escN(group)+'</h3>'+table(sortRows(Object.values(stats).filter(x=>x.group===group)))+'</section>').join('')+'<p class="hs-note">'+t('nt.standingsNote','Standings are calculated from completed group-stage matches.')+' '+t('nt.pointsRuleLabel','Points rule')+': <code>'+escN(ruleLabel)+'</code></p>';
 }
 
 const heroIcons={};
@@ -188,7 +207,7 @@ async function loadNationalEvent(){
  await i18nReady();
  try{
   const rows=await csv('events.csv','/national-data');
-  nationalEvents=rows.map(r=>({event_id:r[0],event_group:r[1],event_name:r[2],edition:r[3],host:r[4],start_date:r[5],end_date:r[6],status:r[7],data_path:r[8],logo:r[9]||''}));
+  nationalEvents=rows.map(r=>({event_id:r[0],event_group:r[1],event_name:r[2],edition:r[3],host:r[4],start_date:r[5],end_date:r[6],status:r[7],data_path:r[8],logo:r[9]||'',points_rule:r[10]||''}));
   if(!nationalEvents.length)throw new Error('No national events are listed in events.csv');
   currentNationalGroup=nationalEvents[0].event_group;
   const choices=nationalEvents.filter(e=>e.event_group===currentNationalGroup).sort((a,b)=>String(b.edition).localeCompare(String(a.edition),undefined,{numeric:true}));
