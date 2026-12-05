@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "brackets": [
+    {
+      "id": "playoffs",
+      "name": "Playoffs",
+      "type": "double_elimination",
+      "connectors": false,
+      "rounds": [
+        {
+          "id": "upper_quarterfinal",
+          "name": "Upper Quarterfinal",
+          "matches": [
+            {
+              "match_id": "mtc_s8_po_1",
+              "team1": {
+                "type": "team",
+                "id": "bw"
+              },
+              "team2": {
+                "type": "team",
+                "id": "pcf"
+              }
+            },
+            {
+              "match_id": "mtc_s8_po_2",
+              "team1": {
+                "type": "team",
+                "id": "dia"
+              },
+              "team2": {
+                "type": "team",
+                "id": "bgt"
+              }
+            }
+          ]
+        },
+        {
+          "id": "upper_semifinal",
+          "name": "Upper Semifinal",
+          "matches": [
+            {
+              "match_id": "mtc_s8_po_3",
+              "team1": {
+                "type": "team",
+                "id": "aur"
+              },
+              "team2": {
+                "type": "team",
+                "id": "pcf"
+              }
+            },
+            {
+              "match_id": "mtc_s8_po_4",
+              "team1": {
+                "type": "team",
+                "id": "fut"
+              },
+              "team2": {
+                "type": "team",
+                "id": "dia"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lower_quarterfinal",
+          "name": "Lower Quarterfinal",
+          "matches": [
+            {
+              "match_id": "mtc_s8_po_5",
+              "team1": {
+                "type": "team",
+                "id": "fut"
+              },
+              "team2": {
+                "type": "team",
+                "id": "bw"
+              }
+            },
+            {
+              "match_id": "mtc_s8_po_6",
+              "team1": {
+                "type": "team",
+                "id": "pcf"
+              },
+              "team2": {
+                "type": "team",
+                "id": "bgt"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lower_semifinal",
+          "name": "Lower Semifinal",
+          "matches": [
+            {
+              "match_id": "mtc_s8_po_7",
+              "team1": {
+                "type": "team",
+                "id": "pcf"
+              },
+              "team2": {
+                "type": "team",
+                "id": "fut"
+              }
+            }
+          ]
+        },
+        {
+          "id": "upper_final",
+          "name": "Upper Final",
+          "matches": [
+            {
+              "match_id": "mtc_s8_po_8",
+              "team1": {
+                "type": "team",
+                "id": "aur"
+              },
+              "team2": {
+                "type": "team",
+                "id": "dia"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lower_final",
+          "name": "Lower Final",
+          "matches": [
+            {
+              "match_id": "mtc_s8_po_9",
+              "team1": {
+                "type": "team",
+                "id": "dia"
+              },
+              "team2": {
+                "type": "team",
+                "id": "fut"
+              }
+            }
+          ]
+        },
+        {
+          "id": "grand_final",
+          "name": "Grand Final",
+          "matches": [
+            {
+              "match_id": "mtc_s8_po_10",
+              "team1": {
+                "type": "team",
+                "id": "aur"
+              },
+              "team2": {
+                "type": "team",
+                "id": "fut"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
