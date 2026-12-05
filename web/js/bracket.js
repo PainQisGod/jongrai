@@ -7,18 +7,21 @@
   if(!config||!Array.isArray(config.brackets)||!config.brackets.length){container.innerHTML='';return}
   const byId=new Map((matches||[]).map(m=>[m.id||m.match_id,m]));
   const sourceBrackets=config.brackets;
-  const ownerByMatch=new Map();
-  sourceBrackets.forEach((bracket,index)=>(bracket.rounds||[]).forEach(round=>(round.matches||[]).forEach(match=>ownerByMatch.set(match.match_id,index))));
-  // When separately configured upper/lower/final sections feed one another, show them as
-  // one continuous playoff bracket. Independent brackets remain separate sections.
-  const crossLinked=sourceBrackets.length>1&&sourceBrackets.some((bracket,index)=>(bracket.rounds||[]).some(round=>(round.matches||[]).some(match=>
-   ['team1','team2'].some(side=>{const slot=match[side];return slot&&['winner','loser'].includes(slot.type)&&ownerByMatch.has(slot.match_id)&&ownerByMatch.get(slot.match_id)!==index})
-  )));
-  const brackets=crossLinked?[{
-   id:'combined-playoffs',name:'Playoffs',type:sourceBrackets[0].type||'Tournament',
-   connectors:sourceBrackets.every(bracket=>bracket.connectors!==false),
-   rounds:sourceBrackets.flatMap(bracket=>bracket.rounds||[])
-  }]:sourceBrackets;
+  // Section merging is opt-in and is enabled only by the national-event page.
+  // Professional-league brackets retain their original independent-section layout.
+  let brackets=sourceBrackets;
+  if(config.combineSections===true){
+   const ownerByMatch=new Map();
+   sourceBrackets.forEach((bracket,index)=>(bracket.rounds||[]).forEach(round=>(round.matches||[]).forEach(match=>ownerByMatch.set(match.match_id,index))));
+   const crossLinked=sourceBrackets.length>1&&sourceBrackets.some((bracket,index)=>(bracket.rounds||[]).some(round=>(round.matches||[]).some(match=>
+    ['team1','team2'].some(side=>{const slot=match[side];return slot&&['winner','loser'].includes(slot.type)&&ownerByMatch.has(slot.match_id)&&ownerByMatch.get(slot.match_id)!==index})
+   )));
+   if(crossLinked)brackets=[{
+    id:'combined-playoffs',name:'Playoffs',type:sourceBrackets[0].type||'Tournament',
+    connectors:sourceBrackets.every(bracket=>bracket.connectors!==false),
+    rounds:sourceBrackets.flatMap(bracket=>bracket.rounds||[])
+   }];
+  }
   const definitions=new Map();brackets.forEach(b=>(b.rounds||[]).forEach(r=>(r.matches||[]).forEach(m=>definitions.set(m.match_id,m))));
   const resolve=(slot,seen=new Set())=>{
    if(!slot)return null;
