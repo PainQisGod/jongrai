@@ -94,8 +94,11 @@ public final class NationEloRankingService {
         }
 
         List<CountryRating> ratings = new ArrayList<>();
-        for (Nation nation : nations.values()) {
-            State state = states.getOrDefault(nation.code, new State());
+        // Only countries that actually participated in an included completed match belong
+        // on the ranking. Event registrations without a rated match are not ELO entries.
+        for (Map.Entry<String, State> entry : states.entrySet()) {
+            Nation nation = nations.get(entry.getKey());
+            State state = entry.getValue();
             double current = effectiveAt(state, now);
             long inactiveDays = state.lastMatch == null ? Long.MAX_VALUE : Math.max(0, Duration.between(state.lastMatch, now).toDays());
             String status = state.lastMatch == null ? "unranked" : inactiveDays >= EloRankingService.INACTIVE_AFTER_DAYS ? "inactive" : "active";
