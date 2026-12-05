@@ -36,7 +36,7 @@ public final class BracketRepository {
     public record Slot(String type, String id, String matchId, String groupId, int rank) {}
     public record BracketMatch(String matchId, String bracketId, String roundId, String roundName,
                                Slot team1, Slot team2) {}
-    public record Round(String id, String name, List<BracketMatch> matches) {
+    public record Round(String id, String name, int column, String lane, List<BracketMatch> matches) {
         public Round { matches = List.copyOf(matches); }
     }
     public record Bracket(String id, String name, String type, List<Round> rounds) {
@@ -103,9 +103,19 @@ public final class BracketRepository {
                 String rp = bp + ".rounds[" + ri + "]";
                 Map<String, Object> r = object(rawRounds.get(ri), rp, errors);
                 if (r == null) continue;
-                allowed(r, Set.of("id", "name", "matches"), rp, errors);
+                allowed(r, Set.of("id", "name", "column", "lane", "matches"), rp, errors);
                 String rid = requiredString(r, "id", rp, errors);
                 String rname = requiredString(r, "name", rp, errors);
+                int column = 0;
+                if (r.containsKey("column")) {
+                    if (r.get("column") instanceof Number n && n.doubleValue() == n.intValue() && n.intValue() >= 1) {
+                        column = n.intValue();
+                    } else errors.add(rp + ".column must be a positive integer");
+                }
+                String lane = optionalString(r, "lane", "");
+                if (!lane.isEmpty() && !Set.of("upper", "lower", "qualifier", "final").contains(lane)) {
+                    errors.add(rp + ".lane must be upper, lower, qualifier, or final");
+                }
                 validId(rid, rp + ".id", errors);
                 if (!roundIds.add(rid)) errors.add(rp + ": duplicate round id '" + rid + "'");
                 List<Object> rawMatches = array(r.get("matches"), rp + ".matches", errors);
@@ -129,7 +139,7 @@ public final class BracketRepository {
                                 + ", expected " + scopeId + "/" + season);
                     }
                 }
-                rounds.add(new Round(rid, rname, matches));
+                rounds.add(new Round(rid, rname, column, lane, matches));
             }
             brackets.add(new Bracket(bid, bname, type, rounds));
         }
