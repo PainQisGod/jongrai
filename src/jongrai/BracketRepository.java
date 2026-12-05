@@ -197,10 +197,10 @@ public final class BracketRepository {
                 if (!source.containsKey(slot.matchId())) errors.add(path + ": referenced source match '" + slot.matchId() + "' does not exist");
             }
             case "group_rank" -> {
-                if (teams.values().stream().noneMatch(t -> t.groupId().equals(slot.groupId()))) {
+                if (teams.values().stream().noneMatch(t -> slot.groupId().equals(t.groupId()))) {
                     errors.add(path + ": unknown or empty group '" + slot.groupId() + "'");
                 }
-                long groupSize = teams.values().stream().filter(t -> t.groupId().equals(slot.groupId())).count();
+                long groupSize = teams.values().stream().filter(t -> slot.groupId().equals(t.groupId())).count();
                 if (slot.rank() > groupSize) errors.add(path + ": rank " + slot.rank() + " exceeds group '" + slot.groupId() + "' size " + groupSize);
             }
             case "bye" -> { }
@@ -219,7 +219,7 @@ public final class BracketRepository {
         visit.put(id, 1);
         stack.add(id);
         BracketMatch m = definitions.get(id);
-        if (m != null) for (Slot slot : List.of(m.team1(), m.team2())) {
+        if (m != null) for (Slot slot : new Slot[]{m.team1(), m.team2()}) {
             if (slot != null && (slot.type().equals("winner") || slot.type().equals("loser"))
                     && definitions.containsKey(slot.matchId())) {
                 detectCycle(slot.matchId(), definitions, visit, stack, errors);
@@ -230,7 +230,7 @@ public final class BracketRepository {
     }
 
     private static boolean completed(SourceMatch m) {
-        return m != null && Set.of("finished", "completed", "forfeit").contains(m.status().toLowerCase());
+        return m != null && m.status() != null && Set.of("finished", "completed", "forfeit").contains(m.status().toLowerCase());
     }
     private static Slot parseSlot(Object value, String path, List<String> errors) {
         Map<String, Object> s = object(value, path, errors);
