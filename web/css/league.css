@@ -204,3 +204,19 @@ table.hs th.sorted::after{content:" " attr(data-dir);font-size:9px}
 .bracket-bye{color:var(--gold)}
 .bracket-match-status{font-size:10px;color:var(--mut);text-align:right;margin-top:6px;text-transform:capitalize}
 @media(max-width:640px){.bracket-rounds{grid-auto-columns:minmax(210px,82vw);gap:10px}.bracket-heading h2{font-size:18px}}
+
+/* Bracket progression paths attach to the actual advancing team rows. */
+.bracket-rounds{position:relative;isolation:isolate}
+.bracket-connectors{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:visible}
+.bracket-connectors path{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;opacity:.62}
+.bracket-connectors .bracket-path-loser{stroke:var(--mut);stroke-dasharray:4 4;opacity:.5}
+.bracket-round{position:relative;z-index:1}
+.bracket-match{position:relative;z-index:1}
+.bracket-match-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:15px;margin-bottom:4px;font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--mut)}
+.bracket-match-label{color:var(--gold);text-transform:uppercase}
+.bracket-match-label:empty{display:none}
+.bracket-round-heading{display:flex;align-items:center;gap:9px;margin:0 0 10px}
+.bracket-round-heading h3{font:600 12px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0}
+.bracket-round-index{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:1px solid var(--gold-lo);border-radius:7px;color:var(--gold);font-size:10px;font-weight:700;flex:none}
+.bracket-round-matches{position:relative}
+@media(max-width:640px){.bracket-connectors path{stroke-width:1.3}}
