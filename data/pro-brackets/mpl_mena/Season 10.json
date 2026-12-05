@@ -33,7 +33,9 @@
                 "id": "xp"
               }
             }
-          ]
+          ],
+          "column": 1,
+          "lane": "upper"
         },
         {
           "id": "upper_semifinal",
@@ -61,7 +63,9 @@
                 "id": "xp"
               }
             }
-          ]
+          ],
+          "column": 2,
+          "lane": "upper"
         },
         {
           "id": "lower_semifinal",
@@ -78,7 +82,9 @@
                 "id": "xp"
               }
             }
-          ]
+          ],
+          "column": 3,
+          "lane": "lower"
         },
         {
           "id": "upper_final",
@@ -95,7 +101,9 @@
                 "id": "tec"
               }
             }
-          ]
+          ],
+          "column": 3,
+          "lane": "upper"
         },
         {
           "id": "lower_final",
@@ -112,7 +120,9 @@
                 "id": "xp"
               }
             }
-          ]
+          ],
+          "column": 4,
+          "lane": "lower"
         },
         {
           "id": "grand_final",
@@ -129,7 +139,9 @@
                 "id": "flcn"
               }
             }
-          ]
+          ],
+          "column": 5,
+          "lane": "final"
         }
       ]
     }
