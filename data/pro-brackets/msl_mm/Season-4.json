@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "brackets": [
+    {
+      "id": "playoffs",
+      "name": "Playoffs",
+      "type": "double_elimination",
+      "connectors": false,
+      "rounds": [
+        {
+          "id": "last_chance",
+          "name": "Last Chance",
+          "matches": [
+            {
+              "match_id": "msl_mm_s4_w6_d1_m1",
+              "team1": {
+                "type": "team",
+                "id": "mseal"
+              },
+              "team2": {
+                "type": "team",
+                "id": "wyv"
+              }
+            },
+            {
+              "match_id": "msl_mm_s4_w6_d1_m2",
+              "team1": {
+                "type": "team",
+                "id": "aies"
+              },
+              "team2": {
+                "type": "team",
+                "id": "t7"
+              }
+            }
+          ]
+        },
+        {
+          "id": "play_in_semifinal",
+          "name": "Play-in Semifinal",
+          "matches": [
+            {
+              "match_id": "msl_mm_s4_pi_1",
+              "team1": {
+                "type": "team",
+                "id": "tecbg"
+              },
+              "team2": {
+                "type": "team",
+                "id": "wyv"
+              }
+            },
+            {
+              "match_id": "msl_mm_s4_pi_2",
+              "team1": {
+                "type": "team",
+                "id": "secret"
+              },
+              "team2": {
+                "type": "team",
+                "id": "aies"
+              }
+            }
+          ]
+        },
+        {
+          "id": "play_in_final",
+          "name": "Play-in Final",
+          "matches": [
+            {
+              "match_id": "msl_mm_s4_pi_3",
+              "team1": {
+                "type": "team",
+                "id": "fcon"
+              },
+              "team2": {
+                "type": "team",
+                "id": "wyv"
+              }
+            },
+            {
+              "match_id": "msl_mm_s4_pi_4",
+              "team1": {
+                "type": "team",
+                "id": "yg"
+              },
+              "team2": {
+                "type": "team",
+                "id": "secret"
+              }
+            }
+          ]
+        },
+        {
+          "id": "upper_final",
+          "name": "Upper Final",
+          "matches": [
+            {
+              "match_id": "msl_mm_s4_po_1",
+              "team1": {
+                "type": "team",
+                "id": "fcon"
+              },
+              "team2": {
+                "type": "team",
+                "id": "yg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lower_semifinal",
+          "name": "Lower Semifinal",
+          "matches": [
+            {
+              "match_id": "msl_mm_s4_po_2",
+              "team1": {
+                "type": "team",
+                "id": "wyv"
+              },
+              "team2": {
+                "type": "team",
+                "id": "secret"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lower_final",
+          "name": "Lower Final",
+          "matches": [
+            {
+              "match_id": "msl_mm_s4_po_3",
+              "team1": {
+                "type": "team",
+                "id": "yg"
+              },
+              "team2": {
+                "type": "team",
+                "id": "secret"
+              }
+            }
+          ]
+        },
+        {
+          "id": "grand_final",
+          "name": "Grand Final",
+          "matches": [
+            {
+              "match_id": "msl_mm_s4_po_4",
+              "team1": {
+                "type": "team",
+                "id": "fcon"
+              },
+              "team2": {
+                "type": "team",
+                "id": "yg"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
