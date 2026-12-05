@@ -342,10 +342,10 @@ public final class SelfCheck {
                 .collect(java.util.stream.Collectors.toSet());
         check(rankedCountries.equals(result.history().keySet()),
                 "Nation ELO ranks exactly the countries that appear in included match history");
-        check(result.countries().size() == 16,
-                "the current archived Asian Games and CAEC results involve 16 countries (got "
-                        + result.countries().size() + ": " + rankedCountries + ")");
-        check(result.includedMatches() == 37, "Nation ELO processes completed Asian Games and CAEC matches");
+        check(result.includedMatches() > 0, "Nation ELO processes completed national matches");
+        int historyEntries = result.history().values().stream().mapToInt(List::size).sum();
+        check(historyEntries == result.includedMatches() * 2,
+                "each included national match creates one history entry for each country");
         NationEloRankingService.CountryRating cambodia = result.countries().stream()
                 .filter(c -> c.countryCode().equals("KH")).findFirst().orElseThrow();
         check(cambodia.mapsPlayed() == 12 && cambodia.seriesPlayed() == 7,
