@@ -56,7 +56,7 @@ async function selectSeason(season){
 }
 function setTab(tab){
  $$('#tabs .tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));
- $('#standingsPanel,#matchesPanel,#teamsPanel,#draftsPanel,#heroesPanel,#bracketPanel').forEach(p=>p.hidden=true);
+ $( '#standingsPanel,#matchesPanel,#teamsPanel,#draftsPanel,#heroesPanel,#bracketPanel').forEach(p=>p.hidden=true);
  $('#'+tab+'Panel').hidden=false;
 }
 $('#tabs .tab').forEach(t=>t.onclick=()=>setTab(t.dataset.tab));
