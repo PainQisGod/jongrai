@@ -384,6 +384,27 @@ public final class SelfCheck {
         check(third.team1().resolved() && third.team2().resolved(),
                 "loser slots resolve for a completed third-place match");
 
+        for (String relative : List.of(
+                "iesf/2025-women", "iesf/2025-men",
+                "sea-games/2025-women", "sea-games/2025-men",
+                "iesf/2026-women", "iesf/2026-men")) {
+            Path eventDir = home.resolve("data/national-events").resolve(relative);
+            Csv.Row event = Csv.read(eventDir.resolve("event.csv"), 7).get(0);
+            List<BracketRepository.SourceMatch> eventMatches = new java.util.ArrayList<>();
+            for (Csv.Row r : Csv.read(eventDir.resolve("matches.csv"), 14)) {
+                eventMatches.add(new BracketRepository.SourceMatch(r.text(0), r.text(1), r.text(2),
+                        r.text(5), r.text(6), r.integer(7, -1), r.integer(8, -1), r.text(9)));
+            }
+            List<BracketRepository.Team> eventTeams = new java.util.ArrayList<>();
+            for (Csv.Row r : Csv.read(eventDir.resolve("teams.csv"), 7)) {
+                eventTeams.add(new BracketRepository.Team(r.text(0), r.text(7)));
+            }
+            BracketRepository eventBracket = BracketRepository.load(eventDir.resolve("brackets.json"),
+                    event.text(0), event.text(3), eventMatches, eventTeams);
+            check(!eventBracket.matches().isEmpty(),
+                    relative + " national playoff bracket loads and links to existing matches");
+        }
+
         Path invalid = Files.createTempFile("jongrai-bracket-cycle", ".json");
         try {
             Files.writeString(invalid, """
