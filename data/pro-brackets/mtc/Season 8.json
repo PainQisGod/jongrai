@@ -33,7 +33,9 @@
                 "id": "bgt"
               }
             }
-          ]
+          ],
+          "column": 1,
+          "lane": "upper"
         },
         {
           "id": "upper_semifinal",
@@ -61,7 +63,9 @@
                 "id": "dia"
               }
             }
-          ]
+          ],
+          "column": 2,
+          "lane": "upper"
         },
         {
           "id": "lower_quarterfinal",
@@ -89,7 +93,9 @@
                 "id": "bgt"
               }
             }
-          ]
+          ],
+          "column": 2,
+          "lane": "lower"
         },
         {
           "id": "lower_semifinal",
@@ -106,7 +112,9 @@
                 "id": "fut"
               }
             }
-          ]
+          ],
+          "column": 3,
+          "lane": "lower"
         },
         {
           "id": "upper_final",
@@ -123,7 +131,9 @@
                 "id": "dia"
               }
             }
-          ]
+          ],
+          "column": 3,
+          "lane": "upper"
         },
         {
           "id": "lower_final",
@@ -140,7 +150,9 @@
                 "id": "fut"
               }
             }
-          ]
+          ],
+          "column": 4,
+          "lane": "lower"
         },
         {
           "id": "grand_final",
@@ -157,7 +169,9 @@
                 "id": "fut"
               }
             }
-          ]
+          ],
+          "column": 5,
+          "lane": "final"
         }
       ]
     }
