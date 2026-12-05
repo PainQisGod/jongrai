@@ -21,7 +21,7 @@
   if(doubleElimination){
    brackets=sourceBrackets.flatMap(bracket=>{
     const rounds=bracket.rounds||[];
-    if(!rounds.some(round=>round.lane))return [{...bracket,connectors:false}];
+    if(!rounds.some(round=>round.lane))return [{...bracket,connectors:bracket.connectors!==false}];
     const lanes={upper:[],lower:[],final:[],other:[]};
     rounds.forEach((round,index)=>{
      const lane=String(round.lane||'').toLowerCase();
@@ -33,7 +33,7 @@
      if(!lanes[key].length)return;
      const ordered=lanes[key].sort((a,b)=>(Number(a.column)||a._order+1)-(Number(b.column)||b._order+1)||a._order-b._order)
       .map(({_order,...round})=>round);
-     groups.push({id:bracket.id+'-'+key,name,type:bracket.type,connectors:false,rounds:ordered});
+     groups.push({id:bracket.id+'-'+key,name,type:bracket.type,connectors:bracket.connectors!==false,rounds:ordered});
     });
     return groups;
    });
