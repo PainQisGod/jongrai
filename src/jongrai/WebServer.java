@@ -286,6 +286,7 @@ public class WebServer {
         if (mutating) q.putAll(query(new String(ex.getRequestBody().readNBytes(65536), StandardCharsets.UTF_8)));
 
         if (path.startsWith("/flags/")) { serveFile(ex, "web/flags", path.substring(7), true); return; }
+        if (path.startsWith("/bracket/")) { serveFile(ex, "web/bracket", path.substring(9), true); return; }
         if (path.startsWith("/icons/")) { serveFile(ex, "web/icons", path.substring(7), true); return; }
         if (path.startsWith("/teams/")) { serveFile(ex, "web/teams", path.substring(7), true); return; }
         if (path.startsWith("/leagues/")) { serveFile(ex, "web/league", path.substring(9), true); return; }
