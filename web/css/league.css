@@ -181,78 +181,43 @@ table.hs th.sorted::after{content:" " attr(data-dir);font-size:9px}
 @media(max-width:640px){#matchesList .match-stage-list{grid-template-columns:1fr}}
 
 
-/* Data-defined tournament brackets */
-.bracket-section{margin:0 0 28px}
-.bracket-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px}
-.bracket-heading h2{font:700 20px var(--display);margin:0;color:var(--ink)}
-.bracket-heading>span{font-size:11px;color:var(--mut);text-transform:capitalize}
-.bracket-rounds{display:grid;grid-auto-columns:minmax(230px,1fr);grid-auto-flow:column;gap:14px;overflow-x:auto;padding:2px 2px 14px;align-items:start}
-.bracket-round{min-width:0}
-.bracket-round>h3{font:600 12px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
-.bracket-round-matches{display:flex;flex-direction:column;gap:12px}
-.bracket-match{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 11px;min-width:0}
-.bracket-match-id{font:10px ui-monospace,Consolas,monospace;color:var(--mut);margin-bottom:7px;overflow-wrap:anywhere}
-.bracket-side{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px;border-top:1px solid var(--hair);font-size:12px}
-.bracket-side:first-of-type{border-top:0}
-.bracket-side>strong{font:700 14px ui-monospace,Consolas,monospace;min-width:16px;text-align:right}
+/* Tournament bracket — use the same round-column layout as National Tournament. */
+.bracket-section{margin:4px 0 28px;min-width:0}
+.bracket-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 24px;padding-bottom:16px;border-bottom:1px solid var(--hair)}
+.bracket-heading>div{min-width:0}
+.bracket-eyebrow{display:block;margin-bottom:5px;color:var(--gold);font:600 9px var(--display);letter-spacing:.18em}
+.bracket-heading h2{margin:0;color:var(--ink);font:700 23px var(--display)}
+.bracket-format{flex:none;color:var(--ink-3);font-size:10px;text-transform:capitalize}
+.bracket-rounds{position:relative;display:flex;align-items:stretch;gap:34px;overflow-x:auto;padding:0 2px 16px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.bracket-round{position:relative;z-index:1;display:flex;flex:1 0 260px;flex-direction:column;min-width:260px;max-width:390px}
+.bracket-round:not(:last-child)::after{content:"";position:absolute;z-index:0;top:45px;right:-19px;width:1px;height:calc(100% - 70px);background:var(--line)}
+.bracket-round-heading{display:flex;align-items:center;gap:9px;min-height:30px;margin-bottom:13px}
+.bracket-round-index{display:grid;place-items:center;width:23px;height:23px;border:1px solid var(--gold-lo);border-radius:6px;color:var(--gold-hi);font:600 9px var(--display);flex:none}
+.bracket-round-heading h3{margin:0;color:var(--gold);font:600 11px var(--display);letter-spacing:.12em;text-transform:uppercase}
+.bracket-round-matches{display:flex;flex:1;flex-direction:column;justify-content:space-around;gap:16px;min-width:0}
+.bracket-match{position:relative;z-index:1;overflow:hidden;min-width:0;padding:9px 12px 10px;border:1px solid var(--line);border-radius:9px;background:linear-gradient(145deg,var(--card),var(--stone-1));box-shadow:0 5px 16px rgba(0,0,0,.12);transition:border-color .16s,transform .16s}
+.bracket-match:hover{border-color:var(--gold-lo);transform:translateY(-1px)}
+.bracket-match-top{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:16px;margin-bottom:4px}
+.bracket-match-top span{color:var(--ink-3);font:600 8px var(--display);letter-spacing:.12em}
+.bracket-match.is-complete .bracket-match-top span{color:var(--gold)}
+.bracket-match-label{color:var(--gold)!important;text-transform:uppercase}
+.bracket-match-label:empty{display:none}
+.bracket-side{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:39px;padding:5px 1px;border-top:1px solid var(--hair);color:var(--ink-2);font-size:12px}
+.bracket-participant{display:flex;align-items:center;gap:9px;min-width:0}
+.bracket-participant b{overflow:hidden;color:var(--tx);font-size:12px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+.bracket-participant .competition-flag,.bracket-team-logo{width:25px;height:19px;object-fit:contain;box-shadow:0 0 0 1px rgba(255,255,255,.1);border-radius:2px;flex:none}
+.bracket-side>strong{flex:none;min-width:18px;text-align:right;color:var(--ink-3);font:700 14px var(--display);font-variant-numeric:tabular-nums}
 .bracket-side.is-winner .bracket-participant b,.bracket-side.is-winner>strong{color:var(--gold-hi)}
-.bracket-side.is-loser{opacity:.55}
-.bracket-participant{display:flex;align-items:center;gap:7px;min-width:0}
-.bracket-participant b{font-size:12px;overflow-wrap:anywhere}
-.bracket-team-logo{width:24px;height:24px;object-fit:contain;flex:none}
+.bracket-side.is-loser .bracket-participant b,.bracket-side.is-loser>strong{opacity:.42}
+.bracket-side .bracket-participant b:only-child{color:var(--ink-3)}
 .bracket-tbd,.bracket-bye{color:var(--mut);font-size:11px;font-style:italic}
 .bracket-bye{color:var(--gold)}
-.bracket-match-status{font-size:10px;color:var(--mut);text-align:right;margin-top:6px;text-transform:capitalize}
-@media(max-width:640px){.bracket-rounds{grid-auto-columns:minmax(210px,82vw);gap:10px}.bracket-heading h2{font-size:18px}}
-
-/* Bracket progression paths attach to the actual advancing team rows. */
-.bracket-rounds{position:relative;isolation:isolate}
-.bracket-connectors{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:visible}
-.bracket-connectors path{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;opacity:.62}
-.bracket-connectors .bracket-path-loser{stroke:var(--mut);stroke-dasharray:4 4;opacity:.5}
-.bracket-round{position:relative;z-index:1}
-.bracket-match{position:relative;z-index:1}
-.bracket-match-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:15px;margin-bottom:4px;font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--mut)}
-.bracket-match-label{color:var(--gold);text-transform:uppercase}
-.bracket-match-label:empty{display:none}
-.bracket-round-heading{display:flex;align-items:center;gap:9px;margin:0 0 10px}
-.bracket-round-heading h3{font:600 12px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0}
-.bracket-round-index{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:1px solid var(--gold-lo);border-radius:7px;color:var(--gold);font-size:10px;font-weight:700;flex:none}
-.bracket-round-matches{position:relative}
-@media(max-width:640px){.bracket-connectors path{stroke-width:1.3}}
-
-/* Keep every round column full-width; rounds with one or several matches share the same card sizing. */
-.bracket-rounds{grid-auto-columns:minmax(280px,1fr);gap:28px;overflow-x:auto;padding:4px 8px 18px;align-items:start}
-.bracket-round{min-width:280px}
-.bracket-round-matches{display:flex;flex-direction:column;gap:16px;min-width:0}
-.bracket-match{min-height:0;padding:12px 14px}
-.bracket-match-top{margin-bottom:6px;min-height:16px}
-.bracket-side{min-height:36px}
-.bracket-connectors path{stroke-width:2;opacity:.82;stroke-linejoin:round}
-.bracket-connectors .bracket-path-loser{stroke-dasharray:5 4;opacity:.72}
+.bracket-connectors{position:absolute;z-index:0;top:0;left:0;overflow:visible;pointer-events:none}
+.bracket-connectors path{fill:none;stroke:var(--gold-lo);stroke-width:1.5;stroke-linecap:round;opacity:.8}
 @media(max-width:700px){
- .bracket-rounds{grid-auto-columns:minmax(270px,86vw);gap:22px}
- .bracket-round{min-width:270px}
-}
-
-
-/* Double-elimination brackets use explicit upper/lower lanes and configured columns. */
-.bracket-rounds.is-double-elimination{
-  grid-template-rows:repeat(2,minmax(180px,auto));
-  grid-auto-flow:column;
-  grid-auto-columns:minmax(190px,1fr);
-  align-items:center;
-  gap:18px 22px;
-  overflow-x:auto;
-  overflow-y:hidden;
-  width:100%;
-  min-width:0;
-  scroll-behavior:auto;
-  overscroll-behavior-x:contain;
-}
-.bracket-rounds.is-double-elimination .bracket-round{min-width:0;width:100%}
-.bracket-rounds.is-double-elimination .bracket-round-matches{gap:12px}
-.bracket-rounds.is-double-elimination .bracket-match{width:100%}
-@media(max-width:700px){
-  .bracket-rounds.is-double-elimination{grid-auto-columns:minmax(230px,82vw);gap:16px}
+ .bracket-heading{margin-bottom:17px}
+ .bracket-heading h2{font-size:20px}
+ .bracket-rounds{gap:24px}
+ .bracket-round{flex-basis:min(78vw,300px);min-width:min(78vw,300px)}
+ .bracket-round:not(:last-child)::after{right:-13px}
 }
