@@ -234,3 +234,25 @@ table.hs th.sorted::after{content:" " attr(data-dir);font-size:9px}
  .bracket-rounds{grid-auto-columns:minmax(270px,86vw);gap:22px}
  .bracket-round{min-width:270px}
 }
+
+
+/* Double-elimination brackets use explicit upper/lower lanes and configured columns. */
+.bracket-rounds.is-double-elimination{
+  grid-template-rows:repeat(2,minmax(180px,auto));
+  grid-auto-flow:column;
+  grid-auto-columns:minmax(190px,1fr);
+  align-items:center;
+  gap:18px 22px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  width:100%;
+  min-width:0;
+  scroll-behavior:auto;
+  overscroll-behavior-x:contain;
+}
+.bracket-rounds.is-double-elimination .bracket-round{min-width:0;width:100%}
+.bracket-rounds.is-double-elimination .bracket-round-matches{gap:12px}
+.bracket-rounds.is-double-elimination .bracket-match{width:100%}
+@media(max-width:700px){
+  .bracket-rounds.is-double-elimination{grid-auto-columns:minmax(230px,82vw);gap:16px}
+}
