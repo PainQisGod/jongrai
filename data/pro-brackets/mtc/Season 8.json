@@ -113,7 +113,7 @@
               }
             }
           ],
-          "column": 2,
+          "column": 3,
           "lane": "lower"
         },
         {
@@ -132,7 +132,7 @@
               }
             }
           ],
-          "column": 2,
+          "column": 3,
           "lane": "upper"
         },
         {
@@ -151,7 +151,7 @@
               }
             }
           ],
-          "column": 3,
+          "column": 4,
           "lane": "lower"
         },
         {
@@ -170,7 +170,7 @@
               }
             }
           ],
-          "column": 4,
+          "column": 5,
           "lane": "final"
         }
       ]
