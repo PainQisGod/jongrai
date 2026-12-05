@@ -142,3 +142,9 @@
  .bracket-round{flex-basis:min(78vw,300px);min-width:min(78vw,300px)}
  .bracket-round:not(:last-child)::after{right:-13px}
 }
+
+
+.bracket-rounds{position:relative}
+.bracket-connectors{position:absolute;z-index:0;top:0;left:0;overflow:visible;pointer-events:none}
+.bracket-connectors path{fill:none;stroke:var(--gold-lo);stroke-width:1.5;stroke-linecap:round;opacity:.8}
+.bracket-round{z-index:1}
