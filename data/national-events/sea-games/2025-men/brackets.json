@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "brackets": [
+    {
+      "id": "main",
+      "name": "Playoffs",
+      "type": "single_elimination",
+      "connectors": false,
+      "rounds": [
+        {
+          "id": "quarterfinals",
+          "name": "Quarterfinals",
+          "matches": [
+            {
+              "match_id": "sea_games_2025_men_po_1",
+              "team1": {
+                "type": "team",
+                "id": "vie"
+              },
+              "team2": {
+                "type": "team",
+                "id": "idn"
+              }
+            },
+            {
+              "match_id": "sea_games_2025_men_po_2",
+              "team1": {
+                "type": "team",
+                "id": "mas"
+              },
+              "team2": {
+                "type": "team",
+                "id": "tha"
+              }
+            }
+          ]
+        },
+        {
+          "id": "semifinals",
+          "name": "Semifinals",
+          "matches": [
+            {
+              "match_id": "sea_games_2025_men_po_3",
+              "team1": {
+                "type": "team",
+                "id": "phi"
+              },
+              "team2": {
+                "type": "winner",
+                "match_id": "sea_games_2025_men_po_1"
+              }
+            },
+            {
+              "match_id": "sea_games_2025_men_po_4",
+              "team1": {
+                "type": "team",
+                "id": "mya"
+              },
+              "team2": {
+                "type": "winner",
+                "match_id": "sea_games_2025_men_po_2"
+              }
+            }
+          ]
+        },
+        {
+          "id": "finals",
+          "name": "Finals & Placement",
+          "matches": [
+            {
+              "match_id": "sea_games_2025_men_po_6",
+              "team1": {
+                "type": "winner",
+                "match_id": "sea_games_2025_men_po_3"
+              },
+              "team2": {
+                "type": "winner",
+                "match_id": "sea_games_2025_men_po_4"
+              }
+            },
+            {
+              "match_id": "sea_games_2025_men_po_5",
+              "team1": {
+                "type": "loser",
+                "match_id": "sea_games_2025_men_po_3"
+              },
+              "team2": {
+                "type": "loser",
+                "match_id": "sea_games_2025_men_po_4"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
