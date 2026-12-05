@@ -19,6 +19,7 @@
   <button class="tab" data-tab="teams" data-i18n="pl.tab.teams">Teams</button>
   <button class="tab" data-tab="drafts" data-i18n="pl.tab.drafts">Drafts</button>
   <button class="tab" data-tab="heroes" data-i18n="pl.tab.heroes">Heroes</button>
+  <button class="tab" data-tab="bracket" id="bracketTab" hidden>Bracket</button>
  </div>
 
  <div id="standingsPanel">
@@ -43,6 +44,7 @@
   <div id="draftsList"></div>
   <div id="draftsEmpty" class="empty" hidden data-i18n="pl.empty.drafts">No drafts</div>
  </div>
+ <div id="bracketPanel" hidden><div id="bracketContent"></div></div>
  <div id="heroesPanel" hidden>
   <div class="hs-controls">
    <label><span data-i18n="pl.hs.scope">Data from</span> <select id="hsScope" data-i18n-label="pl.hs.scope" aria-label="Data from">
@@ -72,5 +74,6 @@
 
 <script src="/app.js"></script>
 <script src="/kit.js"></script>
+<script src="/js/bracket.js"></script>
 <script src="/js/league.js"></script>
 </body></html>
