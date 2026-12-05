@@ -64,7 +64,8 @@
             }
           ]
         }
-      ]
+      ],
+      "connectors": false
     }
   ]
 }
