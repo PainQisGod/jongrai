@@ -5,7 +5,7 @@
       "id": "playoffs",
       "name": "Playoffs",
       "type": "double_elimination",
-      "connectors": false,
+      "connectors": true,
       "rounds": [
         {
           "id": "play_in",
@@ -48,8 +48,8 @@
                 "id": "vgr"
               },
               "team2": {
-                "type": "team",
-                "id": "tnr"
+                "type": "winner",
+                "match_id": "mpl_kh_s11_po_1"
               }
             },
             {
@@ -59,12 +59,12 @@
                 "id": "rvz"
               },
               "team2": {
-                "type": "team",
-                "id": "flkh"
+                "type": "winner",
+                "match_id": "mpl_kh_s11_po_2"
               }
             }
           ],
-          "column": 3,
+          "column": 2,
           "lane": "upper"
         },
         {
@@ -74,16 +74,16 @@
             {
               "match_id": "mpl_kh_s11_po_5",
               "team1": {
-                "type": "team",
-                "id": "tnr"
+                "type": "loser",
+                "match_id": "mpl_kh_s11_po_3"
               },
               "team2": {
-                "type": "team",
-                "id": "rvz"
+                "type": "loser",
+                "match_id": "mpl_kh_s11_po_4"
               }
             }
           ],
-          "column": 4,
+          "column": 3,
           "lane": "lower"
         },
         {
@@ -93,16 +93,16 @@
             {
               "match_id": "mpl_kh_s11_po_6",
               "team1": {
-                "type": "team",
-                "id": "vgr"
+                "type": "winner",
+                "match_id": "mpl_kh_s11_po_3"
               },
               "team2": {
-                "type": "team",
-                "id": "flkh"
+                "type": "winner",
+                "match_id": "mpl_kh_s11_po_4"
               }
             }
           ],
-          "column": 4,
+          "column": 3,
           "lane": "upper"
         },
         {
@@ -112,16 +112,16 @@
             {
               "match_id": "mpl_kh_s11_po_7",
               "team1": {
-                "type": "team",
-                "id": "flkh"
+                "type": "loser",
+                "match_id": "mpl_kh_s11_po_6"
               },
               "team2": {
-                "type": "team",
-                "id": "tnr"
+                "type": "winner",
+                "match_id": "mpl_kh_s11_po_5"
               }
             }
           ],
-          "column": 5,
+          "column": 4,
           "lane": "lower"
         },
         {
@@ -131,16 +131,16 @@
             {
               "match_id": "mpl_kh_s11_po_8",
               "team1": {
-                "type": "team",
-                "id": "vgr"
+                "type": "winner",
+                "match_id": "mpl_kh_s11_po_6"
               },
               "team2": {
-                "type": "team",
-                "id": "flkh"
+                "type": "winner",
+                "match_id": "mpl_kh_s11_po_7"
               }
             }
           ],
-          "column": 6,
+          "column": 5,
           "lane": "final"
         }
       ]
