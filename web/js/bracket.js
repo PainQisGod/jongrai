@@ -73,9 +73,10 @@
       const a=sourceSide.getBoundingClientRect(),b=targetSide.getBoundingClientRect();
       const x1=a.right-bounds.left+track.scrollLeft,y1=a.top+a.height/2-bounds.top;
       const x2=b.left-bounds.left+track.scrollLeft,y2=b.top+b.height/2-bounds.top;
-      const mid=x1+(x2-x1)*.5;
       const outcome=slot.type==='winner'?'winner':'loser';
-      paths+='<path class="bracket-path-'+outcome+'" d="M '+x1+' '+y1+' C '+mid+' '+y1+', '+mid+' '+y2+', '+x2+' '+y2+'"/>';
+      const gap=x2-x1;
+      const lane=x1+gap*(outcome==='winner'?.38:.68);
+      paths+='<path class="bracket-path-'+outcome+'" d="M '+x1+' '+y1+' H '+lane+' V '+y2+' H '+x2+'"/>';
      });
     }));
     let svg=track.querySelector('.bracket-connectors');
