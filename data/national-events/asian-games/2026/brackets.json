@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "brackets": [
+    {
+      "id": "main",
+      "name": "Playoffs",
+      "type": "single_elimination",
+      "rounds": [
+        {
+          "id": "quarterfinals",
+          "name": "Quarterfinals",
+          "matches": [
+            {
+              "match_id": "asian_games_2026_po_1",
+              "team1": {
+                "type": "team",
+                "id": "mya"
+              },
+              "team2": {
+                "type": "team",
+                "id": "cam"
+              }
+            },
+            {
+              "match_id": "asian_games_2026_po_2",
+              "team1": {
+                "type": "team",
+                "id": "mas"
+              },
+              "team2": {
+                "type": "team",
+                "id": "jor"
+              }
+            },
+            {
+              "match_id": "asian_games_2026_po_3",
+              "team1": {
+                "type": "team",
+                "id": "phi"
+              },
+              "team2": {
+                "type": "team",
+                "id": "idn"
+              }
+            },
+            {
+              "match_id": "asian_games_2026_po_4",
+              "team1": {
+                "type": "team",
+                "id": "mgl"
+              },
+              "team2": {
+                "type": "team",
+                "id": "hkg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "semifinals",
+          "name": "Semifinals",
+          "matches": [
+            {
+              "match_id": "asian_games_2026_po_5",
+              "team1": {
+                "type": "winner",
+                "match_id": "asian_games_2026_po_1"
+              },
+              "team2": {
+                "type": "winner",
+                "match_id": "asian_games_2026_po_2"
+              }
+            },
+            {
+              "match_id": "asian_games_2026_po_6",
+              "team1": {
+                "type": "winner",
+                "match_id": "asian_games_2026_po_3"
+              },
+              "team2": {
+                "type": "winner",
+                "match_id": "asian_games_2026_po_4"
+              }
+            }
+          ]
+        },
+        {
+          "id": "final",
+          "name": "Grand Final",
+          "matches": [
+            {
+              "match_id": "asian_games_2026_po_7",
+              "team1": {
+                "type": "winner",
+                "match_id": "asian_games_2026_po_5"
+              },
+              "team2": {
+                "type": "winner",
+                "match_id": "asian_games_2026_po_6"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
