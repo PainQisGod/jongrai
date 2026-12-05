@@ -55,11 +55,11 @@ async function selectSeason(season){
  await loadData();
 }
 function setTab(tab){
- $$('#tabs .tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));
- $( '#standingsPanel,#matchesPanel,#teamsPanel,#draftsPanel,#heroesPanel,#bracketPanel').forEach(p=>p.hidden=true);
+ $$$('#tabs .tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));
+ $$('#standingsPanel,#matchesPanel,#teamsPanel,#draftsPanel,#heroesPanel,#bracketPanel').forEach(p=>p.hidden=true);
  $('#'+tab+'Panel').hidden=false;
 }
-$('#tabs .tab').forEach(t=>t.onclick=()=>setTab(t.dataset.tab));
+$$('#tabs .tab').forEach(t=>t.onclick=()=>setTab(t.dataset.tab));
 
 async function loadBracket(matches,standings=[]){
  const tab=$('#bracketTab'),panel=$('#bracketPanel');
@@ -158,7 +158,7 @@ function renderHeroes(drafts){
  // a win rate from too few picks is hidden, and sinks to the bottom when sorting by win %
  rows.forEach(r=>{if(r.decided<min)r.winRate=-1});
  rows.sort((a,b)=>dir*(key==='name'?a.name.localeCompare(b.name):a[key]-b[key])||b.presence-a.presence||a.name.localeCompare(b.name));
- $$('#heroesPanel th[data-sort]').forEach(th=>{const on=th.dataset.sort===key;th.classList.toggle('sorted',on);th.dataset.dir=on?(dir<0?'\u25BC':'\u25B2'):''});
+ $$$('#heroesPanel th[data-sort]').forEach(th=>{const on=th.dataset.sort===key;th.classList.toggle('sorted',on);th.dataset.dir=on?(dir<0?'\u25BC':'\u25B2'):''});
  body.innerHTML=rows.map((r,i)=>{
   const known=r.winRate>=0, wcls=known?(r.winRate>.5?'win':r.winRate<.5?'loss':''):'dim';
   return `<tr>
@@ -170,7 +170,7 @@ function renderHeroes(drafts){
    <td>${r.wins}</td><td class="${wcls}">${known?hsPct(r.winRate):'\u2013'}</td>
   </tr>`}).join('');
 }
-$$('#heroesPanel th[data-sort]').forEach(th=>th.onclick=()=>{
+$$$('#heroesPanel th[data-sort]').forEach(th=>th.onclick=()=>{
  const k=th.dataset.sort;
  hsSort=hsSort.key===k?{key:k,dir:-hsSort.dir}:{key:k,dir:k==='name'?1:-1};
  renderHeroes(hsShown);
