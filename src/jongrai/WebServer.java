@@ -744,9 +744,11 @@ public class WebServer {
                         List<Csv.Row> teamRows = Csv.read(dir.resolve("teams.csv"), 6);
                         if (eventRows.isEmpty()) throw new IOException("event.csv has no event row");
                         String eventId = eventRows.get(0).text(0), edition = eventRows.get(0).text(3);
-                        List<BracketRepository.SourceMatch> source = matchRows.stream().map(r ->
-                                new BracketRepository.SourceMatch(r.text(0), r.text(1), r.text(2), r.text(5), r.text(6),
-                                        r.integer(7, -1), r.integer(8, -1), r.text(9))).toList();
+                        List<BracketRepository.SourceMatch> source = new ArrayList<>();
+                        for (Csv.Row r : matchRows) {
+                            source.add(new BracketRepository.SourceMatch(r.text(0), r.text(1), r.text(2),
+                                    r.text(5), r.text(6), r.integer(7, -1), r.integer(8, -1), r.text(9)));
+                        }
                         List<BracketRepository.Team> teams = teamRows.stream().map(r ->
                                 new BracketRepository.Team(r.text(0), r.text(7))).toList();
                         BracketRepository.load(config, eventId, edition, source, teams);
