@@ -59,7 +59,7 @@ function setTab(tab){
  $$('#standingsPanel,#matchesPanel,#teamsPanel,#draftsPanel,#heroesPanel,#bracketPanel').forEach(p=>p.hidden=true);
  $('#'+tab+'Panel').hidden=false;
 }
-$$$('#tabs .tab').forEach(t=>t.onclick=()=>setTab(t.dataset.tab));
+$$('#tabs .tab').forEach(t=>t.onclick=()=>setTab(t.dataset.tab));
 
 async function loadBracket(matches,standings=[]){
  const tab=$('#bracketTab'),panel=$('#bracketPanel');
