@@ -50,6 +50,31 @@
      '</article>';
     }).join('')+'</div></section>').join('')+'</div></section>'
   ).join('');
+  const draw=()=>{
+   container.querySelectorAll('.bracket-rounds').forEach((track,bi)=>{
+    const bracket=config.brackets[bi],bounds=track.getBoundingClientRect();
+    let paths='';
+    (bracket.rounds||[]).forEach(round=>(round.matches||[]).forEach(def=>{
+     const target=track.querySelector('[data-match="'+CSS.escape(def.match_id)+'"]');if(!target)return;
+     ['team1','team2'].forEach(side=>{
+      const slot=def[side];if(!slot||!['winner','loser'].includes(slot.type))return;
+      const source=track.querySelector('[data-match="'+CSS.escape(slot.match_id)+'"]');if(!source)return;
+      const a=source.getBoundingClientRect(),b=target.getBoundingClientRect();
+      const x1=a.right-bounds.left+track.scrollLeft,y1=a.top+a.height/2-bounds.top;
+      const x2=b.left-bounds.left+track.scrollLeft,y2=b.top+b.height/2-bounds.top;
+      const mid=x1+(x2-x1)*.5;
+      paths+='<path d="M '+x1+' '+y1+' C '+mid+' '+y1+', '+mid+' '+y2+', '+x2+' '+y2+'"/>';
+     });
+    }));
+    let svg=track.querySelector('.bracket-connectors');
+    if(!svg){svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','bracket-connectors');track.prepend(svg)}
+    svg.setAttribute('width',track.scrollWidth);svg.setAttribute('height',track.clientHeight);svg.setAttribute('viewBox','0 0 '+track.scrollWidth+' '+track.clientHeight);
+    svg.innerHTML=paths;
+   });
+  };
+  requestAnimationFrame(draw);
+  if(!container._bracketResize){container._bracketResize=new ResizeObserver(()=>requestAnimationFrame(draw));container._bracketResize.observe(container)}
+  container.querySelectorAll('.bracket-rounds').forEach(track=>track.addEventListener('scroll',()=>requestAnimationFrame(draw),{passive:true}));
  }
  window.JongraiBracket={render};
 })();
