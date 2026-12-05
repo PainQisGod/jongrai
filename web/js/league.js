@@ -61,7 +61,7 @@ function setTab(tab){
 }
 $('#tabs .tab').forEach(t=>t.onclick=()=>setTab(t.dataset.tab));
 
-async function loadBracket(matches){
+async function loadBracket(matches,standings=[]){
  const tab=$('#bracketTab'),panel=$('#bracketPanel');
  const url='/bracket-data/pro-brackets/'+encodeURIComponent(currentLeague)+'/'+encodeURIComponent(currentSeason)+'.json';
  try{
@@ -70,9 +70,11 @@ async function loadBracket(matches){
   const config=await response.json();
   if(!Array.isArray(config.brackets)||!config.brackets.length)throw new Error('Empty bracket configuration');
   tab.hidden=false;
+  const rankings={};
+  (standings||[]).forEach(row=>{const group=teamsById[row.teamId]?.group||'';if(group)(rankings[group]??=[]).push(row.teamId)});
   window.JongraiBracket.render($('#bracketContent'),config,matches,
    id=>teamsById[id]?.name||id,
-   id=>{const logo=teamsById[id]?.logo;return logo?'<img class="bracket-team-logo" src="/teams/'+esc(logo)+'" alt="" loading="lazy" onerror="this.remove()">':'';});
+   id=>{const logo=teamsById[id]?.logo;return logo?'<img class="bracket-team-logo" src="/teams/'+esc(logo)+'" alt="" loading="lazy" onerror="this.remove()">':'';},rankings);
  }catch(e){
   tab.hidden=true;panel.hidden=true;
   if(tab.classList.contains('active'))setTab('standings');
@@ -98,7 +100,7 @@ async function loadData(){
   renderMatches(matches);
   renderTeams(teams);
   renderDrafts(drafts,matches);
-  await loadBracket(matches);
+  await loadBracket(matches,standings);
   hsSeason=drafts;
   refreshHeroes();
  }catch(e){
