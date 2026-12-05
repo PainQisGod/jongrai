@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "brackets": [
+    {
+      "id": "upper",
+      "name": "Upper Bracket",
+      "type": "double_elimination",
+      "connectors": false,
+      "rounds": [
+        {
+          "id": "upper_semifinals",
+          "name": "Upper Semifinals",
+          "matches": [
+            {
+              "match_id": "iesf_2026_women_1",
+              "team1": {
+                "type": "team",
+                "id": "idn"
+              },
+              "team2": {
+                "type": "team",
+                "id": "tur"
+              }
+            },
+            {
+              "match_id": "iesf_2026_women_2",
+              "team1": {
+                "type": "team",
+                "id": "egy"
+              },
+              "team2": {
+                "type": "team",
+                "id": "arg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "upper_final",
+          "name": "Upper Final",
+          "matches": [
+            {
+              "match_id": "iesf_2026_women_3",
+              "team1": {
+                "type": "winner",
+                "match_id": "iesf_2026_women_1"
+              },
+              "team2": {
+                "type": "winner",
+                "match_id": "iesf_2026_women_2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lower",
+      "name": "Lower Bracket",
+      "type": "double_elimination",
+      "connectors": false,
+      "rounds": [
+        {
+          "id": "lower_semifinal",
+          "name": "Lower Semifinal",
+          "matches": [
+            {
+              "match_id": "iesf_2026_women_4",
+              "team1": {
+                "type": "loser",
+                "match_id": "iesf_2026_women_1"
+              },
+              "team2": {
+                "type": "loser",
+                "match_id": "iesf_2026_women_2"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lower_final",
+          "name": "Lower Final",
+          "matches": [
+            {
+              "match_id": "iesf_2026_women_5",
+              "team1": {
+                "type": "loser",
+                "match_id": "iesf_2026_women_3"
+              },
+              "team2": {
+                "type": "winner",
+                "match_id": "iesf_2026_women_4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "name": "Grand Final",
+      "type": "double_elimination",
+      "connectors": false,
+      "rounds": [
+        {
+          "id": "grand_final",
+          "name": "Grand Final",
+          "matches": [
+            {
+              "match_id": "iesf_2026_women_6",
+              "team1": {
+                "type": "winner",
+                "match_id": "iesf_2026_women_3"
+              },
+              "team2": {
+                "type": "winner",
+                "match_id": "iesf_2026_women_5"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
