@@ -18,6 +18,19 @@
       "items": {
         "$ref": "#/$defs/bracket"
       }
+    },
+    "image": {
+      "type": "string",
+      "pattern": "^/bracket/[A-Za-z0-9._/-]+\\\\.(png|jpe?g|webp)$",
+      "description": "Optional static bracket image path. When present, the image is displayed instead of generated bracket rounds."
+    },
+    "imageTitle": {
+      "type": "string",
+      "minLength": 1
+    },
+    "imageAlt": {
+      "type": "string",
+      "minLength": 1
     }
   },
   "$defs": {
@@ -71,8 +84,21 @@
           "type": "string",
           "minLength": 1
         },
-        "column": {"type":"integer","minimum":1,"description":"Optional horizontal position for multi-lane bracket layouts."},
-        "lane": {"type":"string","enum":["upper","lower","qualifier","final"],"description":"Optional vertical lane for double-elimination layouts."},
+        "column": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Optional horizontal position for multi-lane bracket layouts."
+        },
+        "lane": {
+          "type": "string",
+          "enum": [
+            "upper",
+            "lower",
+            "qualifier",
+            "final"
+          ],
+          "description": "Optional vertical lane for double-elimination layouts."
+        },
         "matches": {
           "type": "array",
           "items": {
