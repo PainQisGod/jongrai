@@ -466,6 +466,32 @@ public final class SelfCheck {
 
     private static void pro(Path home) throws Exception {
         ProLeagueRepository pro = ProLeagueRepository.load(home.resolve("data"));
+
+        Path seasonDir = home.resolve("data/pro-seasons/2026-split-2");
+        List<BracketRepository.SourceMatch> bracketSources = new java.util.ArrayList<>();
+        for (Csv.Row row : Csv.read(seasonDir.resolve("pro-matches.csv"), 14)) {
+            bracketSources.add(new BracketRepository.SourceMatch(row.text(0), row.text(1), row.text(2),
+                    row.text(5), row.text(6), row.integer(7, -1), row.integer(8, -1), row.text(9)));
+        }
+        List<BracketRepository.Team> bracketTeams = new java.util.ArrayList<>();
+        for (Csv.Row row : Csv.read(seasonDir.resolve("pro-teams.csv"), 7)) {
+            bracketTeams.add(new BracketRepository.Team(row.text(0), row.text(10)));
+        }
+        Map<String, String> bracketSeasons = Map.of(
+                "mpl_kh", "Season 11", "mpl_ph", "Season 18", "mpl_my", "Season 18",
+                "mpl_id", "Season 18", "msl_mm", "Season 4", "mtc", "Season 8",
+                "mpl_mena", "Season 10", "mpl_sg", "Season 12", "cnm", "Season 3");
+        Map<String, Integer> bracketMatchCounts = Map.of(
+                "mpl_kh", 8, "mpl_ph", 8, "mpl_my", 8, "mpl_id", 8, "msl_mm", 10,
+                "mtc", 10, "mpl_mena", 8, "mpl_sg", 8, "cnm", 8);
+        for (Map.Entry<String, String> entry : bracketSeasons.entrySet()) {
+            Path config = home.resolve("data/pro-brackets").resolve(entry.getKey())
+                    .resolve(entry.getValue() + ".json");
+            BracketRepository bracket = BracketRepository.load(config, entry.getKey(),
+                    entry.getValue(), bracketSources, bracketTeams);
+            check(bracket.matches().size() == bracketMatchCounts.get(entry.getKey()),
+                    entry.getKey() + " " + entry.getValue() + " playoff bracket loads every archived match");
+        }
         check(pro.leagues().size() == 10 && pro.allDrafts().size() == 1208
                 && pro.currentDrafts().size() == 1208,
                 "all ten 2026 league seasons load from the season archive");
