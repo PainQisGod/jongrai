@@ -5,7 +5,7 @@
  function render(container,config,matches,teamName,teamVisual,rankings={}){
   if(!container)return;
   if(!config){container.innerHTML='';return}
-  if(typeof config.image==='string'&&/^\\/bracket\\/[A-Za-z0-9._/-]+\\.(?:png|jpe?g|webp)$/i.test(config.image)){
+  if(typeof config.image==='string'&&/^\/bracket\/[A-Za-z0-9._/-]+\.(?:png|jpe?g|webp)$/i.test(config.image)){
    const title=esc(config.imageTitle||'Tournament Bracket'),alt=esc(config.imageAlt||config.imageTitle||'Tournament bracket');
    container.innerHTML='<section class="bracket-section bracket-image-section"><header class="bracket-heading"><div><span class="bracket-eyebrow">TOURNAMENT BRACKET</span><h2>'+title+'</h2></div><div class="bracket-image-controls" aria-label="Image zoom controls"><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="reset">Fit</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button></div></header><div class="bracket-image-viewport" tabindex="0"><img class="bracket-static-image" src="'+esc(config.image)+'" alt="'+alt+'" draggable="false"></div></section>';
    const img=container.querySelector('.bracket-static-image');
