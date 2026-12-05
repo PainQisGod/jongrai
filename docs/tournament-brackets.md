@@ -48,3 +48,8 @@ These examples intentionally use the existing event match IDs. Future configurat
 The professional league and national tournament pages add a **Bracket** tab only when the selected edition has a non-empty configuration. The renderer lays out the configured rounds in order and resolves fixed teams, completed-match winners/losers, group ranks (when standings are supplied), and byes. Match scores and status are read from the existing match records; the bracket file contains no copied results.
 
 For a professional league, add the file at `data/pro-brackets/<league-id>/<season>.json`. It is served under `/bracket-data/`. National event files are served from their existing event data directory.
+
+
+## Multi-lane layouts
+
+For double-elimination brackets, rounds may include optional `column` and `lane` fields. Columns are 1-based horizontal positions. Lanes are `upper`, `lower`, `qualifier`, or `final`; qualifier and final rounds span both vertical lanes. This is presentation metadata only: match references still define advancement.
