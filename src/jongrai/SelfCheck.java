@@ -334,6 +334,84 @@ public final class SelfCheck {
                 "national draft CSV loads using the shared draft schema");
     }
 
+
+    /** Data-defined brackets resolve participants from source matches without copying their results. */
+    private static void brackets(Path home) throws Exception {
+        Path asian = home.resolve("data/national-events/asian-games/2026");
+        List<BracketRepository.SourceMatch> matches = new java.util.ArrayList<>();
+        for (Csv.Row r : Csv.read(asian.resolve("matches.csv"), 14)) {
+            matches.add(new BracketRepository.SourceMatch(r.text(0), r.text(1), r.text(2),
+                    r.text(5), r.text(6), r.integer(7, -1), r.integer(8, -1), r.text(9)));
+        }
+        List<BracketRepository.Team> teams = new java.util.ArrayList<>();
+        for (Csv.Row r : Csv.read(asian.resolve("teams.csv"), 7)) {
+            teams.add(new BracketRepository.Team(r.text(0), r.text(7)));
+        }
+        BracketRepository repo = BracketRepository.load(asian.resolve("brackets.json"),
+                "asian_games_2026", "2026", matches, teams);
+        check(repo.brackets().size() == 1 && repo.matches().size() == 7,
+                "Asian Games bracket config loads its seven linked playoff matches");
+        List<BracketRepository.ResolvedMatch> resolved = repo.resolve(matches, List.of());
+        BracketRepository.ResolvedMatch finalMatch = resolved.stream()
+                .filter(m -> m.definition().matchId().equals("asian_games_2026_po_7")).findFirst().orElseThrow();
+        check(finalMatch.team1().resolved() && finalMatch.team1().teamId().equals("mya")
+                        && finalMatch.team2().resolved() && finalMatch.team2().teamId().equals("idn"),
+                "winner slots resolve through quarterfinals, semifinals and the grand final");
+        List<BracketRepository.SourceMatch> live = matches.stream().map(m ->
+                m.id().equals("asian_games_2026_po_1")
+                        ? new BracketRepository.SourceMatch(m.id(), m.scopeId(), m.season(), m.team1Id(), m.team2Id(),
+                                m.team1Score(), m.team2Score(), "live") : m).toList();
+        BracketRepository.ResolvedMatch semi = repo.resolve(live, List.of()).stream()
+                .filter(m -> m.definition().matchId().equals("asian_games_2026_po_5")).findFirst().orElseThrow();
+        check(!semi.team1().resolved() && semi.team2().resolved(),
+                "a live upstream match never resolves its winner slot from an in-progress score");
+
+        Path caec = home.resolve("data/national-events/china-asean/2026");
+        List<BracketRepository.SourceMatch> caecMatches = new java.util.ArrayList<>();
+        for (Csv.Row r : Csv.read(caec.resolve("matches.csv"), 14)) {
+            caecMatches.add(new BracketRepository.SourceMatch(r.text(0), r.text(1), r.text(2),
+                    r.text(5), r.text(6), r.integer(7, -1), r.integer(8, -1), r.text(9)));
+        }
+        List<BracketRepository.Team> caecTeams = new java.util.ArrayList<>();
+        for (Csv.Row r : Csv.read(caec.resolve("teams.csv"), 7)) {
+            caecTeams.add(new BracketRepository.Team(r.text(0), r.text(7)));
+        }
+        BracketRepository caecRepo = BracketRepository.load(caec.resolve("brackets.json"),
+                "caec_2026", "2026", caecMatches, caecTeams);
+        check(caecRepo.matches().size() == 4, "CAEC bracket config loads its semifinals and placement matches");
+        BracketRepository.ResolvedMatch third = caecRepo.resolve(caecMatches, List.of()).stream()
+                .filter(m -> m.definition().matchId().equals("caec_2026_po_3")).findFirst().orElseThrow();
+        check(third.team1().resolved() && third.team2().resolved(),
+                "loser slots resolve for a completed third-place match");
+
+        Path invalid = Files.createTempFile("jongrai-bracket-cycle", ".json");
+        try {
+            Files.writeString(invalid, """
+                    {"version":1,"brackets":[{"id":"main","name":"Main","rounds":[
+                      {"id":"one","name":"One","matches":[
+                        {"match_id":"cycle_a","team1":{"type":"team","id":"a"},
+                         "team2":{"type":"winner","match_id":"cycle_b"}},
+                        {"match_id":"cycle_b","team1":{"type":"loser","match_id":"cycle_a"},
+                         "team2":{"type":"team","id":"b"}}
+                      ]}
+                    ]}]}
+                    """);
+            List<BracketRepository.SourceMatch> cycleMatches = List.of(
+                    new BracketRepository.SourceMatch("cycle_a", "test", "1", "a", "b", -1, -1, "scheduled"),
+                    new BracketRepository.SourceMatch("cycle_b", "test", "1", "a", "b", -1, -1, "scheduled"));
+            boolean cycleRejected = false;
+            try {
+                BracketRepository.load(invalid, "test", "1", cycleMatches,
+                        List.of(new BracketRepository.Team("a", ""), new BracketRepository.Team("b", "")));
+            } catch (java.io.IOException e) {
+                cycleRejected = e.getMessage().contains("cycle");
+            }
+            check(cycleRejected, "a circular winner/loser dependency is rejected with a clear validation error");
+        } finally {
+            Files.deleteIfExists(invalid);
+        }
+    }
+
     private static void nationElo(Path home) throws Exception {
         NationEloRankingService.Result result = new NationEloRankingService(home)
                 .calculate(java.time.Instant.parse("2026-12-03T00:00:00Z"));
