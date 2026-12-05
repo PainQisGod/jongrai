@@ -6,7 +6,20 @@
   if(!container)return;
   if(!config||!Array.isArray(config.brackets)||!config.brackets.length){container.innerHTML='';return}
   const byId=new Map((matches||[]).map(m=>[m.id||m.match_id,m]));
-  const definitions=new Map();(config.brackets||[]).forEach(b=>(b.rounds||[]).forEach(r=>(r.matches||[]).forEach(m=>definitions.set(m.match_id,m))));
+  const sourceBrackets=config.brackets;
+  const ownerByMatch=new Map();
+  sourceBrackets.forEach((bracket,index)=>(bracket.rounds||[]).forEach(round=>(round.matches||[]).forEach(match=>ownerByMatch.set(match.match_id,index))));
+  // When separately configured upper/lower/final sections feed one another, show them as
+  // one continuous playoff bracket. Independent brackets remain separate sections.
+  const crossLinked=sourceBrackets.length>1&&sourceBrackets.some((bracket,index)=>(bracket.rounds||[]).some(round=>(round.matches||[]).some(match=>
+   ['team1','team2'].some(side=>{const slot=match[side];return slot&&['winner','loser'].includes(slot.type)&&ownerByMatch.has(slot.match_id)&&ownerByMatch.get(slot.match_id)!==index})
+  )));
+  const brackets=crossLinked?[{
+   id:'combined-playoffs',name:'Playoffs',type:sourceBrackets[0].type||'Tournament',
+   connectors:sourceBrackets.every(bracket=>bracket.connectors!==false),
+   rounds:sourceBrackets.flatMap(bracket=>bracket.rounds||[])
+  }]:sourceBrackets;
+  const definitions=new Map();brackets.forEach(b=>(b.rounds||[]).forEach(r=>(r.matches||[]).forEach(m=>definitions.set(m.match_id,m))));
   const resolve=(slot,seen=new Set())=>{
    if(!slot)return null;
    if(slot.type==='bye')return {bye:true,resolved:true,id:''};
@@ -36,7 +49,7 @@
    const visual=p&&!p.bye&&teamVisual?teamVisual(p.id):'';
    return '<div class="bracket-side '+(isWinner?'is-winner':isLoser?'is-loser':'')+'"><span class="bracket-participant">'+visual+'<b>'+esc(label)+'</b></span><strong>'+((score!==null&&score!==undefined)?esc(score):'–')+'</strong></div>';
   };
-  container.innerHTML=config.brackets.map(bracket=>
+  container.innerHTML=brackets.map(bracket=>
    '<section class="bracket-section"><header class="bracket-heading"><div><span class="bracket-eyebrow">TOURNAMENT BRACKET</span><h2>'+esc(bracket.name||bracket.id)+'</h2></div><span class="bracket-format">'+esc(bracket.type||'Tournament').replaceAll('_',' ')+'</span></header>'+
    '<div class="bracket-rounds">'+(bracket.rounds||[]).map((round,index)=>
     '<section class="bracket-round"><div class="bracket-round-heading"><span class="bracket-round-index">'+String(index+1).padStart(2,'0')+'</span><h3>'+esc(round.name||round.id)+'</h3></div><div class="bracket-round-matches">'+(round.matches||[]).map(def=>{
@@ -53,7 +66,7 @@
   container.querySelectorAll('.bracket-rounds').forEach(track=>{track.scrollLeft=0});
   const draw=()=>{
    container.querySelectorAll('.bracket-rounds').forEach((track,bi)=>{
-    const bracket=config.brackets[bi];
+    const bracket=brackets[bi];
     if(bracket.connectors===false){track.querySelector('.bracket-connectors')?.remove();return;}
     const bounds=track.getBoundingClientRect();
     let paths='';
