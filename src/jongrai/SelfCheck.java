@@ -493,6 +493,16 @@ public final class SelfCheck {
                     entry.getValue(), bracketSources, leagueTeams);
             check(bracket.matches().size() == bracketMatchCounts.get(entry.getKey()),
                     entry.getKey() + " " + entry.getValue() + " playoff bracket loads every archived match");
+            check(bracket.brackets().stream().flatMap(b -> b.rounds().stream())
+                            .allMatch(round -> round.column() > 0 && !round.lane().isBlank()),
+                    entry.getKey() + " " + entry.getValue() + " playoff rounds define a valid visual lane");
+            if (entry.getKey().equals("mpl_kh")) {
+                BracketRepository.BracketMatch lower = bracket.match("mpl_kh_s11_po_5");
+                BracketRepository.BracketMatch grand = bracket.match("mpl_kh_s11_po_8");
+                check(lower.team1().type().equals("loser") && lower.team2().type().equals("loser")
+                                && grand.team1().type().equals("winner") && grand.team2().type().equals("winner"),
+                        "MPL KH S11 double-elimination progression uses winner/loser sources");
+            }
         }
         check(pro.leagues().size() == 10 && pro.allDrafts().size() == 1208
                 && pro.currentDrafts().size() == 1208,
