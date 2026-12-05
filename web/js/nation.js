@@ -189,6 +189,25 @@ function renderNationalHeroes(){
 }
 
 
+function nationalGroupRankings(){
+ const rule=parseNationalPointsRule(nationalEvents.find(e=>e.event_id===currentNationalEventId)?.points_rule);
+ const stats={};
+ Object.values(nationalTeams).forEach(team=>{if(team.group)stats[team.team_id]={id:team.team_id,group:team.group,points:0,w:0,gf:0,ga:0}});
+ nationalMatches.filter(m=>m.match_type==='group'&&['finished','completed','forfeit'].includes(m.status)).forEach(m=>{
+  const a=stats[m.team1_id],b=stats[m.team2_id];if(!a||!b)return;
+  const x=Number(m.team1_score)||0,y=Number(m.team2_score)||0;
+  a.gf+=x;a.ga+=y;b.gf+=y;b.ga+=x;
+  if(x===y){a.points+=rule.draw;b.points+=rule.draw}
+  else{const first=x>y,hi=Math.max(x,y),lo=Math.min(x,y),override=rule.scores[hi+'-'+lo];
+   if(first){a.w++;a.points+=override?override[0]:rule.win;b.points+=override?override[1]:rule.loss}
+   else{b.w++;b.points+=override?override[0]:rule.win;a.points+=override?override[1]:rule.loss}
+  }
+ });
+ const result={};
+ Object.values(stats).forEach(row=>(result[row.group]??=[]).push(row));
+ Object.keys(result).forEach(group=>result[group]=result[group].sort((a,b)=>b.points-a.points||b.w-a.w||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||teamName(a.id).localeCompare(teamName(b.id))).map(row=>row.id));
+ return result;
+}
 async function loadNationalBracket(){
  const tab=$n('nationalBracketTab'),panel=$n('bracketPanel');
  try{
@@ -198,7 +217,7 @@ async function loadNationalBracket(){
   if(!Array.isArray(config.brackets)||!config.brackets.length)throw new Error('Empty bracket configuration');
   tab.hidden=false;
   window.JongraiBracket.render($n('bracketContent'),config,nationalMatches,
-   id=>teamName(id),id=>countryFlag(id));
+   id=>teamName(id),id=>countryFlag(id),nationalGroupRankings());
  }catch(e){
   tab.hidden=true;panel.hidden=true;$n('bracketContent').innerHTML='';
   if(tab.classList.contains('active')){
