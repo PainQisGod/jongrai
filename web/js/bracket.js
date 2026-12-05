@@ -44,7 +44,7 @@
      const hasScore=finished&&Number.isFinite(a)&&Number.isFinite(b),firstWon=hasScore&&a>b,secondWon=hasScore&&b>a;
      const status=String(m?.status||'scheduled').toLowerCase(),statusText=finished?'COMPLETED':status==='live'?'LIVE':'UPCOMING';
      return '<article class="bracket-match'+(finished?' is-complete':'')+'" data-match="'+esc(def.match_id)+'">'+
-      '<div class="bracket-match-top"><span>'+esc(statusText)+'</span></div>'+
+      '<div class="bracket-match-top"><span class="bracket-match-label">'+esc(def.label||'')+'</span><span>'+esc(statusText)+'</span></div>'+
       participant(def.team1,hasScore?a:null,firstWon,secondWon)+
       participant(def.team2,hasScore?b:null,secondWon,firstWon)+
      '</article>';
@@ -59,11 +59,22 @@
      ['team1','team2'].forEach(side=>{
       const slot=def[side];if(!slot||!['winner','loser'].includes(slot.type))return;
       const source=track.querySelector('[data-match="'+CSS.escape(slot.match_id)+'"]');if(!source)return;
-      const a=source.getBoundingClientRect(),b=target.getBoundingClientRect();
+      const sourceMatch=byId.get(slot.match_id);
+      const sa=Number(sourceMatch?.team1Score??sourceMatch?.team1_score),sb=Number(sourceMatch?.team2Score??sourceMatch?.team2_score);
+      let sourceRow=slot.type==='winner'?0:1;
+      if(done(sourceMatch)&&Number.isFinite(sa)&&Number.isFinite(sb)&&sa!==sb){
+       const firstWon=sa>sb;sourceRow=(slot.type==='winner'?(firstWon?0:1):(firstWon?1:0));
+      }
+      const targetRow=side==='team1'?0:1;
+      const sourceSide=source.querySelectorAll('.bracket-side')[sourceRow];
+      const targetSide=target.querySelectorAll('.bracket-side')[targetRow];
+      if(!sourceSide||!targetSide)return;
+      const a=sourceSide.getBoundingClientRect(),b=targetSide.getBoundingClientRect();
       const x1=a.right-bounds.left+track.scrollLeft,y1=a.top+a.height/2-bounds.top;
       const x2=b.left-bounds.left+track.scrollLeft,y2=b.top+b.height/2-bounds.top;
       const mid=x1+(x2-x1)*.5;
-      paths+='<path d="M '+x1+' '+y1+' C '+mid+' '+y1+', '+mid+' '+y2+', '+x2+' '+y2+'"/>';
+      const outcome=slot.type==='winner'?'winner':'loser';
+      paths+='<path class="bracket-path-'+outcome+'" d="M '+x1+' '+y1+' C '+mid+' '+y1+', '+mid+' '+y2+', '+x2+' '+y2+'"/>';
      });
     }));
     let svg=track.querySelector('.bracket-connectors');
