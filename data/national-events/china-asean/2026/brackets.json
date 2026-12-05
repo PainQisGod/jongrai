@@ -36,19 +36,8 @@
         },
         {
           "id": "placement",
-          "name": "Placement Matches",
+          "name": "Finals & Placement",
           "matches": [
-            {
-              "match_id": "caec_2026_po_3",
-              "team1": {
-                "type": "loser",
-                "match_id": "caec_2026_po_1"
-              },
-              "team2": {
-                "type": "loser",
-                "match_id": "caec_2026_po_2"
-              }
-            },
             {
               "match_id": "caec_2026_po_4",
               "team1": {
@@ -58,7 +47,20 @@
               "team2": {
                 "type": "winner",
                 "match_id": "caec_2026_po_2"
-              }
+              },
+              "label": "Grand Final"
+            },
+            {
+              "match_id": "caec_2026_po_3",
+              "team1": {
+                "type": "loser",
+                "match_id": "caec_2026_po_1"
+              },
+              "team2": {
+                "type": "loser",
+                "match_id": "caec_2026_po_2"
+              },
+              "label": "Third Place"
             }
           ]
         }
