@@ -215,6 +215,7 @@ async function loadNationalBracket(){
   if(!response.ok)throw new Error('No bracket configuration');
   const config=await response.json();
   if(!Array.isArray(config.brackets)||!config.brackets.length)throw new Error('Empty bracket configuration');
+  config.combineSections=true;
   tab.hidden=false;
   window.JongraiBracket.render($n('bracketContent'),config,nationalMatches,
    id=>teamName(id),id=>countryFlag(id),nationalGroupRankings());
