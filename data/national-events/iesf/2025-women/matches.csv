@@ -1,0 +1,32 @@
+# National event matches use the same columns as pro-matches.csv.
+# match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp
+# league_id contains the event_id; week is the round; day is the match number.
+# match_type: group for group-stage matches; playoff for knockout matches.
+# status: scheduled, live, finished, forfeit, postponed, cancelled.
+match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp
+iesf_2025_women_gs_1,iesf_2025_women,2025,1,1,mas,ira,2,0,finished,2025-12-03 - 10:30 MYT,,group,3,
+iesf_2025_women_gs_2,iesf_2025_women,2025,1,1,idn,uzb,2,0,finished,2025-12-03 - 10:30 MYT,,group,3,
+iesf_2025_women_gs_3,iesf_2025_women,2025,1,1,cam,mgl,2,1,finished,2025-12-03 - 10:30 MYT,,group,3,
+iesf_2025_women_gs_4,iesf_2025_women,2025,1,1,nep,egy,0,2,finished,2025-12-03 - 10:30 MYT,,group,3,
+iesf_2025_women_gs_5,iesf_2025_women,2025,1,1,mas,zaf,2,0,finished,2025-12-03 - 12:30 MYT,,group,3,
+iesf_2025_women_gs_6,iesf_2025_women,2025,1,1,idn,tur,2,0,finished,2025-12-03 - 12:30 MYT,,group,3,
+iesf_2025_women_gs_7,iesf_2025_women,2025,1,1,cam,col,2,0,finished,2025-12-03 - 12:30 MYT,,group,3,
+iesf_2025_women_gs_8,iesf_2025_women,2025,1,1,nep,arg,0,2,finished,2025-12-03 - 12:30 MYT,,group,3,
+iesf_2025_women_gs_9,iesf_2025_women,2025,1,1,ira,zaf,2,0,finished,2025-12-03 - 14:30 MYT,,group,3,
+iesf_2025_women_gs_10,iesf_2025_women,2025,1,1,uzb,tur,0,2,finished,2025-12-03 - 14:30 MYT,,group,3,
+iesf_2025_women_gs_11,iesf_2025_women,2025,1,1,mgl,col,2,0,finished,2025-12-03 - 14:30 MYT,,group,3,
+iesf_2025_women_gs_12,iesf_2025_women,2025,1,1,egy,arg,2,0,finished,2025-12-03 - 14:30 MYT,,group,3,
+iesf_2025_women_pi_1,iesf_2025_women,2025,1,2,nep,ira,1,2,finished,2025-12-04 - 10:00 MYT,,last chance,3,
+iesf_2025_women_pi_2,iesf_2025_women,2025,1,2,col,tur,0,2,finished,2025-12-04 - 10:00 MYT,,last chance,3,
+iesf_2025_women_pi_3,iesf_2025_women,2025,1,2,uzb,mgl,2,0,finished,2025-12-04 - 10:00 MYT,,last chance,3,
+iesf_2025_women_pi_4,iesf_2025_women,2025,1,2,zaf,arg,0,2,finished,2025-12-04 - 10:00 MYT,,last chance,3,
+iesf_2025_women_po_1,iesf_2025_women,2025,1,2,mas,egy,1,2,finished,2025-12-04 - 12:30 MYT,,upper semifinal,3,
+iesf_2025_women_po_2,iesf_2025_women,2025,1,2,idn,cam,2,0,finished,2025-12-04 - 12:30 MYT,,upper semifinal,3,
+iesf_2025_women_po_3,iesf_2025_women,2025,1,2,ira,tur,0,2,finished,2025-12-04 - 14:30 MYT,,Lower Bracket Round 1,3,
+iesf_2025_women_po_4,iesf_2025_women,2025,1,2,uzb,arg,0,2,finished,2025-12-04 - 16:30 MYT,,Lower Bracket Round 1,3,
+iesf_2025_women_po_5,iesf_2025_women,2025,1,3,cam,tur,2,1,finished,2025-12-05 - 10:00 MYT,,lower quarterfinal,3,
+iesf_2025_women_po_6,iesf_2025_women,2025,1,3,mas,arg,2,1,finished,2025-12-05 - 12:00 MYT,,lower quarterfinal,3,
+iesf_2025_women_po_7,iesf_2025_women,2025,1,3,egy,idn,0,2,finished,2025-12-05 - 14:00 MYT,,upper final,3,
+iesf_2025_women_po_8,iesf_2025_women,2025,1,3,cam,mas,2,0,finished,2025-12-05 - 16:00 MYT,,lower semifinal,3,
+iesf_2025_women_po_9,iesf_2025_women,2025,1,4,egy,cam,0,2,finished,2025-12-06 - 18:30 MYT,,lower final,3,
+iesf_2025_women_po_10,iesf_2025_women,2025,1,4,idn,cam,3,0,finished,2025-12-06 - 20:30 MYT,,grand final,5,

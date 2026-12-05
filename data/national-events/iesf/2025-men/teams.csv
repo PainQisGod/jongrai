@@ -1,0 +1,18 @@
+# National teams template
+# team_id, event_id, country_code, country_name, team_name, coach, status, group
+mas,iesf_2025_men,MY,Malaysia,Malaysia,,active,A
+cam,iesf_2025_men,KH,Cambodia,Cambodia,,active,B
+idn,iesf_2025_men,ID,Indonesia,Indonesia,,active,C
+mya,iesf_2025_men,MM,Myanmar,Myanmar,,active,D
+ira,iesf_2025_men,IR,Iran,Iran,,active,A
+mgl,iesf_2025_men,MN,Mongolia,Mongolia,,active,D
+kaz,iesf_2025_men,KZ,Kazakhstan,Kazakhstan,,active,C
+nep,iesf_2025_men,NP,Nepal,Nepal,,active,B
+tur,iesf_2025_men,TR,Turkey,Turkey,,active,A
+blr,iesf_2025_men,BY,Belarus,Belarus,,active,B
+rou,iesf_2025_men,RO,Romania,Romania,,active,C
+dom,iesf_2025_men,DO,Dominican Republic,Dominican Republic,,active,B
+per,iesf_2025_men,PE,Peru,Peru,,active,C
+bol,iesf_2025_men,BO,Bolivia,Bolivia,,active,D
+egy,iesf_2025_men,EG,Egypt,Egypt,,active,D
+zaf,iesf_2025_men,ZA,South Africa,South Africa,,active,A

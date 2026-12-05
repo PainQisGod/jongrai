@@ -1,0 +1,14 @@
+# National teams template
+# team_id, event_id, country_code, country_name, team_name, coach, status, group
+mas,iesf_2025_women,MY,Malaysia,Malaysia,,active,A
+idn,iesf_2025_women,ID,Indonesia,Indonesia,,active,B
+cam,iesf_2025_women,KH,Cambodia,Cambodia,,active,C
+ira,iesf_2025_women,IR,Iran,Iran,,active,A
+mgl,iesf_2025_women,MN,Mongolia,Mongolia,,active,C
+uzb,iesf_2025_women,UZ,Uzbekistan,Uzbekistan,,active,B
+nep,iesf_2025_women,NP,Nepal,Nepal,,active,D
+tur,iesf_2025_women,TR,Turkey,Turkey,,active,B
+col,iesf_2025_women,CO,Colombia,Colombia,,active,C
+arg,iesf_2025_women,AR,Argentina,Argentina,,active,D
+egy,iesf_2025_women,EG,Egypt,Egypt,,active,D
+zaf,iesf_2025_women,ZA,South Africa,South Africa,,active,A
