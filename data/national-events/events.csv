@@ -1,6 +1,8 @@
 # National event index
 # event_id,event_group,event_name,edition,host,start_date,end_date,status,data_path,logo,points_rule
 # points_rule uses the same syntax as pro-leagues.csv: win=3; draw=1; loss=0; 2-1=2:1. Blank defaults to 1 point per series win.
+enc_2027,enc,Esports Nations Cup,2027,Saudi Arabia,TBA,TBA,scheduled,enc/2027,Esports_Nations_Cup.png,
+enc_2027_qualifier,enc,Esports Nations Cup,2027 (Qualifier),Global,2026-08-14,2026-08-16,completed,enc/2027-qualifier,Esports_Nations_Cup.png,
 iesf_2026_women,iesf,IESF World Esports Championship,2026 (Women),Malaysia,2026-12-15,2026-12-18,completed,iesf/2026-women,IESF.png,
 iesf_2026_men,iesf,IESF World Esports Championship,2026 (Men),Malaysia,2026-12-15,2026-12-20,completed,iesf/2026-men,IESF.png,
 caec_2026,caec,China-ASEAN Esports Competition,2026,China,2026-11-06,2026-11-08,completed,china-asean/2026,China_ASEAN_Esports_Competition.png,
