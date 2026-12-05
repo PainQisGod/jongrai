@@ -52,7 +52,9 @@
   ).join('');
   const draw=()=>{
    container.querySelectorAll('.bracket-rounds').forEach((track,bi)=>{
-    const bracket=config.brackets[bi],bounds=track.getBoundingClientRect();
+    const bracket=config.brackets[bi];
+    if(bracket.connectors===false){track.querySelector('.bracket-connectors')?.remove();return;}
+    const bounds=track.getBoundingClientRect();
     let paths='';
     (bracket.rounds||[]).forEach(round=>(round.matches||[]).forEach(def=>{
      const target=track.querySelector('[data-match="'+CSS.escape(def.match_id)+'"]');if(!target)return;
