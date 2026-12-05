@@ -11,16 +11,12 @@
    if(!slot)return null;
    if(slot.type==='bye')return {bye:true,resolved:true,id:''};
    if(slot.type==='team')return {id:slot.id,resolved:true};
-   if(slot.type==='group_rank'){
-    const list=rankings[slot.group_id]||[];
-    return list[slot.rank-1]?{id:list[slot.rank-1],resolved:true}:null;
-   }
+   if(slot.type==='group_rank'){const list=rankings[slot.group_id]||[];return list[slot.rank-1]?{id:list[slot.rank-1],resolved:true}:null}
    if(slot.type==='winner'||slot.type==='loser'){
     if(seen.has(slot.match_id))return null;
     const m=byId.get(slot.match_id);
     if(!done(m)){
-     const upstream=definitions.get(slot.match_id);
-     if(!upstream)return null;
+     const upstream=definitions.get(slot.match_id);if(!upstream)return null;
      const nextSeen=new Set(seen);nextSeen.add(slot.match_id);
      const a=resolve(upstream.team1,nextSeen),b=resolve(upstream.team2,nextSeen);
      if(a?.bye&&b?.resolved)return slot.type==='winner'?b:a;
@@ -29,30 +25,29 @@
     }
     const a=Number(m.team1Score??m.team1_score),b=Number(m.team2Score??m.team2_score);
     if(!Number.isFinite(a)||!Number.isFinite(b)||a===b)return null;
-    const first=a>b, winner=slot.type==='winner';
+    const first=a>b,winner=slot.type==='winner';
     return {id:(first===winner)?(m.team1Id||m.team1_id):(m.team2Id||m.team2_id),resolved:true};
    }
    return null;
   };
-  const participant=(slot)=>{
+  const participant=(slot,score,isWinner,isLoser)=>{
    const p=resolve(slot);
-   if(!p)return '<span class="bracket-tbd">To be determined</span>';
-   if(p.bye)return '<span class="bracket-bye">BYE</span>';
-   const id=p.id||'';
-   return '<span class="bracket-participant">'+(teamVisual?teamVisual(id):'')+'<b>'+esc(teamName(id)||id||'TBD')+'</b></span>';
+   let label=p?.bye?'BYE':p?(teamName(p.id)||p.id||'TBD'):'To be determined';
+   const visual=p&&!p.bye&&teamVisual?teamVisual(p.id):'';
+   return '<div class="bracket-side '+(isWinner?'is-winner':isLoser?'is-loser':'')+'"><span class="bracket-participant">'+visual+'<b>'+esc(label)+'</b></span><strong>'+((score!==null&&score!==undefined)?esc(score):'–')+'</strong></div>';
   };
   container.innerHTML=config.brackets.map(bracket=>
-   '<section class="bracket-section"><header class="bracket-heading"><h2>'+esc(bracket.name||bracket.id)+'</h2><span>'+esc(bracket.type||'Tournament bracket').replaceAll('_',' ')+'</span></header>'+
-   '<div class="bracket-rounds">'+(bracket.rounds||[]).map(round=>
-    '<section class="bracket-round"><h3>'+esc(round.name||round.id)+'</h3><div class="bracket-round-matches">'+(round.matches||[]).map(def=>{
-     const m=byId.get(def.match_id), finished=done(m), a=Number(m?.team1Score??m?.team1_score),b=Number(m?.team2Score??m?.team2_score);
-     const hasScore=finished&&Number.isFinite(a)&&Number.isFinite(b);
-     const firstWon=hasScore&&a>b,secondWon=hasScore&&b>a;
-     return '<article class="bracket-match" data-match="'+esc(def.match_id)+'">'+
-      '<div class="bracket-match-id">'+esc(def.match_id)+'</div>'+
-      '<div class="bracket-side '+(firstWon?'is-winner':secondWon?'is-loser':'')+'">'+participant(def.team1)+'<strong>'+(hasScore?a:'–')+'</strong></div>'+
-      '<div class="bracket-side '+(secondWon?'is-winner':firstWon?'is-loser':'')+'">'+participant(def.team2)+'<strong>'+(hasScore?b:'–')+'</strong></div>'+
-      '<div class="bracket-match-status">'+esc(m?.status||'Not started')+'</div></article>';
+   '<section class="bracket-section"><header class="bracket-heading"><div><span class="bracket-eyebrow">TOURNAMENT BRACKET</span><h2>'+esc(bracket.name||bracket.id)+'</h2></div><span class="bracket-format">'+esc(bracket.type||'Tournament').replaceAll('_',' ')+'</span></header>'+
+   '<div class="bracket-rounds">'+(bracket.rounds||[]).map((round,index)=>
+    '<section class="bracket-round"><div class="bracket-round-heading"><span class="bracket-round-index">'+String(index+1).padStart(2,'0')+'</span><h3>'+esc(round.name||round.id)+'</h3></div><div class="bracket-round-matches">'+(round.matches||[]).map(def=>{
+     const m=byId.get(def.match_id),finished=done(m),a=Number(m?.team1Score??m?.team1_score),b=Number(m?.team2Score??m?.team2_score);
+     const hasScore=finished&&Number.isFinite(a)&&Number.isFinite(b),firstWon=hasScore&&a>b,secondWon=hasScore&&b>a;
+     const status=String(m?.status||'scheduled').toLowerCase(),statusText=finished?'COMPLETED':status==='live'?'LIVE':'UPCOMING';
+     return '<article class="bracket-match'+(finished?' is-complete':'')+'" data-match="'+esc(def.match_id)+'">'+
+      '<div class="bracket-match-top"><span>'+esc(statusText)+'</span></div>'+
+      participant(def.team1,hasScore?a:null,firstWon,secondWon)+
+      participant(def.team2,hasScore?b:null,secondWon,firstWon)+
+     '</article>';
     }).join('')+'</div></section>').join('')+'</div></section>'
   ).join('');
  }
