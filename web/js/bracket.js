@@ -8,7 +8,7 @@
   if(typeof config.image==='string'&&/^\\/bracket\\/[A-Za-z0-9._/-]+\\.(?:png|jpe?g|webp)$/i.test(config.image)){
    const title=esc(config.imageTitle||'Tournament Bracket'),alt=esc(config.imageAlt||config.imageTitle||'Tournament bracket');
    container.innerHTML='<section class="bracket-section bracket-image-section"><header class="bracket-heading"><div><span class="bracket-eyebrow">TOURNAMENT BRACKET</span><h2>'+title+'</h2></div><div class="bracket-image-controls" aria-label="Image zoom controls"><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="reset">Fit</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button></div></header><div class="bracket-image-viewport" tabindex="0"><img class="bracket-static-image" src="'+esc(config.image)+'" alt="'+alt+'" draggable="false"></div></section>';
-   const viewport=container.querySelector('.bracket-image-viewport'),img=container.querySelector('.bracket-static-image');
+   const img=container.querySelector('.bracket-static-image');
    let zoom=1;
    const applyZoom=()=>{img.style.width=(zoom*100)+'%';img.style.maxWidth=zoom===1?'100%':'none'};
    container.querySelectorAll('[data-zoom]').forEach(button=>button.addEventListener('click',()=>{
