@@ -5,7 +5,7 @@
       "id": "playoffs",
       "name": "Playoffs",
       "type": "double_elimination",
-      "connectors": true,
+      "connectors": false,
       "rounds": [
         {
           "id": "play_in",
