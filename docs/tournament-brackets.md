@@ -5,10 +5,10 @@ Jongrai brackets are optional, data-defined progression graphs. They reference e
 ## File locations
 
 - National event: `data/national-events/<event-slug>/<edition>/brackets.json`
-- Professional season: `data/pro-seasons/<season-folder>/brackets/<league-id>.json`
+- Professional league season: `data/pro-brackets/<league-id>/<season>.json`
 - International event: beside that event's existing match and draft data.
 
-A missing file means the competition has no configured bracket. Do not infer a bracket from match IDs, week/day numbers, or round-name strings.
+A missing file means the competition has no configured bracket and the Bracket tab stays hidden. The professional league UI looks for the league/season path above; national events load the file beside their `matches.csv`. Do not infer a bracket from match IDs, week/day numbers, or round-name strings.
 
 ## Version 1 shape
 
@@ -42,3 +42,9 @@ Validate the document against `data/brackets/brackets.schema.json`.
 - `data/national-events/china-asean/2026/brackets.json`: semifinals feeding a third-place match and grand final.
 
 These examples intentionally use the existing event match IDs. Future configurations can add upper/lower sections, group qualification, byes, resets, and custom round labels without changing the core schema.
+
+## Display
+
+The professional league and national tournament pages add a **Bracket** tab only when the selected edition has a non-empty configuration. The renderer lays out the configured rounds in order and resolves fixed teams, completed-match winners/losers, group ranks (when standings are supplied), and byes. Match scores and status are read from the existing match records; the bracket file contains no copied results.
+
+For a professional league, add the file at `data/pro-brackets/<league-id>/<season>.json`. It is served under `/bracket-data/`. National event files are served from their existing event data directory.
