@@ -71,6 +71,8 @@
           "type": "string",
           "minLength": 1
         },
+        "column": {"type":"integer","minimum":1,"description":"Optional horizontal position for multi-lane bracket layouts."},
+        "lane": {"type":"string","enum":["upper","lower","qualifier","final"],"description":"Optional vertical lane for double-elimination layouts."},
         "matches": {
           "type": "array",
           "items": {
