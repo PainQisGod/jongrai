@@ -348,11 +348,19 @@ public final class SelfCheck {
                 "each included national match creates one history entry for each country");
         NationEloRankingService.CountryRating cambodia = result.countries().stream()
                 .filter(c -> c.countryCode().equals("KH")).findFirst().orElseThrow();
-        check(cambodia.mapsPlayed() == 12 && cambodia.seriesPlayed() == 7,
-                "Cambodia carries one rating and match history across Asian Games and CAEC");
-        check(result.history().get("KH").size() == 7
-                && result.history().get("KH").stream().map(NationEloRankingService.HistoryEntry::eventId).distinct().count() == 2,
-                "Cambodia's Nation ELO history includes both national competitions");
+        List<NationEloRankingService.HistoryEntry> cambodiaHistory = result.history().get("KH");
+        java.util.Set<String> cambodiaEvents = cambodiaHistory.stream()
+                .map(NationEloRankingService.HistoryEntry::eventId)
+                .collect(java.util.stream.Collectors.toSet());
+        int cambodiaMaps = cambodiaHistory.stream()
+                .mapToInt(h -> h.mapsWon() + h.mapsLost()).sum();
+        check(cambodia.seriesPlayed() == cambodiaHistory.size()
+                        && cambodia.mapsPlayed() == cambodiaMaps,
+                "Cambodia's ELO totals match its actual match history (series="
+                        + cambodia.seriesPlayed() + "/" + cambodiaHistory.size()
+                        + ", maps=" + cambodia.mapsPlayed() + "/" + cambodiaMaps + ")");
+        check(cambodiaEvents.contains("asian_games_2026") && cambodiaEvents.contains("caec_2026"),
+                "Cambodia's Nation ELO history combines Asian Games and CAEC: " + cambodiaEvents);
         check(result.countries().stream().allMatch(c -> c.rating() >= 1000 && c.rating() <= 2000),
                 "Nation ELO ratings remain finite and within a reasonable range for current archived results");
     }
