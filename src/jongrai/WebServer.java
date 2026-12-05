@@ -294,6 +294,7 @@ public class WebServer {
         if (path.startsWith("/video/")) { serveFile(ex, "web/video", path.substring(7), true); return; }
         if (path.startsWith("/news-media/")) { serveFile(ex, "web/news", path.substring(12), true); return; }
         if (path.startsWith("/national-data/")) { serveFile(ex, "data/national-events", path.substring(15), false); return; }
+        if (path.startsWith("/bracket-data/")) { serveFile(ex, "data", path.substring(14), false); return; }
         if (DRAFT_PATHS.contains(path)) CURRENT.set(sessionFor(ex).draft);
         switch (path) {
             case "/" -> servePage(ex, "home.html");
