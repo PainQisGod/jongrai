@@ -7,15 +7,36 @@
   if(!config||!Array.isArray(config.brackets)||!config.brackets.length){container.innerHTML='';return}
   const byId=new Map((matches||[]).map(m=>[m.id||m.match_id,m]));
   const sourceBrackets=config.brackets;
-  // National-event pages opt into one league-style Playoffs section.
-  // Pro-league pages do not set combineSections and keep their existing layout.
+  const doubleElimination=sourceBrackets.some(bracket=>String(bracket.type||'').toLowerCase()==='double_elimination');
+  // Single-elimination event configs may combine their rounds into one Playoffs section.
+  // Double elimination must retain its upper/lower/final lanes instead of flattening them.
   let brackets=sourceBrackets;
-  if(config.combineSections===true&&sourceBrackets.length>1){
+  if(config.combineSections===true&&!doubleElimination&&sourceBrackets.length>1){
    brackets=[{
     id:'combined-playoffs',name:'Playoffs',type:sourceBrackets[0].type||'Tournament',
     connectors:false,
     rounds:sourceBrackets.flatMap(bracket=>bracket.rounds||[])
    }];
+  }
+  if(doubleElimination){
+   brackets=sourceBrackets.flatMap(bracket=>{
+    const rounds=bracket.rounds||[];
+    if(!rounds.some(round=>round.lane))return [{...bracket,connectors:false}];
+    const lanes={upper:[],lower:[],final:[],other:[]};
+    rounds.forEach((round,index)=>{
+     const lane=String(round.lane||'').toLowerCase();
+     const target=lane==='qualifier'||lane==='upper'?'upper':lane==='lower'?'lower':lane==='final'?'final':'other';
+     lanes[target].push({...round,_order:index});
+    });
+    const groups=[];
+    [['upper','Upper Bracket'],['lower','Lower Bracket'],['final','Grand Final'],['other',bracket.name||'Other Stages']].forEach(([key,name])=>{
+     if(!lanes[key].length)return;
+     const ordered=lanes[key].sort((a,b)=>(Number(a.column)||a._order+1)-(Number(b.column)||b._order+1)||a._order-b._order)
+      .map(({_order,...round})=>round);
+     groups.push({id:bracket.id+'-'+key,name,type:bracket.type,connectors:false,rounds:ordered});
+    });
+    return groups;
+   });
   }
   const definitions=new Map();brackets.forEach(b=>(b.rounds||[]).forEach(r=>(r.matches||[]).forEach(m=>definitions.set(m.match_id,m))));
   const resolve=(slot,seen=new Set())=>{
