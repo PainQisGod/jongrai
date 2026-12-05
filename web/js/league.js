@@ -68,7 +68,7 @@ async function loadBracket(matches,standings=[]){
   const response=await fetch(url,{cache:'no-cache'});
   if(!response.ok)throw new Error('No bracket configuration');
   const config=await response.json();
-  if(!Array.isArray(config.brackets)||!config.brackets.length)throw new Error('Empty bracket configuration');
+  if(!config.image&&(!Array.isArray(config.brackets)||!config.brackets.length))throw new Error('Empty bracket configuration');
   tab.hidden=false;
   const rankings={};
   (standings||[]).forEach(row=>{const group=teamsById[row.teamId]?.group||'';if(group)(rankings[group]??=[]).push(row.teamId)});
