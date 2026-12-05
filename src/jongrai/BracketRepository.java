@@ -89,7 +89,7 @@ public final class BracketRepository {
             String bp = "brackets[" + bi + "]";
             Map<String, Object> b = object(rawBrackets.get(bi), bp, errors);
             if (b == null) continue;
-            allowed(b, Set.of("id", "name", "type", "rounds"), bp, errors);
+            allowed(b, Set.of("id", "name", "type", "rounds", "connectors"), bp, errors);
             String bid = requiredString(b, "id", bp, errors);
             String bname = requiredString(b, "name", bp, errors);
             String type = optionalString(b, "type", "custom");
