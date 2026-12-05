@@ -33,7 +33,9 @@
                 "id": "t7"
               }
             }
-          ]
+          ],
+          "column": 1,
+          "lane": "qualifier"
         },
         {
           "id": "play_in_semifinal",
@@ -61,7 +63,9 @@
                 "id": "aies"
               }
             }
-          ]
+          ],
+          "column": 2,
+          "lane": "qualifier"
         },
         {
           "id": "play_in_final",
@@ -89,7 +93,9 @@
                 "id": "secret"
               }
             }
-          ]
+          ],
+          "column": 3,
+          "lane": "qualifier"
         },
         {
           "id": "upper_final",
@@ -106,7 +112,9 @@
                 "id": "yg"
               }
             }
-          ]
+          ],
+          "column": 6,
+          "lane": "upper"
         },
         {
           "id": "lower_semifinal",
@@ -123,7 +131,9 @@
                 "id": "secret"
               }
             }
-          ]
+          ],
+          "column": 6,
+          "lane": "lower"
         },
         {
           "id": "lower_final",
@@ -140,7 +150,9 @@
                 "id": "secret"
               }
             }
-          ]
+          ],
+          "column": 7,
+          "lane": "lower"
         },
         {
           "id": "grand_final",
@@ -157,7 +169,9 @@
                 "id": "yg"
               }
             }
-          ]
+          ],
+          "column": 8,
+          "lane": "final"
         }
       ]
     }
