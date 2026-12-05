@@ -107,6 +107,7 @@ public class WebServer {
         List<String> warnings = new ArrayList<>(HeroRepository.validate(pool));
         warnings.addAll(gear.validate(pool.keySet(), home.resolve("web/icons")));
         warnings.addAll(pro.validate(pool.keySet(), home.resolve("web/teams")));
+        warnings.addAll(validateBracketConfigs(home, pro));
         mapEffects.unknownHeroes(pool.keySet()).forEach(b -> warnings.add("hero-traits.csv names an unknown hero " + b));
         news = new NewsRepository(home.resolve("data/news"));
         warnings.addAll(news.validate(pool.keySet(), home.resolve("web/news")));
@@ -726,6 +727,55 @@ public class WebServer {
                     kv.length > 1 ? URLDecoder.decode(kv[1], StandardCharsets.UTF_8) : "");
         }
         return map;
+    }
+
+
+    /** Validate every optional bracket archive at startup using the same source records the pages display. */
+    private static List<String> validateBracketConfigs(Path root, ProLeagueRepository leagues) {
+        List<String> warnings = new ArrayList<>();
+        Path nationalRoot = root.resolve("data/national-events");
+        if (Files.isDirectory(nationalRoot)) {
+            try (var paths = Files.walk(nationalRoot, 3)) {
+                for (Path config : paths.filter(p -> p.getFileName().toString().equals("brackets.json")).toList()) {
+                    Path dir = config.getParent();
+                    try {
+                        List<Csv.Row> eventRows = Csv.read(dir.resolve("event.csv"), 7);
+                        List<Csv.Row> matchRows = Csv.read(dir.resolve("matches.csv"), 13);
+                        List<Csv.Row> teamRows = Csv.read(dir.resolve("teams.csv"), 6);
+                        if (eventRows.isEmpty()) throw new IOException("event.csv has no event row");
+                        String eventId = eventRows.get(0).text(0), edition = eventRows.get(0).text(3);
+                        List<BracketRepository.SourceMatch> source = matchRows.stream().map(r ->
+                                new BracketRepository.SourceMatch(r.text(0), r.text(1), r.text(2), r.text(5), r.text(6),
+                                        r.integer(7, -1), r.integer(8, -1), r.text(9))).toList();
+                        List<BracketRepository.Team> teams = teamRows.stream().map(r ->
+                                new BracketRepository.Team(r.text(0), r.text(7))).toList();
+                        BracketRepository.load(config, eventId, edition, source, teams);
+                    } catch (IOException | RuntimeException e) {
+                        warnings.add("bracket config " + config + ": " + e.getMessage());
+                    }
+                }
+            } catch (IOException e) {
+                warnings.add("could not scan national bracket configs: " + e.getMessage());
+            }
+        }
+        Path proRoot = root.resolve("data/pro-brackets");
+        if (Files.isDirectory(proRoot)) {
+            for (ProLeagueRepository.ProLeague league : leagues.leagues()) {
+                Path config = proRoot.resolve(league.id()).resolve(league.season() + ".json");
+                if (!Files.isRegularFile(config)) continue;
+                try {
+                    List<BracketRepository.SourceMatch> source = leagues.matches(league.id(), league.season()).stream()
+                            .map(m -> new BracketRepository.SourceMatch(m.id(), m.leagueId(), m.season(),
+                                    m.team1Id(), m.team2Id(), m.team1Score(), m.team2Score(), m.status())).toList();
+                    List<BracketRepository.Team> teams = leagues.teamsInLeague(league.id(), league.season()).stream()
+                            .map(t -> new BracketRepository.Team(t.id(), t.group())).toList();
+                    BracketRepository.load(config, league.id(), league.season(), source, teams);
+                } catch (IOException | RuntimeException e) {
+                    warnings.add("bracket config " + config + ": " + e.getMessage());
+                }
+            }
+        }
+        return warnings;
     }
 
     private static void loadIcons(Path file) throws IOException {
