@@ -106,3 +106,39 @@
 
 /* Shared flag helper fallback for unknown country codes. */
 .country-flag-fallback{display:inline-grid;place-items:center;font:700 10px var(--display);color:var(--gold-hi);background:var(--gold-wash);border:1px solid var(--gold-lo);border-radius:3px;min-width:24px;min-height:18px}
+
+
+/* Tournament bracket — compact matchups arranged as a readable progression */
+.bracket-section{margin:4px 0 28px;min-width:0}
+.bracket-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 24px;padding-bottom:16px;border-bottom:1px solid var(--hair)}
+.bracket-heading>div{min-width:0}
+.bracket-eyebrow{display:block;margin-bottom:5px;color:var(--gold);font:600 9px var(--display);letter-spacing:.18em}
+.bracket-heading h2{margin:0;color:var(--ink);font:700 23px var(--display)}
+.bracket-format{flex:none;color:var(--ink-3);font-size:10px;text-transform:capitalize}
+.bracket-rounds{display:flex;align-items:stretch;gap:34px;overflow-x:auto;padding:0 2px 16px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.bracket-round{position:relative;display:flex;flex:1 0 260px;flex-direction:column;min-width:260px;max-width:390px}
+.bracket-round:not(:last-child)::after{content:"";position:absolute;z-index:0;top:45px;right:-19px;width:1px;height:calc(100% - 70px);background:var(--line)}
+.bracket-round-heading{display:flex;align-items:center;gap:9px;min-height:30px;margin-bottom:13px}
+.bracket-round-index{display:grid;place-items:center;width:23px;height:23px;border:1px solid var(--gold-lo);border-radius:6px;color:var(--gold-hi);font:600 9px var(--display)}
+.bracket-round-heading h3{margin:0;color:var(--gold);font:600 11px var(--display);letter-spacing:.12em;text-transform:uppercase}
+.bracket-round-matches{display:flex;flex:1;flex-direction:column;justify-content:space-around;gap:16px}
+.bracket-match{position:relative;z-index:1;overflow:hidden;padding:9px 12px 10px;border:1px solid var(--line);border-radius:9px;background:linear-gradient(145deg,var(--card),var(--stone-1));box-shadow:0 5px 16px rgba(0,0,0,.12);transition:border-color .16s,transform .16s}
+.bracket-match:hover{border-color:var(--gold-lo);transform:translateY(-1px)}
+.bracket-match-top{display:flex;align-items:center;justify-content:flex-end;min-height:16px;margin-bottom:4px}
+.bracket-match-top span{color:var(--ink-3);font:600 8px var(--display);letter-spacing:.12em}
+.bracket-match.is-complete .bracket-match-top span{color:var(--gold)}
+.bracket-side{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:39px;padding:5px 1px;border-top:1px solid var(--hair);color:var(--ink-2)}
+.bracket-participant{display:flex;align-items:center;gap:9px;min-width:0}
+.bracket-participant b{overflow:hidden;color:var(--tx);font-size:12px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+.bracket-participant .competition-flag{width:25px;height:19px;object-fit:contain;box-shadow:0 0 0 1px rgba(255,255,255,.1);border-radius:2px}
+.bracket-side>strong{flex:none;min-width:18px;text-align:right;color:var(--ink-3);font:700 14px var(--display);font-variant-numeric:tabular-nums}
+.bracket-side.is-winner .bracket-participant b,.bracket-side.is-winner>strong{color:var(--gold-hi)}
+.bracket-side.is-loser .bracket-participant b,.bracket-side.is-loser>strong{opacity:.42}
+.bracket-side .bracket-participant b:only-child{color:var(--ink-3)}
+@media(max-width:700px){
+ .bracket-heading{margin-bottom:17px}
+ .bracket-heading h2{font-size:20px}
+ .bracket-rounds{gap:24px}
+ .bracket-round{flex-basis:min(78vw,300px);min-width:min(78vw,300px)}
+ .bracket-round:not(:last-child)::after{right:-13px}
+}
