@@ -61,12 +61,13 @@
       const source=track.querySelector('[data-match="'+CSS.escape(slot.match_id)+'"]');if(!source)return;
       const sourceMatch=byId.get(slot.match_id);
       const sa=Number(sourceMatch?.team1Score??sourceMatch?.team1_score),sb=Number(sourceMatch?.team2Score??sourceMatch?.team2_score);
-      let sourceRow=slot.type==='winner'?0:1;
-      if(done(sourceMatch)&&Number.isFinite(sa)&&Number.isFinite(sb)&&sa!==sb){
-       const firstWon=sa>sb;sourceRow=(slot.type==='winner'?(firstWon?0:1):(firstWon?1:0));
+      const hasResult=done(sourceMatch)&&Number.isFinite(sa)&&Number.isFinite(sb)&&sa!==sb;
+      let sourceSide=source;
+      if(hasResult){
+       const firstWon=sa>sb,sourceRow=(slot.type==='winner'?(firstWon?0:1):(firstWon?1:0));
+       sourceSide=source.querySelectorAll('.bracket-side')[sourceRow];
       }
       const targetRow=side==='team1'?0:1;
-      const sourceSide=source.querySelectorAll('.bracket-side')[sourceRow];
       const targetSide=target.querySelectorAll('.bracket-side')[targetRow];
       if(!sourceSide||!targetSide)return;
       const a=sourceSide.getBoundingClientRect(),b=targetSide.getBoundingClientRect();
