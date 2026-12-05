@@ -1,24 +1,24 @@
 # National teams template
 # team_id, event_id, country_code, country_name, team_name, coach, status, group
-cam,asian_games_2026_qualifier,KH,Cambodia,Cambodia,,active,A
-idn,asian_games_2026_qualifier,ID,Indonesia,Indonesia,,active,A
-lao,asian_games_2026_qualifier,LA,Laos,Laos,,active,A
-mas,asian_games_2026_qualifier,MY,Malaysia,Malaysia,,active,A
-mya,asian_games_2026_qualifier,MM,Myanmar,Myanmar,,active,A
-phi,asian_games_2026_qualifier,PH,Philippines,Philippines,,active,A
-sgp,asian_games_2026_qualifier,SG,Singapore,Singapore,,active,A
-vie,asian_games_2026_qualifier,VN,Vietnam,Vietnam,,active,A
-ira,asian_games_2026_qualifier,IR,Iran,Iran,,active,B
-jor,asian_games_2026_qualifier,JO,Jordan,Jordan,,active,B
-oma,asian_games_2026_qualifier,OM,Oman,Oman,,active,B
-uae,asian_games_2026_qualifier,AE,United Arab Emirates,United Arab Emirates,,active,B
-ksa,asian_games_2026_qualifier,SA,Saudi Arabia,Saudi Arabia,,active,B
-kaz,asian_games_2026_qualifier,KZ,Kazakhstan,Kazakhstan,,active,C
-kgz,asian_games_2026_qualifier,KG,Kyrgyzstan,Kyrgyzstan,,active,C
-tjk,asian_games_2026_qualifier,TJ,Tajikistan,Tajikistan,,active,C
-uzb,asian_games_2026_qualifier,UZ,Uzbekistan,Uzbekistan,,active,C
-hkg,asian_games_2026_qualifier,HK,Hong Kong,Hong Kong,,active,D
-mgl,asian_games_2026_qualifier,MN,Mongolia,Mongolia,,active,D
-nep,asian_games_2026_qualifier,NP,Nepal,Nepal,,active,D
-pak,asian_games_2026_qualifier,PK,Pakistan,Pakistan,,active,D
-sri,asian_games_2026_qualifier,LK,Sri Lanka,Sri Lanka,,active,D
+cam,asian_games_2026_qualifier,KH,Cambodia,Cambodia,,active,Southeast Asia
+idn,asian_games_2026_qualifier,ID,Indonesia,Indonesia,,active,Southeast Asia
+lao,asian_games_2026_qualifier,LA,Laos,Laos,,active,Southeast Asia
+mas,asian_games_2026_qualifier,MY,Malaysia,Malaysia,,active,Southeast Asia
+mya,asian_games_2026_qualifier,MM,Myanmar,Myanmar,,active,Southeast Asia
+phi,asian_games_2026_qualifier,PH,Philippines,Philippines,,active,Southeast Asia
+sgp,asian_games_2026_qualifier,SG,Singapore,Singapore,,active,Southeast Asia
+vie,asian_games_2026_qualifier,VN,Vietnam,Vietnam,,active,Southeast Asia
+ira,asian_games_2026_qualifier,IR,Iran,Iran,,active,West Asia
+jor,asian_games_2026_qualifier,JO,Jordan,Jordan,,active,West Asia
+oma,asian_games_2026_qualifier,OM,Oman,Oman,,active,West Asia
+uae,asian_games_2026_qualifier,AE,United Arab Emirates,United Arab Emirates,,active,West Asia
+ksa,asian_games_2026_qualifier,SA,Saudi Arabia,Saudi Arabia,,active,West Asia
+kaz,asian_games_2026_qualifier,KZ,Kazakhstan,Kazakhstan,,active,Central Asia
+kgz,asian_games_2026_qualifier,KG,Kyrgyzstan,Kyrgyzstan,,active,Central Asia
+tjk,asian_games_2026_qualifier,TJ,Tajikistan,Tajikistan,,active,Central Asia
+uzb,asian_games_2026_qualifier,UZ,Uzbekistan,Uzbekistan,,active,Central Asia
+hkg,asian_games_2026_qualifier,HK,Hong Kong,Hong Kong,,active,East Asia and South Asia
+mgl,asian_games_2026_qualifier,MN,Mongolia,Mongolia,,active,East Asia and South Asia
+nep,asian_games_2026_qualifier,NP,Nepal,Nepal,,active,East Asia and South Asia
+pak,asian_games_2026_qualifier,PK,Pakistan,Pakistan,,active,East Asia and South Asia
+sri,asian_games_2026_qualifier,LK,Sri Lanka,Sri Lanka,,active,East Asia and South Asia

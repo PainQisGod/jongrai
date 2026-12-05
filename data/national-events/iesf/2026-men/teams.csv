@@ -1,0 +1,10 @@
+# National teams template
+# team_id, event_id, country_code, country_name, team_name, coach, status, group
+cam,iesf_2026_men,KH,Cambodia,Cambodia,,active,A
+dom,iesf_2026_men,DO,Dominican Republic,Dominican Republic,,active,B
+egy,iesf_2026_men,EG,Egypt,Egypt,,active,A
+idn,iesf_2026_men,ID,Indonesia,Indonesia,,active,A
+mas,iesf_2026_men,MY,Malaysia,Malaysia,,active,B
+mya,iesf_2026_men,MM,Myanmar,Myanmar,,active,B
+nep,iesf_2026_men,NP,Nepal,Nepal,,active,A
+tur,iesf_2026_men,TR,Turkey,Turkey,,active,B

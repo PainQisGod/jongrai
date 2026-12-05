@@ -1,0 +1,12 @@
+# National event matches use the same columns as pro-matches.csv.
+# match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp
+# league_id contains the event_id; week is the round; day is the match number.
+# match_type: group for group-stage matches; playoff for knockout matches.
+# status: scheduled, live, finished, forfeit, postponed, cancelled.
+match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp
+iesf_2026_women_1,iesf_2026_women,2026,1,1,idn,tur,,,scheduled,2026-12-15 - 00:00 WIB,,upper semifinal,3,
+iesf_2026_women_2,iesf_2026_women,2026,1,1,egy,arg,,,scheduled,2026-12-15 - 00:00 WIB,,upper semifinal,3,
+iesf_2026_women_3,iesf_2026_women,2026,1,2,TBA,TBA,,,scheduled,2026-12-16 - 00:00 WIB,,upper final,3,
+iesf_2026_women_4,iesf_2026_women,2026,1,2,TBA,TBA,,,scheduled,2026-12-16 - 00:00 WIB,,lower semifinal,3,
+iesf_2026_women_5,iesf_2026_women,2026,1,4,TBA,TBA,,,scheduled,2026-12-18 - 00:00 WIB,,lower final,3,
+iesf_2026_women_6,iesf_2026_women,2026,1,4,TBA,TBA,,,scheduled,2026-12-18 - 00:00 WIB,,grand final,5,
