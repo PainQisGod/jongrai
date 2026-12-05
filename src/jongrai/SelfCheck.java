@@ -473,10 +473,6 @@ public final class SelfCheck {
             bracketSources.add(new BracketRepository.SourceMatch(row.text(0), row.text(1), row.text(2),
                     row.text(5), row.text(6), row.integer(7, -1), row.integer(8, -1), row.text(9)));
         }
-        List<BracketRepository.Team> bracketTeams = new java.util.ArrayList<>();
-        for (Csv.Row row : Csv.read(seasonDir.resolve("pro-teams.csv"), 7)) {
-            bracketTeams.add(new BracketRepository.Team(row.text(0), row.text(10)));
-        }
         Map<String, String> bracketSeasons = Map.of(
                 "mpl_kh", "Season 11", "mpl_ph", "Season 18", "mpl_my", "Season 18",
                 "mpl_id", "Season 18", "msl_mm", "Season 4", "mtc", "Season 8",
@@ -487,8 +483,14 @@ public final class SelfCheck {
         for (Map.Entry<String, String> entry : bracketSeasons.entrySet()) {
             Path config = home.resolve("data/pro-brackets").resolve(entry.getKey())
                     .resolve(entry.getValue() + ".json");
+            List<BracketRepository.Team> leagueTeams = new java.util.ArrayList<>();
+            for (Csv.Row row : Csv.read(seasonDir.resolve("pro-teams.csv"), 7)) {
+                if (row.text(1).equals(entry.getKey()) && row.text(2).equals(entry.getValue())) {
+                    leagueTeams.add(new BracketRepository.Team(row.text(0), row.text(10)));
+                }
+            }
             BracketRepository bracket = BracketRepository.load(config, entry.getKey(),
-                    entry.getValue(), bracketSources, bracketTeams);
+                    entry.getValue(), bracketSources, leagueTeams);
             check(bracket.matches().size() == bracketMatchCounts.get(entry.getKey()),
                     entry.getKey() + " " + entry.getValue() + " playoff bracket loads every archived match");
         }
