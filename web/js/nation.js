@@ -188,6 +188,28 @@ function renderNationalHeroes(){
  $n('heroesPanel').querySelectorAll('th[data-sort]').forEach(th=>th.addEventListener('click',()=>{const key=th.dataset.sort;nationalHeroSort=nationalHeroSort.key===key?{key,dir:-nationalHeroSort.dir}:{key,dir:key==='name'?1:-1};renderNationalHeroes()}));
 }
 
+
+async function loadNationalBracket(){
+ const tab=$n('nationalBracketTab'),panel=$n('bracketPanel');
+ try{
+  const response=await fetch(EVENT_BASE+'/brackets.json',{cache:'no-cache'});
+  if(!response.ok)throw new Error('No bracket configuration');
+  const config=await response.json();
+  if(!Array.isArray(config.brackets)||!config.brackets.length)throw new Error('Empty bracket configuration');
+  tab.hidden=false;
+  window.JongraiBracket.render($n('bracketContent'),config,nationalMatches,
+   id=>teamName(id),id=>countryFlag(id));
+ }catch(e){
+  tab.hidden=true;panel.hidden=true;$n('bracketContent').innerHTML='';
+  if(tab.classList.contains('active')){
+   document.querySelectorAll('#nationalTabs .tab').forEach(item=>{
+    const active=item.dataset.tab==='standings';
+    item.classList.toggle('active',active);item.setAttribute('aria-selected',String(active));
+   });
+   ['standings','matches','teams','drafts','heroes','bracket'].forEach(key=>{const p=$n(key+'Panel');if(p)p.hidden=key!=='standings'});
+  }
+ }
+}
 async function loadNationalEventData(){
  const event=nationalEvents.find(e=>e.event_id===currentNationalEventId);
  if(!event)return;
@@ -199,7 +221,7 @@ async function loadNationalEventData(){
   nationalMatches=matches.map(r=>({match_id:r[0],event_id:r[1],season:r[2],round:num(r[3]),match_number:num(r[4]),team1_id:r[5],team2_id:r[6],team1_score:num(r[7]),team2_score:num(r[8]),status:r[9],scheduled_time:r[10],completed_time:r[11],match_type:r[12],stage:r[12],best_of:num(r[13]),mvp:r[14]||''}));
   nationalDrafts=drafts.map(r=>({draft_id:r[0],match_id:r[1],event_id:r[2],season:r[3],game_number:num(r[4]),blue_team_id:r[5],red_team_id:r[6],blue_bans:r[7],red_bans:r[8],blue_picks:r[9],red_picks:r[10],blue_side:r[11],winner_team_id:r[12],patch:r[13],map:r[14],duration:r[15],mvp:r[16]}));
   try{const heroes=await fetch('/api/heroes').then(r=>r.ok?r.json():[]);if(Array.isArray(heroes))heroes.forEach(h=>heroIcons[String(h.name).toLowerCase()]={icon:h.icon||'',slug:h.slug||''})}catch(e){}
-  renderNationalStandings();renderNationalMatches();renderNationalTeams();renderNationalDrafts();await refreshNationalHeroes();
+  renderNationalStandings();renderNationalMatches();renderNationalTeams();renderNationalDrafts();await loadNationalBracket();await refreshNationalHeroes();
  }catch(e){console.error(e);['standingsPanel','matchesPanel','teamsPanel','draftsPanel','heroesPanel'].forEach(id=>panelMessage(id,t('nt.loadError','Could not load national event data'),e.message));}
 }
 async function loadNationalEvent(){
@@ -226,7 +248,7 @@ document.querySelectorAll('#nationalTabs .tab').forEach(tab=>{
    item.classList.toggle('active',active);
    item.setAttribute('aria-selected',String(active));
   });
-  ['standings','matches','teams','drafts','heroes'].forEach(key=>{
+  ['standings','matches','teams','drafts','heroes','bracket'].forEach(key=>{
    const panel=$n(key+'Panel');
    if(panel)panel.hidden=key!==name;
   });
