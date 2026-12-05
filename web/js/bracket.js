@@ -6,7 +6,8 @@
   if(!container)return;
   if(!config||!Array.isArray(config.brackets)||!config.brackets.length){container.innerHTML='';return}
   const byId=new Map((matches||[]).map(m=>[m.id||m.match_id,m]));
-  const resolve=(slot)=>{
+  const definitions=new Map();(config.brackets||[]).forEach(b=>(b.rounds||[]).forEach(r=>(r.matches||[]).forEach(m=>definitions.set(m.match_id,m))));
+  const resolve=(slot,seen=new Set())=>{
    if(!slot)return null;
    if(slot.type==='bye')return {bye:true,resolved:true,id:''};
    if(slot.type==='team')return {id:slot.id,resolved:true};
@@ -15,8 +16,17 @@
     return list[slot.rank-1]?{id:list[slot.rank-1],resolved:true}:null;
    }
    if(slot.type==='winner'||slot.type==='loser'){
+    if(seen.has(slot.match_id))return null;
     const m=byId.get(slot.match_id);
-    if(!done(m))return null;
+    if(!done(m)){
+     const upstream=definitions.get(slot.match_id);
+     if(!upstream)return null;
+     const nextSeen=new Set(seen);nextSeen.add(slot.match_id);
+     const a=resolve(upstream.team1,nextSeen),b=resolve(upstream.team2,nextSeen);
+     if(a?.bye&&b?.resolved)return slot.type==='winner'?b:a;
+     if(b?.bye&&a?.resolved)return slot.type==='winner'?a:b;
+     return null;
+    }
     const a=Number(m.team1Score??m.team1_score),b=Number(m.team2Score??m.team2_score);
     if(!Number.isFinite(a)||!Number.isFinite(b)||a===b)return null;
     const first=a>b, winner=slot.type==='winner';
