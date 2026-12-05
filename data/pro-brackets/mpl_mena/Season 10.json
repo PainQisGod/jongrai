@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "brackets": [
+    {
+      "id": "playoffs",
+      "name": "Playoffs",
+      "type": "double_elimination",
+      "connectors": false,
+      "rounds": [
+        {
+          "id": "upper_quarterfinal",
+          "name": "Upper Quarterfinal",
+          "matches": [
+            {
+              "match_id": "mpl_mena_s10_po_1",
+              "team1": {
+                "type": "team",
+                "id": "flcn"
+              },
+              "team2": {
+                "type": "team",
+                "id": "gs"
+              }
+            },
+            {
+              "match_id": "mpl_mena_s10_po_2",
+              "team1": {
+                "type": "team",
+                "id": "twis"
+              },
+              "team2": {
+                "type": "team",
+                "id": "xp"
+              }
+            }
+          ]
+        },
+        {
+          "id": "upper_semifinal",
+          "name": "Upper Semifinal",
+          "matches": [
+            {
+              "match_id": "mpl_mena_s10_po_3",
+              "team1": {
+                "type": "team",
+                "id": "gk"
+              },
+              "team2": {
+                "type": "team",
+                "id": "flcn"
+              }
+            },
+            {
+              "match_id": "mpl_mena_s10_po_4",
+              "team1": {
+                "type": "team",
+                "id": "tec"
+              },
+              "team2": {
+                "type": "team",
+                "id": "xp"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lower_semifinal",
+          "name": "Lower Semifinal",
+          "matches": [
+            {
+              "match_id": "mpl_mena_s10_po_5",
+              "team1": {
+                "type": "team",
+                "id": "gk"
+              },
+              "team2": {
+                "type": "team",
+                "id": "xp"
+              }
+            }
+          ]
+        },
+        {
+          "id": "upper_final",
+          "name": "Upper Final",
+          "matches": [
+            {
+              "match_id": "mpl_mena_s10_po_6",
+              "team1": {
+                "type": "team",
+                "id": "flcn"
+              },
+              "team2": {
+                "type": "team",
+                "id": "tec"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lower_final",
+          "name": "Lower Final",
+          "matches": [
+            {
+              "match_id": "mpl_mena_s10_po_7",
+              "team1": {
+                "type": "team",
+                "id": "flcn"
+              },
+              "team2": {
+                "type": "team",
+                "id": "xp"
+              }
+            }
+          ]
+        },
+        {
+          "id": "grand_final",
+          "name": "Grand Final",
+          "matches": [
+            {
+              "match_id": "mpl_mena_s10_po_8",
+              "team1": {
+                "type": "team",
+                "id": "tec"
+              },
+              "team2": {
+                "type": "team",
+                "id": "flcn"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
