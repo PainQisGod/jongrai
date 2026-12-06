@@ -1,0 +1,18 @@
+# National event matches use the same columns as pro-matches.csv.
+# match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp
+# league_id contains the event_id; week is the round; day is the match number.
+# match_type: group for group-stage matches; playoff for knockout matches.
+# status: scheduled, live, finished, forfeit, postponed, cancelled.
+match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp
+# Southeast Asia and Oceania
+enc_2027_qualifier_seaoc_1,enc_2027_qualifier,2027,1,1,tls,gua,2,0,finished,2026-08-15 - 17:00 ICT,,upper quarterfinal,3,
+enc_2027_qualifier_seaoc_2,enc_2027_qualifier,2027,1,1,tha,aus,1,2,finished,2026-08-15 - 17:00 ICT,,upper quarterfinal,3,
+enc_2027_qualifier_seaoc_3,enc_2027_qualifier,2027,1,1,bru,nzl,2,0,finished,2026-08-15 - 17:00 ICT,,upper quarterfinal,3,
+enc_2027_qualifier_seaoc_4,enc_2027_qualifier,2027,1,1,tha,nzl,2,0,finished,2026-08-15 - 19:00 ICT,,Lower Bracket Round 1,3,
+enc_2027_qualifier_seaoc_5,enc_2027_qualifier,2027,1,1,vie,tls,2,0,finished,2026-08-15 - 19:00 ICT,,upper semifinal,3,
+enc_2027_qualifier_seaoc_6,enc_2027_qualifier,2027,1,1,aus,bru,1,2,finished,2026-08-15 - 19:00 ICT,,upper semifinal,3,
+enc_2027_qualifier_seaoc_7,enc_2027_qualifier,2027,1,1,aus,gua,2,0,finished,2026-08-15 - 21:00 ICT,,lower quarterfinal,3,
+enc_2027_qualifier_seaoc_8,enc_2027_qualifier,2027,1,1,tls,tha,2,0,finished,2026-08-15 - 21:00 ICT,,lower quarterfinal,3,
+enc_2027_qualifier_seaoc_9,enc_2027_qualifier,2027,1,1,aus,tls,1,2,finished,2026-08-15 - 23:00 ICT,,lower semifinal,3,
+enc_2027_qualifier_seaoc_10,enc_2027_qualifier,2027,1,2,vie,bru,3,2,finished,2026-08-16 - 14:00 ICT,,upper final,5,
+enc_2027_qualifier_seaoc_11,enc_2027_qualifier,2027,1,2,bru,tls,3,0,finished,2026-08-16 - 16:00 ICT,,lower final,5,

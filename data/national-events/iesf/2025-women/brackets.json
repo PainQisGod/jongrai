@@ -2,14 +2,14 @@
   "version": 1,
   "brackets": [
     {
-      "id": "upper",
-      "name": "Upper Bracket",
+      "id": "playoffs",
+      "name": "Playoffs",
       "type": "double_elimination",
       "connectors": false,
       "rounds": [
         {
-          "id": "upper_semifinals",
-          "name": "Upper Semifinals",
+          "id": "upper_semifinal",
+          "name": "Upper Bracket Semifinal",
           "matches": [
             {
               "match_id": "iesf_2025_women_po_1",
@@ -33,33 +33,29 @@
                 "id": "cam"
               }
             }
-          ]
+          ],
+          "column": 2,
+          "lane": "upper"
         },
         {
           "id": "upper_final",
-          "name": "Upper Final",
+          "name": "Upper Bracket Final",
           "matches": [
             {
               "match_id": "iesf_2025_women_po_7",
               "team1": {
-                "type": "winner",
-                "match_id": "iesf_2025_women_po_1"
+                "type": "team",
+                "id": "egy"
               },
               "team2": {
-                "type": "winner",
-                "match_id": "iesf_2025_women_po_2"
+                "type": "team",
+                "id": "idn"
               }
             }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "lower",
-      "name": "Lower Bracket",
-      "type": "double_elimination",
-      "connectors": false,
-      "rounds": [
+          ],
+          "column": 4,
+          "lane": "upper"
+        },
         {
           "id": "lower_round_1",
           "name": "Lower Bracket Round 1",
@@ -86,78 +82,78 @@
                 "id": "arg"
               }
             }
-          ]
+          ],
+          "column": 1,
+          "lane": "lower"
         },
         {
-          "id": "lower_quarterfinals",
-          "name": "Lower Quarterfinals",
+          "id": "lower_quarterfinal",
+          "name": "Lower Bracket Quarterfinal",
           "matches": [
             {
               "match_id": "iesf_2025_women_po_5",
               "team1": {
-                "type": "loser",
-                "match_id": "iesf_2025_women_po_2"
+                "type": "team",
+                "id": "cam"
               },
               "team2": {
-                "type": "winner",
-                "match_id": "iesf_2025_women_po_3"
+                "type": "team",
+                "id": "tur"
               }
             },
             {
               "match_id": "iesf_2025_women_po_6",
               "team1": {
-                "type": "loser",
-                "match_id": "iesf_2025_women_po_1"
+                "type": "team",
+                "id": "mas"
               },
               "team2": {
-                "type": "winner",
-                "match_id": "iesf_2025_women_po_4"
+                "type": "team",
+                "id": "arg"
               }
             }
-          ]
+          ],
+          "column": 2,
+          "lane": "lower"
         },
         {
           "id": "lower_semifinal",
-          "name": "Lower Semifinal",
+          "name": "Lower Bracket Semifinal",
           "matches": [
             {
               "match_id": "iesf_2025_women_po_8",
               "team1": {
-                "type": "winner",
-                "match_id": "iesf_2025_women_po_5"
+                "type": "team",
+                "id": "cam"
               },
               "team2": {
-                "type": "winner",
-                "match_id": "iesf_2025_women_po_6"
+                "type": "team",
+                "id": "mas"
               }
             }
-          ]
+          ],
+          "column": 3,
+          "lane": "lower"
         },
         {
           "id": "lower_final",
-          "name": "Lower Final",
+          "name": "Lower Bracket Final",
           "matches": [
             {
               "match_id": "iesf_2025_women_po_9",
               "team1": {
-                "type": "loser",
-                "match_id": "iesf_2025_women_po_7"
+                "type": "team",
+                "id": "egy"
               },
               "team2": {
-                "type": "winner",
-                "match_id": "iesf_2025_women_po_8"
+                "type": "team",
+                "id": "cam"
               }
             }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "final",
-      "name": "Grand Final",
-      "type": "double_elimination",
-      "connectors": false,
-      "rounds": [
+          ],
+          "column": 4,
+          "lane": "lower"
+        },
         {
           "id": "grand_final",
           "name": "Grand Final",
@@ -165,15 +161,17 @@
             {
               "match_id": "iesf_2025_women_po_10",
               "team1": {
-                "type": "winner",
-                "match_id": "iesf_2025_women_po_7"
+                "type": "team",
+                "id": "idn"
               },
               "team2": {
-                "type": "winner",
-                "match_id": "iesf_2025_women_po_9"
+                "type": "team",
+                "id": "cam"
               }
             }
-          ]
+          ],
+          "column": 5,
+          "lane": "final"
         }
       ]
     }

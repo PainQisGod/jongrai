@@ -99,7 +99,7 @@
         },
         {
           "id": "upper_final",
-          "name": "Upper Final",
+          "name": "Upper Bracket Final",
           "matches": [
             {
               "match_id": "msl_mm_s4_po_1",
@@ -118,7 +118,7 @@
         },
         {
           "id": "lower_semifinal",
-          "name": "Lower Semifinal",
+          "name": "Lower Bracket Semifinal",
           "matches": [
             {
               "match_id": "msl_mm_s4_po_2",
@@ -132,12 +132,12 @@
               }
             }
           ],
-          "column": 4,
+          "column": 3,
           "lane": "lower"
         },
         {
           "id": "lower_final",
-          "name": "Lower Final",
+          "name": "Lower Bracket Final",
           "matches": [
             {
               "match_id": "msl_mm_s4_po_3",
@@ -151,7 +151,7 @@
               }
             }
           ],
-          "column": 5,
+          "column": 4,
           "lane": "lower"
         },
         {
@@ -170,7 +170,7 @@
               }
             }
           ],
-          "column": 6,
+          "column": 5,
           "lane": "final"
         }
       ]

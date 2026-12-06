@@ -46,8 +46,8 @@
                 "id": "mas"
               },
               "team2": {
-                "type": "winner",
-                "match_id": "sea_games_2025_women_po_1"
+                "type": "team",
+                "id": "mya"
               }
             },
             {
@@ -57,8 +57,8 @@
                 "id": "phi"
               },
               "team2": {
-                "type": "winner",
-                "match_id": "sea_games_2025_women_po_2"
+                "type": "team",
+                "id": "idn"
               }
             }
           ]
@@ -70,24 +70,24 @@
             {
               "match_id": "sea_games_2025_women_po_6",
               "team1": {
-                "type": "winner",
-                "match_id": "sea_games_2025_women_po_3"
+                "type": "team",
+                "id": "mas"
               },
               "team2": {
-                "type": "winner",
-                "match_id": "sea_games_2025_women_po_4"
+                "type": "team",
+                "id": "phi"
               },
               "label": "Grand Final"
             },
             {
               "match_id": "sea_games_2025_women_po_5",
               "team1": {
-                "type": "loser",
-                "match_id": "sea_games_2025_women_po_3"
+                "type": "team",
+                "id": "mya"
               },
               "team2": {
-                "type": "loser",
-                "match_id": "sea_games_2025_women_po_4"
+                "type": "team",
+                "id": "idn"
               },
               "label": "Third Place"
             }

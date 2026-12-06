@@ -9,7 +9,7 @@
       "rounds": [
         {
           "id": "upper_quarterfinal",
-          "name": "Upper Quarterfinal",
+          "name": "Upper Bracket Quarterfinal",
           "matches": [
             {
               "match_id": "cnm_s3_po_1",
@@ -39,7 +39,7 @@
         },
         {
           "id": "upper_semifinal",
-          "name": "Upper Semifinal",
+          "name": "Upper Bracket Semifinal",
           "matches": [
             {
               "match_id": "cnm_s3_po_3",
@@ -69,7 +69,7 @@
         },
         {
           "id": "lower_semifinal",
-          "name": "Lower Semifinal",
+          "name": "Lower Bracket Semifinal",
           "matches": [
             {
               "match_id": "cnm_s3_po_5",
@@ -83,12 +83,12 @@
               }
             }
           ],
-          "column": 3,
+          "column": 2,
           "lane": "lower"
         },
         {
           "id": "upper_final",
-          "name": "Upper Final",
+          "name": "Upper Bracket Final",
           "matches": [
             {
               "match_id": "cnm_s3_po_6",
@@ -107,7 +107,7 @@
         },
         {
           "id": "lower_final",
-          "name": "Lower Final",
+          "name": "Lower Bracket Final",
           "matches": [
             {
               "match_id": "cnm_s3_po_7",
@@ -121,7 +121,7 @@
               }
             }
           ],
-          "column": 4,
+          "column": 3,
           "lane": "lower"
         },
         {
@@ -140,7 +140,7 @@
               }
             }
           ],
-          "column": 5,
+          "column": 4,
           "lane": "final"
         }
       ]

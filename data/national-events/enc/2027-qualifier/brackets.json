@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "brackets": [
+    {
+      "id": "playoffs",
+      "name": "Southeast Asia and Oceania",
+      "type": "double_elimination",
+      "connectors": false,
+      "rounds": [
+        {
+          "id": "upper_quarterfinal",
+          "name": "Upper Bracket Quarterfinal",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_seaoc_1",
+              "team1": {
+                "type": "team",
+                "id": "tls"
+              },
+              "team2": {
+                "type": "team",
+                "id": "gua"
+              }
+            },
+            {
+              "match_id": "enc_2027_qualifier_seaoc_2",
+              "team1": {
+                "type": "team",
+                "id": "tha"
+              },
+              "team2": {
+                "type": "team",
+                "id": "aus"
+              }
+            },
+            {
+              "match_id": "enc_2027_qualifier_seaoc_3",
+              "team1": {
+                "type": "team",
+                "id": "bru"
+              },
+              "team2": {
+                "type": "team",
+                "id": "nzl"
+              }
+            }
+          ],
+          "column": 1,
+          "lane": "upper"
+        },
+        {
+          "id": "upper_semifinal",
+          "name": "Upper Bracket Semifinal",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_seaoc_5",
+              "team1": {
+                "type": "team",
+                "id": "vie"
+              },
+              "team2": {
+                "type": "team",
+                "id": "tls"
+              }
+            },
+            {
+              "match_id": "enc_2027_qualifier_seaoc_6",
+              "team1": {
+                "type": "team",
+                "id": "aus"
+              },
+              "team2": {
+                "type": "team",
+                "id": "bru"
+              }
+            }
+          ],
+          "column": 2,
+          "lane": "upper"
+        },
+        {
+          "id": "upper_final",
+          "name": "Upper Bracket Final",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_seaoc_10",
+              "team1": {
+                "type": "team",
+                "id": "vie"
+              },
+              "team2": {
+                "type": "team",
+                "id": "bru"
+              }
+            }
+          ],
+          "column": 4,
+          "lane": "upper"
+        },
+        {
+          "id": "lower_round_1",
+          "name": "Lower Bracket Round 1",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_seaoc_4",
+              "team1": {
+                "type": "team",
+                "id": "tha"
+              },
+              "team2": {
+                "type": "team",
+                "id": "nzl"
+              }
+            }
+          ],
+          "column": 1,
+          "lane": "lower"
+        },
+        {
+          "id": "lower_quarterfinal",
+          "name": "Lower Bracket Quarterfinal",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_seaoc_7",
+              "team1": {
+                "type": "team",
+                "id": "aus"
+              },
+              "team2": {
+                "type": "team",
+                "id": "gua"
+              }
+            },
+            {
+              "match_id": "enc_2027_qualifier_seaoc_8",
+              "team1": {
+                "type": "team",
+                "id": "tls"
+              },
+              "team2": {
+                "type": "team",
+                "id": "tha"
+              }
+            }
+          ],
+          "column": 2,
+          "lane": "lower"
+        },
+        {
+          "id": "lower_semifinal",
+          "name": "Lower Bracket Semifinal",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_seaoc_9",
+              "team1": {
+                "type": "team",
+                "id": "aus"
+              },
+              "team2": {
+                "type": "team",
+                "id": "tls"
+              }
+            }
+          ],
+          "column": 3,
+          "lane": "lower"
+        },
+        {
+          "id": "lower_final",
+          "name": "Lower Bracket Final",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_seaoc_11",
+              "team1": {
+                "type": "team",
+                "id": "bru"
+              },
+              "team2": {
+                "type": "team",
+                "id": "tls"
+              }
+            }
+          ],
+          "column": 4,
+          "lane": "lower"
+        }
+      ]
+    }
+  ]
+}
