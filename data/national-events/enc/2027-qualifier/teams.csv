@@ -1,5 +1,6 @@
 # National teams template
 # team_id, event_id, country_code, country_name, team_name, coach, status, group
+# Southeast Asia and Oceania
 aus,enc_2027_qualifier,AU,Australia,Australia,,active,Southeast Asia and Oceania
 bru,enc_2027_qualifier,BN,Brunei,Brunei,,active,Southeast Asia and Oceania
 gua,enc_2027_qualifier,GU,Guam,Guam,,active,Southeast Asia and Oceania
@@ -7,3 +8,9 @@ nzl,enc_2027_qualifier,NZ,New Zealand,New Zealand,,active,Southeast Asia and Oce
 tha,enc_2027_qualifier,TH,Thailand,Thailand,,active,Southeast Asia and Oceania
 tls,enc_2027_qualifier,TL,Timor-Leste,Timor-Leste,,active,Southeast Asia and Oceania
 vie,enc_2027_qualifier,VN,Vietnam,Vietnam,,active,Southeast Asia and Oceania
+# South Asia
+ban,enc_2027_qualifier,BD,Bangladesh,Bangladesh,,active,South Asia
+mdv,enc_2027_qualifier,MV,Maldives,Maldives,,active,South Asia
+sri,enc_2027_qualifier,LK,Sri Lanka,Sri Lanka,,active,South Asia
+nep,enc_2027_qualifier,NP,Nepal,Nepal,,active,South Asia
+pak,enc_2027_qualifier,PK,Pakistan,Pakistan,,active,South Asia

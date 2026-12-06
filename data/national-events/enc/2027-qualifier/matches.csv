@@ -16,3 +16,12 @@ enc_2027_qualifier_seaoc_8,enc_2027_qualifier,2027,1,1,tls,tha,2,0,finished,2026
 enc_2027_qualifier_seaoc_9,enc_2027_qualifier,2027,1,1,aus,tls,1,2,finished,2026-08-15 - 23:00 ICT,,lower semifinal,3,
 enc_2027_qualifier_seaoc_10,enc_2027_qualifier,2027,1,2,vie,bru,3,2,finished,2026-08-16 - 14:00 ICT,,upper final,5,
 enc_2027_qualifier_seaoc_11,enc_2027_qualifier,2027,1,2,bru,tls,3,0,finished,2026-08-16 - 16:00 ICT,,lower final,5,
+# South Asia
+enc_2027_qualifier_sa_1,enc_2027_qualifier,2027,1,1,ban,pak,0,2,finished,2026-08-15 - 17:00 ICT,,upper quarterfinal,3,
+enc_2027_qualifier_sa_2,enc_2027_qualifier,2027,1,1,nep,pak,2,0,finished,2026-08-15 - 18:15 ICT,,upper semifinal,3,
+enc_2027_qualifier_sa_3,enc_2027_qualifier,2027,1,1,sri,mdv,1,2,finished,2026-08-15 - 18:15 ICT,,upper semifinal,3,
+enc_2027_qualifier_sa_4,enc_2027_qualifier,2027,1,1,nep,mdv,2,0,finished,2026-08-15 - 19:30 ICT,,upper final,3,
+enc_2027_qualifier_sa_5,enc_2027_qualifier,2027,1,1,ban,sri,2,0,finished,2026-08-15 - 19:30 ICT,,lower quarterfinal,3,
+enc_2027_qualifier_sa_6,enc_2027_qualifier,2027,1,1,ban,pak,1,2,finished,2026-08-15 - 20:45 ICT,,lower semifinal,3,
+enc_2027_qualifier_sa_7,enc_2027_qualifier,2027,1,1,mdv,pak,0,2,finished,2026-08-15 - 22:00 ICT,,lower final,3,
+enc_2027_qualifier_sa_8,enc_2027_qualifier,2027,1,2,nep,pak,3,1,finished,2026-08-16 - 17:00 ICT,,grand final,5,
