@@ -499,7 +499,7 @@ public final class SelfCheck {
             if (entry.getKey().equals("mpl_kh")) {
                 // Regression guard: the Java validator must accept the same static-image metadata
                 // already allowed by brackets.schema.json and used by the web bracket renderer.
-                Map<String, Object> mplBracketConfig = Json.object(Json.parse(
+                Map<?, ?> mplBracketConfig = (Map<?, ?>) Json.parse(
                         Files.readString(config)));
                 check("/bracket/MPL_Cambodia_S11_Bracket.png".equals(mplBracketConfig.get("image"))
                                 && "MPL Cambodia Season 11".equals(mplBracketConfig.get("imageTitle"))
