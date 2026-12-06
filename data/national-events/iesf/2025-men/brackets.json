@@ -98,7 +98,8 @@
               "team2": {
                 "type": "winner",
                 "match_id": "iesf_2025_men_po_6"
-              }
+              },
+              "label": "Grand Final"
             },
             {
               "match_id": "iesf_2025_men_po_7",
@@ -109,7 +110,8 @@
               "team2": {
                 "type": "loser",
                 "match_id": "iesf_2025_men_po_6"
-              }
+              },
+              "label": "Third Place"
             }
           ]
         }

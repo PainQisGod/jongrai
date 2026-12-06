@@ -76,7 +76,8 @@
               "team2": {
                 "type": "winner",
                 "match_id": "sea_games_2025_women_po_4"
-              }
+              },
+              "label": "Grand Final"
             },
             {
               "match_id": "sea_games_2025_women_po_5",
@@ -87,7 +88,8 @@
               "team2": {
                 "type": "loser",
                 "match_id": "sea_games_2025_women_po_4"
-              }
+              },
+              "label": "Third Place"
             }
           ]
         }

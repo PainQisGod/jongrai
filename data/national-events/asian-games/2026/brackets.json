@@ -4,6 +4,7 @@
     {
       "id": "main",
       "name": "Playoffs",
+      "connectors": false,
       "type": "single_elimination",
       "rounds": [
         {
