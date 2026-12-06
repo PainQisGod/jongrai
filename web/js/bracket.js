@@ -98,7 +98,7 @@
   container.innerHTML=brackets.map(bracket=>
    '<section class="bracket-section"><header class="bracket-heading"><div><span class="bracket-eyebrow">TOURNAMENT BRACKET</span><h2>'+esc(bracket.name||bracket.id)+'</h2></div><span class="bracket-format">'+esc(bracket.type||'Tournament').replaceAll('_',' ')+'</span></header>'+
    '<div class="bracket-rounds'+(doubleElimination?' is-double-elimination':'')+'">'+(bracket.rounds||[]).map((round,index)=>
-    '<section class="bracket-round"'+(doubleElimination?' data-lane="'+esc(round._lane)+'" style="grid-column:'+round._column+';grid-row:'+(round._lane==='lower'?'2':round._lane==='final'?'1 / span 2':'1')+'"':'')+'><div class="bracket-round-heading"><span class="bracket-round-index">'+String(index+1).padStart(2,'0')+'</span><h3>'+esc(round.name||round.id)+'</h3></div><div class="bracket-round-matches">'+(round.matches||[]).map(def=>{
+    '<section class="bracket-round"'+(doubleElimination?' data-lane="'+esc(round._lane)+'" style="grid-column:'+round._column+';grid-row:'+(round._lane==='lower'?'2':round._lane==='final'?'1 / span 2':'1')+'"':(index===bracket.rounds.length-1?' data-lane="final"':''))+'><div class="bracket-round-heading"><span class="bracket-round-index">'+String(index+1).padStart(2,'0')+'</span><h3>'+esc(round.name||round.id)+'</h3></div><div class="bracket-round-matches">'+(round.matches||[]).map(def=>{
      const m=byId.get(def.match_id),finished=done(m),a=Number(m?.team1Score??m?.team1_score),b=Number(m?.team2Score??m?.team2_score);
      const hasScore=finished&&Number.isFinite(a)&&Number.isFinite(b),firstWon=hasScore&&a>b,secondWon=hasScore&&b>a;
      const status=String(m?.status||'scheduled').toLowerCase(),statusText=finished?'COMPLETED':status==='live'?'LIVE':'UPCOMING';
