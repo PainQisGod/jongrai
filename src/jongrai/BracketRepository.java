@@ -74,9 +74,24 @@ public final class BracketRepository {
 
         Map<String, Object> root = object(parsed, "root", errors);
         if (root != null) {
-            allowed(root, Set.of("version", "brackets"), "root", errors);
+            allowed(root, Set.of("version", "brackets", "image", "imageTitle", "imageAlt"), "root", errors);
             if (!(root.get("version") instanceof Number n) || n.intValue() != 1 || n.doubleValue() != 1.0) {
                 errors.add("root.version must be 1");
+            }
+            // These presentation fields are also declared in brackets.schema.json and consumed by
+            // the web renderer. Validate them here so CI accepts the same config format as the UI.
+            if (root.containsKey("image")) {
+                Object image = root.get("image");
+                if (!(image instanceof String path)
+                        || !path.matches("/bracket/[A-Za-z0-9._/-]+\\\\.(?i:png|jpe?g|webp)")) {
+                    errors.add("root.image must be a /bracket/ PNG, JPEG, or WebP path");
+                }
+            }
+            for (String key : List.of("imageTitle", "imageAlt")) {
+                if (root.containsKey(key)
+                        && (!(root.get(key) instanceof String value) || value.isBlank())) {
+                    errors.add("root." + key + " must be a non-empty string");
+                }
             }
         }
         List<Object> rawBrackets = array(root == null ? null : root.get("brackets"), "root.brackets", errors);
