@@ -13,25 +13,13 @@
           "matches": [
             {
               "match_id": "msl_mm_s4_w6_d1_m1",
-              "team1": {
-                "type": "team",
-                "id": "mseal"
-              },
-              "team2": {
-                "type": "team",
-                "id": "wyv"
-              }
+              "team1": { "type": "team", "id": "mseal" },
+              "team2": { "type": "team", "id": "wyv" }
             },
             {
               "match_id": "msl_mm_s4_w6_d1_m2",
-              "team1": {
-                "type": "team",
-                "id": "aies"
-              },
-              "team2": {
-                "type": "team",
-                "id": "t7"
-              }
+              "team1": { "type": "team", "id": "aies" },
+              "team2": { "type": "team", "id": "t7" }
             }
           ],
           "column": 1,
@@ -43,25 +31,13 @@
           "matches": [
             {
               "match_id": "msl_mm_s4_pi_1",
-              "team1": {
-                "type": "team",
-                "id": "tecbg"
-              },
-              "team2": {
-                "type": "team",
-                "id": "wyv"
-              }
+              "team1": { "type": "team", "id": "tecbg" },
+              "team2": { "type": "team", "id": "wyv" }
             },
             {
               "match_id": "msl_mm_s4_pi_2",
-              "team1": {
-                "type": "team",
-                "id": "secret"
-              },
-              "team2": {
-                "type": "team",
-                "id": "aies"
-              }
+              "team1": { "type": "team", "id": "secret" },
+              "team2": { "type": "team", "id": "aies" }
             }
           ],
           "column": 2,
@@ -73,25 +49,13 @@
           "matches": [
             {
               "match_id": "msl_mm_s4_pi_3",
-              "team1": {
-                "type": "team",
-                "id": "fcon"
-              },
-              "team2": {
-                "type": "team",
-                "id": "wyv"
-              }
+              "team1": { "type": "team", "id": "fcon" },
+              "team2": { "type": "team", "id": "wyv" }
             },
             {
               "match_id": "msl_mm_s4_pi_4",
-              "team1": {
-                "type": "team",
-                "id": "yg"
-              },
-              "team2": {
-                "type": "team",
-                "id": "secret"
-              }
+              "team1": { "type": "team", "id": "yg" },
+              "team2": { "type": "team", "id": "secret" }
             }
           ],
           "column": 3,
@@ -103,14 +67,8 @@
           "matches": [
             {
               "match_id": "msl_mm_s4_po_1",
-              "team1": {
-                "type": "team",
-                "id": "fcon"
-              },
-              "team2": {
-                "type": "team",
-                "id": "yg"
-              }
+              "team1": { "type": "team", "id": "fcon" },
+              "team2": { "type": "team", "id": "yg" }
             }
           ],
           "column": 4,
@@ -122,14 +80,8 @@
           "matches": [
             {
               "match_id": "msl_mm_s4_po_2",
-              "team1": {
-                "type": "team",
-                "id": "wyv"
-              },
-              "team2": {
-                "type": "team",
-                "id": "secret"
-              }
+              "team1": { "type": "team", "id": "wyv" },
+              "team2": { "type": "team", "id": "secret" }
             }
           ],
           "column": 3,
@@ -141,14 +93,8 @@
           "matches": [
             {
               "match_id": "msl_mm_s4_po_3",
-              "team1": {
-                "type": "team",
-                "id": "yg"
-              },
-              "team2": {
-                "type": "team",
-                "id": "secret"
-              }
+              "team1": { "type": "team", "id": "yg" },
+              "team2": { "type": "team", "id": "secret" }
             }
           ],
           "column": 4,
@@ -160,14 +106,8 @@
           "matches": [
             {
               "match_id": "msl_mm_s4_po_4",
-              "team1": {
-                "type": "team",
-                "id": "fcon"
-              },
-              "team2": {
-                "type": "team",
-                "id": "yg"
-              }
+              "team1": { "type": "team", "id": "fcon" },
+              "team2": { "type": "team", "id": "yg" }
             }
           ],
           "column": 5,

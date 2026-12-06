@@ -13,25 +13,13 @@
           "matches": [
             {
               "match_id": "sea_games_2025_men_po_1",
-              "team1": {
-                "type": "team",
-                "id": "vie"
-              },
-              "team2": {
-                "type": "team",
-                "id": "idn"
-              }
+              "team1": { "type": "team", "id": "vie" },
+              "team2": { "type": "team", "id": "idn" }
             },
             {
               "match_id": "sea_games_2025_men_po_2",
-              "team1": {
-                "type": "team",
-                "id": "mas"
-              },
-              "team2": {
-                "type": "team",
-                "id": "tha"
-              }
+              "team1": { "type": "team", "id": "mas" },
+              "team2": { "type": "team", "id": "tha" }
             }
           ]
         },
@@ -41,25 +29,13 @@
           "matches": [
             {
               "match_id": "sea_games_2025_men_po_3",
-              "team1": {
-                "type": "team",
-                "id": "phi"
-              },
-              "team2": {
-                "type": "team",
-                "id": "idn"
-              }
+              "team1": { "type": "team", "id": "phi" },
+              "team2": { "type": "team", "id": "idn" }
             },
             {
               "match_id": "sea_games_2025_men_po_4",
-              "team1": {
-                "type": "team",
-                "id": "mya"
-              },
-              "team2": {
-                "type": "team",
-                "id": "mas"
-              }
+              "team1": { "type": "team", "id": "mya" },
+              "team2": { "type": "team", "id": "mas" }
             }
           ]
         },
@@ -69,26 +45,14 @@
           "matches": [
             {
               "match_id": "sea_games_2025_men_po_6",
-              "team1": {
-                "type": "team",
-                "id": "phi"
-              },
-              "team2": {
-                "type": "team",
-                "id": "mas"
-              },
+              "team1": { "type": "team", "id": "phi" },
+              "team2": { "type": "team", "id": "mas" },
               "label": "Grand Final"
             },
             {
               "match_id": "sea_games_2025_men_po_5",
-              "team1": {
-                "type": "team",
-                "id": "idn"
-              },
-              "team2": {
-                "type": "team",
-                "id": "mya"
-              },
+              "team1": { "type": "team", "id": "idn" },
+              "team2": { "type": "team", "id": "mya" },
               "label": "Third Place"
             }
           ]

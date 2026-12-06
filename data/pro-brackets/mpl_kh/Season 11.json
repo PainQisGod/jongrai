@@ -13,25 +13,13 @@
           "matches": [
             {
               "match_id": "mpl_kh_s11_po_1",
-              "team1": {
-                "type": "team",
-                "id": "pro"
-              },
-              "team2": {
-                "type": "team",
-                "id": "tnr"
-              }
+              "team1": { "type": "team", "id": "pro" },
+              "team2": { "type": "team", "id": "tnr" }
             },
             {
               "match_id": "mpl_kh_s11_po_2",
-              "team1": {
-                "type": "team",
-                "id": "flkh"
-              },
-              "team2": {
-                "type": "team",
-                "id": "val"
-              }
+              "team1": { "type": "team", "id": "flkh" },
+              "team2": { "type": "team", "id": "val" }
             }
           ],
           "column": 1,
@@ -43,10 +31,7 @@
           "matches": [
             {
               "match_id": "mpl_kh_s11_po_3",
-              "team1": {
-                "type": "team",
-                "id": "vgr"
-              },
+              "team1": { "type": "team", "id": "vgr" },
               "team2": {
                 "type": "winner",
                 "match_id": "mpl_kh_s11_po_1"
@@ -54,10 +39,7 @@
             },
             {
               "match_id": "mpl_kh_s11_po_4",
-              "team1": {
-                "type": "team",
-                "id": "rvz"
-              },
+              "team1": { "type": "team", "id": "rvz" },
               "team2": {
                 "type": "winner",
                 "match_id": "mpl_kh_s11_po_2"

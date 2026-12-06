@@ -13,25 +13,13 @@
           "matches": [
             {
               "match_id": "mtc_s8_po_1",
-              "team1": {
-                "type": "team",
-                "id": "bw"
-              },
-              "team2": {
-                "type": "team",
-                "id": "pcf"
-              }
+              "team1": { "type": "team", "id": "bw" },
+              "team2": { "type": "team", "id": "pcf" }
             },
             {
               "match_id": "mtc_s8_po_2",
-              "team1": {
-                "type": "team",
-                "id": "dia"
-              },
-              "team2": {
-                "type": "team",
-                "id": "bgt"
-              }
+              "team1": { "type": "team", "id": "dia" },
+              "team2": { "type": "team", "id": "bgt" }
             }
           ],
           "column": 1,
@@ -43,25 +31,13 @@
           "matches": [
             {
               "match_id": "mtc_s8_po_3",
-              "team1": {
-                "type": "team",
-                "id": "aur"
-              },
-              "team2": {
-                "type": "team",
-                "id": "pcf"
-              }
+              "team1": { "type": "team", "id": "aur" },
+              "team2": { "type": "team", "id": "pcf" }
             },
             {
               "match_id": "mtc_s8_po_4",
-              "team1": {
-                "type": "team",
-                "id": "fut"
-              },
-              "team2": {
-                "type": "team",
-                "id": "dia"
-              }
+              "team1": { "type": "team", "id": "fut" },
+              "team2": { "type": "team", "id": "dia" }
             }
           ],
           "column": 2,
@@ -73,25 +49,13 @@
           "matches": [
             {
               "match_id": "mtc_s8_po_5",
-              "team1": {
-                "type": "team",
-                "id": "fut"
-              },
-              "team2": {
-                "type": "team",
-                "id": "bw"
-              }
+              "team1": { "type": "team", "id": "fut" },
+              "team2": { "type": "team", "id": "bw" }
             },
             {
               "match_id": "mtc_s8_po_6",
-              "team1": {
-                "type": "team",
-                "id": "pcf"
-              },
-              "team2": {
-                "type": "team",
-                "id": "bgt"
-              }
+              "team1": { "type": "team", "id": "pcf" },
+              "team2": { "type": "team", "id": "bgt" }
             }
           ],
           "column": 2,
@@ -103,14 +67,8 @@
           "matches": [
             {
               "match_id": "mtc_s8_po_7",
-              "team1": {
-                "type": "team",
-                "id": "pcf"
-              },
-              "team2": {
-                "type": "team",
-                "id": "fut"
-              }
+              "team1": { "type": "team", "id": "pcf" },
+              "team2": { "type": "team", "id": "fut" }
             }
           ],
           "column": 3,
@@ -122,14 +80,8 @@
           "matches": [
             {
               "match_id": "mtc_s8_po_8",
-              "team1": {
-                "type": "team",
-                "id": "aur"
-              },
-              "team2": {
-                "type": "team",
-                "id": "dia"
-              }
+              "team1": { "type": "team", "id": "aur" },
+              "team2": { "type": "team", "id": "dia" }
             }
           ],
           "column": 4,
@@ -141,14 +93,8 @@
           "matches": [
             {
               "match_id": "mtc_s8_po_9",
-              "team1": {
-                "type": "team",
-                "id": "dia"
-              },
-              "team2": {
-                "type": "team",
-                "id": "fut"
-              }
+              "team1": { "type": "team", "id": "dia" },
+              "team2": { "type": "team", "id": "fut" }
             }
           ],
           "column": 4,
@@ -160,14 +106,8 @@
           "matches": [
             {
               "match_id": "mtc_s8_po_10",
-              "team1": {
-                "type": "team",
-                "id": "aur"
-              },
-              "team2": {
-                "type": "team",
-                "id": "fut"
-              }
+              "team1": { "type": "team", "id": "aur" },
+              "team2": { "type": "team", "id": "fut" }
             }
           ],
           "column": 5,

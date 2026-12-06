@@ -13,25 +13,13 @@
           "matches": [
             {
               "match_id": "caec_2026_po_1",
-              "team1": {
-                "type": "team",
-                "id": "cam"
-              },
-              "team2": {
-                "type": "team",
-                "id": "idn"
-              }
+              "team1": { "type": "team", "id": "cam" },
+              "team2": { "type": "team", "id": "idn" }
             },
             {
               "match_id": "caec_2026_po_2",
-              "team1": {
-                "type": "team",
-                "id": "chn"
-              },
-              "team2": {
-                "type": "team",
-                "id": "mya"
-              }
+              "team1": { "type": "team", "id": "chn" },
+              "team2": { "type": "team", "id": "mya" }
             }
           ]
         },
@@ -41,26 +29,14 @@
           "matches": [
             {
               "match_id": "caec_2026_po_4",
-              "team1": {
-                "type": "team",
-                "id": "idn"
-              },
-              "team2": {
-                "type": "team",
-                "id": "mya"
-              },
+              "team1": { "type": "team", "id": "idn" },
+              "team2": { "type": "team", "id": "mya" },
               "label": "Grand Final"
             },
             {
               "match_id": "caec_2026_po_3",
-              "team1": {
-                "type": "team",
-                "id": "cam"
-              },
-              "team2": {
-                "type": "team",
-                "id": "chn"
-              },
+              "team1": { "type": "team", "id": "cam" },
+              "team2": { "type": "team", "id": "chn" },
               "label": "Third Place"
             }
           ]

@@ -13,25 +13,13 @@
           "matches": [
             {
               "match_id": "iesf_2026_women_po_1",
-              "team1": {
-                "type": "team",
-                "id": "idn"
-              },
-              "team2": {
-                "type": "team",
-                "id": "tur"
-              }
+              "team1": { "type": "team", "id": "idn" },
+              "team2": { "type": "team", "id": "tur" }
             },
             {
               "match_id": "iesf_2026_women_po_2",
-              "team1": {
-                "type": "team",
-                "id": "egy"
-              },
-              "team2": {
-                "type": "team",
-                "id": "arg"
-              }
+              "team1": { "type": "team", "id": "egy" },
+              "team2": { "type": "team", "id": "arg" }
             }
           ],
           "column": 1,
@@ -43,14 +31,8 @@
           "matches": [
             {
               "match_id": "iesf_2026_women_po_4",
-              "team1": {
-                "type": "team",
-                "id": "TBA"
-              },
-              "team2": {
-                "type": "team",
-                "id": "TBA"
-              }
+              "team1": { "type": "team", "id": "TBA" },
+              "team2": { "type": "team", "id": "TBA" }
             }
           ],
           "column": 1,
@@ -62,14 +44,8 @@
           "matches": [
             {
               "match_id": "iesf_2026_women_po_3",
-              "team1": {
-                "type": "team",
-                "id": "TBA"
-              },
-              "team2": {
-                "type": "team",
-                "id": "TBA"
-              }
+              "team1": { "type": "team", "id": "TBA" },
+              "team2": { "type": "team", "id": "TBA" }
             }
           ],
           "column": 2,
@@ -81,14 +57,8 @@
           "matches": [
             {
               "match_id": "iesf_2026_women_po_5",
-              "team1": {
-                "type": "team",
-                "id": "TBA"
-              },
-              "team2": {
-                "type": "team",
-                "id": "TBA"
-              }
+              "team1": { "type": "team", "id": "TBA" },
+              "team2": { "type": "team", "id": "TBA" }
             }
           ],
           "column": 2,
@@ -100,14 +70,8 @@
           "matches": [
             {
               "match_id": "iesf_2026_women_po_6",
-              "team1": {
-                "type": "team",
-                "id": "TBA"
-              },
-              "team2": {
-                "type": "team",
-                "id": "TBA"
-              }
+              "team1": { "type": "team", "id": "TBA" },
+              "team2": { "type": "team", "id": "TBA" }
             }
           ],
           "column": 3,

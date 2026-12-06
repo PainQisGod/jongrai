@@ -13,47 +13,23 @@
           "matches": [
             {
               "match_id": "iesf_2025_men_po_1",
-              "team1": {
-                "type": "team",
-                "id": "mas"
-              },
-              "team2": {
-                "type": "team",
-                "id": "mgl"
-              }
+              "team1": { "type": "team", "id": "mas" },
+              "team2": { "type": "team", "id": "mgl" }
             },
             {
               "match_id": "iesf_2025_men_po_2",
-              "team1": {
-                "type": "team",
-                "id": "mya"
-              },
-              "team2": {
-                "type": "team",
-                "id": "tur"
-              }
+              "team1": { "type": "team", "id": "mya" },
+              "team2": { "type": "team", "id": "tur" }
             },
             {
               "match_id": "iesf_2025_men_po_3",
-              "team1": {
-                "type": "team",
-                "id": "idn"
-              },
-              "team2": {
-                "type": "team",
-                "id": "nep"
-              }
+              "team1": { "type": "team", "id": "idn" },
+              "team2": { "type": "team", "id": "nep" }
             },
             {
               "match_id": "iesf_2025_men_po_4",
-              "team1": {
-                "type": "team",
-                "id": "cam"
-              },
-              "team2": {
-                "type": "team",
-                "id": "kaz"
-              }
+              "team1": { "type": "team", "id": "cam" },
+              "team2": { "type": "team", "id": "kaz" }
             }
           ]
         },
@@ -63,25 +39,13 @@
           "matches": [
             {
               "match_id": "iesf_2025_men_po_5",
-              "team1": {
-                "type": "team",
-                "id": "mas"
-              },
-              "team2": {
-                "type": "team",
-                "id": "idn"
-              }
+              "team1": { "type": "team", "id": "mas" },
+              "team2": { "type": "team", "id": "idn" }
             },
             {
               "match_id": "iesf_2025_men_po_6",
-              "team1": {
-                "type": "team",
-                "id": "cam"
-              },
-              "team2": {
-                "type": "team",
-                "id": "tur"
-              }
+              "team1": { "type": "team", "id": "cam" },
+              "team2": { "type": "team", "id": "tur" }
             }
           ]
         },
@@ -91,26 +55,14 @@
           "matches": [
             {
               "match_id": "iesf_2025_men_po_8",
-              "team1": {
-                "type": "team",
-                "id": "mas"
-              },
-              "team2": {
-                "type": "team",
-                "id": "cam"
-              },
+              "team1": { "type": "team", "id": "mas" },
+              "team2": { "type": "team", "id": "cam" },
               "label": "Grand Final"
             },
             {
               "match_id": "iesf_2025_men_po_7",
-              "team1": {
-                "type": "team",
-                "id": "idn"
-              },
-              "team2": {
-                "type": "team",
-                "id": "tur"
-              },
+              "team1": { "type": "team", "id": "idn" },
+              "team2": { "type": "team", "id": "tur" },
               "label": "Third Place"
             }
           ]

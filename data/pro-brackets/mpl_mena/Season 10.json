@@ -13,25 +13,13 @@
           "matches": [
             {
               "match_id": "mpl_mena_s10_po_1",
-              "team1": {
-                "type": "team",
-                "id": "flcn"
-              },
-              "team2": {
-                "type": "team",
-                "id": "gs"
-              }
+              "team1": { "type": "team", "id": "flcn" },
+              "team2": { "type": "team", "id": "gs" }
             },
             {
               "match_id": "mpl_mena_s10_po_2",
-              "team1": {
-                "type": "team",
-                "id": "twis"
-              },
-              "team2": {
-                "type": "team",
-                "id": "xp"
-              }
+              "team1": { "type": "team", "id": "twis" },
+              "team2": { "type": "team", "id": "xp" }
             }
           ],
           "column": 1,
@@ -43,25 +31,13 @@
           "matches": [
             {
               "match_id": "mpl_mena_s10_po_3",
-              "team1": {
-                "type": "team",
-                "id": "gk"
-              },
-              "team2": {
-                "type": "team",
-                "id": "flcn"
-              }
+              "team1": { "type": "team", "id": "gk" },
+              "team2": { "type": "team", "id": "flcn" }
             },
             {
               "match_id": "mpl_mena_s10_po_4",
-              "team1": {
-                "type": "team",
-                "id": "tec"
-              },
-              "team2": {
-                "type": "team",
-                "id": "xp"
-              }
+              "team1": { "type": "team", "id": "tec" },
+              "team2": { "type": "team", "id": "xp" }
             }
           ],
           "column": 2,
@@ -73,14 +49,8 @@
           "matches": [
             {
               "match_id": "mpl_mena_s10_po_5",
-              "team1": {
-                "type": "team",
-                "id": "gk"
-              },
-              "team2": {
-                "type": "team",
-                "id": "xp"
-              }
+              "team1": { "type": "team", "id": "gk" },
+              "team2": { "type": "team", "id": "xp" }
             }
           ],
           "column": 2,
@@ -92,14 +62,8 @@
           "matches": [
             {
               "match_id": "mpl_mena_s10_po_6",
-              "team1": {
-                "type": "team",
-                "id": "flcn"
-              },
-              "team2": {
-                "type": "team",
-                "id": "tec"
-              }
+              "team1": { "type": "team", "id": "flcn" },
+              "team2": { "type": "team", "id": "tec" }
             }
           ],
           "column": 3,
@@ -111,14 +75,8 @@
           "matches": [
             {
               "match_id": "mpl_mena_s10_po_7",
-              "team1": {
-                "type": "team",
-                "id": "flcn"
-              },
-              "team2": {
-                "type": "team",
-                "id": "xp"
-              }
+              "team1": { "type": "team", "id": "flcn" },
+              "team2": { "type": "team", "id": "xp" }
             }
           ],
           "column": 3,
@@ -130,14 +88,8 @@
           "matches": [
             {
               "match_id": "mpl_mena_s10_po_8",
-              "team1": {
-                "type": "team",
-                "id": "tec"
-              },
-              "team2": {
-                "type": "team",
-                "id": "flcn"
-              }
+              "team1": { "type": "team", "id": "tec" },
+              "team2": { "type": "team", "id": "flcn" }
             }
           ],
           "column": 4,

@@ -13,25 +13,13 @@
           "matches": [
             {
               "match_id": "iesf_2026_men_po_1",
-              "team1": {
-                "type": "team",
-                "id": "TBA"
-              },
-              "team2": {
-                "type": "team",
-                "id": "TBA"
-              }
+              "team1": { "type": "team", "id": "TBA" },
+              "team2": { "type": "team", "id": "TBA" }
             },
             {
               "match_id": "iesf_2026_men_po_2",
-              "team1": {
-                "type": "team",
-                "id": "TBA"
-              },
-              "team2": {
-                "type": "team",
-                "id": "TBA"
-              }
+              "team1": { "type": "team", "id": "TBA" },
+              "team2": { "type": "team", "id": "TBA" }
             }
           ]
         },
@@ -41,26 +29,14 @@
           "matches": [
             {
               "match_id": "iesf_2026_men_po_4",
-              "team1": {
-                "type": "team",
-                "id": "TBA"
-              },
-              "team2": {
-                "type": "team",
-                "id": "TBA"
-              },
+              "team1": { "type": "team", "id": "TBA" },
+              "team2": { "type": "team", "id": "TBA" },
               "label": "Grand Final"
             },
             {
               "match_id": "iesf_2026_men_po_3",
-              "team1": {
-                "type": "team",
-                "id": "TBA"
-              },
-              "team2": {
-                "type": "team",
-                "id": "TBA"
-              },
+              "team1": { "type": "team", "id": "TBA" },
+              "team2": { "type": "team", "id": "TBA" },
               "label": "Third Place"
             }
           ]

@@ -13,47 +13,23 @@
           "matches": [
             {
               "match_id": "asian_games_2026_po_1",
-              "team1": {
-                "type": "team",
-                "id": "mya"
-              },
-              "team2": {
-                "type": "team",
-                "id": "cam"
-              }
+              "team1": { "type": "team", "id": "mya" },
+              "team2": { "type": "team", "id": "cam" }
             },
             {
               "match_id": "asian_games_2026_po_2",
-              "team1": {
-                "type": "team",
-                "id": "mas"
-              },
-              "team2": {
-                "type": "team",
-                "id": "jor"
-              }
+              "team1": { "type": "team", "id": "mas" },
+              "team2": { "type": "team", "id": "jor" }
             },
             {
               "match_id": "asian_games_2026_po_3",
-              "team1": {
-                "type": "team",
-                "id": "phi"
-              },
-              "team2": {
-                "type": "team",
-                "id": "idn"
-              }
+              "team1": { "type": "team", "id": "phi" },
+              "team2": { "type": "team", "id": "idn" }
             },
             {
               "match_id": "asian_games_2026_po_4",
-              "team1": {
-                "type": "team",
-                "id": "mgl"
-              },
-              "team2": {
-                "type": "team",
-                "id": "hkg"
-              }
+              "team1": { "type": "team", "id": "mgl" },
+              "team2": { "type": "team", "id": "hkg" }
             }
           ]
         },
@@ -63,25 +39,13 @@
           "matches": [
             {
               "match_id": "asian_games_2026_po_5",
-              "team1": {
-                "type": "team",
-                "id": "mya"
-              },
-              "team2": {
-                "type": "team",
-                "id": "mas"
-              }
+              "team1": { "type": "team", "id": "mya" },
+              "team2": { "type": "team", "id": "mas" }
             },
             {
               "match_id": "asian_games_2026_po_6",
-              "team1": {
-                "type": "team",
-                "id": "idn"
-              },
-              "team2": {
-                "type": "team",
-                "id": "mgl"
-              }
+              "team1": { "type": "team", "id": "idn" },
+              "team2": { "type": "team", "id": "mgl" }
             }
           ]
         },
@@ -91,14 +55,8 @@
           "matches": [
             {
               "match_id": "asian_games_2026_po_7",
-              "team1": {
-                "type": "team",
-                "id": "mya"
-              },
-              "team2": {
-                "type": "team",
-                "id": "idn"
-              }
+              "team1": { "type": "team", "id": "mya" },
+              "team2": { "type": "team", "id": "idn" }
             }
           ]
         }
