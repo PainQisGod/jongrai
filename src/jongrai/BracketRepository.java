@@ -83,7 +83,7 @@ public final class BracketRepository {
             if (root.containsKey("image")) {
                 Object image = root.get("image");
                 if (!(image instanceof String path)
-                        || !path.matches("/bracket/[A-Za-z0-9._/-]+\\\\.(?i:png|jpe?g|webp)")) {
+                        || !path.matches("/bracket/[A-Za-z0-9._/-]+\\.(?i:png|jpe?g|webp)")) {
                     errors.add("root.image must be a /bracket/ PNG, JPEG, or WebP path");
                 }
             }
