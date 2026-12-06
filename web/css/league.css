@@ -230,3 +230,39 @@ table.hs th.sorted::after{content:" " attr(data-dir);font-size:9px}
 .bracket-image-viewport{max-height:min(78vh,1000px);overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);scrollbar-width:thin;overscroll-behavior:contain}
 .bracket-static-image{display:block;width:100%;max-width:100%;height:auto;margin:0 auto;object-fit:contain}
 @media(max-width:520px){.bracket-image-section .bracket-heading{align-items:center;flex-wrap:wrap}.bracket-image-section .bracket-heading>div:first-child{flex:1 1 100%}.bracket-image-controls{margin-left:auto}}
+
+
+/* Double-elimination bracket: one staggered upper/lower progression, like a broadcast bracket. */
+.bracket-rounds.is-double-elimination{
+ display:grid;
+ grid-auto-flow:column;
+ grid-auto-columns:190px;
+ grid-template-rows:minmax(210px,1fr) minmax(210px,1fr);
+ align-items:stretch;
+ gap:18px 24px;
+ min-height:510px;
+ padding:0 4px 18px;
+ overflow-x:auto;
+}
+.bracket-rounds.is-double-elimination .bracket-round{
+ display:flex;
+ flex:none;
+ width:190px;
+ min-width:0;
+ max-width:none;
+}
+.bracket-rounds.is-double-elimination .bracket-round::after{display:none}
+.bracket-rounds.is-double-elimination .bracket-round[data-lane="final"]{align-self:center}
+.bracket-rounds.is-double-elimination .bracket-round[data-lane="lower"] .bracket-round-matches{justify-content:center}
+.bracket-rounds.is-double-elimination .bracket-round-matches{gap:14px;justify-content:space-around}
+.bracket-rounds.is-double-elimination .bracket-match{width:100%}
+.bracket-rounds.is-double-elimination .bracket-participant b{font-size:11px}
+@media(max-width:700px){
+ .bracket-rounds.is-double-elimination{
+  grid-auto-columns:minmax(0,78vw);
+  grid-template-rows:minmax(205px,1fr) minmax(205px,1fr);
+  min-height:480px;
+  gap:16px 18px;
+ }
+ .bracket-rounds.is-double-elimination .bracket-round{width: min(78vw, 290px)}
+}
