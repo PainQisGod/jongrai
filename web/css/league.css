@@ -232,6 +232,25 @@ table.hs th.sorted::after{content:" " attr(data-dir);font-size:9px}
 @media(max-width:520px){.bracket-image-section .bracket-heading{align-items:center;flex-wrap:wrap}.bracket-image-section .bracket-heading>div:first-child{flex:1 1 100%}.bracket-image-controls{margin-left:auto}}
 
 
+/* Championship/final round highlight shared by single- and double-elimination brackets. */
+.bracket-round[data-lane="final"]{
+ align-self:center;
+ padding:16px;
+ border:1px solid var(--gold-lo);
+ border-radius:12px;
+ background:linear-gradient(160deg,var(--gold-wash),var(--card) 58%);
+ box-shadow:0 8px 28px rgba(0,0,0,.18);
+}
+.bracket-round[data-lane="final"] .bracket-round-heading{
+ border-bottom:1px solid var(--gold-lo);
+ padding-bottom:10px;
+}
+.bracket-round[data-lane="final"] .bracket-round-index{
+ background:var(--gold-wash);
+ border-color:var(--gold);
+}
+@media(max-width:700px){.bracket-round[data-lane="final"]{padding:12px}}
+
 /* Double-elimination: preserve the National Tournament round-column styling,
    while giving the upper and lower brackets their own spacious lanes. */
 .bracket-rounds.is-double-elimination{
@@ -269,22 +288,6 @@ table.hs th.sorted::after{content:" " attr(data-dir);font-size:9px}
  border-bottom:1px solid rgba(148,163,184,.2);
  padding-bottom:9px;
 }
-.bracket-rounds.is-double-elimination .bracket-round[data-lane="final"]{
- align-self:center;
- padding:16px;
- border:1px solid var(--gold-lo);
- border-radius:12px;
- background:linear-gradient(160deg,var(--gold-wash),var(--card) 58%);
- box-shadow:0 8px 28px rgba(0,0,0,.18);
-}
-.bracket-rounds.is-double-elimination .bracket-round[data-lane="final"] .bracket-round-heading{
- border-bottom:1px solid var(--gold-lo);
- padding-bottom:10px;
-}
-.bracket-rounds.is-double-elimination .bracket-round[data-lane="final"] .bracket-round-index{
- background:var(--gold-wash);
- border-color:var(--gold);
-}
 .bracket-rounds.is-double-elimination .bracket-round-matches{
  gap:16px;
  justify-content:space-around;
@@ -310,5 +313,4 @@ table.hs th.sorted::after{content:" " attr(data-dir);font-size:9px}
     rgba(148,163,184,.035) 100%);
  }
  .bracket-rounds.is-double-elimination .bracket-round{width:min(78vw,300px)}
- .bracket-rounds.is-double-elimination .bracket-round[data-lane="final"]{padding:12px}
 }
