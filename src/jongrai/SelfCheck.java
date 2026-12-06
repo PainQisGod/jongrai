@@ -497,6 +497,14 @@ public final class SelfCheck {
                             .allMatch(round -> round.column() > 0 && !round.lane().isBlank()),
                     entry.getKey() + " " + entry.getValue() + " playoff rounds define a valid visual lane");
             if (entry.getKey().equals("mpl_kh")) {
+                // Regression guard: the Java validator must accept the same static-image metadata
+                // already allowed by brackets.schema.json and used by the web bracket renderer.
+                Map<String, Object> mplBracketConfig = Json.object(Json.parse(
+                        Files.readString(config)));
+                check("/bracket/MPL_Cambodia_S11_Bracket.png".equals(mplBracketConfig.get("image"))
+                                && "MPL Cambodia Season 11".equals(mplBracketConfig.get("imageTitle"))
+                                && "MPL Cambodia Season 11 tournament bracket".equals(mplBracketConfig.get("imageAlt")),
+                        "MPL KH S11 static bracket image metadata is accepted by the Java bracket loader");
                 BracketRepository.BracketMatch lower = bracket.match("mpl_kh_s11_po_5");
                 BracketRepository.BracketMatch grand = bracket.match("mpl_kh_s11_po_8");
                 check(lower.team1().type().equals("loser") && lower.team2().type().equals("loser")
