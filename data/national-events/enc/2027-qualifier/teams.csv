@@ -14,3 +14,32 @@ mdv,enc_2027_qualifier,MV,Maldives,Maldives,,active,South Asia
 sri,enc_2027_qualifier,LK,Sri Lanka,Sri Lanka,,active,South Asia
 nep,enc_2027_qualifier,NP,Nepal,Nepal,,active,South Asia
 pak,enc_2027_qualifier,PK,Pakistan,Pakistan,,active,South Asia
+# East Asia
+hkg,enc_2027_qualifier,HK,Hong Kong,Hong Kong,,active,East Asia
+jpn,enc_2027_qualifier,JP,Japan,Japan,,active,East Asia
+kor,enc_2027_qualifier,KR,South Korea,South Korea,,active,East Asia
+# Europe
+aut,enc_2027_qualifier,AT,Austria,Austria,,active,Europe
+fra,enc_2027_qualifier,FR,France,France,,active,Europe
+ukm,enc_2027_qualifier,GB,United Kingdom,United Kingdom,,active,Europe
+esp,enc_2027_qualifier,ES,Spain,Spain,,active,Europe
+ita,enc_2027_qualifier,IT,Italy,Italy,,active,Europe
+ire,enc_2027_qualifier,IE,Ireland,Ireland,,active,Europe
+ned,enc_2027_qualifier,NL,Netherlands,Netherlands,,active,Europe
+por,enc_2027_qualifier,PT,Portugal,Portugal,,active,Europe
+# Middle East and North Africa
+geo,enc_2027_qualifier,GE,Georgia,Georgia,,active,Middle East and North Africa
+irq,enc_2027_qualifier,IQ,Iraq,Iraq,,active,Middle East and North Africa
+jor,enc_2027_qualifier,JO,Jordan,Jordan,,active,Middle East and North Africa
+kuw,enc_2027_qualifier,KW,Kuwait,Kuwait,,active,Middle East and North Africa
+lbn,enc_2027_qualifier,LB,Lebanon,Lebanon,,active,Middle East and North Africa
+mar,enc_2027_qualifier,MA,Morocco,Morocco,,active,Middle East and North Africa
+oma,enc_2027_qualifier,OM,Oman,Oman,,active,Middle East and North Africa
+pal,enc_2027_qualifier,PS,Palestine,Palestine,,active,Middle East and North Africa
+azb,enc_2027_qualifier,AZ,Azerbaijan,Azerbaijan,,active,Middle East and North Africa
+bhr,enc_2027_qualifier,BH,Bahrain,Bahrain,,active,Middle East and North Africa
+irn,enc_2027_qualifier,IR,Iran,Iran,,active,Middle East and North Africa
+uae,enc_2027_qualifier,AE,United Arab Emirates,United Arab Emirates,,active,Middle East and North Africa
+yem,enc_2027_qualifier,YE,Yemen,Yemen,,active,Middle East and North Africa
+tun,enc_2027_qualifier,TN,Tunisia,Tunisia,,active,Middle East and North Africa
+syr,enc_2027_qualifier,SY,Syria,Syria,,active,Middle East and North Africa
