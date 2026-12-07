@@ -1,14 +1,14 @@
 team_id,league_id,season,name,short_name,logo,founded,city,coach,status,group,club_id
 # MCT Southeast Asia 2026
-vgr,mct_sea_2026,2026,Vigor Apex,VGR,Vigor_Apex.png,,,,active,C,vigor_apex
-fcon,mct_sea_2026,2026,Falcon Esports,FCON,Falcon_Esports.png,,,,active,C,falcon_esports
-evil,mct_sea_2026,2026,Evil,EVIL,Evil_SG.png,,,,active,B,evil
-sgp,mct_sea_2026,2026,Saigon Phantom,SGP,Saigon_Phantom.png,,,,active,A,saigon_phantom
-flca,mct_sea_2026,2026,Team Falcons Academy,FLCA,Team_Falcons.png,,,,active,D,team_falcons_academy
-btra,mct_sea_2026,2026,Bigetron Academy,BTRA,Bigetron.png,,,,active,D,bigetron_academy
-srga,mct_sea_2026,2026,Selangor Red Giants Academy,SRGA,Selangor_Red_Giants.png,,,,active,D,selangor_red_giants_academy
-esb,mct_sea_2026,2026,ESB Titans,ESB,ESB_Titans.png,,,,active,A,esb_titans
-189,mct_sea_2026,2026,189 Esports,189,189_Esports,,,,active,A,189_esports
-3v,mct_sea_2026,2026,Veni Vidi Vici,3V,Veni_Vidi_Vici.png,,,,active,B,veni_vidi_vici
-bac,mct_sea_2026,2026,Bacon Time,BAC,Bacon_Time.png,,,,active,C,bacon_time
-ten,mct_sea_2026,2026,Tenacity,TEN,Tenacity.png,,,,active,B,tenacity
+vgr,mct_sea_2026,2026,Vigor Apex,VGR (MPL Cambodia),Vigor_Apex.png,,,,active,C,vigor_apex
+fcon,mct_sea_2026,2026,Falcon Esports,FCON (MSL Myanmar),Falcon_Esports.png,,,,active,C,falcon_esports
+evil,mct_sea_2026,2026,Evil,EVIL (MPL Singapore),Evil_SG.png,,,,active,B,evil
+sgp,mct_sea_2026,2026,Saigon Phantom,SGP (Vietnam),Saigon_Phantom.png,,,,active,A,saigon_phantom
+flca,mct_sea_2026,2026,Team Falcons Academy,FLCA (MDL Philippines),Team_Falcons.png,,,,active,D,team_falcons_academy
+btra,mct_sea_2026,2026,Bigetron Academy,BTRA (MDL Indonesia),Bigetron.png,,,,active,D,bigetron_academy
+srga,mct_sea_2026,2026,Selangor Red Giants Academy,SRGA (MAL Malaysia),Selangor_Red_Giants.png,,,,active,D,selangor_red_giants_academy
+esb,mct_sea_2026,2026,ESB Titans,ESB (Brunei),ESB_Titans.png,,,,active,A,esb_titans
+189,mct_sea_2026,2026,189 Esports,189 (Laos),189_Esports.png,,,,active,A,189_esports
+3v,mct_sea_2026,2026,Veni Vidi Vici,3V (Timor-Leste),Veni_Vidi_Vici.png,,,,active,B,veni_vidi_vici
+bac,mct_sea_2026,2026,Bacon Time,BAC (MSL Thailand),Bacon_Time.png,,,,active,C,bacon_time
+ten,mct_sea_2026,2026,Tenacity,TEN (MSL Thailand),Tenacity.png,,,,active,B,tenacity
