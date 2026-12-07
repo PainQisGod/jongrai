@@ -790,6 +790,24 @@ public class WebServer {
                 }
             }
         }
+        Path internationalRoot = root.resolve("data/international-brackets");
+        if (Files.isDirectory(internationalRoot)) {
+            for (ProLeagueRepository.ProLeague tournament : leagues.internationalTournaments()) {
+                Path config = internationalRoot.resolve(tournament.id()).resolve(tournament.season() + ".json");
+                if (!Files.isRegularFile(config)) continue;
+                try {
+                    List<BracketRepository.SourceMatch> source = leagues.matches(tournament.id(), tournament.season()).stream()
+                            .map(m -> new BracketRepository.SourceMatch(m.id(), m.leagueId(), m.season(),
+                                    m.team1Id(), m.team2Id(), m.team1Score(), m.team2Score(), m.status())).toList();
+                    List<BracketRepository.Team> teams = leagues.teamsInLeague(tournament.id(), tournament.season()).stream()
+                            .map(t -> new BracketRepository.Team(t.id(), t.group())).toList();
+                    BracketRepository.load(config, tournament.id(), tournament.season(), source, teams);
+                } catch (IOException | RuntimeException e) {
+                    warnings.add("international bracket config " + config + ": " + e.getMessage());
+                }
+            }
+        }
+
         return warnings;
     }
 
