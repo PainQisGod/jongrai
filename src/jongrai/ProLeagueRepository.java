@@ -14,15 +14,17 @@ import java.util.Set;
 /** Loads professional league data. Every file is required and read through {@link Csv}; standings are calculated, not stored. */
 public final class ProLeagueRepository {
 
-    private final Map<String, ProLeague> leagues;          // keyed by id|season
+    private final Map<String, ProLeague> leagues;          // domestic league seasons, keyed by id|season
+    private final Map<String, ProLeague> internationalTournaments;
     private final Map<String, ProTeam> teams;
     private final Map<String, List<ProMatch>> matches;
     private final Map<String, List<ProDraft>> drafts;
 
-    private ProLeagueRepository(Map<String, ProLeague> leagues, Map<String, ProTeam> teams,
-                                Map<String, List<ProMatch>> matches,
+    private ProLeagueRepository(Map<String, ProLeague> leagues, Map<String, ProLeague> internationalTournaments,
+                                Map<String, ProTeam> teams, Map<String, List<ProMatch>> matches,
                                 Map<String, List<ProDraft>> drafts) {
         this.leagues = leagues;
+        this.internationalTournaments = internationalTournaments;
         this.teams = teams;
         this.matches = matches;
         this.drafts = drafts;
@@ -31,24 +33,34 @@ public final class ProLeagueRepository {
     public static ProLeagueRepository load(Path base) throws IOException {
         return new ProLeagueRepository(
                 loadLeagues(base.resolve("pro-leagues.csv")),
+                loadLeagues(base.resolve("international-tournaments.csv")),
                 loadTeams(seasonFiles(base, "pro-teams.csv")),
                 loadMatches(seasonFiles(base, "pro-matches.csv")),
                 loadDrafts(seasonFiles(base, "pro-drafts.csv")));
     }
 
-    /** One set of pro CSVs per global split; folder names are chronological archive labels. */
+    /** Domestic and international competitions use the same team, match and draft schemas. */
     private static List<Path> seasonFiles(Path base, String filename) throws IOException {
-        Path root = base.resolve("pro-seasons");
-        if (!Files.isDirectory(root)) throw new IOException(root + ": missing pro-seasons directory");
-        List<Path> files;
+        List<Path> files = new ArrayList<>();
+        collectSeasonFiles(base.resolve("pro-seasons"), filename, true, files);
+        collectSeasonFiles(base.resolve("international-seasons"), filename, false, files);
+        return List.copyOf(files);
+    }
+
+    private static void collectSeasonFiles(Path root, String filename, boolean required, List<Path> files) throws IOException {
+        if (!Files.isDirectory(root)) {
+            if (required) throw new IOException(root + ": missing season archive directory");
+            return;
+        }
+        List<Path> found;
         try (var dirs = Files.list(root)) {
-            files = dirs.filter(Files::isDirectory).sorted().map(dir -> dir.resolve(filename)).toList();
+            found = dirs.filter(Files::isDirectory).sorted().map(dir -> dir.resolve(filename)).toList();
         }
-        if (files.isEmpty()) throw new IOException(root + ": no season folders");
-        for (Path file : files) {
+        if (required && found.isEmpty()) throw new IOException(root + ": no season folders");
+        for (Path file : found) {
             if (!Files.isRegularFile(file)) throw new IOException(file + ": missing required file");
+            files.add(file);
         }
-        return files;
     }
 
     private static Map<String, ProLeague> loadLeagues(Path file) throws IOException {
@@ -168,7 +180,22 @@ public final class ProLeagueRepository {
         return List.copyOf(leagues.values());
     }
 
-    /** Every team record across all archived league seasons. */
+    public List<ProLeague> internationalTournaments() {
+        return List.copyOf(internationalTournaments.values());
+    }
+
+    public List<ProLeague> allCompetitions() {
+        List<ProLeague> all = new ArrayList<>(leagues.values());
+        all.addAll(internationalTournaments.values());
+        return List.copyOf(all);
+    }
+
+    public ProLeague competition(String id, String season) {
+        ProLeague competition = leagues.get(id + "|" + season);
+        return competition != null ? competition : internationalTournaments.get(id + "|" + season);
+    }
+
+    /** Every team record across all archived league and international tournament seasons. */
     public List<ProTeam> allTeams() {
         return List.copyOf(teams.values());
     }
@@ -191,7 +218,7 @@ public final class ProLeagueRepository {
      * appears, so a team that has not played yet shows 0-0.
      */
     public List<ProStanding> standings(String leagueId, String season) {
-        ProLeague league = leagues.get(leagueId + "|" + season);
+        ProLeague league = competition(leagueId, season);
         PointsRule rule = league == null ? PointsRule.DEFAULT : PointsRule.parse(league.pointsRule());
         Map<String, int[]> row = new LinkedHashMap<>();           // won, lost, gf, ga, drawn, points
         Map<String, StringBuilder> results = new LinkedHashMap<>(); // W/L/D in date order
@@ -265,13 +292,23 @@ public final class ProLeagueRepository {
     /** Pro games from each league's newest season only (the first row per league in pro-leagues.csv), so older metas don't mix in. */
     public List<ProDraft> currentDrafts() {
         Map<String, String> newest = new LinkedHashMap<>();
-        for (ProLeague l : leagues()) newest.putIfAbsent(l.id(), l.season());
+        for (ProLeague l : allCompetitions()) newest.putIfAbsent(l.id(), l.season());
         return allDrafts().stream().filter(d -> d.season().equals(newest.get(d.leagueId()))).toList();
     }
 
     /** Every recorded pro game, all leagues and seasons. */
     public List<ProDraft> allDrafts() {
         return drafts.values().stream().flatMap(List::stream).toList();
+    }
+
+    public List<ProDraft> allLeagueDrafts() {
+        Set<String> ids = leagues.values().stream().map(ProLeague::id).collect(java.util.stream.Collectors.toSet());
+        return allDrafts().stream().filter(d -> ids.contains(d.leagueId())).toList();
+    }
+
+    public List<ProDraft> allInternationalDrafts() {
+        Set<String> ids = internationalTournaments.values().stream().map(ProLeague::id).collect(java.util.stream.Collectors.toSet());
+        return allDrafts().stream().filter(d -> ids.contains(d.leagueId())).toList();
     }
 
     public List<ProDraft> drafts(String leagueId, String season) {
