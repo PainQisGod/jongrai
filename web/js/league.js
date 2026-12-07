@@ -28,6 +28,11 @@ async function loadLeagues(){
   if(leagues.error)throw new Error(leagues.error);
   leagueOrder=[...new Set(leagues.map(l=>l.id))];
   if(leagues.length) selectLeague(leagues[0].id);
+  else if(COMPETITION_CONFIG.emptyText){
+   $('#leagueBar').innerHTML=`<span class="empty">${esc(COMPETITION_CONFIG.emptyText)}</span>`;
+   $('#seasonBar').innerHTML=''; $('#tabs').hidden=true;
+   $('#standingsEmpty').textContent=COMPETITION_CONFIG.emptyText; $('#standingsEmpty').hidden=false;
+  }
  }catch(e){$('#leagueBar').innerHTML=`<span style="color:var(--mut)">${t('pl.failLeagues','Failed to load leagues')}</span>`;}
 }
 function renderLeagueBar(){
