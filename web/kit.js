@@ -1,8 +1,8 @@
 // Jongrai - shared shell for the redesigned pages. Loaded after /app.js (esc, call, store, laneIcon, meta).
 
-const PAGES = [['/', 'Home', 'nav.home'], ['/news', 'News', 'nav.news'], ['/heroes', 'Heroes', 'nav.heroes'], ['/items', 'Items', 'nav.items'], ['/league', 'League', 'nav.league'], ['/international', 'International Tournament', 'subnav.international'], ['/nation', 'National Tournament', 'subnav.national'], ['/draft', 'Draft', 'nav.draft'], ['/about', 'About', 'nav.about']];
-/** Legacy competition URLs resolve to their new top-level category. */
-const navKey = p => p === '/home' ? '/' : p.startsWith('/heroes/') ? '/heroes' : p.startsWith('/news/') ? '/news' : p === '/league/international' ? '/international' : p === '/league/nation' ? '/nation' : (p === '/elo' || p.startsWith('/league/')) ? '/league' : p;
+const PAGES = [['/', 'Home', 'nav.home'], ['/news', 'News', 'nav.news'], ['/heroes', 'Heroes', 'nav.heroes'], ['/items', 'Items', 'nav.items'], ['/league', 'League', 'nav.league'], ['/draft', 'Draft', 'nav.draft'], ['/about', 'About', 'nav.about']];
+/** All competition and ELO pages belong to the single League section in the main navigation. */
+const navKey = p => p === '/home' ? '/' : p.startsWith('/heroes/') ? '/heroes' : p.startsWith('/news/') ? '/news' : ['/league','/international','/nation','/elo'].includes(p) || p.startsWith('/league/') ? '/league' : p;
 const icon = f => '/icons/' + encodeURIComponent(f);
 
 /* Small round flags for the language switch, drawn inline (no image files).
@@ -27,12 +27,16 @@ async function shell(current) {
   <span class="langsw" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="${LANG === 'en'}">${FLAG_EN}EN</button><button type="button" data-l="km" lang="km" aria-pressed="${LANG === 'km'}">${FLAG_KM}ខ្មែរ</button></span>
   <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navPanel" aria-label="${esc(t('nav.menu', 'Menu'))}"><span></span><span></span><span></span></button></header>`);
   navMenu();
-  if (current === '/league' || current === '/elo' || current.startsWith('/league/elo')) {
-    const elo = current === '/elo' || current.startsWith('/league/elo');
+  const competitionSection = ['/league','/international','/nation'].includes(current);
+  const elo = current === '/elo' || current.startsWith('/league/elo');
+  if (competitionSection || elo) {
+    const activeCompetition = current === '/international' ? 'international' : current === '/nation' ? 'nation' : current === '/league' ? 'league' : '';
     document.querySelector('.bar').insertAdjacentHTML('afterend', `
       <div class="section-nav page" aria-label="League sections">
         <nav class="section-nav-inner">
-          <a href="/league" ${!elo ? 'aria-current="page"' : ''}>${esc(t('subnav.league', 'League'))}</a>
+          <a href="/league" ${activeCompetition === 'league' ? 'aria-current="page"' : ''}>${esc(t('subnav.league', 'League'))}</a>
+          <a href="/international" ${activeCompetition === 'international' ? 'aria-current="page"' : ''}>${esc(t('subnav.international', 'International Tournament'))}</a>
+          <a href="/nation" ${activeCompetition === 'nation' ? 'aria-current="page"' : ''}>${esc(t('subnav.national', 'National Tournament'))}</a>
           <a href="/elo" ${elo ? 'aria-current="page"' : ''}>${esc(t('subnav.elo', 'ELO Ranking'))}</a>
         </nav>
       </div>`);
