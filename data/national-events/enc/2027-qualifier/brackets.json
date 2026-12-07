@@ -515,8 +515,8 @@
           "lane": "lower"
         },
         {
-          "id": "upper_quarterfinal",
-          "name": "Upper Bracket Quarterfinal",
+          "id": "upper_semifinal",
+          "name": "Upper Bracket Semifinal",
           "matches": [
             {
               "match_id": "enc_2027_qualifier_mena_15",
@@ -634,6 +634,439 @@
           ],
           "column": 6,
           "lane": "lower"
+        }
+      ]
+    },
+    {
+      "id": "eeca",
+      "name": "Eastern Europe and Central Asia",
+      "type": "double_elimination",
+      "connectors": false,
+      "rounds": [
+        {
+          "id": "upper_round_1",
+          "name": "Upper Bracket Round 1",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_eeca_1",
+              "team1": { "type": "team", "id": "hun" },
+              "team2": { "type": "team", "id": "isr" }
+            },
+            {
+              "match_id": "enc_2027_qualifier_eeca_2",
+              "team1": { "type": "team", "id": "kgz" },
+              "team2": { "type": "team", "id": "rou" }
+            },
+            {
+              "match_id": "enc_2027_qualifier_eeca_3",
+              "team1": { "type": "team", "id": "lva" },
+              "team2": { "type": "team", "id": "mda" }
+            },
+            {
+              "match_id": "enc_2027_qualifier_eeca_4",
+              "team1": { "type": "team", "id": "bul" },
+              "team2": { "type": "team", "id": "tkm" }
+            },
+            {
+              "match_id": "enc_2027_qualifier_eeca_5",
+              "team1": { "type": "team", "id": "uzb" },
+              "team2": { "type": "team", "id": "gre" }
+            },
+            {
+              "match_id": "enc_2027_qualifier_eeca_6",
+              "team1": { "type": "team", "id": "ltu" },
+              "team2": { "type": "team", "id": "kaz" }
+            }
+          ],
+          "column": 1,
+          "lane": "upper"
+        },
+        {
+          "id": "upper_quarterfinal",
+          "name": "Upper Bracket Quarterfinal",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_eeca_7",
+              "team1": { "type": "team", "id": "pol" },
+              "team2": { "type": "team", "id": "hun" }
+            },
+            {
+              "match_id": "enc_2027_qualifier_eeca_8",
+              "team1": { "type": "team", "id": "rou" },
+              "team2": { "type": "team", "id": "mda" }
+            },
+            {
+              "match_id": "enc_2027_qualifier_eeca_9",
+              "team1": { "type": "team", "id": "ukr" },
+              "team2": { "type": "team", "id": "bul" }
+            },
+            {
+              "match_id": "enc_2027_qualifier_eeca_10",
+              "team1": { "type": "team", "id": "uzb" },
+              "team2": { "type": "team", "id": "kaz" }
+            }
+          ],
+          "column": 2,
+          "lane": "upper"
+        },
+        {
+          "id": "lower_round_1",
+          "name": "Lower Bracket Round 1",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_eeca_11",
+              "team1": { "type": "team", "id": "kgz" },
+              "team2": { "type": "team", "id": "lva" }
+            },
+            {
+              "match_id": "enc_2027_qualifier_eeca_12",
+              "team1": { "type": "team", "id": "gre" },
+              "team2": { "type": "team", "id": "ltu" }
+            }
+          ],
+          "column": 1,
+          "lane": "lower"
+        },
+        {
+          "id": "upper_semifinal",
+          "name": "Upper Bracket Semifinal",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_eeca_13",
+              "team1": { "type": "team", "id": "pol" },
+              "team2": { "type": "team", "id": "rou" }
+            },
+            {
+              "match_id": "enc_2027_qualifier_eeca_14",
+              "team1": { "type": "team", "id": "ukr" },
+              "team2": { "type": "team", "id": "kaz" }
+            }
+          ],
+          "column": 4,
+          "lane": "upper"
+        },
+        {
+          "id": "lower_round_2",
+          "name": "Lower Bracket Round 2",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_eeca_15",
+              "team1": { "type": "team", "id": "uzb" },
+              "team2": { "type": "team", "id": "isr" }
+            },
+            {
+              "match_id": "enc_2027_qualifier_eeca_16",
+              "team1": { "type": "team", "id": "bul" },
+              "team2": { "type": "team", "id": "kgz" }
+            },
+            {
+              "match_id": "enc_2027_qualifier_eeca_17",
+              "team1": { "type": "team", "id": "mda" },
+              "team2": { "type": "team", "id": "tkm" }
+            },
+            {
+              "match_id": "enc_2027_qualifier_eeca_18",
+              "team1": { "type": "team", "id": "hun" },
+              "team2": { "type": "team", "id": "gre" }
+            }
+          ],
+          "column": 2,
+          "lane": "lower"
+        },
+        {
+          "id": "lower_round_3",
+          "name": "Lower Bracket Round 3",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_eeca_19",
+              "team1": { "type": "team", "id": "uzb" },
+              "team2": { "type": "team", "id": "kgz" }
+            },
+            {
+              "match_id": "enc_2027_qualifier_eeca_20",
+              "team1": { "type": "team", "id": "mda" },
+              "team2": { "type": "team", "id": "gre" }
+            }
+          ],
+          "column": 3,
+          "lane": "lower"
+        },
+        {
+          "id": "lower_quarterfinal",
+          "name": "Lower Bracket Quarterfinal",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_eeca_21",
+              "team1": { "type": "team", "id": "rou" },
+              "team2": { "type": "team", "id": "kgz" }
+            },
+            {
+              "match_id": "enc_2027_qualifier_eeca_22",
+              "team1": { "type": "team", "id": "ukr" },
+              "team2": { "type": "team", "id": "gre" }
+            }
+          ],
+          "column": 4,
+          "lane": "lower"
+        },
+        {
+          "id": "lower_semifinal",
+          "name": "Lower Bracket Semifinal",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_eeca_23",
+              "team1": { "type": "team", "id": "kgz" },
+              "team2": { "type": "team", "id": "ukr" }
+            }
+          ],
+          "column": 5,
+          "lane": "lower"
+        },
+        {
+          "id": "upper_final",
+          "name": "Upper Bracket Final",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_eeca_24",
+              "team1": { "type": "team", "id": "pol" },
+              "team2": { "type": "team", "id": "kaz" }
+            }
+          ],
+          "column": 6,
+          "lane": "upper"
+        },
+        {
+          "id": "lower_final",
+          "name": "Lower Bracket Final",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_eeca_25",
+              "team1": { "type": "team", "id": "pol" },
+              "team2": { "type": "team", "id": "ukr" }
+            }
+          ],
+          "column": 6,
+          "lane": "lower"
+        }
+      ]
+    },
+    {
+      "id": "na",
+      "name": "North America",
+      "type": "double_elimination",
+      "connectors": false,
+      "rounds": [
+        {
+          "id": "upper_quarterfinal",
+          "name": "Upper Bracket Quarterfinal",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_na_1",
+              "team1": { "type": "team", "id": "mex" },
+              "team2": { "type": "team", "id": "ven" }
+            },
+            {
+              "match_id": "enc_2027_qualifier_na_2",
+              "team1": { "type": "team", "id": "hon" },
+              "team2": { "type": "team", "id": "pan" }
+            },
+            {
+              "match_id": "enc_2027_qualifier_na_3",
+              "team1": { "type": "team", "id": "dom" },
+              "team2": { "type": "team", "id": "gut" }
+            },
+            {
+              "match_id": "enc_2027_qualifier_na_4",
+              "team1": { "type": "team", "id": "bah" },
+              "team2": { "type": "team", "id": "pur" }
+            }
+          ],
+          "column": 1,
+          "lane": "upper"
+        },
+        {
+          "id": "upper_semifinal",
+          "name": "Upper Bracket Semifinal",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_na_5",
+              "team1": { "type": "team", "id": "ven" },
+              "team2": { "type": "team", "id": "pan" }
+            },
+            {
+              "match_id": "enc_2027_qualifier_na_6",
+              "team1": { "type": "team", "id": "dom" },
+              "team2": { "type": "team", "id": "bah" }
+            }
+          ],
+          "column": 2,
+          "lane": "upper"
+        },
+        {
+          "id": "lower_round_1",
+          "name": "Lower Bracket Round 1",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_na_7",
+              "team1": { "type": "team", "id": "mex" },
+              "team2": { "type": "team", "id": "hon" }
+            },
+            {
+              "match_id": "enc_2027_qualifier_na_8",
+              "team1": { "type": "team", "id": "gut" },
+              "team2": { "type": "team", "id": "pur" }
+            }
+          ],
+          "column": 1,
+          "lane": "lower"
+        },
+        {
+          "id": "lower_quarterfinal",
+          "name": "Lower Bracket Quarterfinal",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_na_9",
+              "team1": { "type": "team", "id": "bah" },
+              "team2": { "type": "team", "id": "mex" }
+            },
+            {
+              "match_id": "enc_2027_qualifier_na_10",
+              "team1": { "type": "team", "id": "pan" },
+              "team2": { "type": "team", "id": "gut" }
+            }
+          ],
+          "column": 2,
+          "lane": "lower"
+        },
+        {
+          "id": "lower_semifinal",
+          "name": "Lower Bracket Semifinal",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_na_12",
+              "team1": { "type": "team", "id": "mex" },
+              "team2": { "type": "team", "id": "pan" }
+            }
+          ],
+          "column": 3,
+          "lane": "lower"
+        },
+        {
+          "id": "upper_final",
+          "name": "Upper Bracket Final",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_na_11",
+              "team1": { "type": "team", "id": "ven" },
+              "team2": { "type": "team", "id": "dom" }
+            }
+          ],
+          "column": 4,
+          "lane": "upper"
+        },
+        {
+          "id": "lower_final",
+          "name": "Lower Bracket Final",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_na_13",
+              "team1": { "type": "team", "id": "ven" },
+              "team2": { "type": "team", "id": "pan" }
+            }
+          ],
+          "column": 4,
+          "lane": "lower"
+        },
+        {
+          "id": "grand_final",
+          "name": "Grand Final",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_na_14",
+              "team1": { "type": "team", "id": "dom" },
+              "team2": { "type": "team", "id": "ven" }
+            }
+          ],
+          "column": 5,
+          "lane": "final"
+        }
+      ]
+    },
+    {
+      "id": "sa",
+      "name": "South America",
+      "type": "double_elimination",
+      "connectors": false,
+      "rounds": [
+        {
+          "id": "upper_semifinal",
+          "name": "Upper Bracket Semifinal",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_sa_1",
+              "team1": { "type": "team", "id": "arg" },
+              "team2": { "type": "team", "id": "bol" }
+            },
+            {
+              "match_id": "enc_2027_qualifier_sa_2",
+              "team1": { "type": "team", "id": "per" },
+              "team2": { "type": "team", "id": "par" }
+            }
+          ],
+          "column": 1,
+          "lane": "upper"
+        },
+        {
+          "id": "upper_final",
+          "name": "Upper Bracket Final",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_sa_4",
+              "team1": { "type": "team", "id": "arg" },
+              "team2": { "type": "team", "id": "per" }
+            }
+          ],
+          "column": 2,
+          "lane": "upper"
+        },
+        {
+          "id": "lower_semifinal",
+          "name": "Lower Bracket Semifinal",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_sa_3",
+              "team1": { "type": "team", "id": "bol" },
+              "team2": { "type": "team", "id": "par" }
+            }
+          ],
+          "column": 1,
+          "lane": "lower"
+        },
+        {
+          "id": "lower_final",
+          "name": "Lower Bracket Final",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_sa_5",
+              "team1": { "type": "team", "id": "per" },
+              "team2": { "type": "team", "id": "bol" }
+            }
+          ],
+          "column": 2,
+          "lane": "lower"
+        },
+        {
+          "id": "grand_final",
+          "name": "Grand Final",
+          "matches": [
+            {
+              "match_id": "enc_2027_qualifier_sa_6",
+              "team1": { "type": "team", "id": "arg" },
+              "team2": { "type": "team", "id": "per" }
+            }
+          ],
+          "column": 3,
+          "lane": "final"
         }
       ]
     }

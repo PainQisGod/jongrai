@@ -13,13 +13,25 @@
           "matches": [
             {
               "match_id": "mpl_sg_s12_po_1",
-              "team1": { "type": "team", "id": "kgdm" },
-              "team2": { "type": "team", "id": "nxr" }
+              "team1": {
+                "type": "team",
+                "id": "kgdm"
+              },
+              "team2": {
+                "type": "team",
+                "id": "nxr"
+              }
             },
             {
               "match_id": "mpl_sg_s12_po_2",
-              "team1": { "type": "team", "id": "az" },
-              "team2": { "type": "team", "id": "sin" }
+              "team1": {
+                "type": "team",
+                "id": "az"
+              },
+              "team2": {
+                "type": "team",
+                "id": "sin"
+              }
             }
           ],
           "column": 1,
@@ -31,13 +43,25 @@
           "matches": [
             {
               "match_id": "mpl_sg_s12_po_3",
-              "team1": { "type": "team", "id": "evil" },
-              "team2": { "type": "team", "id": "nxr" }
+              "team1": {
+                "type": "team",
+                "id": "evil"
+              },
+              "team2": {
+                "type": "team",
+                "id": "nxr"
+              }
             },
             {
               "match_id": "mpl_sg_s12_po_4",
-              "team1": { "type": "team", "id": "nxr" },
-              "team2": { "type": "team", "id": "lfx" }
+              "team1": {
+                "type": "team",
+                "id": "nxr"
+              },
+              "team2": {
+                "type": "team",
+                "id": "lfx"
+              }
             }
           ],
           "column": 2,
@@ -49,8 +73,14 @@
           "matches": [
             {
               "match_id": "mpl_sg_s12_po_5",
-              "team1": { "type": "team", "id": "nxr" },
-              "team2": { "type": "team", "id": "ign" }
+              "team1": {
+                "type": "team",
+                "id": "nxr"
+              },
+              "team2": {
+                "type": "team",
+                "id": "ign"
+              }
             }
           ],
           "column": 2,
@@ -62,8 +92,14 @@
           "matches": [
             {
               "match_id": "mpl_sg_s12_po_6",
-              "team1": { "type": "team", "id": "evil" },
-              "team2": { "type": "team", "id": "az" }
+              "team1": {
+                "type": "team",
+                "id": "evil"
+              },
+              "team2": {
+                "type": "team",
+                "id": "az"
+              }
             }
           ],
           "column": 3,
@@ -75,8 +111,14 @@
           "matches": [
             {
               "match_id": "mpl_sg_s12_po_7",
-              "team1": { "type": "team", "id": "az" },
-              "team2": { "type": "team", "id": "ign" }
+              "team1": {
+                "type": "team",
+                "id": "az"
+              },
+              "team2": {
+                "type": "team",
+                "id": "ign"
+              }
             }
           ],
           "column": 3,
@@ -88,11 +130,17 @@
           "matches": [
             {
               "match_id": "mpl_sg_s12_po_8",
-              "team1": { "type": "team", "id": "evil" },
-              "team2": { "type": "team", "id": "az" }
+              "team1": {
+                "type": "team",
+                "id": "evil"
+              },
+              "team2": {
+                "type": "team",
+                "id": "az"
+              }
             }
           ],
-          "column": 4,
+          "column": 4 ,
           "lane": "final"
         }
       ]

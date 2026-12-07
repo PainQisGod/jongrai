@@ -43,3 +43,32 @@ uae,enc_2027_qualifier,AE,United Arab Emirates,United Arab Emirates,,active,Midd
 yem,enc_2027_qualifier,YE,Yemen,Yemen,,active,Middle East and North Africa
 tun,enc_2027_qualifier,TN,Tunisia,Tunisia,,active,Middle East and North Africa
 syr,enc_2027_qualifier,SY,Syria,Syria,,active,Middle East and North Africa
+# Eastern Europe and Central Asia
+bul,enc_2027_qualifier,BG,Bulgaria,Bulgaria,,active,Eastern Europe and Central Asia
+gre,enc_2027_qualifier,GR,Greece,Greece,,active,Eastern Europe and Central Asia
+lva,enc_2027_qualifier,LV,Latvia,Latvia,,active,Eastern Europe and Central Asia
+ltu,enc_2027_qualifier,LT,Lithuania,Lithuania,,active,Eastern Europe and Central Asia
+hun,enc_2027_qualifier,HU,Hungary,Hungary,,active,Eastern Europe and Central Asia
+isr,enc_2027_qualifier,IL,Israel,Israel,,active,Eastern Europe and Central Asia
+kgz,enc_2027_qualifier,KG,Kyrgyzstan,Kyrgyzstan,,active,Eastern Europe and Central Asia
+rou,enc_2027_qualifier,RO,Romania,Romania,,active,Eastern Europe and Central Asia
+pol,enc_2027_qualifier,PL,Poland,Poland,,active,Eastern Europe and Central Asia
+mda,enc_2027_qualifier,MD,Moldova,Moldova,,active,Eastern Europe and Central Asia
+tkm,enc_2027_qualifier,TM,Turkmenistan,Turkmenistan,,active,Eastern Europe and Central Asia
+uzb,enc_2027_qualifier,UZ,Uzbekistan,Uzbekistan,,active,Eastern Europe and Central Asia
+kaz,enc_2027_qualifier,KZ,Kazakhstan,Kazakhstan,,active,Eastern Europe and Central Asia
+ukr,enc_2027_qualifier,UA,Ukraine,Ukraine,,active,Eastern Europe and Central Asia
+# North America
+bah,enc_2027_qualifier,BS,Bahamas,Bahamas,,active,North America
+mex,enc_2027_qualifier,MX,Mexico,Mexico,,active,North America
+dom,enc_2027_qualifier,DO,Dominican Republic,Dominican Republic,,active,North America
+gut,enc_2027_qualifier,GT,Guatemala,Guatemala,,active,North America
+hon,enc_2027_qualifier,HN,Honduras,Honduras,,active,North America
+ven,enc_2027_qualifier,VE,Venezuela,Venezuela,,active,North America
+pan,enc_2027_qualifier,PA,Panama,Panama,,active,North America
+pur,enc_2027_qualifier,PR,Puerto Rico,Puerto Rico,,active,North America
+# South America
+arg,enc_2027_qualifier,AR,Argentina,Argentina,,active,South America
+bol,enc_2027_qualifier,BO,Bolivia,Bolivia,,active,South America
+par,enc_2027_qualifier,PY,Paraguay,Paraguay,,active,South America
+per,enc_2027_qualifier,PE,Peru,Peru,,active,South America

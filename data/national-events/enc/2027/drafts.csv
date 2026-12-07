@@ -1,0 +1,5 @@
+# National event drafts use the same columns as pro-drafts.csv.
+# draft_id,match_id,league_id,season,game_number,blue_team_id,red_team_id,blue_bans,red_bans,blue_picks,red_picks,blue_side,winner_team_id,patch,map,duration,mvp
+# league_id contains the event_id. Picks and bans are semicolon-separated hero names in lane order: EXP, Jungle, Mid, Gold, Roam.
+# draft_id must equal match_id plus _g<game_number>; duration uses MM:SS or seconds.
+draft_id,match_id,league_id,season,game_number,blue_team_id,red_team_id,blue_bans,red_bans,blue_picks,red_picks,blue_side,winner_team_id,patch,map,duration,mvp
