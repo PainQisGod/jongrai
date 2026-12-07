@@ -1,8 +1,8 @@
 // Jongrai - shared shell for the redesigned pages. Loaded after /app.js (esc, call, store, laneIcon, meta).
 
-const PAGES = [['/', 'Home', 'nav.home'], ['/news', 'News', 'nav.news'], ['/heroes', 'Heroes', 'nav.heroes'], ['/items', 'Items', 'nav.items'], ['/league', 'Pro League', 'nav.league'], ['/draft', 'Draft', 'nav.draft'], ['/about', 'About', 'nav.about']];
-/** The nav entry for this address: /home counts as /, /heroes/<slug> as /heroes and /news/<slug> as /news. */
-const navKey = p => p === '/home' ? '/' : p.startsWith('/heroes/') ? '/heroes' : p.startsWith('/news/') ? '/news' : (p === '/elo' || p.startsWith('/league/')) ? '/league' : p;
+const PAGES = [['/', 'Home', 'nav.home'], ['/news', 'News', 'nav.news'], ['/heroes', 'Heroes', 'nav.heroes'], ['/items', 'Items', 'nav.items'], ['/league', 'League', 'nav.league'], ['/international', 'International Tournament', 'subnav.international'], ['/nation', 'National Tournament', 'subnav.national'], ['/draft', 'Draft', 'nav.draft'], ['/about', 'About', 'nav.about']];
+/** Legacy competition URLs resolve to their new top-level category. */
+const navKey = p => p === '/home' ? '/' : p.startsWith('/heroes/') ? '/heroes' : p.startsWith('/news/') ? '/news' : p === '/league/international' ? '/international' : p === '/league/nation' ? '/nation' : (p === '/elo' || p.startsWith('/league/')) ? '/league' : p;
 const icon = f => '/icons/' + encodeURIComponent(f);
 
 /* Small round flags for the language switch, drawn inline (no image files).
@@ -27,27 +27,22 @@ async function shell(current) {
   <span class="langsw" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="${LANG === 'en'}">${FLAG_EN}EN</button><button type="button" data-l="km" lang="km" aria-pressed="${LANG === 'km'}">${FLAG_KM}ខ្មែរ</button></span>
   <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navPanel" aria-label="${esc(t('nav.menu', 'Menu'))}"><span></span><span></span><span></span></button></header>`);
   navMenu();
-  if (current === '/league' || current === '/elo' || current.startsWith('/league/')) {
-    const section = current === '/league' ? 'league'
-      : current === '/elo' || current.startsWith('/league/elo') ? 'elo'
-      : current.startsWith('/league/international') ? 'international'
-      : current.startsWith('/league/nation') ? 'nation' : 'league';
+  if (current === '/league' || current === '/elo' || current.startsWith('/league/elo')) {
+    const elo = current === '/elo' || current.startsWith('/league/elo');
     document.querySelector('.bar').insertAdjacentHTML('afterend', `
       <div class="section-nav page" aria-label="League sections">
         <nav class="section-nav-inner">
-          <a href="/league" ${section === 'league' ? 'aria-current="page"' : ''}>${esc(t('subnav.league', 'League'))}</a>
-          <a href="/league/elo" ${section === 'elo' ? 'aria-current="page"' : ''}>${esc(t('subnav.elo', 'ELO Ranking'))}</a>
-          <a href="/league/international" ${section === 'international' ? 'aria-current="page"' : ''}>${esc(t('subnav.international', 'International Tournament'))}</a>
-          <a href="/league/nation" ${section === 'nation' ? 'aria-current="page"' : ''}>${esc(t('subnav.national', 'National Tournament'))}</a>
+          <a href="/league" ${!elo ? 'aria-current="page"' : ''}>${esc(t('subnav.league', 'League'))}</a>
+          <a href="/elo" ${elo ? 'aria-current="page"' : ''}>${esc(t('subnav.elo', 'ELO Ranking'))}</a>
         </nav>
       </div>`);
-    if (current === '/league/elo' || current === '/elo' || current === '/league/elo/nation') {
-      const eloSection = current === '/league/elo/nation' ? 'nation' : 'club';
+    if (elo) {
+      const nation = current === '/league/elo/nation';
       document.querySelector('.section-nav').insertAdjacentHTML('afterend', `
         <div class="section-nav page" aria-label="ELO ranking sections">
           <nav class="section-nav-inner">
-            <a href="/league/elo" ${eloSection === 'club' ? 'aria-current="page"' : ''}>${esc(t('subnav.clubElo', 'Club ELO'))}</a>
-            <a href="/league/elo/nation" ${eloSection === 'nation' ? 'aria-current="page"' : ''}>${esc(t('subnav.nationElo', 'Nation ELO'))}</a>
+            <a href="/elo" ${!nation ? 'aria-current="page"' : ''}>${esc(t('subnav.clubElo', 'Club ELO'))}</a>
+            <a href="/league/elo/nation" ${nation ? 'aria-current="page"' : ''}>${esc(t('subnav.nationElo', 'Nation ELO'))}</a>
           </nav>
         </div>`);
     }
