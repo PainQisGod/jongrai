@@ -1,3 +1,5 @@
 # International tournaments: id, name, region, country, edition, year, status, logo, points_rule
 # One row per edition. Use the same points_rule format as data/pro-leagues.csv.
 tournament_id,name,region,country,season,year,status,logo,points_rule
+mct_sea_2026,MCT Southeast Asia,Asia,Thailand,2026,2026,scheduled,MCT_SEA.png,
+mct_ea_2026_2,MCT East Asia,Asia,Mongolia,2026,2026,finished,MCT_EA.png,
