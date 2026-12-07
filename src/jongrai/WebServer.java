@@ -308,6 +308,7 @@ public class WebServer {
             case "/api/items" -> sendJson(ex, 200, itemsJson());
             case "/api/builds" -> sendJson(ex, 200, buildsJson(q.getOrDefault("hero", "")));
             case "/api/leagues" -> sendJson(ex, 200, leaguesJson());
+            case "/api/international-tournaments" -> sendJson(ex, 200, internationalTournamentsJson());
             case "/api/elo" -> sendJson(ex, 200, eloRankingJson());
             case "/api/elo/history" -> sendJson(ex, 200, eloHistoryJson(q.getOrDefault("team", "")));
             case "/api/nation-elo" -> sendJson(ex, 200, nationEloRankingJson());
@@ -509,7 +510,15 @@ public class WebServer {
     }
 
     private static String leaguesJson() {
-        return pro.leagues().stream().map(l -> String.format(Locale.ROOT,
+        return competitionRegistryJson(pro.leagues());
+    }
+
+    private static String internationalTournamentsJson() {
+        return competitionRegistryJson(pro.internationalTournaments());
+    }
+
+    private static String competitionRegistryJson(List<ProLeagueRepository.ProLeague> competitions) {
+        return competitions.stream().map(l -> String.format(Locale.ROOT,
                 "{\"id\":%s,\"name\":%s,\"region\":%s,\"country\":%s,\"season\":%s,\"year\":%d,\"status\":%s,\"logo\":%s}",
                 Json.str(l.id()), Json.str(l.name()), Json.str(l.region()), Json.str(l.country()),
                 Json.str(l.season()), l.year(), Json.str(l.status()), Json.str(l.logo())))
@@ -550,9 +559,12 @@ public class WebServer {
     }
 
     private static String draftsJson(String leagueId, String season, String matchId) {
-        boolean all = "all".equals(leagueId);          // league=all: every recorded game of every league and season (hero stats)
-        if (!all && (leagueId == null || leagueId.isBlank() || season == null || season.isBlank())) return "[]";
-        return (all ? pro.allDrafts() : pro.drafts(leagueId, season)).stream()
+        boolean all = "all".equals(leagueId);
+        boolean allInternational = "all-international".equals(leagueId);
+        if (!all && !allInternational && (leagueId == null || leagueId.isBlank() || season == null || season.isBlank())) return "[]";
+        List<ProLeagueRepository.ProDraft> source = all ? pro.allLeagueDrafts()
+                : allInternational ? pro.allInternationalDrafts() : pro.drafts(leagueId, season);
+        return source.stream()
                 .filter(d -> matchId == null || matchId.isBlank() || d.matchId().equals(matchId))
                 .map(d -> String.format(Locale.ROOT,
                         "{\"id\":%s,\"matchId\":%s,\"leagueId\":%s,\"season\":%s,\"gameNumber\":%d,\"blueTeamId\":%s,\"redTeamId\":%s,\"blueBans\":%s,\"redBans\":%s,\"bluePicks\":%s,\"redPicks\":%s,\"blueSide\":%b,\"winnerTeamId\":%s,\"patch\":%s,\"map\":%s,\"duration\":%d,\"mvp\":%s}",
