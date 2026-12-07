@@ -72,3 +72,22 @@ arg,enc_2027_qualifier,AR,Argentina,Argentina,,active,South America
 bol,enc_2027_qualifier,BO,Bolivia,Bolivia,,active,South America
 par,enc_2027_qualifier,PY,Paraguay,Paraguay,,active,South America
 per,enc_2027_qualifier,PE,Peru,Peru,,active,South America
+# Central and West Africa
+civ,enc_2027_qualifier,CI,Côte d'Ivoire,Côte d'Ivoire,,active,Central and West Africa
+gha,enc_2027_qualifier,GH,Ghana,Ghana,,active,Central and West Africa
+nga,enc_2027_qualifier,NG,Nigeria,Nigeria,,active,Central and West Africa
+sen,enc_2027_qualifier,SN,Senegal,Senegal,,active,Central and West Africa
+mri,enc_2027_qualifier,MR,Mauritania,Mauritania,,active,Central and West Africa
+ben,enc_2027_qualifier,BJ,Benin,Benin,,active,Central and West Africa
+gui,enc_2027_qualifier,GN,Guinea,Guinea,,active,Central and West Africa
+cmr,enc_2027_qualifier,CM,Cameroon,Cameroon,,active,Central and West Africa
+drc,enc_2027_qualifier,CD,Democratic Republic of the Congo,Democratic Republic of the Congo,,active,Central and West Africa
+# Southern and East Africa
+ken,enc_2027_qualifier,KE,Kenya,Kenya,,active,Southern and East Africa
+dji,enc_2027_qualifier,DJ,Djibouti,Djibouti,,active,Southern and East Africa
+zam,enc_2027_qualifier,ZM,Zambia,Zambia,,active,Southern and East Africa
+zaf,enc_2027_qualifier,ZA,South Africa,South Africa,,active,Southern and East Africa
+mal,enc_2027_qualifier,MW,Malawi,Malawi,,active,Southern and East Africa
+mad,enc_2027_qualifier,MG,Madagascar,Madagascar,,active,Southern and East Africa
+som,enc_2027_qualifier,SO,Somalia,Somalia,,active,Southern and East Africa
+sud,enc_2027_qualifier,SD,Sudan,Sudan,,active,Southern and East Africa
