@@ -1,0 +1,3 @@
+# International tournaments: id, name, region, country, edition, year, status, logo, points_rule
+# One row per edition. Use the same points_rule format as data/pro-leagues.csv.
+tournament_id,name,region,country,season,year,status,logo,points_rule
