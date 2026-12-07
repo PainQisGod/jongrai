@@ -95,8 +95,7 @@ public final class SelfCheck {
 
         Map<String, Item> bySlug = new HashMap<>();
         gear.items().forEach(i -> check(bySlug.put(i.slug(), i) == null, "item slug is unique: " + i.slug()));
-        long apostrophes = gear.items().stream().filter(i -> i.name().contains("'")).count();
-        check(gear.items().isEmpty() || apostrophes >= 0, "item names and slugs are readable");
+        check(!gear.items().isEmpty(), "item dataset loads at least one item");
         for (Item i : gear.items()) {
             if (i.name().contains("'")) check(bySlug.get(i.slug()) == i && !i.slug().contains("-s-"), "/items/" + i.slug() + " resolves to " + i.name());
         }
