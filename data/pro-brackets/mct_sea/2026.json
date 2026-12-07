@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "brackets": [
+    {
+      "id": "playoffs",
+      "name": "Playoffs",
+      "type": "double_elimination",
+      "connectors": false,
+      "rounds": [
+        {
+          "id": "upper_quarterfinal",
+          "name": "Upper Bracket Quarterinal",
+          "matches": [
+            {
+              "match_id": "mct_sea_2026_po_1",
+              "team1": { "type": "team", "id": "TBA" },
+              "team2": { "type": "team", "id": "TBA" }
+            },
+            {
+              "match_id": "mct_sea_2026_po_2",
+              "team1": { "type": "team", "id": "TBA" },
+              "team2": { "type": "team", "id": "TBA" }
+            },
+            {
+              "match_id": "mct_sea_2026_po_3",
+              "team1": { "type": "team", "id": "TBA" },
+              "team2": { "type": "team", "id": "TBA" }
+            },
+            {
+              "match_id": "mct_sea_2026_po_4",
+              "team1": { "type": "team", "id": "TBA" },
+              "team2": { "type": "team", "id": "TBA" }
+            }
+          ],
+          "column": 1,
+          "lane": "upper"
+        },
+        {
+          "id": "upper_semifinal",
+          "name": "Upper Bracket Semifinal",
+          "matches": [
+            {
+              "match_id": "mct_sea_2026_po_5",
+              "team1": { "type": "team", "id": "TBA" },
+              "team2": { "type": "team", "id": "TBA" }
+            },
+            {
+              "match_id": "mct_sea_2026_po_6",
+              "team1": { "type": "team", "id": "TBA" },
+              "team2": { "type": "team", "id": "TBA" }
+            }
+          ],
+          "column": 2,
+          "lane": "upper"
+        },
+        {
+          "id": "lower_semifinal",
+          "name": "Lower Bracket Semifinal",
+          "matches": [
+            {
+              "match_id": "mct_sea_2026_po_7",
+              "team1": { "type": "team", "id": "TBA" },
+              "team2": { "type": "team", "id": "TBA" }
+            }
+          ],
+          "column": 2,
+          "lane": "lower"
+        },
+        {
+          "id": "upper_final",
+          "name": "Upper Bracket Final",
+          "matches": [
+            {
+              "match_id": "mct_sea_2026_po_8",
+              "team1": { "type": "team", "id": "TBA" },
+              "team2": { "type": "team", "id": "TBA" }
+            }
+          ],
+          "column": 3,
+          "lane": "upper"
+        },
+        {
+          "id": "lower_final",
+          "name": "Lower Bracket Final",
+          "matches": [
+            {
+              "match_id": "mct_sea_2026_po_9",
+              "team1": { "type": "team", "id": "TBA" },
+              "team2": { "type": "team", "id": "TBA" }
+            }
+          ],
+          "column": 3,
+          "lane": "lower"
+        },
+        {
+          "id": "grand_final",
+          "name": "Grand Final",
+          "matches": [
+            {
+              "match_id": "mct_sea_2026_po_10",
+              "team1": { "type": "team", "id": "TBA" },
+              "team2": { "type": "team", "id": "TBA" }
+            }
+          ],
+          "column": 4,
+          "lane": "final"
+        }
+      ]
+    }
+  ]
+}
