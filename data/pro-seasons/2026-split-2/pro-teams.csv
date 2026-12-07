@@ -6,88 +6,88 @@
 team_id,league_id,season,name,short_name,logo,founded,city,coach,status,group,club_id
 # MPL Cambodia Season 11
 flkh,mpl_kh,Season 11,Team Flash KH,FLKH,Team_Flash.png,2019,Phnom Penh,SeoBaby,active,,team_flash_kh
-rvz,mpl_kh,Season 11,Team Rvz,RVZ,Team_RVZ.png,2026,Phnom Penh,K S,active
+rvz,mpl_kh,Season 11,Team RVZ,RVZ,Team_RVZ.png,2026,Phnom Penh,K S,active,,team_rvz
 vgr,mpl_kh,Season 11,Vigor Apex,VGR,Vigor_Apex.png,2025,Phnom Penh,Naga,active,,vigor_apex
-pro,mpl_kh,Season 11,PRO Esports,PRO,PRO_Esports.png,2022,Phnom Penh,CatGod,active
-gxl,mpl_kh,Season 11,Galaxy Legends,GXL,Galaxy_Legends.png,2024,Phnom Penh,Chhay,active
-tnr,mpl_kh,Season 11,TNR Esports,TNR,TNR_Esports.png,2026,Phnom Penh,LuTu,active
-eye,mpl_kh,Season 11,Evil Eye Esports,EYE,Evil_Eye_Esports.png,2024,Phnom Penh,Aykii,active
-val,mpl_kh,Season 11,Valhalla,VAL,Valhalla.png,2024,Phnom Penh,XE ON,active
-sys,mpl_kh,Season 11,See You Soon,SYS,See_You_Soon.png,2020,Phnom Penh,ATEV,active
-gxp,mpl_kh,Season 11,Queen Phoenix,QP,Galaxy_Phoenix.png,2025,Phnom Penh,RiRith,active
+pro,mpl_kh,Season 11,PRO Esports,PRO,PRO_Esports.png,2022,Phnom Penh,CatGod,active,,pro_esports
+gxl,mpl_kh,Season 11,Galaxy Legends,GXL,Galaxy_Legends.png,2024,Phnom Penh,Chhay,active,,galaxy_legends
+tnr,mpl_kh,Season 11,TNR Esports,TNR,TNR_Esports.png,2026,Phnom Penh,LuTu,active,,tnr_esports
+eye,mpl_kh,Season 11,Evil Eye Esports,EYE,Evil_Eye_Esports.png,2024,Phnom Penh,Aykii,active,,evil_eye_esports
+val,mpl_kh,Season 11,Valhalla,VAL,Valhalla.png,2024,Phnom Penh,XE ON,active,,valhalla
+sys,mpl_kh,Season 11,See You Soon,SYS,See_You_Soon.png,2020,Phnom Penh,ATEV,active,,see_you_soon
+gxp,mpl_kh,Season 11,Queen Phoenix,QP,Galaxy_Phoenix.png,2025,Phnom Penh,RiRith,active,,queen_phoenix
 # MPL Philippines Season 18
-tlph,mpl_ph,Season 18,Team Liquid PH,TLPH,Team_Liquid.png,,,,active
-flcn,mpl_ph,Season 18,Team Falcons PH,FLCN,Team_Falcons.png,,,,active
-onic,mpl_ph,Season 18,ONIC Philippines,ONIC,ONIC_Philippines.png,,,,active
-rora,mpl_ph,Season 18,Aurora Gaming PH,RORA,Aurora_Gaming.png,,,,active
-omg,mpl_ph,Season 18,Smart Omega,OMG,Smart_Omega.png,,,,active
-tnc,mpl_ph,Season 18,TNC Pro Team,TNC,TNC_Pro_Team.png,,,,active
-apbr,mpl_ph,Season 18,AP Bren,APBR,AP_Bren.png,,,,active
-twis,mpl_ph,Season 18,Twisted Minds PH,TWIS,Twisted_Minds.png,,,,active
+tlph,mpl_ph,Season 18,Team Liquid PH,TLPH,Team_Liquid.png,,,,active,,team_liquid_ph
+flcn,mpl_ph,Season 18,Team Falcons PH,FLCN,Team_Falcons.png,,,,active,,team_falcons_ph
+onic,mpl_ph,Season 18,ONIC Philippines,ONIC,ONIC_Philippines.png,,,,active,,onic_philippines
+rora,mpl_ph,Season 18,Aurora Gaming PH,RORA,Aurora_Gaming.png,,,,active,,aurora_gaming_ph
+omg,mpl_ph,Season 18,Smart Omega,OMG,Smart_Omega.png,,,,active,,smart_omega
+tnc,mpl_ph,Season 18,TNC Pro Team,TNC,TNC_Pro_Team.png,,,,active,,tnc_pro_team
+apbr,mpl_ph,Season 18,AP Bren,APBR,AP_Bren.png,,,,active,,ap_bren
+twis,mpl_ph,Season 18,Twisted Minds PH,TWIS,Twisted_Minds.png,,,,active,,twisted_minds_ph
 # MPL Malaysia Season 18
-srg,mpl_my,Season 18,Selangor Red Giants,SRG,Selangor_Red_Giants.png,,,,active
-tr,mpl_my,Season 18,Team Rey,TR,Team_Rey.png,,,,active
-vms,mpl_my,Season 18,Team Vamos,VMS,Team_Vamos.png,,,,active
-ig,mpl_my,Season 18,Invictus Gaming,iG,Invictus_Gaming.png,,,,active
-btrm,mpl_my,Season 18,Bigetron MY by VIT,BTRM,Bigetron.png,,,,active
-flmy,mpl_my,Season 18,Team Flash MY,FL,Team_Flash.png,,,,active
-ac,mpl_my,Season 18,AC Esports,AC,AC_Esports.png,,,,active
-rrq,mpl_my,Season 18,RRQ Tora,RRQ,RRQ.png,,,,active
+srg,mpl_my,Season 18,Selangor Red Giants,SRG,Selangor_Red_Giants.png,,,,active,,selangor_red_giants
+tr,mpl_my,Season 18,Team Rey,TR,Team_Rey.png,,,,active,,team_rey
+vms,mpl_my,Season 18,Team Vamos,VMS,Team_Vamos.png,,,,active,,team_vamos
+ig,mpl_my,Season 18,Invictus Gaming,iG,Invictus_Gaming.png,,,,active,,invictus_gaming
+btrm,mpl_my,Season 18,Bigetron MY by VIT,BTRM,Bigetron.png,,,,active,,bigetron_my_by_vit
+flmy,mpl_my,Season 18,Team Flash MY,FL,Team_Flash.png,,,,active,,team_flash_my
+ac,mpl_my,Season 18,AC Esports,AC,AC_Esports.png,,,,active,,ac_esports
+rrq,mpl_my,Season 18,RRQ Tora,RRQ,RRQ.png,,,,active,,rrq_tora
 # MPL Indonesia Season 18
-tlid,mpl_id,Season 18,Team Liquid ID,TLID,Team_Liquid.png,,,,active
-navi,mpl_id,Season 18,NAVI,NAVI,Natus_Vincere.png,,,,active
-ae,mpl_id,Season 18,Alter Ego Esports,AE,Alter_Ego.png,,,,active
-btr,mpl_id,Season 18,Bigetron by VIT,BTR,Bigetron.png,,,,active
-evos,mpl_id,Season 18,EVOS,EVOS,EVOS_Esports.png,,,,active
-onicid,mpl_id,Season 18,ONIC,ONIC,ONIC_Esports.png,,,,active
-dewa,mpl_id,Season 18,Dewa United,DEWA,Dewa_United_Esports.png,,,,active
-rrqid,mpl_id,Season 18,RRQ Hoshi,RRQ,RRQ.png,,,,active
-geek,mpl_id,Season 18,Geek Fam,GEEK,Geek_Fam.png,,,,active
+tlid,mpl_id,Season 18,Team Liquid ID,TLID,Team_Liquid.png,,,,active,,team_liquid_id
+navi,mpl_id,Season 18,NAVI,NAVI,Natus_Vincere.png,,,,active,,natus_vincere
+ae,mpl_id,Season 18,Alter Ego Esports,AE,Alter_Ego.png,,,,active,,alter_ego
+btr,mpl_id,Season 18,Bigetron by VIT,BTR,Bigetron.png,,,,active,,bigetron
+evos,mpl_id,Season 18,EVOS,EVOS,EVOS_Esports.png,,,,active,,evos
+onicid,mpl_id,Season 18,ONIC,ONIC,ONIC_Esports.png,,,,active,,onic
+dewa,mpl_id,Season 18,Dewa United,DEWA,Dewa_United_Esports.png,,,,active,,dewa_United
+rrqid,mpl_id,Season 18,RRQ Hoshi,RRQ,RRQ.png,,,,active,,rrq_hoshi
+geek,mpl_id,Season 18,Geek Fam,GEEK,Geek_Fam.png,,,,active,,geek_fam
 # MSL Myanmar Season 18
-yg,msl_mm,Season 4,Yangon Galacticos,YG,Yangon_Galacticos.png,,,,active
-t7,msl_mm,Season 4,Team 7,T7,Team_7.png,,,,active
-fcon,msl_mm,Season 4,Falcon Esports,FCON,Falcon_Esports.png,,,,active
-mseal,msl_mm,Season 4,Mythic SEAL,MYTH,Mythic_Seal.png,,,,active
-pld,msl_mm,Season 4,Paladins,PLD,Paladins.png,,,,active
-wyv,msl_mm,Season 4,Wyverns,WYV,Wyverns_Esports.png,,,,active
-aies,msl_mm,Season 4,AI Esports,AI,AI_Esports.png,,,,active
-secret,msl_mm,Season 4,Team Secret,TS,Team_Secret.png,,,,active
-tecbg,msl_mm,Season 4,TEC BG,TEC BG,TEC_BG.png,,,,active
-dfam,msl_mm,Season 4,D Family,DF,Dfamily.png,,,,active
+yg,msl_mm,Season 4,Yangon Galacticos,YG,Yangon_Galacticos.png,,,,active,,yangon_galacticos
+t7,msl_mm,Season 4,Team 7,T7,Team_7.png,,,,active,,team_7
+fcon,msl_mm,Season 4,Falcon Esports,FCON,Falcon_Esports.png,,,,active,,falcon_esports
+mseal,msl_mm,Season 4,Mythic SEAL,MYTH,Mythic_Seal.png,,,,active,,mythic_seal
+pld,msl_mm,Season 4,Paladins,PLD,Paladins.png,,,,active,,paladins
+wyv,msl_mm,Season 4,Wyverns,WYV,Wyverns_Esports.png,,,,active,,wyverns_esports
+aies,msl_mm,Season 4,AI Esports,AI,AI_Esports.png,,,,active,,ai_esports
+secret,msl_mm,Season 4,Team Secret,TS,Team_Secret.png,,,,active,,team_secret
+tecbg,msl_mm,Season 4,TEC BG,TEC BG,TEC_BG.png,,,,active,,tec_bg
+dfam,msl_mm,Season 4,D Family,DF,Dfamily.png,,,,active,,d_family
 # MTC Turkiye Championship Season 8 
-aur,mtc,Season 8,Aurora Gaming,AUR,Aurora_Gaming.png,,,,active
-fut,mtc,Season 8,FUT Esports,FUT,FUT_Esports.png,,,,active
-bw,mtc,Season 8,Bushido Wildcats,BW,Bushido_Wildcats.png,,,,active
-dia,mtc,Season 8,DIA Ozarox,DIA,DIA_Esports.png,,,,active
-pcf,mtc,Season 8,PCIFIC Esports,PCF,PCIFIC_Esports.png,,,,active
-bgt,mtc,Season 8,Boostgate Esports,BGT,Boostgate_Esports.png,,,,active
-ida,mtc,Season 8,IDA Esports,IDA,IDA_Esports.png,,,,active
-dp,mtc,Season 8,Dark Passage,DP,Dark_Passage.png,,,,active
+aur,mtc,Season 8,Aurora Gaming,AUR,Aurora_Gaming.png,,,,active,,aurora_gaming
+fut,mtc,Season 8,FUT Esports,FUT,FUT_Esports.png,,,,active,,fut_esports
+bw,mtc,Season 8,Bushido Wildcats,BW,Bushido_Wildcats.png,,,,active,,bushido_wildcats
+dia,mtc,Season 8,DIA Ozarox,DIA,DIA_Esports.png,,,,active,,dia_esports
+pcf,mtc,Season 8,PCIFIC Esports,PCF,PCIFIC_Esports.png,,,,active,,pcific_esports
+bgt,mtc,Season 8,Boostgate Esports,BGT,Boostgate_Esports.png,,,,active,,boostgate_esports
+ida,mtc,Season 8,IDA Esports,IDA,IDA_Esports.png,,,,active,,ida_esports
+dp,mtc,Season 8,Dark Passage,DP,Dark_Passage.png,,,,active,,dark_passage
 # MPL MENA Season 10
-flcn,mpl_mena,Season 10,Team Falcons,FLCN,Team_Falcons.png,,,,active
-gk,mpl_mena,Season 10,Geekay Esports,GK,Geekay_Esports.png,,,,active
-twis,mpl_mena,Season 10,Twisted Minds,TWIS,Twisted_Minds.png,,,,active
-xp,mpl_mena,Season 10,XProjekt Esports,XP,XProjekt_Esports.png,,,,active
-xo,mpl_mena,Season 10,Axe Okami,XO,Axe_Okami.png,,,,active
-tec,mpl_mena,Season 10,Titan Esports Club,TEC,Titan_Esports_Club.png,,,,active
-gs,mpl_mena,Season 10,GS Team,GS,GS_Team.png,,,,active
-wod,mpl_mena,Season 10,Will of D,WoD,Will_of_D.png,,,,active
+flcn,mpl_mena,Season 10,Team Falcons,FLCN,Team_Falcons.png,,,,active,,team_falcons
+gk,mpl_mena,Season 10,Geekay Esports,GK,Geekay_Esports.png,,,,active,,geekay_esports
+twis,mpl_mena,Season 10,Twisted Minds,TWIS,Twisted_Minds.png,,,,active,,twisted_minds
+xp,mpl_mena,Season 10,XProjekt Esports,XP,XProjekt_Esports.png,,,,active,,xprojekt_esports
+xo,mpl_mena,Season 10,Axe Okami,XO,Axe_Okami.png,,,,active,,axe_okami
+tec,mpl_mena,Season 10,Titan Esports Club,TEC,Titan_Esports_Club.png,,,,active,,titan_esports_Club
+gs,mpl_mena,Season 10,GS Team,GS,GS_Team.png,,,,active,,gs_team
+wod,mpl_mena,Season 10,Will of D,WoD,Will_of_D.png,,,,active,,will_of_d
 # MPL Singapore Season 12
-ign,mpl_sg,Season 12,IGNITE Gaming,IGN,IGNITE_Gaming.png,,,,active,A
-evil,mpl_sg,Season 12,Evil,Evil,Evil_SG.png,,,,active,B
-az,mpl_sg,Season 12,Absolute Zero,AZ,Absolute_Zero.png,,,,active,B
-kgdm,mpl_sg,Season 12,Kingdom Esports,KGDM,Kingdom_Esports.png,,,,active,A
-sin,mpl_sg,Season 12,Sindicate Esports,SIN,Sindicate_Esports.png,,,,active,A
-nxr,mpl_sg,Season 12,Nexora,NXR,Nexora.png,,,,active,B
-lfx,mpl_sg,Season 12,Lefaucheux Esports,LFX,Lefaucheux_Esports.png,,,,active,B
-wsp,mpl_sg,Season 12,Wisp Inc,WSP,Wisp_Inc.png,,,,active,A
-ex,mpl_sg,Season 12,EX Factor,EX,EX_FACTOR.png,,,,active,A
-evg,mpl_sg,Season 12,EverGarden,EVG,MPL_Singapore.png,,,,active,B
+ign,mpl_sg,Season 12,IGNITE Gaming,IGN,IGNITE_Gaming.png,,,,active,A,ignite_gaming
+evil,mpl_sg,Season 12,Evil,Evil,Evil_SG.png,,,,active,B,evil
+az,mpl_sg,Season 12,Absolute Zero,AZ,Absolute_Zero.png,,,,active,B,absolute_zero
+kgdm,mpl_sg,Season 12,Kingdom Esports,KGDM,Kingdom_Esports.png,,,,active,A,kingdom_esports
+sin,mpl_sg,Season 12,Sindicate Esports,SIN,Sindicate_Esports.png,,,,active,A,sindicate_esports
+nxr,mpl_sg,Season 12,Nexora,NXR,Nexora.png,,,,active,B,nexora
+lfx,mpl_sg,Season 12,Lefaucheux Esports,LFX,Lefaucheux_Esports.png,,,,active,B,lefaucheux_esports
+wsp,mpl_sg,Season 12,Wisp Inc,WSP,Wisp_Inc.png,,,,active,A,wisp_inc
+ex,mpl_sg,Season 12,EX Factor,EX,EX_FACTOR.png,,,,active,A,ex_factor
+evg,mpl_sg,Season 12,EverGarden,EVG,MPL_Singapore.png,,,,active,B,evergarden
 # China Master Season 3
-dfyg,cnm,Season 3,DianFengYaoGuai,DFYG,DFYG.png,,,,active
-gzg,cnm,Season 3,Guangzhou Gaming,GZG,Guangzhou_Gaming.png,,,,active
-ae,cnm,Season 3,Alter Ego CN,AE,Alter_Ego.png,,,,active
-qtg,cnm,Season 3,QTG,QTG,QTG.png,,,,active
-tk,cnm,Season 3,The Keeper Gaming,TK,The_Keeper_Gaming.png,,,,active
-kbg,cnm,Season 3,KeepBest Gaming,KBG,KeepBest_Gaming.png,,,,active
-osg,cnm,Season 3,Oriental Starlight School,OSG,OSG.png,,,,active
+dfyg,cnm,Season 3,DianFengYaoGuai,DFYG,DFYG.png,,,,active,,dianfengyaoguai
+gzg,cnm,Season 3,Guangzhou Gaming,GZG,Guangzhou_Gaming.png,,,,active,,guangzhou_gaming
+ae,cnm,Season 3,Alter Ego CN,AE,Alter_Ego.png,,,,active,,alter_ego_cn
+qtg,cnm,Season 3,QTG,QTG,QTG.png,,,,active,,qtg
+tk,cnm,Season 3,The Keeper Gaming,TK,The_Keeper_Gaming.png,,,,active,,the_keeper_gaming
+kbg,cnm,Season 3,KeepBest Gaming,KBG,KeepBest_Gaming.png,,,,active,,keepbest_gaming
+osg,cnm,Season 3,Oriental Starlight School,OSG,OSG.png,,,,active,,oriental_starlight_school
