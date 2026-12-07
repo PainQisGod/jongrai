@@ -242,7 +242,7 @@ function renderStandings(data){
 function matchTeam(id,state){
  const t=teamsById[id]||{name:id,logo:'',shortName:id};
  const logo=t.logo?`<img src="/teams/${esc(t.logo)}" alt="" loading="lazy" onerror="this.parentElement.classList.add('nologo');this.remove()">`:'';
- return `<div class="match-team ${state}"><div class="match-logo${t.logo?'':' nologo'}" data-s="${esc(t.shortName||t.name||id)}">${logo}</div><span class="match-team-name">${esc(t.name||id)}</span>${teamOrigin(t)?`<span class="match-team-origin">From ${esc(teamOrigin(t))}</span>`:''}</div>`;
+ return `<div class="match-team ${state}"><div class="match-logo${t.logo?'':' nologo'}" data-s="${esc(teamShort(t)||t.name||id)}">${logo}</div><span class="match-team-name">${esc(t.name||id)}</span>${teamOrigin(t)?`<span class="match-team-origin">From ${esc(teamOrigin(t))}</span>`:''}</div>`;
 }
 function renderMatches(data){
  const list=$('#matchesList'), empty=$('#matchesEmpty');
