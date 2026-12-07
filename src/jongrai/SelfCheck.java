@@ -281,6 +281,7 @@ public final class SelfCheck {
         Files.createDirectories(seasonDir);
         try {
             Files.copy(home.resolve("data/pro-leagues.csv"), dir.resolve("pro-leagues.csv"));
+            Files.copy(home.resolve("data/international-tournaments.csv"), dir.resolve("international-tournaments.csv"));
             for (String f : List.of("pro-teams.csv", "pro-matches.csv", "pro-drafts.csv")) {
                 Files.copy(home.resolve("data/pro-seasons/2026-split-2").resolve(f), seasonDir.resolve(f));
             }
