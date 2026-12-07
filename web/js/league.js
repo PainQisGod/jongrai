@@ -1,3 +1,4 @@
+const COMPETITION_CONFIG=window.JONGRAI_COMPETITION_CONFIG||{};
 const cap=s=>String(s||'').replace(/\b\w/g,c=>c.toUpperCase());
 const tr=(...a)=>t(...a);   // t() under another name, for functions where a team is called t
 // "Season 18" -> "រដូវកាលទី 18" in Khmer
@@ -23,7 +24,7 @@ const roundTxt=r=>t('pl.round.'+String(r).replace(/\s+/g,'-'),ROUND_EN[String(r)
 let leagueOrder=[], lastSeason={};
 async function loadLeagues(){
  try{
-  leagues=await call('/api/leagues');
+  leagues=await call(COMPETITION_CONFIG.endpoint||'/api/leagues');
   if(leagues.error)throw new Error(leagues.error);
   leagueOrder=[...new Set(leagues.map(l=>l.id))];
   if(leagues.length) selectLeague(leagues[0].id);
@@ -38,7 +39,7 @@ function renderLeagueBar(){
 function renderSeasonBar(){
  const bar=$('#seasonBar');
  const seasons=leagues.filter(l=>l.id===currentLeague);
- bar.innerHTML=`<span class="season-lbl">${t('pl.season','Season')}</span>`+seasons.map(l=>`<button type="button" class="season-btn${l.season===currentSeason?' active':''}" data-season="${esc(l.season)}">${esc(seasonName(l.season))}${STATUS_TAG[l.status]?`<span class="season-st st-${esc(l.status)}">${seasonTag(l.status)}</span>`:''}</button>`).join('');
+ bar.innerHTML=`<span class="season-lbl">${COMPETITION_CONFIG.seasonLabel||t('pl.season','Season')}</span>`+seasons.map(l=>`<button type="button" class="season-btn${l.season===currentSeason?' active':''}" data-season="${esc(l.season)}">${esc(seasonName(l.season))}${STATUS_TAG[l.status]?`<span class="season-st st-${esc(l.status)}">${seasonTag(l.status)}</span>`:''}</button>`).join('');
  bar.querySelectorAll('.season-btn').forEach(btn=>btn.onclick=()=>selectSeason(btn.dataset.season));
 }
 async function selectLeague(id){
@@ -63,7 +64,8 @@ $$('#tabs .tab').forEach(t=>t.onclick=()=>setTab(t.dataset.tab));
 
 async function loadBracket(matches,standings=[]){
  const tab=$('#bracketTab'),panel=$('#bracketPanel');
- const url='/bracket-data/pro-brackets/'+encodeURIComponent(currentLeague)+'/'+encodeURIComponent(currentSeason)+'.json';
+ const bracketRoot=COMPETITION_CONFIG.bracketRoot||'pro-brackets';
+ const url='/bracket-data/'+bracketRoot+'/'+encodeURIComponent(currentLeague)+'/'+encodeURIComponent(currentSeason)+'.json';
  try{
   const response=await fetch(url,{cache:'no-cache'});
   if(!response.ok)throw new Error('No bracket configuration');
@@ -139,7 +141,7 @@ function heroName(name){
 async function refreshHeroes(){
  let list=hsSeason;
  if(hsScope==='all'){
-  if(!hsAll){const r=await call('/api/drafts?league=all').catch(()=>[]);hsAll=Array.isArray(r)?r:[]}
+  if(!hsAll){const allKey=COMPETITION_CONFIG.allDraftsKey||'all';const r=await call('/api/drafts?league='+encodeURIComponent(allKey)).catch(()=>[]);hsAll=Array.isArray(r)?r:[]}
   list=hsAll;
  }
  renderHeroes(list);
@@ -350,4 +352,4 @@ function renderDrafts(data,matches){
  list.innerHTML=[...groups].map(([id,g])=>matchCard(byId[id],g.sort((a,b)=>a.gameNumber-b.gameNumber))).join('');
 }
 // load the Khmer strings first so the league and season bars are drawn in the chosen language
-i18nReady().then(()=>{shell('/league');loadLeagues()});
+i18nReady().then(()=>{shell(COMPETITION_CONFIG.route||'/league');loadLeagues()});
