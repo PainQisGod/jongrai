@@ -1,5 +1,8 @@
 const COMPETITION_CONFIG=window.JONGRAI_COMPETITION_CONFIG||{};
 const cap=s=>String(s||'').replace(/\b\w/g,c=>c.toUpperCase());
+// MCT SEA short names may include an origin in parentheses, e.g. "VGR (MPL Cambodia)".
+const teamOrigin=t=>{const m=/\(([^()]*)\)\s*$/.exec(t?.shortName||'');return m?m[1].trim():''};
+const teamShort=t=>String(t?.shortName||'').replace(/\s*\([^()]*\)\s*$/,'').trim();
 const tr=(...a)=>t(...a);   // t() under another name, for functions where a team is called t
 // "Season 18" -> "រដូវកាលទី 18" in Khmer
 const seasonName=s=>{const m=/^Season\s+(\d+)$/i.exec(s||'');return m?t('pl.seasonN','Season {n}',{n:m[1]}):s};
@@ -210,7 +213,7 @@ function renderStandings(data){
      const dim=v=>v===0?' dim':'';
      return `<tr>
       <td class="c-pos"><span class="rank${s.position<=3?' r'+s.position:''}">${s.position}</span></td>
-      <td class="c-team"><div class="team-cell"><img class="team-logo" src="/teams/${esc(team.logo||'')}" alt="" onerror="this.remove()"><div><div class="team-name">${esc(team.name||s.teamId)}</div><div class="team-short">${esc(team.shortName||'')}</div></div></div></td>
+      <td class="c-team"><div class="team-cell"><img class="team-logo" src="/teams/${esc(team.logo||'')}" alt="" onerror="this.remove()"><div><div class="team-name">${esc(team.name||s.teamId)}</div><div class="team-short">${esc(teamShort(team))}</div>${teamOrigin(team)?`<div class="team-origin">From ${esc(teamOrigin(team))}</div>`:''}</div></div></td>
       <td>${s.played}</td><td class="win${dim(s.won)}">${s.won}</td>
       <td class="draw${dim(s.draw)}">${s.draw}</td><td class="loss${dim(s.lost)}">${s.lost}</td>
       <td>${s.gf}</td><td>${s.ga}</td>
@@ -229,7 +232,7 @@ function renderStandings(data){
   const team=teamsById[s.teamId]||{name:s.teamId,logo:'',shortName:''};
   return `<tr>
    <td class="c-pos"><span class="rank${s.position<=3?' r'+s.position:''}">${s.position}</span></td>
-   <td class="c-team"><div class="team-cell"><img class="team-logo" src="/teams/${esc(team.logo||'')}" alt="" onerror="this.remove()"><div><div class="team-name">${esc(team.name||s.teamId)}</div><div class="team-short">${esc(team.shortName||'')}</div></div></div></td>
+   <td class="c-team"><div class="team-cell"><img class="team-logo" src="/teams/${esc(team.logo||'')}" alt="" onerror="this.remove()"><div><div class="team-name">${esc(team.name||s.teamId)}</div><div class="team-short">${esc(teamShort(team))}</div>${teamOrigin(team)?`<div class="team-origin">From ${esc(teamOrigin(team))}</div>`:''}</div></div></td>
    <td>${s.played}</td><td class="win${dim(s.won)}">${s.won}</td><td class="loss${dim(s.lost)}">${s.lost}</td>
    <td class="draw${dim(s.draw)}">${s.draw}</td><td>${s.gf}</td><td>${s.ga}</td>
    <td class="${s.gd>0?'win':s.gd<0?'loss':'dim'}">${s.gd>0?'+':''}${s.gd}</td><td><span class="pts">${s.points}</span></td>
@@ -239,7 +242,7 @@ function renderStandings(data){
 function matchTeam(id,state){
  const t=teamsById[id]||{name:id,logo:'',shortName:id};
  const logo=t.logo?`<img src="/teams/${esc(t.logo)}" alt="" loading="lazy" onerror="this.parentElement.classList.add('nologo');this.remove()">`:'';
- return `<div class="match-team ${state}"><div class="match-logo${t.logo?'':' nologo'}" data-s="${esc(t.shortName||t.name||id)}">${logo}</div><span class="match-team-name">${esc(t.name||id)}</span></div>`;
+ return `<div class="match-team ${state}"><div class="match-logo${t.logo?'':' nologo'}" data-s="${esc(t.shortName||t.name||id)}">${logo}</div><span class="match-team-name">${esc(t.name||id)}</span>${teamOrigin(t)?`<span class="match-team-origin">From ${esc(teamOrigin(t))}</span>`:''}</div>`;
 }
 function renderMatches(data){
  const list=$('#matchesList'), empty=$('#matchesEmpty');
@@ -270,7 +273,7 @@ function renderTeams(data){
  grid.innerHTML=data.map(t=>`<div class="card" style="text-align:center">
   <img src="/teams/${esc(t.logo||'')}" alt="" style="display:block;width:64px;height:64px;margin:0 auto 8px;border-radius:8px;object-fit:contain" onerror="this.remove()">
   <div style="font-weight:600">${esc(t.name)}</div>
-  <div style="color:var(--mut);font-size:12px">${[t.shortName,t.city].filter(Boolean).map(esc).join(' · ')}</div>
+  <div style="color:var(--mut);font-size:12px">${[teamShort(t),t.city].filter(Boolean).map(esc).join(' · ')}${teamOrigin(t)?`<div class="team-origin">From ${esc(teamOrigin(t))}</div>`:''}</div>
   ${t.coach?`<div style="color:var(--mut);font-size:11px;margin-top:4px">${tr('pl.coach','Coach: {c}',{c:esc(t.coach)})}</div>`:''}
   <div style="margin-top:8px"><span class="badge" style="background:${t.status==='active'?'var(--blue)':'var(--mut)'}">${esc(tr('pl.team.'+t.status,t.status))}</span></div>
  </div>`).join('');
@@ -291,7 +294,7 @@ function heroHtml(name,side){
 }
 function teamBox(id,right){
  const t=teamsById[id]||{name:id,logo:''};
- const full=t.name||id, short=t.shortName||full;
+ const full=t.name||id, short=teamShort(t)||full;
  const logo=t.logo?`<img src="/teams/${esc(t.logo)}" alt="" onerror="this.remove()">`:'';
  // collapsed card shows the short name, an opened card shows the full name (switched in CSS)
  const name=`<span class="nm nm-short" title="${esc(full)}">${esc(short)}</span><span class="nm nm-full">${esc(full)}</span>`;
