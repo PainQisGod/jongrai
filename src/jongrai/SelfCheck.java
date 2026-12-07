@@ -281,6 +281,7 @@ public final class SelfCheck {
         Files.createDirectories(seasonDir);
         try {
             Files.copy(home.resolve("data/pro-leagues.csv"), dir.resolve("pro-leagues.csv"));
+            Files.copy(home.resolve("data/international-tournaments.csv"), dir.resolve("international-tournaments.csv"));
             for (String f : List.of("pro-teams.csv", "pro-matches.csv", "pro-drafts.csv")) {
                 Files.copy(home.resolve("data/pro-seasons/2026-split-2").resolve(f), seasonDir.resolve(f));
             }
@@ -512,9 +513,13 @@ public final class SelfCheck {
                         "MPL KH S11 double-elimination progression uses winner/loser sources");
             }
         }
-        check(pro.leagues().size() == 10 && pro.allDrafts().size() == 1208
+        check(pro.leagues().size() == 9 && pro.internationalTournaments().isEmpty()
+                && pro.allCompetitions().size() == 9 && pro.allDrafts().size() == 1208
                 && pro.currentDrafts().size() == 1208,
-                "all ten 2026 league seasons load from the season archive");
+                "nine domestic leagues load separately from the empty international tournament registry");
+        check(EloRankingService.teamKey("flash", "mpl_kh", "flkh")
+                        .equals(EloRankingService.teamKey("flash", "mct_ea", "flash")),
+                "the same club_id shares one Club ELO identity across domestic and international competitions");
         ProLeagueRepository.ProStanding mtcTop = pro.standings("mtc", "Season 8").get(0);
         check(mtcTop.teamId().equals("aur") && mtcTop.won() == 13 && mtcTop.points() == 37,
                 "MTC S8 applies 3 points for 2-0 and 2 points for 2-1 wins: " + mtcTop);

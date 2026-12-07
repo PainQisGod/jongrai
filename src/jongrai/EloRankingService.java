@@ -37,7 +37,7 @@ public final class EloRankingService {
 
     public Result calculate(ProLeagueRepository repository, Instant now) {
         Map<String, ProLeagueRepository.ProLeague> leagues = new LinkedHashMap<>();
-        repository.leagues().forEach(l -> leagues.putIfAbsent(l.id(), l));
+        repository.allCompetitions().forEach(l -> leagues.putIfAbsent(l.id(), l));
         Map<String, ProLeagueRepository.ProTeam> registrations = new LinkedHashMap<>();
         Map<String, ProLeagueRepository.ProTeam> clubs = new LinkedHashMap<>();
         Map<String, Set<String>> clubCompetitions = new LinkedHashMap<>();

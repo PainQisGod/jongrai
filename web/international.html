@@ -1,16 +1,81 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>International Tournament - Jongrai</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/kit.css"><link rel="stylesheet" href="/pages.css"><link rel="stylesheet" href="/css/competition.css"></head><body>
-<main class="wrap competition-page page">
-  <p class="eyebrow"><span data-i18n="it.eyebrow">GLOBAL MLBB COMPETITIONS</span></p>
-  <div class="competition-heading"><div><h1><span data-i18n="it.title">International Tournament</span></h1><p><span data-i18n="it.description">Follow the biggest international stages where clubs from different professional leagues compete.</span></p></div></div>
-  <div class="competition-note"><strong><span data-i18n="it.shared">One shared Club ELO.</span></strong> Every completed international map will contribute to the same Club ELO used by professional leagues, with the same K-factor of 16.</div>
-  <section class="competition-grid">
-    <article class="competition-card" id="m-series"><span class="competition-kicker"><span data-i18n="it.world">WORLD CHAMPIONSHIP</span></span><h2><span data-i18n="it.mseries">M-Series</span></h2><p><span data-i18n="it.mseriesDesc">The global championship featuring qualified clubs from regional professional leagues.</span></p><span class="competition-empty"><span data-i18n="it.coming">Tournament data coming soon</span></span></article>
-    <article class="competition-card" id="msc"><span class="competition-kicker"><span data-i18n="it.midseason">MID-SEASON</span></span><h2><span data-i18n="it.msc">MSC</span></h2><p><span data-i18n="it.mscDesc">The mid-season international competition bringing top clubs together.</span></p><span class="competition-empty"><span data-i18n="it.coming">Tournament data coming soon</span></span></article>
-    <article class="competition-card" id="mct"><span class="competition-kicker"><span data-i18n="it.circuit">INTERNATIONAL CIRCUIT</span></span><h2><span data-i18n="it.mct">MCT</span></h2><p><span data-i18n="it.mctDesc">Additional international competition coverage.</span></p><span class="competition-empty"><span data-i18n="it.coming">Tournament data coming soon</span></span></article>
-    <article class="competition-card" id="other"><span class="competition-kicker"><span data-i18n="it.more">MORE EVENTS</span></span><h2><span data-i18n="it.other">Other Tournaments</span></h2><p><span data-i18n="it.otherDesc">Other cross-region competitions will be listed here as their match records are added.</span></p><span class="competition-empty"><span data-i18n="it.coming">Tournament data coming soon</span></span></article>
-  </section>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>International Tournament - Jongrai</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/kit.css">
+<link rel="stylesheet" href="/pages.css">
+<link rel="stylesheet" href="/css/league.css"></head><body>
+
+
+<main class="wrap">
+ <p class="eyebrow">INTERNATIONAL MLBB TOURNAMENTS</p>
+ <h2 class="t">International Tournament</h2>
+ <p class="l">International tournament results contribute to the same Club ELO as domestic leagues.</p>
+
+ <div class="league-bar" id="leagueBar" aria-label="International tournaments"></div>
+ <div class="season-bar" id="seasonBar"></div>
+
+ <div class="tabs" id="tabs">
+  <button class="tab active" data-tab="standings" data-i18n="pl.tab.standings">Standings</button>
+  <button class="tab" data-tab="matches" data-i18n="pl.tab.matches">Matches</button>
+  <button class="tab" data-tab="teams" data-i18n="pl.tab.teams">Teams</button>
+  <button class="tab" data-tab="drafts" data-i18n="pl.tab.drafts">Drafts</button>
+  <button class="tab" data-tab="heroes" data-i18n="pl.tab.heroes">Heroes</button>
+  <button class="tab" data-tab="bracket" id="bracketTab" hidden>Bracket</button>
+ </div>
+
+ <div id="standingsPanel">
+  <div class="stand-wrap"><table class="stand"><thead><tr><th class="c-pos">#</th><th class="c-team" data-i18n="pl.col.team">Team</th><th title="Matches played" data-i18n="pl.col.p" data-i18n-title="pl.col.pT">P</th><th title="Wins" data-i18n="pl.col.w" data-i18n-title="pl.col.wT">W</th><th title="Losses" data-i18n="pl.col.l" data-i18n-title="pl.col.lT">L</th><th title="Draws" data-i18n="pl.col.d" data-i18n-title="pl.col.dT">D</th><th title="Games won" data-i18n-title="pl.col.gfT">GF</th><th title="Games lost" data-i18n-title="pl.col.gaT">GA</th><th title="Game difference" data-i18n-title="pl.col.gdT">GD</th><th title="Points" data-i18n="pl.col.pts" data-i18n-title="pl.col.ptsT">Pts</th></tr></thead>
+  <tbody id="standingsBody"></tbody>
+  </table></div>
+  <div id="standingsEmpty" class="empty" hidden data-i18n="pl.empty.league">Select a league</div>
+  <div id="standingsGroups" class="standings-groups" hidden></div>
+ </div>
+
+ <div id="matchesPanel" hidden>
+  <div id="matchesList"></div>
+  <div id="matchesEmpty" class="empty" hidden data-i18n="pl.empty.matches">No matches</div>
+ </div>
+
+ <div id="teamsPanel" hidden>
+  <div class="grid" id="teamsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px"></div>
+  <div id="teamsEmpty" class="empty" hidden data-i18n="pl.empty.teams">No teams</div>
+ </div>
+
+ <div id="draftsPanel" hidden>
+  <div id="draftsList"></div>
+  <div id="draftsEmpty" class="empty" hidden data-i18n="pl.empty.drafts">No drafts</div>
+ </div>
+ <div id="bracketPanel" hidden><div id="bracketContent"></div></div>
+ <div id="heroesPanel" hidden>
+  <div class="hs-controls">
+   <label><span data-i18n="pl.hs.scope">Data from</span> <select id="hsScope" data-i18n-label="pl.hs.scope" aria-label="Data from">
+    <option value="season" data-i18n="pl.hs.scopeSeason">This season</option>
+    <option value="all" data-i18n="it.allTournaments">All tournaments</option></select></label>
+   <label><span data-i18n="pl.hs.min">Show win % from</span> <select id="hsMin" aria-label="Minimum picks for win rate"></select></label>
+   <span id="hsGames"></span>
+  </div>
+  <div class="stand-wrap"><table class="stand hs"><thead><tr>
+   <th class="c-pos">#</th>
+   <th class="c-team" data-sort="name" data-i18n="pl.col.hero">Hero</th>
+   <th data-sort="picks" title="Games where the hero was picked" data-i18n="pl.col.picks" data-i18n-title="pl.col.picksT">Picks</th>
+   <th data-sort="pickRate" title="Share of games where the hero was picked" data-i18n="pl.col.pickPct" data-i18n-title="pl.col.pickPctT">Pick %</th>
+   <th data-sort="bans" title="Games where the hero was banned" data-i18n="pl.col.bans" data-i18n-title="pl.col.bansT">Bans</th>
+   <th data-sort="banRate" title="Share of games where the hero was banned" data-i18n="pl.col.banPct" data-i18n-title="pl.col.banPctT">Ban %</th>
+   <th data-sort="presence" title="Pick % plus ban %" data-i18n="pl.col.presence" data-i18n-title="pl.col.presenceT">Presence</th>
+   <th data-sort="wins" title="Games won with the hero" data-i18n="pl.col.heroWins" data-i18n-title="pl.col.heroWinsT">Wins</th>
+   <th data-sort="winRate" title="Wins divided by picks" data-i18n="pl.col.winPct" data-i18n-title="pl.col.winPctT">Win %</th>
+  </tr></thead><tbody id="heroesBody"></tbody></table></div>
+  <p class="hs-note" data-i18n="pl.hs.note">Pick %, ban % and presence are shares of all games in this season. Win % is wins divided by picks and only shows once a hero has enough picks.</p>
+  <div id="heroesEmpty" class="empty" hidden data-i18n="pl.empty.heroes">No draft data for this season</div>
+ </div>
 </main>
-<footer><span>Project Jongrai</span><span><span data-i18n="it.footer">International tournament archive</span></span><span class="sp"><span data-i18n="it.resultsElo">Results contribute to Club ELO</span></span></footer>
-<script src="/app.js"></script><script src="/kit.js"></script><script>i18nReady().then(()=>shell('/league/international'));</script>
+
+<footer><span>Project Jongrai</span><span>International tournament archive</span>
+<span class="sp">Tournament results share Club ELO with domestic leagues</span></footer>
+
+<script src="/app.js"></script>
+<script src="/kit.js"></script>
+<script src="/js/bracket.js?v=20261206-static-image"></script>
+<script>window.JONGRAI_COMPETITION_CONFIG={endpoint:"/api/international-tournaments",route:"/international",bracketRoot:"international-brackets",seasonLabel:"Edition",allDraftsKey:"all-international",emptyText:"No international tournament editions have been added yet."};</script>
+<script src="/js/league.js"></script>
 </body></html>

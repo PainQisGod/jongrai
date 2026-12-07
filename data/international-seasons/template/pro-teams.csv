@@ -1,0 +1,2 @@
+# Same schema as domestic pro-seasons/*/pro-teams.csv
+team_id,league_id,season,name,short_name,logo,founded,city,coach,status,group,club_id
