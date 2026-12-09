@@ -1,19 +1,19 @@
 match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp
-mct_sea_2026_gs_1,mct_sea,2026,1,1,esb,189,0,1,finished,2026-12-09 - 13:10 ICT,,group stage,1,SuperJ1nzhi
-mct_sea_2026_gs_2,mct_sea,2026,1,1,ten,evil,0,1,finished,2026-12-09 - 14:10 ICT,,group stage,1,Brayyy
-mct_sea_2026_gs_3,mct_sea,2026,1,1,fcon,bac,1,0,finished,2026-12-09 - 15:10 ICT,,group stage,1,Ps
-mct_sea_2026_gs_4,mct_sea,2026,1,1,esb,sgp,0,1,finished,2026-12-09 - 16:10 ICT,,group stage,1,Joww
-mct_sea_2026_gs_5,mct_sea,2026,1,1,ten,3v,1,0,finished,2026-12-09 - 17:10 ICT,,group stage,1,Water
-mct_sea_2026_gs_6,mct_sea,2026,1,1,fcon,vgr,,,live,2026-12-09 - 18:10 ICT,,group stage,1,
-mct_sea_2026_gs_7,mct_sea,2026,1,1,189,sgp,,,schedule,2026-12-09 - 19:10 ICT,,group stage,1,
-mct_sea_2026_gs_8,mct_sea,2026,1,1,evil,3v,,,schedule,2026-12-09 - 20:10 ICT,,group stage,1,
-mct_sea_2026_gs_9,mct_sea,2026,1,1,bac,vgr,,,schedule,2026-12-09 - 21:10 ICT,,group stage,1,
+mct_sea_2026_gs_1,mct_sea,2026,1,1,esb,189,0,1,finished,2026-12-09 - 13:10 ICT,,group,1,SuperJ1nzhi
+mct_sea_2026_gs_2,mct_sea,2026,1,1,ten,evil,0,1,finished,2026-12-09 - 14:10 ICT,,group,1,Brayyy
+mct_sea_2026_gs_3,mct_sea,2026,1,1,fcon,bac,1,0,finished,2026-12-09 - 15:10 ICT,,group,1,Ps
+mct_sea_2026_gs_4,mct_sea,2026,1,1,esb,sgp,0,1,finished,2026-12-09 - 16:10 ICT,,group,1,Joww
+mct_sea_2026_gs_5,mct_sea,2026,1,1,ten,3v,1,0,finished,2026-12-09 - 17:10 ICT,,group,1,Water
+mct_sea_2026_gs_6,mct_sea,2026,1,1,fcon,vgr,1,0,finished,2026-12-09 - 18:10 ICT,,group,1,Lucky
+mct_sea_2026_gs_7,mct_sea,2026,1,1,189,sgp,,,schedule,2026-12-09 - 19:10 ICT,,group,1,
+mct_sea_2026_gs_8,mct_sea,2026,1,1,evil,3v,,,schedule,2026-12-09 - 20:10 ICT,,group,1,
+mct_sea_2026_gs_9,mct_sea,2026,1,1,bac,vgr,,,schedule,2026-12-09 - 21:10 ICT,,group,1,
 mct_sea_2026_lc_1,mct_sea,2026,1,2,TBA,TBA,,,schedule,2026-12-10 - 13:10 ICT,,last chance,1,
 mct_sea_2026_lc_2,mct_sea,2026,1,2,TBA,TBA,,,schedule,2026-12-10 - 14:10 ICT,,last chance,1,
 mct_sea_2026_lc_3,mct_sea,2026,1,2,TBA,TBA,,,schedule,2026-12-10 - 15:10 ICT,,last chance,1,
-mct_sea_2026_gs_10,mct_sea,2026,1,2,flca,btra,,,schedule,2026-12-10 - 16:10 ICT,,group stage,3,
-mct_sea_2026_gs_11,mct_sea,2026,1,2,flca,srga,,,schedule,2026-12-10 - 18:40 ICT,,group stage,3,
-mct_sea_2026_gs_12,mct_sea,2026,1,2,btra,srga,,,schedule,2026-12-10 - 21:10 ICT,,group stage,3,
+mct_sea_2026_gs_10,mct_sea,2026,1,2,flca,btra,,,schedule,2026-12-10 - 16:10 ICT,,group,3,
+mct_sea_2026_gs_11,mct_sea,2026,1,2,flca,srga,,,schedule,2026-12-10 - 18:40 ICT,,group,3,
+mct_sea_2026_gs_12,mct_sea,2026,1,2,btra,srga,,,schedule,2026-12-10 - 21:10 ICT,,group,3,
 mct_sea_2026_po_1,mct_sea,2026,1,3,TBA,TBA,,,schedule,2026-12-11 - 13:10 ICT,,upper quarterfinal,3,
 mct_sea_2026_po_2,mct_sea,2026,1,3,TBA,TBA,,,schedule,2026-12-11 - 15:20 ICT,,upper quarterfinal,3,
 mct_sea_2026_po_3,mct_sea,2026,1,3,TBA,TBA,,,schedule,2026-12-11 - 17:30 ICT,,upper quarterfinal,3,
