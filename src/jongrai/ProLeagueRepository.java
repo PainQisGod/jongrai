@@ -142,16 +142,16 @@ public final class ProLeagueRepository {
         }
     }
 
-    /**
-     * Warnings for data that does not add up: pro drafts naming a hero outside the roster, standings
-     * for a team that is not listed, standings whose "played" disagrees with the match list, and
-     * team logo files that are missing from the given folder.
-     */
     /** True only for explicit unresolved playoff/team placeholders; blank or arbitrary IDs remain invalid. */
     static boolean isUnresolvedTeamId(String id) {
         return id != null && (id.equalsIgnoreCase("TBD") || id.equalsIgnoreCase("TBA"));
     }
 
+    /**
+     * Warnings for data that does not add up: pro drafts naming a hero outside the roster, standings
+     * for a team that is not listed, standings whose "played" disagrees with the match list, and
+     * team logo files that are missing from the given folder.
+     */
     public List<String> validate(Set<String> heroKeys, Path logoDir) throws IOException {
         List<String> warnings = new ArrayList<>();
         for (List<ProDraft> list : drafts.values()) {
