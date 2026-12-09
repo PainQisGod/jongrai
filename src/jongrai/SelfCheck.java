@@ -679,7 +679,15 @@ public final class SelfCheck {
         check(missingKm.isEmpty(), "every data-i18n key in the pages has a Khmer string in web/lang/km.json: missing " + missingKm);
         check(ProLeagueRepository.streak("WWLWW").equals("W2") && ProLeagueRepository.streak("").equals("")
                 && ProLeagueRepository.streak("LLL").equals("L3"), "the current streak is the last unbroken run");
-        check(pro.validate(java.util.Set.of(), home.resolve("web/teams")).stream().noneMatch(w -> w.contains("unknown team")),
-                "every match names a listed team");
+        check(ProLeagueRepository.isUnresolvedTeamId("TBD")
+                        && ProLeagueRepository.isUnresolvedTeamId("TBA")
+                        && ProLeagueRepository.isUnresolvedTeamId("tba")
+                        && !ProLeagueRepository.isUnresolvedTeamId("TEAM_MISSING")
+                        && !ProLeagueRepository.isUnresolvedTeamId(""),
+                "only explicit TBD/TBA values are accepted as unresolved team placeholders");
+        List<String> teamWarnings = pro.validate(java.util.Set.of(), home.resolve("web/teams")).stream()
+                .filter(w -> w.contains("unknown team")).toList();
+        check(teamWarnings.isEmpty(),
+                "every match names a listed team (or uses an explicit TBD/TBA placeholder): " + teamWarnings);
     }
 }

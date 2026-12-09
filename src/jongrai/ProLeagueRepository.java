@@ -147,6 +147,11 @@ public final class ProLeagueRepository {
      * for a team that is not listed, standings whose "played" disagrees with the match list, and
      * team logo files that are missing from the given folder.
      */
+    /** True only for explicit unresolved playoff/team placeholders; blank or arbitrary IDs remain invalid. */
+    static boolean isUnresolvedTeamId(String id) {
+        return id != null && (id.equalsIgnoreCase("TBD") || id.equalsIgnoreCase("TBA"));
+    }
+
     public List<String> validate(Set<String> heroKeys, Path logoDir) throws IOException {
         List<String> warnings = new ArrayList<>();
         for (List<ProDraft> list : drafts.values()) {
@@ -166,7 +171,7 @@ public final class ProLeagueRepository {
         for (List<ProMatch> list : matches.values()) {
             for (ProMatch m : list) {
                 for (String id : List.of(m.team1Id(), m.team2Id())) {
-                    if (id.equalsIgnoreCase("TBD")) continue;          // a playoff slot not decided yet
+                    if (isUnresolvedTeamId(id)) continue; // playoff slots may be TBD or TBA until decided
                     if (teams.get(m.leagueId() + "|" + m.season() + "|" + id) == null) {
                         warnings.add("match " + m.id() + " names unknown team '" + id + "'");
                     }
