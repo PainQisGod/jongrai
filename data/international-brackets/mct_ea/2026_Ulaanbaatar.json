@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "brackets": [
+    {
+      "id": "playoffs",
+      "name": "Playoffs",
+      "type": "double_elimination",
+      "connectors": false,
+      "rounds": [
+        {
+          "id": "upper_semifinal",
+          "name": "Upper Bracket Semifinal",
+          "matches": [
+            {
+              "match_id": "mct_ea_2026_ulaanbaatar_po_1",
+              "team1": { "type": "team", "id": "gzg" },
+              "team2": { "type": "team", "id": "mio" }
+            },
+            {
+              "match_id": "mct_ea_2026_ulaanbaatar_po_2",
+              "team1": { "type": "team", "id": "dfyg" },
+              "team2": { "type": "team", "id": "mglz" }
+            }
+          ],
+          "column": 1,
+          "lane": "upper"
+        },
+        {
+          "id": "lower_semifinal",
+          "name": "Lower Bracket Semifinal",
+          "matches": [
+            {
+              "match_id": "mct_ea_2026_ulaanbaatar_po_4",
+              "team1": { "type": "team", "id": "mio" },
+              "team2": { "type": "team", "id": "mglz" }
+            }
+          ],
+          "column": 1,
+          "lane": "lower"
+        },
+        {
+          "id": "upper_final",
+          "name": "Upper Bracket Final",
+          "matches": [
+            {
+              "match_id": "mct_ea_2026_ulaanbaatar_po_3",
+              "team1": { "type": "team", "id": "gzg" },
+              "team2": { "type": "team", "id": "dfyg" }
+            }
+          ],
+          "column": 2,
+          "lane": "upper"
+        },
+        {
+          "id": "lower_final",
+          "name": "Lower Bracket Final",
+          "matches": [
+            {
+              "match_id": "mct_ea_2026_ulaanbaatar_po_5",
+              "team1": { "type": "team", "id": "gzg" },
+              "team2": { "type": "team", "id": "mglz" }
+            }
+          ],
+          "column": 2,
+          "lane": "lower"
+        },
+        {
+          "id": "grand_final",
+          "name": "Grand Final",
+          "matches": [
+            {
+              "match_id": "mct_ea_2026_ulaanbaatar_po_6",
+              "team1": { "type": "team", "id": "dfyg" },
+              "team2": { "type": "team", "id": "mglz" }
+            }
+          ],
+          "column": 3,
+          "lane": "final"
+        }
+      ]
+    }
+  ]
+}
