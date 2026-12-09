@@ -1,3 +1,10 @@
 draft_id,match_id,league_id,season,game_number,blue_team_id,red_team_id,blue_bans,red_bans,blue_picks,red_picks,blue_side,winner_team_id,patch,map,duration,mvp
 mct_sea_2026_gs_1_g1,mct_sea_2026_gs_1,mct_sea,2026,1,189,esb,Nolan;Atlas;Kimmy;Valir;Selena,Freya;Fanny;Marcel;Uranus;Alice,Masha;Paquito;Lylia;Gatotkaca;Obsidia,Esmeralda;Hirara;Zetian;Kalea;Bruno,,189,2.2.23,Golden Turret,16:32,
 mct_sea_2026_gs_2_g1,mct_sea_2026_gs_2,mct_sea,2026,1,evil,ten,Fanny;Paquito;Valir;Zetian;Xavier,Freya;Marcel;Hirara;Barats;Alice,Uranus;Suyou;Yve;Kalea;Bruno,Esmeralda;Nolan;Lylia;Masha;Obsidia,,evil,2.2.23,Flying Cloud,11:20,
+mct_sea_2026_gs_3_g1,mct_sea_2026_gs_3,mct_sea,2026,1,bac,fcon,Kimmy;Kalea;Freya;Atlas;Sora,Paquito;Yu Zhong;Nolan;Valentina;Lylia,Belerick;Suyou;Zetian;Masha;Clint,Uranus;Lunox;Selena;Carmilla;Bruno,,fcon,2.2.23,Healing Turtle,12:28,
+mct_sea_2026_gs_4_g1,mct_sea_2026_gs_4,mct_sea,2026,1,sgp,esb,Atlas;Fanny;Marcel;Valir;Lylia,Freya;Masha;Kalea;Valentina;Selena,Barats;Nolan;Yve;Gatotkaca;Clint,Sora;Suyou;Zhuxin;Carmilla;Bruno,,sgp,2.2.23,Golden Turret,12:14,
+# mct_sea_2026_gs_5_g1,mct_sea_2026_gs_5,mct_sea,2026,1
+# mct_sea_2026_gs_6_g1,mct_sea_2026_gs_6,mct_sea,2026,1
+# mct_sea_2026_gs_7_g1,mct_sea_2026_gs_7,mct_sea,2026,1
+# mct_sea_2026_gs_8_g1,mct_sea_2026_gs_8,mct_sea,2026,1
+# mct_sea_2026_gs_9_g1,mct_sea_2026_gs_9,mct_sea,2026,1

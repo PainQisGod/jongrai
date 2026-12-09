@@ -74,7 +74,7 @@ public final class NationEloRankingService {
         for (TimedMatch match : ordered) {
             State a = states.computeIfAbsent(match.a.code, ignored -> new State());
             State b = states.computeIfAbsent(match.b.code, ignored -> new State());
-            double beforeA = effectiveAt(a, match.at), beforeB = effectiveAt(b, match.at);
+            double beforeA = a.rating, beforeB = b.rating;
             int maps = match.scoreA + match.scoreB;
             double expectedA = EloRankingService.expectedScore(beforeA, beforeB);
             double changeA = EloRankingService.K_FACTOR * (match.scoreA - maps * expectedA);
@@ -99,7 +99,7 @@ public final class NationEloRankingService {
         for (Map.Entry<String, State> entry : states.entrySet()) {
             Nation nation = nations.get(entry.getKey());
             State state = entry.getValue();
-            double current = effectiveAt(state, now);
+            double current = state.rating;
             long inactiveDays = state.lastMatch == null ? Long.MAX_VALUE : Math.max(0, Duration.between(state.lastMatch, now).toDays());
             String status = state.lastMatch == null ? "unranked" : inactiveDays >= EloRankingService.INACTIVE_AFTER_DAYS ? "inactive" : "active";
             ratings.add(new CountryRating(nation.code, nation.name, current, state.mapWins, state.mapLosses,
@@ -139,12 +139,6 @@ public final class NationEloRankingService {
             rows.add(row);
         }
         return rows;
-    }
-
-    private static double effectiveAt(State state, Instant at) {
-        if (state.lastMatch == null) return state.rating;
-        double days = Math.max(0, Duration.between(state.lastMatch, at).toMillis() / 86_400_000.0);
-        return EloRankingService.decayRating(state.rating, days);
     }
 
     private static final class Nation {

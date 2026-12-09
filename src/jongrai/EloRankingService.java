@@ -23,9 +23,8 @@ public final class EloRankingService {
     public static final double STARTING_RATING = 1500.0;
     public static final double K_FACTOR = 16.0;
     public static final double RATING_SCALE = 400.0;
-    public static final double DECAY_HALF_LIFE_DAYS = 365.0;
     public static final int MINIMUM_RATED_MAPS = 10;
-    public static final long INACTIVE_AFTER_DAYS = 180;
+    public static final long INACTIVE_AFTER_DAYS = 365;
     private static final Pattern LOCAL_MATCH_TIME = Pattern.compile(
             "^(\\d{4}-\\d{2}-\\d{2})\\s*-?\\s*(\\d{1,2}:\\d{2})(?:\\s+([A-Z]{2,4}))$");
     private static final DateTimeFormatter LOCAL_MINUTES = DateTimeFormatter.ofPattern("yyyy-MM-dd H:mm", Locale.ROOT);
@@ -76,8 +75,8 @@ public final class EloRankingService {
             String keyB = registrationClubs.get(registrationKey(match.leagueId(), match.season(), match.team2Id()));
             RatingState a = states.computeIfAbsent(keyA, ignored -> new RatingState());
             RatingState b = states.computeIfAbsent(keyB, ignored -> new RatingState());
-            double beforeA = effectiveAt(a, timed.at());
-            double beforeB = effectiveAt(b, timed.at());
+            double beforeA = a.rating;
+            double beforeB = b.rating;
             int totalMaps = match.team1Score() + match.team2Score();
             double expectedA = expectedScore(beforeA, beforeB);
             double changeA = K_FACTOR * (match.team1Score() - totalMaps * expectedA);
@@ -115,7 +114,7 @@ public final class EloRankingService {
             ProLeagueRepository.ProTeam team = entry.getValue();
             ProLeagueRepository.ProLeague league = leagues.get(team.leagueId());
             RatingState state = states.getOrDefault(key, new RatingState());
-            double current = effectiveAt(state, now);
+            double current = state.rating;
             long inactiveDays = state.lastMatch == null ? Long.MAX_VALUE
                     : Math.max(0, Duration.between(state.lastMatch, now).toDays());
             String status = state.lastMatch == null ? "unranked"
@@ -161,19 +160,6 @@ public final class EloRankingService {
 
     public static double expectedScore(double ratingA, double ratingB) {
         return 1.0 / (1.0 + Math.pow(10.0, (ratingB - ratingA) / RATING_SCALE));
-    }
-
-    /** Returns the rating after moving toward the 1500 baseline for the given elapsed days. */
-    public static double decayRating(double rating, double elapsedDays) {
-        if (elapsedDays <= 0) return rating;
-        return STARTING_RATING + (rating - STARTING_RATING)
-                * Math.pow(0.5, elapsedDays / DECAY_HALF_LIFE_DAYS);
-    }
-
-    private static double effectiveAt(RatingState state, Instant at) {
-        if (state.lastMatch == null) return state.rating;
-        double days = Math.max(0.0, Duration.between(state.lastMatch, at).toMillis() / 86_400_000.0);
-        return decayRating(state.rating, days);
     }
 
     private static boolean eligible(ProLeagueRepository.ProMatch match) {
