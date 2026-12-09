@@ -86,7 +86,9 @@ function renderMatches(){
  host.innerHTML=list.map(m=>{
   const a=teamData(m.team1Id,m.leagueId),b=teamData(m.team2Id,m.leagueId);
   const status=String(m.status).toLowerCase(),live=status==='live',done=['completed','finished','forfeit'].includes(status);
-  const score=done||live?esc(m.team1Score+' : '+m.team2Score):'VS';
+  const hasScore=Number(m.team1Score)>=0&&Number(m.team2Score)>=0;
+  // Live fixtures without a real score yet (the feed sends -1 : -1) show LIVE instead of the placeholder.
+  const score=live&&!hasScore?t('home.competition.live','LIVE'):done||live?esc(m.team1Score+' : '+m.team2Score):'VS';
   return `<a class="home-match" href="/league">
    <span class="home-match-meta"><span class="home-match-date">${esc(dateTimeLabel(m.scheduledTime))} · ${esc(homeLeagueNames[m.leagueId]||m.leagueId||'')}</span><span class="home-match-stage">${esc(stageLabel(m))}</span><span class="home-match-state ${live?'is-live':''}">${live?t('home.competition.live','LIVE'):done?t('home.competition.final','FINAL'):esc(m.bestOf?'BO'+m.bestOf:t('home.competition.upcoming','UPCOMING'))}</span></span>
    <span class="home-match-team home-match-left">${teamMark(a)}<b>${esc(a.name||a.shortName||m.team1Id)}</b></span>
