@@ -69,12 +69,17 @@ function stageLabel(match){
 }
 function renderMatches(){
  const host=$('#home-matches');
- const upcoming=homeAllMatches.filter(m=>['scheduled','live'].includes(String(m.status).toLowerCase()))
-  .sort((a,b)=>String(a.scheduledTime||'').localeCompare(String(b.scheduledTime||''))).slice(0,4);
- const showingResults=!upcoming.length;
- const list=showingResults?homeAllMatches.filter(m=>['completed','finished','forfeit'].includes(String(m.status).toLowerCase()))
-  .sort((a,b)=>String(b.scheduledTime||'').localeCompare(String(a.scheduledTime||''))).slice(0,4):upcoming;
- $('#home-matches-title').textContent=showingResults?t('home.competition.latest','Latest Results'):t('home.competition.matches','Upcoming Matches');
+ const liveMatches=homeAllMatches.filter(m=>String(m.status).toLowerCase()==='live')
+  .sort((a,b)=>String(a.scheduledTime||'').localeCompare(String(b.scheduledTime||'')));
+ const upcoming=homeAllMatches.filter(m=>String(m.status).toLowerCase()==='scheduled')
+  .sort((a,b)=>String(a.scheduledTime||'').localeCompare(String(b.scheduledTime||'')));
+ const results=homeAllMatches.filter(m=>['completed','finished','forfeit'].includes(String(m.status).toLowerCase()))
+  .sort((a,b)=>String(b.scheduledTime||'').localeCompare(String(a.scheduledTime||'')));
+ const showingLive=liveMatches.length>0;
+ const showingUpcoming=!showingLive&&upcoming.length>0;
+ const list=(showingLive?liveMatches:showingUpcoming?upcoming:results).slice(0,4);
+ $('#home-matches-title').textContent=showingLive?t('home.competition.liveMatches','Live Matches'):
+  showingUpcoming?t('home.competition.matches','Upcoming Matches'):t('home.competition.latest','Latest Results');
  if(!list.length){host.innerHTML='<p class="leader-empty">'+t('home.competition.none','There are no upcoming fixtures recorded for this season yet.')+' <a href="/league">'+t('home.competition.schedule','View the full schedule ↗')+'</a></p>';return}
  host.innerHTML=list.map(m=>{
   const a=teamData(m.team1Id,m.leagueId),b=teamData(m.team2Id,m.leagueId);
