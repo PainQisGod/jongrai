@@ -76,9 +76,11 @@ function renderMatches(){
  const results=homeAllMatches.filter(m=>['completed','finished','forfeit'].includes(String(m.status).toLowerCase()))
   .sort((a,b)=>String(b.scheduledTime||'').localeCompare(String(a.scheduledTime||'')));
  const showingLive=liveMatches.length>0;
- const showingUpcoming=!showingLive&&upcoming.length>0;
- const list=(showingLive?liveMatches:showingUpcoming?upcoming:results).slice(0,4);
- $('#home-matches-title').textContent=showingLive?t('home.competition.liveMatches','Live Matches'):
+ const showingUpcoming=upcoming.length>0;
+ // Keep live fixtures first, but never hide the scheduled matches behind them.
+ const list=(showingLive?[...liveMatches,...upcoming]:showingUpcoming?upcoming:results).slice(0,4);
+ $('#home-matches-title').textContent=showingLive&&showingUpcoming?t('home.competition.liveUpcoming','Live & Upcoming Matches'):
+  showingLive?t('home.competition.liveMatches','Live Matches'):
   showingUpcoming?t('home.competition.matches','Upcoming Matches'):t('home.competition.latest','Latest Results');
  if(!list.length){host.innerHTML='<p class="leader-empty">'+t('home.competition.none','There are no upcoming fixtures recorded for this season yet.')+' <a href="/league">'+t('home.competition.schedule','View the full schedule ↗')+'</a></p>';return}
  host.innerHTML=list.map(m=>{
