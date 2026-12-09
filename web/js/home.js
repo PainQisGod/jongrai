@@ -71,7 +71,7 @@ function renderMatches(){
  const host=$('#home-matches');
  const liveMatches=homeAllMatches.filter(m=>String(m.status).toLowerCase()==='live')
   .sort((a,b)=>String(a.scheduledTime||'').localeCompare(String(b.scheduledTime||'')));
- const upcoming=homeAllMatches.filter(m=>String(m.status).toLowerCase()==='scheduled')
+ const upcoming=homeAllMatches.filter(m=>['scheduled','schedule'].includes(String(m.status).toLowerCase()))
   .sort((a,b)=>String(a.scheduledTime||'').localeCompare(String(b.scheduledTime||'')));
  const results=homeAllMatches.filter(m=>['completed','finished','forfeit'].includes(String(m.status).toLowerCase()))
   .sort((a,b)=>String(b.scheduledTime||'').localeCompare(String(a.scheduledTime||'')));
@@ -120,13 +120,21 @@ async function drawCompetition(){
   homeElo=elo&&!elo.error&&Array.isArray(elo.teams)?elo.teams:[];
   renderElo();
  }).catch(()=>{ $('#home-leader-rows').innerHTML='<p class="leader-empty">'+t('home.leader.unavailable','ELO ranking is not available.')+'</p>'; });
- const leagues=await homeData('/api/leagues');
- if(!Array.isArray(leagues)||!leagues.length){
-  host.innerHTML='<p class="leader-empty">'+t('home.competition.unavailable','Pro League data is not available yet.')+' <a href="/league">'+t('home.competition.open','Open Pro League ↗')+'</a></p>';
+ const [leagues,tournaments]=await Promise.all([
+  homeData('/api/leagues'),homeData('/api/international-tournaments')
+ ]);
+ // The homepage competition feed includes domestic leagues and international events.
+ // Keep the same latest-season-per-competition behavior for both registries.
+ const competitions=[
+  ...(Array.isArray(leagues)?leagues:[]),
+  ...(Array.isArray(tournaments)?tournaments:[])
+ ];
+ if(!competitions.length){
+  host.innerHTML='<p class="leader-empty">'+t('home.competition.unavailable','Competition data is not available yet.')+' <a href="/league">'+t('home.competition.open','Open Pro League ↗')+'</a></p>';
   return;
  }
  const latestByLeague=new Map();
- leagues.forEach(l=>{if(l&&l.id&&!latestByLeague.has(l.id))latestByLeague.set(l.id,l)});
+ competitions.forEach(l=>{if(l&&l.id&&!latestByLeague.has(l.id))latestByLeague.set(l.id,l)});
  const latestLeagues=[...latestByLeague.values()];
  if(!latestLeagues.length){host.innerHTML='<p class="leader-empty">'+t('home.competition.unavailable','Pro League data is not available yet.')+'</p>';return;}
  homeLeague=latestLeagues.find(l=>l.status==='active')||latestLeagues[0];
