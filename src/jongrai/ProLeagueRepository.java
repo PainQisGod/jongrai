@@ -216,8 +216,8 @@ public final class ProLeagueRepository {
     }
 
     /**
-     * The table for one season, calculated from its finished regular-season series. Points come from the
-     * season's points_rule in pro-leagues.csv ({@link PointsRule}); with no rule that is 1 point per series
+     * The table for one season, calculated from its finished regular-season or group-stage series.
+     * Points come from the season's points_rule in pro-leagues.csv ({@link PointsRule}); with no rule that is 1 point per series
      * win (the MPL KH rule). gf/ga are games won and lost, and a series that ends level counts as a draw.
      * Ties are broken by wins, then game difference, then games won, then team name. Every listed team
      * appears, so a team that has not played yet shows 0-0.
@@ -234,7 +234,9 @@ public final class ProLeagueRepository {
         String last = "";
         for (ProMatch m : matches(leagueId, season)) {          // already sorted by scheduled time
             boolean done = m.status().equals("finished") || m.status().equals("completed") || m.status().equals("forfeit");
-            if (!done || !m.matchType().equals("regular") || m.team1Score() < 0 || m.team2Score() < 0) continue;
+            String stage = m.matchType() == null ? "" : m.matchType().trim().toLowerCase(Locale.ROOT);
+            boolean tableStage = stage.equals("regular") || stage.equals("group") || stage.equals("group stage");
+            if (!done || !tableStage || m.team1Score() < 0 || m.team2Score() < 0) continue;
             int[] a = row.computeIfAbsent(m.team1Id(), k -> new int[6]);
             int[] b = row.computeIfAbsent(m.team2Id(), k -> new int[6]);
             int s1 = m.team1Score(), s2 = m.team2Score();

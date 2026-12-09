@@ -564,6 +564,18 @@ public final class SelfCheck {
         List<ProLeagueRepository.ProStanding> sgStandings = pro.standings("mpl_sg", "Season 12");
         check(sgStandings.size() == 10 && sgStandings.stream().filter(s -> s.position() <= 5).count() == 10,
                 "MPL Singapore group standings rank independently");
+        List<ProLeagueRepository.ProStanding> mctSeaStandings = pro.standings("mct_sea", "2026");
+        Map<String, ProLeagueRepository.ProStanding> mctSeaByTeam = new LinkedHashMap<>();
+        mctSeaStandings.forEach(row -> mctSeaByTeam.put(row.teamId(), row));
+        check(mctSeaStandings.size() == 12
+                        && mctSeaStandings.stream().mapToInt(ProLeagueRepository.ProStanding::played).sum() == 12,
+                "MCT SEA group-stage standings include its six finished matches and all twelve teams");
+        check(mctSeaByTeam.get("fcon") != null && mctSeaByTeam.get("fcon").played() == 2
+                        && mctSeaByTeam.get("fcon").won() == 2 && mctSeaByTeam.get("fcon").points() == 2,
+                "MCT SEA group-stage wins update the team's played, wins, and points");
+        check(mctSeaByTeam.get("esb") != null && mctSeaByTeam.get("esb").played() == 2
+                        && mctSeaByTeam.get("esb").lost() == 2 && mctSeaByTeam.get("esb").ga() == 2,
+                "MCT SEA group-stage losses update the team's record and games against");
         StringBuilder got = new StringBuilder();
         for (ProLeagueRepository.ProStanding s : table) {
             got.append(s.teamId()).append(' ').append(s.won()).append('-').append(s.lost()).append(' ')
