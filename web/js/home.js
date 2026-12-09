@@ -102,26 +102,58 @@ function renderElo(){
  </div>`).join(''):`<p class="leader-empty">${esc(t('home.leader.noneElo','No qualified teams in the global ELO ranking yet.'))}</p>`;
  link.href='/league/elo';link.textContent=t('home.leader.eloLink','Full ELO ranking ↗');
 }
+async function homeData(path, timeoutMs=10000){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeoutMs);
+ try{
+  const response=await fetch(path,{signal:controller.signal});
+  let data;try{data=await response.json()}catch(_){return{error:'Unreadable server response ('+response.status+').'}}
+  return response.ok||data?.error?data:{error:'Server answered '+response.status+'.'};
+ }catch(error){return{error:error.name==='AbortError'?'Request timed out.':'Cannot reach the server.'};}
+ finally{clearTimeout(timer)}
+}
 async function drawCompetition(){
  const host=$('#home-matches');
- const leagues=await call('/api/leagues');
- if(!Array.isArray(leagues)||!leagues.length){host.innerHTML='<p class="leader-empty">'+t('home.competition.unavailable','Pro League data is not available yet.')+' <a href="/league">'+t('home.competition.open','Open Pro League ↗')+'</a></p>';$('#home-leader-rows').innerHTML='<p class="leader-empty">'+t('home.leader.unavailable','ELO ranking is not available.')+'</p>';return}
- const latestByLeague=new Map();leagues.forEach(l=>{if(!latestByLeague.has(l.id))latestByLeague.set(l.id,l)});
+ host.innerHTML='<div class="skel" style="height:170px"></div>';
+ $('#home-leader-rows').innerHTML='<p class="leader-empty">'+t('home.leader.loading','Loading standings…')+'</p>';
+ // Load ELO independently so a slow league/match request cannot hold the whole panel hostage.
+ homeData('/api/elo').then(elo=>{
+  homeElo=elo&&!elo.error&&Array.isArray(elo.teams)?elo.teams:[];
+  renderElo();
+ }).catch(()=>{ $('#home-leader-rows').innerHTML='<p class="leader-empty">'+t('home.leader.unavailable','ELO ranking is not available.')+'</p>'; });
+ const leagues=await homeData('/api/leagues');
+ if(!Array.isArray(leagues)||!leagues.length){
+  host.innerHTML='<p class="leader-empty">'+t('home.competition.unavailable','Pro League data is not available yet.')+' <a href="/league">'+t('home.competition.open','Open Pro League ↗')+'</a></p>';
+  return;
+ }
+ const latestByLeague=new Map();
+ leagues.forEach(l=>{if(l&&l.id&&!latestByLeague.has(l.id))latestByLeague.set(l.id,l)});
  const latestLeagues=[...latestByLeague.values()];
+ if(!latestLeagues.length){host.innerHTML='<p class="leader-empty">'+t('home.competition.unavailable','Pro League data is not available yet.')+'</p>';return;}
  homeLeague=latestLeagues.find(l=>l.status==='active')||latestLeagues[0];
- const packs=await Promise.all(latestLeagues.map(async l=>{
-  const qs='league='+encodeURIComponent(l.id)+'&season='+encodeURIComponent(l.season);
-  const [teams,matches]=await Promise.all([call('/api/teams?'+qs),call('/api/matches?'+qs)]);
-  return{league:l,teams:Array.isArray(teams)?teams:[],matches:Array.isArray(matches)?matches:[]};
- }));
- packs.forEach(p=>{homeLeagueNames[p.league.id]=p.league.name;p.teams.forEach(tm=>homeTeams[p.league.id+'|'+tm.id]=tm)});
- homeAllMatches=packs.flatMap(p=>p.matches);
- const elo=await call('/api/elo');homeElo=elo&&!elo.error&&Array.isArray(elo.teams)?elo.teams:[];
  $('#match-season').textContent='ALL LEAGUES · LATEST SEASONS';
  $('#leader-season').textContent='GLOBAL · ALL LEAGUES';
  $('#home-league-title').textContent=homeLeague.name||'Pro League';
  $('#home-league-meta').textContent=[homeLeague.region,homeLeague.country,homeLeague.season].filter(Boolean).join(' · ')||'Professional MLBB competition';
- renderMatches();renderElo();
+ // Limit concurrency: the homepage used to fire two requests for every league at once.
+ const packs=new Array(latestLeagues.length);let cursor=0;
+ async function worker(){
+  while(cursor<latestLeagues.length){
+   const index=cursor++,league=latestLeagues[index];
+   const qs='league='+encodeURIComponent(league.id)+'&season='+encodeURIComponent(league.season);
+   const [teams,matches]=await Promise.all([homeData('/api/teams?'+qs),homeData('/api/matches?'+qs)]);
+   packs[index]={league,teams:Array.isArray(teams)?teams:[],matches:Array.isArray(matches)?matches:[],error:!Array.isArray(matches)};
+  }
+ }
+ await Promise.all(Array.from({length:Math.min(3,latestLeagues.length)},worker));
+ packs.filter(Boolean).forEach(p=>{
+  homeLeagueNames[p.league.id]=p.league.name;
+  p.teams.forEach(tm=>homeTeams[p.league.id+'|'+tm.id]=tm);
+ });
+ homeAllMatches=packs.filter(Boolean).flatMap(p=>p.matches);
+ renderMatches();
+ if(!homeAllMatches.length&&packs.some(p=>p.error)){
+  host.innerHTML='<p class="leader-empty">Could not load match data. <a href="/league">Open the league page ↗</a></p>';
+ }
 }
 /** Page boot: shared shell retains live patch/as-of, language switch, auth and mobile navigation. */
 (async()=>{
