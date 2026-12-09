@@ -12,3 +12,10 @@ esb,mct_sea,2026,ESB Titans,ESB (Brunei),ESB_Titans.png,,,,active,A,esb_titans
 3v,mct_sea,2026,Veni Vidi Vici,3V (Timor-Leste),Veni_Vidi_Vici.png,,,,active,B,veni_vidi_vici
 bac,mct_sea,2026,Bacon Time,BAC (MSL Thailand),Bacon_Time.png,,,,active,C,bacon_time
 ten,mct_sea,2026,Tenacity,TEN (MSL Thailand),Tenacity.png,,,,active,B,tenacity
+# MCT East Asia Ulaanbaatar
+dfyg,mct_ea,2026 Ulaanbaatar,DianFengYaoGuai,DFYG (China Master),DFYG.png,,,,active,A,dianfengyaoguai
+gzg,mct_ea,2026 Ulaanbaatar,Guangzhou Gaming,GZG (China Master),Guangzhou_Gaming.png,,,,active,B,guangzhou_gaming
+mglz,mct_ea,2026 Ulaanbaatar,The MongolZ,MGLZ (ESN Mongolia),The_MongolZ.png,,,,active,B,the_mongolz
+mio,mct_ea,2026 Ulaanbaatar,Team Mio,MIO (ESN Mongolia),Team_Mio.png,,,,active,A,team_mio
+tc,mct_ea,2026 Ulaanbaatar,Tokyo Cinnamon,TC (Japan),Tokyo_Cinnamon.png,,,,active,B,tokyo_cinnamon
+zrg,mct_ea,2026 Ulaanbaatar,Zero Gravity,ZRG (South Korea),Zero_Gravity.png,,,,active,A,zero_gravity

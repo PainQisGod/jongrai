@@ -1,10 +1,60 @@
 draft_id,match_id,league_id,season,game_number,blue_team_id,red_team_id,blue_bans,red_bans,blue_picks,red_picks,blue_side,winner_team_id,patch,map,duration,mvp
+# MCT Southeast Asia 2026
 mct_sea_2026_gs_1_g1,mct_sea_2026_gs_1,mct_sea,2026,1,189,esb,Nolan;Atlas;Kimmy;Valir;Selena,Freya;Fanny;Marcel;Uranus;Alice,Masha;Paquito;Lylia;Gatotkaca;Obsidia,Esmeralda;Hirara;Zetian;Kalea;Bruno,,189,2.2.23,Golden Turret,16:32,
 mct_sea_2026_gs_2_g1,mct_sea_2026_gs_2,mct_sea,2026,1,evil,ten,Fanny;Paquito;Valir;Zetian;Xavier,Freya;Marcel;Hirara;Barats;Alice,Uranus;Suyou;Yve;Kalea;Bruno,Esmeralda;Nolan;Lylia;Masha;Obsidia,,evil,2.2.23,Flying Cloud,11:20,
 mct_sea_2026_gs_3_g1,mct_sea_2026_gs_3,mct_sea,2026,1,bac,fcon,Kimmy;Kalea;Freya;Atlas;Sora,Paquito;Yu Zhong;Nolan;Valentina;Lylia,Belerick;Suyou;Zetian;Masha;Clint,Uranus;Lunox;Selena;Carmilla;Bruno,,fcon,2.2.23,Healing Turtle,12:28,
 mct_sea_2026_gs_4_g1,mct_sea_2026_gs_4,mct_sea,2026,1,sgp,esb,Atlas;Fanny;Marcel;Valir;Lylia,Freya;Masha;Kalea;Valentina;Selena,Barats;Nolan;Yve;Gatotkaca;Clint,Sora;Suyou;Zhuxin;Carmilla;Bruno,,sgp,2.2.23,Golden Turret,12:14,
 mct_sea_2026_gs_5_g1,mct_sea_2026_gs_5,mct_sea,2026,1,3v,ten,Marcel;Atlas;Fanny;Cici;Barats,Freya;Uranus;Paquito;Clint;Esmeralda,Belerick;Hirara;Zhuxin;Kalea;Obsidia,Alice;Nolan;Valir;Masha;Bruno,,ten,2.2.23,Revealing Wisps,10:30,
-mct_sea_2026_gs_6_g1,mct_sea_2026_gs_6,mct_sea,2026,1,vgr,fcon,Carmilla;Freya;Masha;Gloo;Eudora,Paquito;Yu Zhong;Kalea;Barats;Esmeralda,Belerick;Nolan;Selena;Marcel;Bruno,Uranus;Hirara;Valir;Mathilda;Clint,,,2.2.23,Healing Turtle,10:28,
-mct_sea_2026_gs_7_g1,mct_sea_2026_gs_7,mct_sea,2026,1,sgp,189,Atlas;Fanny;Marcel;Kalea;Carmilla,Freya;Nolan;Uranus;Clint;Hirara,Barats;Harley;Valir;Masha;Melissa,Yu Zhong;Paquito;Lylia;Gatotkaca;Bruno,,,2.2.23,Flying Cloud,,
-# mct_sea_2026_gs_8_g1,mct_sea_2026_gs_8,mct_sea,2026,1
-# mct_sea_2026_gs_9_g1,mct_sea_2026_gs_9,mct_sea,2026,1
+mct_sea_2026_gs_6_g1,mct_sea_2026_gs_6,mct_sea,2026,1,vgr,fcon,Carmilla;Freya;Masha;Gloo;Eudora,Paquito;Yu Zhong;Kalea;Barats;Esmeralda,Belerick;Nolan;Selena;Marcel;Bruno,Uranus;Hirara;Valir;Mathilda;Clint,,fcon,2.2.23,Healing Turtle,10:28,
+mct_sea_2026_gs_7_g1,mct_sea_2026_gs_7,mct_sea,2026,1,sgp,189,Atlas;Fanny;Marcel;Kalea;Carmilla,Freya;Nolan;Uranus;Clint;Hirara,Barats;Harley;Valir;Masha;Melissa,Yu Zhong;Paquito;Lylia;Gatotkaca;Bruno,,sgp,2.2.23,Flying Cloud,11:28,
+mct_sea_2026_gs_8_g1,mct_sea_2026_gs_8,mct_sea,2026,1,evil,3v,Fanny;Kimmy;Belerick;Atlas;Carmilla,Freya;Marcel;Uranus;Lylia;Alice,Esmeralda;Hirara;Yve;Kalea;Bruno,Masha;Aulus;Valir;Minotaur;Clint,,evil,2.2.23,Golden Turret,11:10,
+mct_sea_2026_gs_9_g1,mct_sea_2026_gs_9,mct_sea,2026,1,vgr,bac,Carmilla;Freya;Fanny;Atlas;Uranus,Kalea;Hirara;Paquito;Bruno;Dyrroth,Alice;Suyou;Xavier;Masha;Claude,Esmeralda;Nolan;Valir;Marcel;Melissa,,vgr,2.2.23,Flying Cloud,14:27,
+# mct_sea_2026_lc_1_g1,mct_sea_2026_lc_1,mct_sea,2026,1
+# mct_sea_2026_lc_2_g1,mct_sea_2026_lc_2,mct_sea,2026,1
+# mct_sea_2026_lc_3_g1,mct_sea_2026_lc_3,mct_sea,2026,1
+# mct_sea_2026_gs_10_g1,mct_sea_2026_gs_10,mct_sea,2026,1
+# mct_sea_2026_gs_10_g2,mct_sea_2026_gs_10,mct_sea,2026,2
+# mct_sea_2026_gs_10_g3,mct_sea_2026_gs_10,mct_sea,2026,3
+# mct_sea_2026_gs_11_g1,mct_sea_2026_gs_11,mct_sea,2026,1
+# mct_sea_2026_gs_11_g2,mct_sea_2026_gs_11,mct_sea,2026,2
+# mct_sea_2026_gs_11_g3,mct_sea_2026_gs_11,mct_sea,2026,3
+# mct_sea_2026_gs_12_g1,mct_sea_2026_gs_12,mct_sea,2026,1
+# mct_sea_2026_gs_12_g2,mct_sea_2026_gs_12,mct_sea,2026,2
+# mct_sea_2026_gs_12_g3,mct_sea_2026_gs_12,mct_sea,2026,3
+# mct_sea_2026_po_1_g1,mct_sea_2026_po_1,mct_sea,2026,1
+# mct_sea_2026_po_1_g2,mct_sea_2026_po_1,mct_sea,2026,2
+# mct_sea_2026_po_1_g3,mct_sea_2026_po_1,mct_sea,2026,3
+# mct_sea_2026_po_2_g1,mct_sea_2026_po_2,mct_sea,2026,1
+# mct_sea_2026_po_2_g2,mct_sea_2026_po_2,mct_sea,2026,2
+# mct_sea_2026_po_2_g3,mct_sea_2026_po_2,mct_sea,2026,3
+# mct_sea_2026_po_3_g1,mct_sea_2026_po_3,mct_sea,2026,1
+# mct_sea_2026_po_3_g2,mct_sea_2026_po_3,mct_sea,2026,2
+# mct_sea_2026_po_3_g3,mct_sea_2026_po_3,mct_sea,2026,3
+# mct_sea_2026_po_4_g1,mct_sea_2026_po_4,mct_sea,2026,1
+# mct_sea_2026_po_4_g2,mct_sea_2026_po_4,mct_sea,2026,2
+# mct_sea_2026_po_4_g3,mct_sea_2026_po_4,mct_sea,2026,3
+# mct_sea_2026_po_5_g1,mct_sea_2026_po_5,mct_sea,2026,1
+# mct_sea_2026_po_5_g2,mct_sea_2026_po_5,mct_sea,2026,2
+# mct_sea_2026_po_5_g3,mct_sea_2026_po_5,mct_sea,2026,3
+# mct_sea_2026_po_6_g1,mct_sea_2026_po_6,mct_sea,2026,1
+# mct_sea_2026_po_6_g2,mct_sea_2026_po_6,mct_sea,2026,2
+# mct_sea_2026_po_6_g3,mct_sea_2026_po_6,mct_sea,2026,3
+# mct_sea_2026_po_7_g1,mct_sea_2026_po_7,mct_sea,2026,1
+# mct_sea_2026_po_7_g2,mct_sea_2026_po_7,mct_sea,2026,2
+# mct_sea_2026_po_7_g3,mct_sea_2026_po_7,mct_sea,2026,3
+# mct_sea_2026_po_8_g1,mct_sea_2026_po_8,mct_sea,2026,1
+# mct_sea_2026_po_8_g2,mct_sea_2026_po_8,mct_sea,2026,2
+# mct_sea_2026_po_8_g3,mct_sea_2026_po_8,mct_sea,2026,3
+# mct_sea_2026_po_9_g1,mct_sea_2026_po_9,mct_sea,2026,1
+# mct_sea_2026_po_9_g2,mct_sea_2026_po_9,mct_sea,2026,2
+# mct_sea_2026_po_9_g3,mct_sea_2026_po_9,mct_sea,2026,3
+# mct_sea_2026_po_9_g4,mct_sea_2026_po_9,mct_sea,2026,4
+# mct_sea_2026_po_9_g5,mct_sea_2026_po_9,mct_sea,2026,5
+# mct_sea_2026_po_10_g1,mct_sea_2026_po_10,mct_sea,2026,1
+# mct_sea_2026_po_10_g2,mct_sea_2026_po_10,mct_sea,2026,2
+# mct_sea_2026_po_10_g3,mct_sea_2026_po_10,mct_sea,2026,3
+# mct_sea_2026_po_10_g4,mct_sea_2026_po_10,mct_sea,2026,4
+# mct_sea_2026_po_10_g5,mct_sea_2026_po_10,mct_sea,2026,5
+# mct_sea_2026_po_10_g6,mct_sea_2026_po_10,mct_sea,2026,6
+# mct_sea_2026_po_10_g7,mct_sea_2026_po_10,mct_sea,2026,7
+# MCT East Asia Ulaanbaatar

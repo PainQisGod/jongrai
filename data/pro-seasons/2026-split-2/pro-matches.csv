@@ -497,37 +497,37 @@ cnm_s3_po_6,cnm,Season 3,3,3,gzg,dfyg,1,3,finished,2026-10-10 - 19:30 CST,,upper
 cnm_s3_po_7,cnm,Season 3,3,4,gzg,ae,3,0,finished,2026-10-11 - 17:00 CST,,lower final,5
 cnm_s3_po_8,cnm,Season 3,3,4,dfyg,gzg,4,0,finished,2026-10-11 - 19:30 CST,,grand final,7
 # ESN National Championship Season 1
-ncl_s1_w1_d1_m1,ncl,Season 1,1,1,mglz,ak,2,0,finished,2026-09-03 - 15:00 ULAT,,regular,3
-ncl_s1_w1_d1_m2,ncl,Season 1,1,1,arc,uch,0,2,finished,2026-09-03 - 17:00 ULAT,,regular,3
-ncl_s1_w1_d1_m3,ncl,Season 1,1,1,lstr,mio,0,2,finished,2026-09-03 - 19:00 ULAT,,regular,3
-ncl_s1_w1_d2_m1,ncl,Season 1,1,2,mglz,lstr,2,1,finished,2026-09-04 - 15:00 ULAT,,regular,3
-ncl_s1_w1_d2_m2,ncl,Season 1,1,2,ecln,stl,2,0,finished,2026-09-04 - 17:00 ULAT,,regular,3
-ncl_s1_w1_d2_m3,ncl,Season 1,1,2,ak,mio,2,0,finished,2026-09-04 - 19:00 ULAT,,regular,3
-ncl_s1_w1_d3_m1,ncl,Season 1,1,3,uch,stl,0,2,finished,2026-09-05 - 13:00 ULAT,,regular,3
-ncl_s1_w1_d3_m2,ncl,Season 1,1,3,ak,lstr,2,0,finished,2026-09-05 - 15:00 ULAT,,regular,3
-ncl_s1_w1_d3_m3,ncl,Season 1,1,3,arc,ecln,1,2,finished,2026-09-05 - 17:00 ULAT,,regular,3
-ncl_s1_w1_d3_m4,ncl,Season 1,1,3,mglz,mio,2,0,finished,2026-09-05 - 19:00 ULAT,,regular,3
-ncl_s1_w1_d4_m1,ncl,Season 1,1,4,ak,uch,2,0,finished,2026-09-06 - 13:00 ULAT,,regular,3
-ncl_s1_w1_d4_m2,ncl,Season 1,1,4,mglz,arc,2,0,finished,2026-09-06 - 15:00 ULAT,,regular,3
-ncl_s1_w1_d4_m3,ncl,Season 1,1,4,lstr,ecln,0,2,finished,2026-09-06 - 17:00 ULAT,,regular,3
-ncl_s1_w1_d4_m4,ncl,Season 1,1,4,mio,stl,2,0,finished,2026-09-06 - 19:00 ULAT,,regular,3
-ncl_s1_w2_d1_m1,ncl,Season 1,2,1,mglz,uch,2,0,finished,2026-09-10 - 15:00 ULAT,,regular,3
-ncl_s1_w2_d1_m2,ncl,Season 1,2,1,ak,ecln,1,2,finished,2026-09-10 - 17:00 ULAT,,regular,3
-ncl_s1_w2_d1_m3,ncl,Season 1,2,1,arc,stl,2,0,finished,2026-09-10 - 19:00 ULAT,,regular,3
-ncl_s1_w2_d2_m1,ncl,Season 1,2,2,mio,arc,2,0,finished,2026-09-11 - 15:00 ULAT,,regular,3
-ncl_s1_w2_d2_m2,ncl,Season 1,2,2,lstr,stl,2,1,finished,2026-09-11 - 17:00 ULAT,,regular,3
-ncl_s1_w2_d2_m3,ncl,Season 1,2,2,uch,ecln,0,2,finished,2026-09-11 - 19:00 ULAT,,regular,3
-ncl_s1_w2_d3_m1,ncl,Season 1,2,3,lstr,arc,0,2,finished,2026-09-12 - 13:00 ULAT,,regular,3
-ncl_s1_w2_d3_m2,ncl,Season 1,2,3,ak,stl,2,0,finished,2026-09-12 - 15:00 ULAT,,regular,3
-ncl_s1_w2_d3_m3,ncl,Season 1,2,3,mio,uch,0,2,finished,2026-09-12 - 17:00 ULAT,,regular,3
-ncl_s1_w2_d3_m4,ncl,Season 1,2,3,mglz,ecln,2,0,finished,2026-09-12 - 19:00 ULAT,,regular,3
-ncl_s1_w2_d4_m1,ncl,Season 1,2,4,lstr,uch,2,1,finished,2026-09-13 - 13:00 ULAT,,regular,3
-ncl_s1_w2_d4_m2,ncl,Season 1,2,4,ak,arc,2,0,finished,2026-09-13 - 15:00 ULAT,,regular,3
-ncl_s1_w2_d4_m3,ncl,Season 1,2,4,mio,ecln,0,2,finished,2026-09-13 - 17:00 ULAT,,regular,3
-ncl_s1_w2_d4_m4,ncl,Season 1,2,4,mglz,stl,2,1,finished,2026-09-13 - 19:00 ULAT,,regular,3
-ncl_s1_po_1,ncl,Season 1,3,1,mglz,mio,2,0,finished,2026-09-18 - 15:00 ULAT,,upper semifinal,3
-ncl_s1_po_2,ncl,Season 1,3,1,ecln,ak,2,1,finished,2026-09-18 - 17:00 ULAT,,upper semifinal,3
-ncl_s1_po_3,ncl,Season 1,3,1,mio,ak,0,2,finished,2026-09-18 - 19:00 ULAT,,lower semifinal,3
-ncl_s1_po_4,ncl,Season 1,3,2,mglz,ecln,2,0,finished,2026-09-19 - 15:00 ULAT,,upper final,3
-ncl_s1_po_5,ncl,Season 1,3,2,ecln,ak,1,3,finished,2026-09-19 - 15:00 ULAT,,lower final,5
-ncl_s1_po_6,ncl,Season 1,3,3,mglz,ak,4,2,finished,2026-09-20 - 15:00 ULAT,,grand final,7
+ncl_s1_w1_d1_m1,ncl,Season 1,1,1,mglz,ak,2,0,finished,2026-09-03 - 16:00 ULAT,,regular,3
+ncl_s1_w1_d1_m2,ncl,Season 1,1,1,arc,uch,0,2,finished,2026-09-03 - 18:00 ULAT,,regular,3
+ncl_s1_w1_d1_m3,ncl,Season 1,1,1,lstr,mio,0,2,finished,2026-09-03 - 20:00 ULAT,,regular,3
+ncl_s1_w1_d2_m1,ncl,Season 1,1,2,mglz,lstr,2,1,finished,2026-09-04 - 16:00 ULAT,,regular,3
+ncl_s1_w1_d2_m2,ncl,Season 1,1,2,ecln,stl,2,0,finished,2026-09-04 - 18:00 ULAT,,regular,3
+ncl_s1_w1_d2_m3,ncl,Season 1,1,2,ak,mio,2,0,finished,2026-09-04 - 20:00 ULAT,,regular,3
+ncl_s1_w1_d3_m1,ncl,Season 1,1,3,uch,stl,0,2,finished,2026-09-05 - 14:00 ULAT,,regular,3
+ncl_s1_w1_d3_m2,ncl,Season 1,1,3,ak,lstr,2,0,finished,2026-09-05 - 16:00 ULAT,,regular,3
+ncl_s1_w1_d3_m3,ncl,Season 1,1,3,arc,ecln,1,2,finished,2026-09-05 - 18:00 ULAT,,regular,3
+ncl_s1_w1_d3_m4,ncl,Season 1,1,3,mglz,mio,2,0,finished,2026-09-05 - 20:00 ULAT,,regular,3
+ncl_s1_w1_d4_m1,ncl,Season 1,1,4,ak,uch,2,0,finished,2026-09-06 - 14:00 ULAT,,regular,3
+ncl_s1_w1_d4_m2,ncl,Season 1,1,4,mglz,arc,2,0,finished,2026-09-06 - 16:00 ULAT,,regular,3
+ncl_s1_w1_d4_m3,ncl,Season 1,1,4,lstr,ecln,0,2,finished,2026-09-06 - 18:00 ULAT,,regular,3
+ncl_s1_w1_d4_m4,ncl,Season 1,1,4,mio,stl,2,0,finished,2026-09-06 - 20:00 ULAT,,regular,3
+ncl_s1_w2_d1_m1,ncl,Season 1,2,1,mglz,uch,2,0,finished,2026-09-10 - 16:00 ULAT,,regular,3
+ncl_s1_w2_d1_m2,ncl,Season 1,2,1,ak,ecln,1,2,finished,2026-09-10 - 18:00 ULAT,,regular,3
+ncl_s1_w2_d1_m3,ncl,Season 1,2,1,arc,stl,2,0,finished,2026-09-10 - 20:00 ULAT,,regular,3
+ncl_s1_w2_d2_m1,ncl,Season 1,2,2,mio,arc,2,0,finished,2026-09-11 - 16:00 ULAT,,regular,3
+ncl_s1_w2_d2_m2,ncl,Season 1,2,2,lstr,stl,2,1,finished,2026-09-11 - 18:00 ULAT,,regular,3
+ncl_s1_w2_d2_m3,ncl,Season 1,2,2,uch,ecln,0,2,finished,2026-09-11 - 20:00 ULAT,,regular,3
+ncl_s1_w2_d3_m1,ncl,Season 1,2,3,lstr,arc,0,2,finished,2026-09-12 - 14:00 ULAT,,regular,3
+ncl_s1_w2_d3_m2,ncl,Season 1,2,3,ak,stl,2,0,finished,2026-09-12 - 16:00 ULAT,,regular,3
+ncl_s1_w2_d3_m3,ncl,Season 1,2,3,mio,uch,0,2,finished,2026-09-12 - 18:00 ULAT,,regular,3
+ncl_s1_w2_d3_m4,ncl,Season 1,2,3,mglz,ecln,2,0,finished,2026-09-12 - 20:00 ULAT,,regular,3
+ncl_s1_w2_d4_m1,ncl,Season 1,2,4,lstr,uch,2,1,finished,2026-09-13 - 14:00 ULAT,,regular,3
+ncl_s1_w2_d4_m2,ncl,Season 1,2,4,ak,arc,2,0,finished,2026-09-13 - 16:00 ULAT,,regular,3
+ncl_s1_w2_d4_m3,ncl,Season 1,2,4,mio,ecln,0,2,finished,2026-09-13 - 18:00 ULAT,,regular,3
+ncl_s1_w2_d4_m4,ncl,Season 1,2,4,mglz,stl,2,1,finished,2026-09-13 - 20:00 ULAT,,regular,3
+ncl_s1_po_1,ncl,Season 1,3,1,mglz,mio,2,0,finished,2026-09-18 - 16:00 ULAT,,upper semifinal,3
+ncl_s1_po_2,ncl,Season 1,3,1,ecln,ak,2,1,finished,2026-09-18 - 18:00 ULAT,,upper semifinal,3
+ncl_s1_po_3,ncl,Season 1,3,1,mio,ak,0,2,finished,2026-09-18 - 20:00 ULAT,,lower semifinal,3
+ncl_s1_po_4,ncl,Season 1,3,2,mglz,ecln,2,0,finished,2026-09-19 - 16:00 ULAT,,upper final,3
+ncl_s1_po_5,ncl,Season 1,3,2,ecln,ak,1,3,finished,2026-09-19 - 16:00 ULAT,,lower final,5
+ncl_s1_po_6,ncl,Season 1,3,3,mglz,ak,4,2,finished,2026-09-20 - 16:00 ULAT,,grand final,7
