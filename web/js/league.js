@@ -248,8 +248,12 @@ function renderMatches(data){
  const list=$('#matchesList'), empty=$('#matchesEmpty');
  if(!data.length){list.innerHTML='';empty.hidden=false;return}
  empty.hidden=true;
- const regular=data.filter(m=>m.matchType==='regular');
- const playoffs=data.filter(m=>m.matchType!=='regular');
+ const stageOf=m=>String(m.matchType||'').trim().toLowerCase();
+ const isGroupStage=m=>['group','group stage'].includes(stageOf(m));
+ const isRegular=m=>stageOf(m)==='regular';
+ const regular=data.filter(isRegular);
+ const groupStage=data.filter(isGroupStage);
+ const playoffs=data.filter(m=>!isRegular(m)&&!isGroupStage(m));
  const card=m=>{
   const done=m.status==='completed'||m.status==='finished';
   const ls=m.team1Score, rs=m.team2Score, bo=boOf(m,ls,rs,done);
@@ -258,13 +262,13 @@ function renderMatches(data){
    ?`<div class="match-score"><span class="${ls>rs?'w':''}">${ls}</span> : <span class="${rs>ls?'w':''}">${rs}</span>${bo?`<small>(${bo})</small>`:''}</div>`
    :`<div class="match-score vs">${t('pl.vs','vs')}${bo?`<small>(${bo})</small>`:''}</div>`;
   return `<div class="match-card">
-   <div class="match-top"><span class="match-status ${STATUS_CLS[m.status]||''}">${esc(statusTxt(m.status))}</span><span class="match-meta">${m.matchType==='regular'?t('pl.weekDay','Week {w} · Day {d}',{w:m.week,d:m.day}):esc(roundTxt(m.matchType))}</span></div>
+   <div class="match-top"><span class="match-status ${STATUS_CLS[m.status]||''}">${esc(statusTxt(m.status))}</span><span class="match-meta">${isGroupStage(m)?t('pl.groupStage','Group Stage'):isRegular(m)?t('pl.weekDay','Week {w} · Day {d}',{w:m.week,d:m.day}):esc(roundTxt(m.matchType))}</span></div>
    ${m.scheduledTime?`<div class="match-when"><span>${esc(fmtWhen(m.scheduledTime))}</span></div>`:''}
    <div class="match-body">${matchTeam(m.team1Id,s1)}${score}${matchTeam(m.team2Id,s2)}</div>
   </div>`;
  };
  const section=(title,items)=>items.length?`<section class="match-stage-section"><h3>${esc(title)}</h3><div class="match-stage-list">${items.map(card).join('')}</div></section>`:'';
- list.innerHTML=section(t('pl.regularStage','Regular Season'),regular)+section(t('pl.playoffs','Playoffs'),playoffs);
+ list.innerHTML=section(t('pl.regularStage','Regular Season'),regular)+section(t('pl.groupStage','Group Stage'),groupStage)+section(t('pl.playoffs','Playoffs'),playoffs);
 }
 function renderTeams(data){
  const grid=$('#teamsGrid'), empty=$('#teamsEmpty');
