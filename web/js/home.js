@@ -142,8 +142,11 @@ async function drawCompetition(){
  homeLeague=latestLeagues.find(l=>l.status==='active')||latestLeagues[0];
  $('#match-season').textContent='ALL LEAGUES · LATEST SEASONS';
  $('#leader-season').textContent='GLOBAL · ALL LEAGUES';
- $('#home-league-title').textContent=homeLeague.name||'Pro League';
- $('#home-league-meta').textContent=[homeLeague.region,homeLeague.country,homeLeague.season].filter(Boolean).join(' · ')||'Professional MLBB competition';
+ // #home-league-title / #home-league-meta no longer exist in home.html; setting them threw a TypeError
+ // that aborted drawCompetition before any match was fetched. Guarded so a missing node can never do that again.
+ const setText=(sel,val)=>{const el=$(sel);if(el)el.textContent=val};
+ setText('#home-league-title',homeLeague.name||'Pro League');
+ setText('#home-league-meta',[homeLeague.region,homeLeague.country,homeLeague.season].filter(Boolean).join(' · ')||'Professional MLBB competition');
  // Limit concurrency: the homepage used to fire two requests for every league at once.
  const packs=new Array(latestLeagues.length);let cursor=0;
  async function worker(){
