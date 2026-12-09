@@ -1,2 +1,3 @@
 draft_id,match_id,league_id,season,game_number,blue_team_id,red_team_id,blue_bans,red_bans,blue_picks,red_picks,blue_side,winner_team_id,patch,map,duration,mvp
 mct_sea_2026_gs_1_g1,mct_sea_2026_gs_1,mct_sea,2026,1,189,esb,Nolan;Atlas;Kimmy;Valir;Selena,Freya;Fanny;Marcel;Uranus;Alice,Masha;Paquito;Lylia;Gatotkaca;Obsidia,Esmeralda;Hirara;Zetian;Kalea;Bruno,,189,2.2.23,Golden Turret,16:32,
+mct_sea_2026_gs_2_g1,mct_sea_2026_gs_2,mct_sea,2026,1,evil,ten,Fanny;Paquito;Valir;Zetian;Xavier,Freya;Marcel;Hirara;Barats;Alice,Uranus;Suyou;Yve;Kalea;Bruno,Esmeralda;Nolan;Lylia;Masha;Obsidia,,evil,2.2.23,Flying Cloud,11:20,

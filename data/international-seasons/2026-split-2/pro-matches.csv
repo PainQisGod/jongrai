@@ -1,7 +1,7 @@
 match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp
-mct_sea_2026_gs_1,mct_sea,2026,1,1,esb,189,0,1,finished,2026-12-09 - 13:10 ICT,,group stage,1,
-mct_sea_2026_gs_2,mct_sea,2026,1,1,ten,evil,,,schedule,2026-12-09 - 14:10 ICT,,group stage,1,
-mct_sea_2026_gs_3,mct_sea,2026,1,1,fcon,bac,,,schedule,2026-12-09 - 15:10 ICT,,group stage,1,
+mct_sea_2026_gs_1,mct_sea,2026,1,1,esb,189,0,1,finished,2026-12-09 - 13:10 ICT,,group stage,1,SuperJ1nzhi
+mct_sea_2026_gs_2,mct_sea,2026,1,1,ten,evil,0,1,finished,2026-12-09 - 14:10 ICT,,group stage,1,Brayyy
+mct_sea_2026_gs_3,mct_sea,2026,1,1,fcon,bac,,,live,2026-12-09 - 15:10 ICT,,group stage,1,
 mct_sea_2026_gs_4,mct_sea,2026,1,1,esb,sgp,,,schedule,2026-12-09 - 16:10 ICT,,group stage,1,
 mct_sea_2026_gs_5,mct_sea,2026,1,1,ten,3v,,,schedule,2026-12-09 - 17:10 ICT,,group stage,1,
 mct_sea_2026_gs_6,mct_sea,2026,1,1,fcon,vgr,,,schedule,2026-12-09 - 18:10 ICT,,group stage,1,
