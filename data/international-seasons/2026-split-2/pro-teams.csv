@@ -1,4 +1,6 @@
 team_id,league_id,season,name,short_name,logo,founded,city,coach,status,group,club_id
+# M8 Wildcard
+
 # MCT Southeast Asia 2026
 vgr,mct_sea,2026,Vigor Apex,VGR (MPL Cambodia),Vigor_Apex.png,,,,active,C,vigor_apex
 fcon,mct_sea,2026,Falcon Esports,FCON (MSL Myanmar),Falcon_Esports.png,,,,active,C,falcon_esports
@@ -12,10 +14,27 @@ esb,mct_sea,2026,ESB Titans,ESB (Brunei),ESB_Titans.png,,,,active,A,esb_titans
 3v,mct_sea,2026,Veni Vidi Vici,3V (Timor-Leste),Veni_Vidi_Vici.png,,,,active,B,veni_vidi_vici
 bac,mct_sea,2026,Bacon Time,BAC (MSL Thailand),Bacon_Time.png,,,,active,C,bacon_time
 ten,mct_sea,2026,Tenacity,TEN (MSL Thailand),Tenacity.png,,,,active,B,tenacity
-# MCT East Asia Ulaanbaatar
+# MCT East Asia 2026 Ulaanbaatar
 dfyg,mct_ea,2026 Ulaanbaatar,DianFengYaoGuai,DFYG (China Master),DFYG.png,,,,active,A,dianfengyaoguai
 gzg,mct_ea,2026 Ulaanbaatar,Guangzhou Gaming,GZG (China Master),Guangzhou_Gaming.png,,,,active,B,guangzhou_gaming
 mglz,mct_ea,2026 Ulaanbaatar,The MongolZ,MGLZ (ESN Mongolia),The_MongolZ.png,,,,active,B,the_mongolz
 mio,mct_ea,2026 Ulaanbaatar,Team Mio,MIO (ESN Mongolia),Team_Mio.png,,,,active,A,team_mio
 tc,mct_ea,2026 Ulaanbaatar,Tokyo Cinnamon,TC (Japan),Tokyo_Cinnamon.png,,,,active,B,tokyo_cinnamon
 zrg,mct_ea,2026 Ulaanbaatar,Zero Gravity,ZRG (South Korea),Zero_Gravity.png,,,,active,A,zero_gravity
+# MCT Americas 2026 Sao Paulo
+lyon,mct_amer,2026 Sao Paulo,LYON,LYON,LYON.png,,,,active,North,lyon
+b2g,mct_amer,2026 Sao Paulo,Deportivo B2G,B2G,Deportivo_B2G.png,,,,active,North,deportivo_b2g
+nh,mct_amer,2026 Sao Paulo,The Night Horde,NH,The_Night_Horde.png,,,,active,North,the_night_horde
+u2,mct_amer,2026 Sao Paulo,U2 Esports,U2,U2_Esports.png,,,,active,North,u2_esports
+stmn,mct_amer,2026 Sao Paulo,STMN Esports,STMN,STMN_Esports.png,,,,active,North,stmn_esports
+rto,mct_amer,2026 Sao Paulo,Retaliation,RTO,MCT_AMER.png,,,,active,North,retaliation
+vnd,mct_amer,2026 Sao Paulo,Vendetta,VND,Vendetta.png,,,,active,North,vendetta
+tuna,mct_amer,2026 Sao Paulo,Nopa Esports,TUNA,Nopa_Esports.png,,,,active,North,nopa_esports
+infi,mct_amer,2026 Sao Paulo,Infinity,INFI,Infinity.png,,,,active,South,infinity
+tec,mct_amer,2026 Sao Paulo,Titan Esports Club,TEC,Titan_Esports_Club_AMER.png,,,,active,South,titan_esports_club
+a7,mct_amer,2026 Sao Paulo,Alpha7 Esports,A7,Alpha7_Esports.png,,,,active,South,alpha7_esports
+e7,mct_amer,2026 Sao Paulo,Entity7,E7,Entity7.png,,,,active,South,entity7
+9z,mct_amer,2026 Sao Paulo,9z Team,9Z,9z_Team.png,,,,active,South,9z_team
+octa,mct_amer,2026 Sao Paulo,Octa Gaming,OCTA,Octa_Gaming.png,,,,active,South,octa_gaming
+dmx,mct_amer,2026 Sao Paulo,DreamMax,DMX,DreamMax.png,,,,active,South,dreammax
+drbr,mct_amer,2026 Sao Paulo,Dragon Empire,DRBR,MCT_AMER.png,,,,active,South,dragon_empire

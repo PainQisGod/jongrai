@@ -15,12 +15,10 @@ mct_sea_2026_lc_3_g1,mct_sea_2026_lc_3,mct_sea,2026,1,bac,3v,Fanny;Kimmy;Kalea;B
 mct_sea_2026_gs_10_g1,mct_sea_2026_gs_10,mct_sea,2026,1,flca,btra,Fanny;Phoveus;Nolan;Lesley;Cici,Marcel;Esmeralda;Freya;Uranus;Estes,Carmilla;Aulus;Zhuxin;Kalea;Bruno,Barats;Hirara;Valir;Masha;Melissa,,flca,2.2.23,Revealing Wisps,13:12,Arisze
 mct_sea_2026_gs_10_g2,mct_sea_2026_gs_10,mct_sea,2026,2,btra,flca,Kimmy;Marcel;Atlas;Carmilla;Selena,Nolan;Kalea;Fanny;Lesley;Clint,Phoveus;Hirara;Xavier;Masha;Melissa,Freya;Lunox;Mathilda;Minotaur;Bruno,,btra,2.2.23,Golden Turret,10:48,Sanera
 mct_sea_2026_gs_10_g3,mct_sea_2026_gs_10,mct_sea,2026,3,flca,btra,Fanny;Phoveus;Nolan;Lesley;Esmeralda,Kalea;Marcel;Carmilla;Barats;Belerick,Freya;Aulus;Zhuxin;Atlas;Bruno,Alice;Hirara;Xavier;Masha;Melissa,,flca,2.2.23,Revealing Wisps,19:22,Veyn
-# mct_sea_2026_gs_11_g1,mct_sea_2026_gs_11,mct_sea,2026,1
-# mct_sea_2026_gs_11_g2,mct_sea_2026_gs_11,mct_sea,2026,2
-# mct_sea_2026_gs_11_g3,mct_sea_2026_gs_11,mct_sea,2026,3
-# mct_sea_2026_gs_12_g1,mct_sea_2026_gs_12,mct_sea,2026,1
-# mct_sea_2026_gs_12_g2,mct_sea_2026_gs_12,mct_sea,2026,2
-# mct_sea_2026_gs_12_g3,mct_sea_2026_gs_12,mct_sea,2026,3
+mct_sea_2026_gs_11_g1,mct_sea_2026_gs_11,mct_sea,2026,1,flca,srga,Uranus;Kimmy;Kalea;Harley;Fanny,Freya;Aulus;Nolan;Esmeralda;Carmilla,Alice;Hirara;Zhuxin;Masha;Clint,Barats;Suyou;Zetian;Marcel;Bruno,,flca,2.2.23,Revealing Wisps,13:10,Veyn
+mct_sea_2026_gs_11_g2,mct_sea_2026_gs_11,mct_sea,2026,2,flca,srga,Uranus;Kimmy;Kalea;Gloo;Mathilda,Freya;Aulus;Masha;Barats;Alice,Carmilla;Nolan;Selena;Marcel;Obsidia,Esmeralda;Hirara;Valentina;Belerick;Clint,,flca,2.2.23,Flying Cloud,22:51,Stella
+mct_sea_2026_gs_12_g1,mct_sea_2026_gs_12,mct_sea,2026,1,btra,srga,Kimmy;Atlas;Marcel;Suyou;Aulus,Freya;Fanny;Nolan;Esmeralda;Carmilla,Belerick;Hirara;Zhuxin;Kalea;Clint,Barats;Paquito;Yve;Masha;Bruno,,btra,2.2.23,Golden Turret,26:57,Glenn
+mct_sea_2026_gs_12_g2,mct_sea_2026_gs_12,mct_sea,2026,2,srga,btra,Fanny;Nolan;Freya;Lesley;Uranus,Marcel;Esmeralda;Aulus;Suyou;Kimmy,Cici;Alice;Yve;Kalea;Bruno,Yu Zhong;Hirara;Valir;Masha;Obsidia,,btra,2.2.23,Golden Turret,10:14,Sanera
 # mct_sea_2026_po_1_g1,mct_sea_2026_po_1,mct_sea,2026,1
 # mct_sea_2026_po_1_g2,mct_sea_2026_po_1,mct_sea,2026,2
 # mct_sea_2026_po_1_g3,mct_sea_2026_po_1,mct_sea,2026,3

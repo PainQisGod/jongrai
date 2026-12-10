@@ -13,23 +13,23 @@
           "matches": [
             {
               "match_id": "mct_sea_2026_po_1",
-              "team1": { "type": "team", "id": "TBA" },
-              "team2": { "type": "team", "id": "TBA" }
+              "team1": { "type": "team", "id": "flca" },
+              "team2": { "type": "team", "id": "189" }
             },
             {
               "match_id": "mct_sea_2026_po_2",
-              "team1": { "type": "team", "id": "TBA" },
-              "team2": { "type": "team", "id": "TBA" }
+              "team1": { "type": "team", "id": "sgp" },
+              "team2": { "type": "team", "id": "3v" }
             },
             {
               "match_id": "mct_sea_2026_po_3",
-              "team1": { "type": "team", "id": "TBA" },
-              "team2": { "type": "team", "id": "TBA" }
+              "team1": { "type": "team", "id": "evil" },
+              "team2": { "type": "team", "id": "vgr" }
             },
             {
               "match_id": "mct_sea_2026_po_4",
-              "team1": { "type": "team", "id": "TBA" },
-              "team2": { "type": "team", "id": "TBA" }
+              "team1": { "type": "team", "id": "fcon" },
+              "team2": { "type": "team", "id": "ten" }
             }
           ],
           "column": 1,
