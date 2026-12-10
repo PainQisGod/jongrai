@@ -12,9 +12,9 @@ mct_sea_2026_gs_9_g1,mct_sea_2026_gs_9,mct_sea,2026,1,vgr,bac,Carmilla;Freya;Fan
 mct_sea_2026_lc_1_g1,mct_sea_2026_lc_1,mct_sea,2026,1,esb,3v,Fanny;Hirara;Kalea;Bruno;Clint,Freya;Nolan;Masha;Marcel;Carmilla,Esmeralda;Paquito;Valentina;Gloo;Claude,Uranus;Aulus;Valir;Belerick;Obsidia,,3v,2.2.23,Flying Cloud,11:24,
 mct_sea_2026_lc_2_g1,mct_sea_2026_lc_2,mct_sea,2026,1,esb,bac,Freya;Nolan;Uranus;Alice;Barats,Kalea;Hirara;Paquito;Yu Zhong;Carmilla,Sora;Aulus;Eudora;Masha;Clint,Esmeralda;Suyou;Lunox;Marcel;Bruno,,esb,2.2.23,Healing Turtle,13:39,
 mct_sea_2026_lc_3_g1,mct_sea_2026_lc_3,mct_sea,2026,1,bac,3v,Fanny;Kimmy;Kalea;Belerick;Atlas,Marcel;Freya;Masha;Yve;Lylia,Dyrroth;Nolan;Lunox;Carmilla;Clint,Uranus;Aulus;Valir;Minotaur;Bruno,,3v,2.2.23,Healing Turtle,17:36,
-# mct_sea_2026_gs_10_g1,mct_sea_2026_gs_10,mct_sea,2026,1
-# mct_sea_2026_gs_10_g2,mct_sea_2026_gs_10,mct_sea,2026,2
-# mct_sea_2026_gs_10_g3,mct_sea_2026_gs_10,mct_sea,2026,3
+mct_sea_2026_gs_10_g1,mct_sea_2026_gs_10,mct_sea,2026,1,flca,btra,Fanny;Phoveus;Nolan;Lesley;Cici,Marcel;Esmeralda;Freya;Uranus;Estes,Carmilla;Aulus;Zhuxin;Kalea;Bruno,Barats;Hirara;Valir;Masha;Melissa,,flca,2.2.23,Revealing Wisps,13:12,Arisze
+mct_sea_2026_gs_10_g2,mct_sea_2026_gs_10,mct_sea,2026,2,btra,flca,Kimmy;Marcel;Atlas;Carmilla;Selena,Nolan;Kalea;Fanny;Lesley;Clint,Phoveus;Hirara;Xavier;Masha;Melissa,Freya;Lunox;Mathilda;Minotaur;Bruno,,btra,2.2.23,Golden Turret,10:48,Sanera
+mct_sea_2026_gs_10_g3,mct_sea_2026_gs_10,mct_sea,2026,3,flca,btra,Fanny;Phoveus;Nolan;Lesley;Esmeralda,Kalea;Marcel;Carmilla;Barats;Belerick,Freya;Aulus;Zhuxin;Atlas;Bruno,Alice;Hirara;Xavier;Masha;Melissa,,flca,2.2.23,Revealing Wisps,19:22,Veyn
 # mct_sea_2026_gs_11_g1,mct_sea_2026_gs_11,mct_sea,2026,1
 # mct_sea_2026_gs_11_g2,mct_sea_2026_gs_11,mct_sea,2026,2
 # mct_sea_2026_gs_11_g3,mct_sea_2026_gs_11,mct_sea,2026,3
