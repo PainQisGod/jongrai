@@ -63,6 +63,15 @@ pcf,mtc,Season 8,PCIFIC Esports,PCF,PCIFIC_Esports.png,,,,active,,pcific_esports
 bgt,mtc,Season 8,Boostgate Esports,BGT,Boostgate_Esports.png,,,,active,,boostgate_esports
 ida,mtc,Season 8,IDA Esports,IDA,IDA_Esports.png,,,,active,,ida_esports
 dp,mtc,Season 8,Dark Passage,DP,Dark_Passage.png,,,,active,,dark_passage
+# MLBB Continential Championship Season 8
+ts,mcc,Season 8,Team Spirit,TS,Team_Spirit.png,,,,active,,team_spirit
+yndx,mcc,Season 8,Team Yandex,YNDX,Team_Yandex.png,,,,active,,team_yandex
+arv,mcc,Season 8,Aurevia Team,ARV,Aurevia_Team.png,,,,active,,aurevia_team
+rkz,mcc,Season 8,Rakuzan,RKZ,Rakuzan.png,,,,active,,rakuzan
+lvl,mcc,Season 8,Level Up,LVL,Level_Up.png,,,,active,,level_up
+ch,mcc,Season 8,CyberHero,CH,CyberHero.png,,,,active,,cyberhero
+rune,mcc,Season 8,Rune Eaters,RUNE,Rune_Eaters.png,,,,active,,rune_eaters
+omnx,mcc,Season 8,Omnix,OMNX,Omnix.png,,,,active,,omnix
 # MPL MENA Season 10
 flcn,mpl_mena,Season 10,Team Falcons,FLCN,Team_Falcons.png,,,,active,,team_falcons
 gk,mpl_mena,Season 10,Geekay Esports,GK,Geekay_Esports.png,,,,active,,geekay_esports

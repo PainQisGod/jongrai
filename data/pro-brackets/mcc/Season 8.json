@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "brackets": [
+    {
+      "id": "playoffs",
+      "name": "Playoffs",
+      "type": "double_elimination",
+      "connectors": false,
+      "rounds": [
+        {
+          "id": "upper_quarterfinal",
+          "name": "Upper Bracket Quarterfinal",
+          "matches": [
+            {
+              "match_id": "mcc_s8_po_1",
+              "team1": { "type": "team", "id": "arv" },
+              "team2": { "type": "team", "id": "lvl" }
+            },
+            {
+              "match_id": "mcc_s8_po_2",
+              "team1": { "type": "team", "id": "rkz" },
+              "team2": { "type": "team", "id": "ch" }
+            }
+          ],
+          "column": 1,
+          "lane": "upper"
+        },
+        {
+          "id": "upper_semifinal",
+          "name": "Upper Bracket Semifinal",
+          "matches": [
+            {
+              "match_id": "mcc_s8_po_3",
+              "team1": { "type": "team", "id": "yndx" },
+              "team2": { "type": "team", "id": "arv" }
+            },
+            {
+              "match_id": "mcc_s8_po_4",
+              "team1": { "type": "team", "id": "ts" },
+              "team2": { "type": "team", "id": "rkz" }
+            }
+          ],
+          "column": 2,
+          "lane": "upper"
+        },
+        {
+          "id": "lower_semifinal",
+          "name": "Lower Bracket Semifinal",
+          "matches": [
+            {
+              "match_id": "mcc_s8_po_6",
+              "team1": { "type": "team", "id": "yndx" },
+              "team2": { "type": "team", "id": "rkz" }
+            }
+          ],
+          "column": 2,
+          "lane": "lower"
+        },
+        {
+          "id": "upper_final",
+          "name": "Upper Bracket Final",
+          "matches": [
+            {
+              "match_id": "mcc_s8_po_5",
+              "team1": { "type": "team", "id": "arv" },
+              "team2": { "type": "team", "id": "ts" }
+            }
+          ],
+          "column": 3,
+          "lane": "upper"
+        },
+        {
+          "id": "lower_final",
+          "name": "Lower Bracket Final",
+          "matches": [
+            {
+              "match_id": "mcc_s8_po_7",
+              "team1": { "type": "team", "id": "arv" },
+              "team2": { "type": "team", "id": "yndx" }
+            }
+          ],
+          "column": 3,
+          "lane": "lower"
+        },
+        {
+          "id": "grand_final",
+          "name": "Grand Final",
+          "matches": [
+            {
+              "match_id": "mcc_s8_po_8",
+              "team1": { "type": "team", "id": "ts" },
+              "team2": { "type": "team", "id": "arv" }
+            }
+          ],
+          "column": 4,
+          "lane": "final"
+        }
+      ]
+    }
+  ]
+}
