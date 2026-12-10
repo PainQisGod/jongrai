@@ -10,8 +10,8 @@ mct_sea_2026_gs_7,mct_sea,2026,1,1,189,sgp,0,1,finished,2026-12-09 - 19:10 ICT,,
 mct_sea_2026_gs_8,mct_sea,2026,1,1,evil,3v,1,0,finished,2026-12-09 - 20:10 ICT,,group,1,Vennn
 mct_sea_2026_gs_9,mct_sea,2026,1,1,bac,vgr,0,1,finished,2026-12-09 - 21:10 ICT,,group,1,BOXI
 mct_sea_2026_lc_1,mct_sea,2026,1,2,esb,3v,0,1,finished,2026-12-10 - 13:10 ICT,,last chance,1,Raizel
-mct_sea_2026_lc_2,mct_sea,2026,1,2,esb,bac,,,scheduled,2026-12-10 - 14:10 ICT,,last chance,1,
-mct_sea_2026_lc_3,mct_sea,2026,1,2,3v,bac,,,scheduled,2026-12-10 - 15:10 ICT,,last chance,1,
+mct_sea_2026_lc_2,mct_sea,2026,1,2,esb,bac,1,0,finished,2026-12-10 - 14:10 ICT,,last chance,1,Cepp
+mct_sea_2026_lc_3,mct_sea,2026,1,2,3v,bac,1,0,finished,2026-12-10 - 15:10 ICT,,last chance,1,Jack
 mct_sea_2026_gs_10,mct_sea,2026,1,2,flca,btra,,,scheduled,2026-12-10 - 16:10 ICT,,group,3,
 mct_sea_2026_gs_11,mct_sea,2026,1,2,flca,srga,,,scheduled,2026-12-10 - 18:40 ICT,,group,3,
 mct_sea_2026_gs_12,mct_sea,2026,1,2,btra,srga,,,scheduled,2026-12-10 - 21:10 ICT,,group,3,
