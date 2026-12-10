@@ -17,6 +17,7 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import static java.util.Map.entry;
 
 /** Reproducible global, map-based ELO ratings derived from all archived professional matches. */
 public final class EloRankingService {
@@ -29,10 +30,19 @@ public final class EloRankingService {
             "^(\\d{4}-\\d{2}-\\d{2})\\s*-?\\s*(\\d{1,2}:\\d{2})(?:\\s+([A-Z]{2,4}))$");
     private static final DateTimeFormatter LOCAL_MINUTES = DateTimeFormatter.ofPattern("yyyy-MM-dd H:mm", Locale.ROOT);
     private static final DateTimeFormatter LOCAL_SECONDS = DateTimeFormatter.ofPattern("yyyy-MM-dd H:mm:ss", Locale.ROOT);
-    private static final Map<String, ZoneOffset> TIME_ZONES = Map.of(
-            "ICT", ZoneOffset.ofHours(7), "WIB", ZoneOffset.ofHours(7), "JST", ZoneOffset.ofHours(9),
-            "PHT", ZoneOffset.ofHours(8), "MYT", ZoneOffset.ofHours(8), "SGT", ZoneOffset.ofHours(8), "CST", ZoneOffset.ofHours(8),
-            "MMT", ZoneOffset.ofHoursMinutes(6, 30), "TRT", ZoneOffset.ofHours(3), "AST", ZoneOffset.ofHours(3));
+    private static final Map<String, ZoneOffset> TIME_ZONES = Map.ofEntries(
+        entry("ICT", ZoneOffset.ofHours(7)),
+        entry("WIB", ZoneOffset.ofHours(7)),
+        entry("JST", ZoneOffset.ofHours(9)),
+        entry("ULAT", ZoneOffset.ofHours(8)),
+        entry("PHT", ZoneOffset.ofHours(8)),
+        entry("MYT", ZoneOffset.ofHours(8)),
+        entry("SGT", ZoneOffset.ofHours(8)),
+        entry("CST", ZoneOffset.ofHours(8)),
+        entry("MMT", ZoneOffset.ofHoursMinutes(6, 30)),
+        entry("TRT", ZoneOffset.ofHours(3)),
+        entry("AST", ZoneOffset.ofHours(3)),
+        entry("MSK", ZoneOffset.ofHours(3)));
 
     public Result calculate(ProLeagueRepository repository, Instant now) {
         Map<String, ProLeagueRepository.ProLeague> leagues = new LinkedHashMap<>();
