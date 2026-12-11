@@ -292,6 +292,63 @@ public final class SelfCheck {
         }
     }
 
+    /** The tiebreak= setting: parsing, bad input, and each criterion reordering a hand-made table. */
+    private static void tiebreaks() {
+        check(PointsRule.parse("").tiebreak().equals(List.of("wins", "gd", "gf", "name")),
+                "no tiebreak= keeps the old order: wins, gd, gf, name");
+        check(PointsRule.parse("win=3;tiebreak=h2h>gd").tiebreak().equals(List.of("h2h", "gd", "wins", "gf", "name")),
+                "unlisted default criteria follow the listed ones, then name");
+        check(PointsRule.parse("tiebreak= buchholz > h2h ").tiebreak().equals(List.of("buchholz", "h2h", "wins", "gd", "gf", "name")),
+                "tiebreak= ignores spaces and case");
+        check(PointsRule.parse("tiebreak=h2h>name").tiebreak().equals(List.of("h2h", "name")),
+                "a tiebreak that ends with name stops there");
+        for (String bad : List.of("tiebreak=", "tiebreak=bogus", "tiebreak=gd>gd", "tiebreak=name>gd", "tiebreak=h2h>>gd",
+                "tiebreak=points", "tiebreak=h2h;tiebreak=gd")) {
+            boolean failed = false;
+            try { PointsRule.parse(bad); } catch (IllegalArgumentException e) { failed = true; }
+            check(failed, "points_rule '" + bad + "' is rejected");
+        }
+
+        // Round robin of A-D. A and B both finish on 2 wins; B won the series between them, A has the better game difference.
+        // C and D both finish on 1 win; D won the series between them.
+        List<TableRanker.Game> rr = List.of(
+                new TableRanker.Game("A", "B", 1, 2), new TableRanker.Game("A", "C", 2, 0), new TableRanker.Game("A", "D", 2, 0),
+                new TableRanker.Game("B", "C", 0, 2), new TableRanker.Game("B", "D", 2, 1), new TableRanker.Game("C", "D", 0, 2));
+        check(rankOf(rr, "").equals("A,B,D,C"), "default tiebreak puts A over B on game difference: " + rankOf(rr, ""));
+        check(rankOf(rr, "tiebreak=h2h").equals("B,A,D,C"), "h2h puts B over A, who lost to B: " + rankOf(rr, "tiebreak=h2h"));
+        check(rankOf(rr, "tiebreak=h2hgd").equals("B,A,D,C"), "h2hgd puts B over A: " + rankOf(rr, "tiebreak=h2hgd"));
+
+        // Swiss-style: X, Y and W all finish on 1 win. X played the strong team S and W; Y played S and the winless Z.
+        List<TableRanker.Game> swiss = List.of(
+                new TableRanker.Game("X", "W", 2, 1), new TableRanker.Game("Y", "Z", 2, 0), new TableRanker.Game("W", "Z", 2, 0),
+                new TableRanker.Game("S", "X", 2, 0), new TableRanker.Game("S", "Y", 2, 0));
+        check(rankOf(swiss, "").equals("S,W,Y,X,Z"), "default tiebreak orders X, Y, W by game difference: " + rankOf(swiss, ""));
+        check(rankOf(swiss, "tiebreak=buchholz").equals("S,X,Y,W,Z"),
+                "buchholz ranks X over Y over W by opponents' points: " + rankOf(swiss, "tiebreak=buchholz"));
+
+        // A three-way cycle (P beat Q, Q beat R, R beat P, all 2-1) cannot be split by h2h, so the next criterion decides.
+        List<TableRanker.Game> cycle = List.of(
+                new TableRanker.Game("P", "Q", 2, 1), new TableRanker.Game("Q", "R", 2, 1), new TableRanker.Game("R", "P", 2, 1));
+        check(rankOf(cycle, "tiebreak=h2h").equals("P,Q,R"), "a head-to-head cycle falls through to name: " + rankOf(cycle, "tiebreak=h2h"));
+    }
+
+    /** Ranks the teams of a hand-made list of series under a points_rule, as "A,B,C". */
+    private static String rankOf(List<TableRanker.Game> games, String ruleText) {
+        PointsRule rule = PointsRule.parse(ruleText);
+        Map<String, int[]> row = new java.util.LinkedHashMap<>();
+        for (TableRanker.Game g : games) {
+            int[] a = row.computeIfAbsent(g.a(), k -> new int[6]);
+            int[] b = row.computeIfAbsent(g.b(), k -> new int[6]);
+            a[2] += g.sa(); a[3] += g.sb(); b[2] += g.sb(); b[3] += g.sa();
+            boolean aWon = g.sa() > g.sb();
+            int hi = Math.max(g.sa(), g.sb()), lo = Math.min(g.sa(), g.sb());
+            a[aWon ? 0 : 1]++; b[aWon ? 1 : 0]++;
+            a[5] += aWon ? rule.winnerPoints(hi, lo) : rule.loserPoints(hi, lo);
+            b[5] += aWon ? rule.loserPoints(hi, lo) : rule.winnerPoints(hi, lo);
+        }
+        return String.join(",", TableRanker.rank(new java.util.ArrayList<>(row.keySet()), id -> "", id -> id, row, games, rule));
+    }
+
     /** The points_rule column: parsing, bad input, and a rule changing a real season's table. */
     private static void pointsRules(Path home) throws Exception {
         PointsRule d = PointsRule.parse("");
@@ -587,6 +644,7 @@ public final class SelfCheck {
                 + "tnr 5-4 13-12 5;gxl 4-5 11-11 4;eye 2-7 7-14 2;sys 1-8 4-16 1;gxp 0-9 0-18 0;";
         check(got.toString().equals(official), "calculated standings match the official MPL KH S11 table: " + got);
         pointsRules(home);
+        tiebreaks();
         StringBuilder ph = new StringBuilder();
         for (ProLeagueRepository.ProStanding s : pro.standings("mpl_ph", "Season 18")) {
             ph.append(s.teamId()).append(' ').append(s.won()).append('-').append(s.lost()).append(' ')

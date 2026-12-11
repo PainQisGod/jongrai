@@ -220,7 +220,8 @@ public final class ProLeagueRepository {
      * The table for one season, calculated from its finished regular-season or group-stage series.
      * Points come from the season's points_rule in pro-leagues.csv ({@link PointsRule}); with no rule that is 1 point per series
      * win (the MPL KH rule). gf/ga are games won and lost, and a series that ends level counts as a draw.
-     * Ties are broken by wins, then game difference, then games won, then team name. Every listed team
+     * Teams level on points are separated by the season's tiebreak= setting ({@link TableRanker}); with none that is
+     * series wins, then game difference, then games won, then team name. Every listed team
      * appears, so a team that has not played yet shows 0-0.
      */
     public List<ProStanding> standings(String leagueId, String season) {
@@ -228,6 +229,7 @@ public final class ProLeagueRepository {
         PointsRule rule = league == null ? PointsRule.DEFAULT : PointsRule.parse(league.pointsRule());
         Map<String, int[]> row = new LinkedHashMap<>();           // won, lost, gf, ga, drawn, points
         Map<String, StringBuilder> results = new LinkedHashMap<>(); // W/L/D in date order
+        List<TableRanker.Game> played = new ArrayList<>();          // every counted series, for the tiebreakers
         for (ProTeam t : teamsInLeague(leagueId, season)) {
             row.put(t.id(), new int[6]);
             results.put(t.id(), new StringBuilder());
@@ -243,6 +245,7 @@ public final class ProLeagueRepository {
             int s1 = m.team1Score(), s2 = m.team2Score();
             a[2] += s1; a[3] += s2;
             b[2] += s2; b[3] += s1;
+            played.add(new TableRanker.Game(m.team1Id(), m.team2Id(), s1, s2));
             char r1, r2;
             if (s1 == s2) {
                 a[4]++; b[4]++;
@@ -264,13 +267,8 @@ public final class ProLeagueRepository {
         Map<String, String> names = new LinkedHashMap<>();
         Map<String, String> groups = new LinkedHashMap<>();
         teamsInLeague(leagueId, season).forEach(t -> { names.put(t.id(), t.name()); groups.put(t.id(), t.group()); });
-        List<String> order = new ArrayList<>(row.keySet());
-        order.sort(Comparator.<String, String>comparing(id -> groups.getOrDefault(id, ""))
-                .thenComparingInt(id -> -row.get(id)[5])
-                .thenComparingInt(id -> -row.get(id)[0])
-                .thenComparingInt(id -> -(row.get(id)[2] - row.get(id)[3]))
-                .thenComparingInt(id -> -row.get(id)[2])
-                .thenComparing(id -> names.getOrDefault(id, id)));
+        List<String> order = TableRanker.rank(new ArrayList<>(row.keySet()), id -> groups.getOrDefault(id, ""),
+                id -> names.getOrDefault(id, id), row, played, rule);
         List<ProStanding> table = new ArrayList<>();
         Map<String, Integer> groupPositions = new LinkedHashMap<>();
         for (String id : order) {

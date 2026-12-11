@@ -20,7 +20,7 @@ Hero data is from **patch 2.2.23**.
 - **Google sign-in** (optional) with admin accounts.
 - **Console mode**: the same engine from the command line.
 
-- **National tournaments**: event metadata and country teams remain event-specific; national `matches.csv` and `drafts.csv` use the exact same column layouts as `pro-matches.csv` and `pro-drafts.csv`. Each event in `data/national-events/events.csv` has its own optional `points_rule`, using the same syntax as `pro-leagues.csv` (`win=3`, `draw=1`, `loss=0`, or score overrides such as `2-1=2:1`). Blank defaults to 1 point per series win. Group standings apply that rule and show W/L/D, GF/GA/GD and points. National team flags are bundled locally in `web/flags/` and shown in standings, match cards and team cards.
+- **National tournaments**: event metadata and country teams remain event-specific; national `matches.csv` and `drafts.csv` use the exact same column layouts as `pro-matches.csv` and `pro-drafts.csv`. Each event in `data/national-events/events.csv` has its own optional `points_rule`, using the same syntax as `pro-leagues.csv` (`win=3`, `draw=1`, `loss=0`, or score overrides such as `2-1=2:1`, plus `tiebreak=`, below). Blank defaults to 1 point per series win. Group standings apply that rule and show W/L/D, GF/GA/GD and points. National team flags are bundled locally in `web/flags/` and shown in standings, match cards and team cards.
 
 ## Quick start
 
@@ -180,6 +180,8 @@ All plain CSV with `#` comment lines, so you can edit them freely. A malformed r
   - Picks are listed in lane order: EXP, Jungle, Mid, Gold, Roam.
 
 Standings are not stored: they are calculated from the finished `regular` rows in each split folder's `pro-matches.csv`, using each league season's `points_rule` in `pro-leagues.csv` (for example, MTC Season 8 awards 3 points for a 2-0 win and 2 points for a 2-1 win). Restart the server after changing league data.
+
+Teams level on points are separated by the season's optional `tiebreak=` setting in `points_rule`, a priority list joined with `>`, for example `win=3;tiebreak=h2h>gd>buchholz`. Criteria: `wins` (series won), `gd` (game difference), `gf` (games won), `h2h` (points in the series between the tied teams only), `h2hgd` (game difference in those series), `buchholz` (the sum of the final points of every opponent a team has played, for Swiss formats) and `name` (alphabetical, always last). Teams still level after a criterion move on to the next one, and `h2h`/`h2hgd` are computed over the teams that are tied at that moment. Criteria you do not list follow in the order `wins>gd>gf`, then `name`; with no `tiebreak=` the order is `wins>gd>gf>name`, as before.
 
 ## Console commands
 

@@ -8,7 +8,13 @@
 #     loss=0       points for the loser of any series          (default 0)
 #     draw=1       points for each team when a series ends level, e.g. a Bo2 that finishes 1-1 (default 0)
 #     2-1=2:1      one exact score, winner's games-loser's games = winner's points:loser's points; beats win/loss
+#     tiebreak=h2h>gd>buchholz   how teams level on points are separated, highest priority first, joined with >
+#                  wins = series won | gd = game difference | gf = games won | name = alphabetical (always last)
+#                  h2h = points in the series between the tied teams only | h2hgd = game difference in those series
+#                  buchholz = sum of the final points of every opponent played (for Swiss formats)
+#                  Criteria you leave out follow in the order wins>gd>gf, then name. Blank = wins>gd>gf>name.
 #   Examples:  win=3   |   2-0=3:0;2-1=2:1   |   2-0=2:0;1-1=1:1   (a Bo2: 2 for a sweep, 1 each for a 1-1)
+#              win=3;tiebreak=h2h>gd   |   tiebreak=buchholz>h2h
 #   Each season row has its own rule, so a league can change its scoring between seasons.
 # Sources: mplcambodia.com (official MPL KH site) and Liquipedia, verified 2026-10-11.
 league_id,name,region,country,season,year,status,logo,points_rule
@@ -21,5 +27,5 @@ mtc,MTC Türkiye Championship,Europe,Türkiye,Season 8,2026,completed,MTC.png,2-
 mcc,MLBB Continential Championship,Europe,EECA,Season 8,2026,completed,MCC.png,2-0=3:0;2-1=2:1
 mpl_mena,MPL MENA,Middle East & North Africa,MENA,Season 10,2026,completed,MPL_MENA.png,2-0=3:0;2-1=2:1
 mpl_sg,MPL Singapore,Southeast Asia,Singapore,Season 12,2026,completed,MPL_Singapore.png,2-0=3:0;draw=1
-cnm,China Master,East Asia,China,Season 3,2026,completed,MLBB_China_Master.png
+cnm,China Master,East Asia,China,Season 3,2026,completed,MLBB_China_Master.png,2-0=3:0;2-1=2:1;tiebreak=gd>h2h
 ncl,ESN National Championship,East Asia,Mongolia,Season 1,2026,completed,ESN_National_Championship.png
