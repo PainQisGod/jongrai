@@ -626,8 +626,8 @@ public final class SelfCheck {
         Map<String, ProLeagueRepository.ProStanding> mctSeaByTeam = new LinkedHashMap<>();
         mctSeaStandings.forEach(row -> mctSeaByTeam.put(row.teamId(), row));
         check(mctSeaStandings.size() == 12
-                        && mctSeaStandings.stream().mapToInt(ProLeagueRepository.ProStanding::played).sum() == 12,
-                "MCT SEA group-stage standings include its six finished matches and all twelve teams");
+                        && mctSeaStandings.stream().mapToInt(ProLeagueRepository.ProStanding::played).sum() == 24,
+                "MCT SEA group-stage standings include its twelve finished matches and all twelve teams");
         check(mctSeaByTeam.get("fcon") != null && mctSeaByTeam.get("fcon").played() == 2
                         && mctSeaByTeam.get("fcon").won() == 2 && mctSeaByTeam.get("fcon").points() == 2,
                 "MCT SEA group-stage wins update the team's played, wins, and points");
