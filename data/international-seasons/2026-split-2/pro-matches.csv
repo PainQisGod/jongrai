@@ -15,16 +15,16 @@ mct_sea_2026_lc_3,mct_sea,2026,1,2,3v,bac,1,0,finished,2026-12-10 - 15:10 ICT,,l
 mct_sea_2026_gs_10,mct_sea,2026,1,2,flca,btra,2,1,finished,2026-12-10 - 16:10 ICT,,group,3,
 mct_sea_2026_gs_11,mct_sea,2026,1,2,flca,srga,2,0,finished,2026-12-10 - 18:40 ICT,,group,3,
 mct_sea_2026_gs_12,mct_sea,2026,1,2,btra,srga,2,0,finished,2026-12-10 - 21:10 ICT,,group,3,
-mct_sea_2026_po_1,mct_sea,2026,1,3,flca,189,,,scheduled,2026-12-11 - 13:10 ICT,,upper quarterfinal,3,
-mct_sea_2026_po_2,mct_sea,2026,1,3,sgp,3v,,,scheduled,2026-12-11 - 15:20 ICT,,upper quarterfinal,3,
-mct_sea_2026_po_3,mct_sea,2026,1,3,evil,vgr,,,scheduled,2026-12-11 - 17:30 ICT,,upper quarterfinal,3,
-mct_sea_2026_po_4,mct_sea,2026,1,3,fcon,ten,,,scheduled,2026-12-11 - 19:40 ICT,,upper quarterfinal,3,
-mct_sea_2026_po_5,mct_sea,2026,1,4,TBA,TBA,,,scheduled,2026-12-12 - 13:10 ICT,,upper semifinal,3,
-mct_sea_2026_po_6,mct_sea,2026,1,4,TBA,TBA,,,scheduled,2026-12-12 - 15:20 ICT,,upper semifinal,3,
-mct_sea_2026_po_7,mct_sea,2026,1,4,TBA,TBA,,,scheduled,2026-12-12 - 17:30 ICT,,lower semifinal,3,
-mct_sea_2026_po_8,mct_sea,2026,1,4,TBA,TBA,,,scheduled,2026-12-12 - 19:40 ICT,,upper final,3,
+mct_sea_2026_po_1,mct_sea,2026,1,3,flca,189,2,1,finished,2026-12-11 - 13:10 ICT,,upper quarterfinal,3,
+mct_sea_2026_po_2,mct_sea,2026,1,3,sgp,3v,2,0,finished,2026-12-11 - 15:40 ICT,,upper quarterfinal,3,
+mct_sea_2026_po_3,mct_sea,2026,1,3,evil,vgr,1,2,finished,2026-12-11 - 18:10 ICT,,upper quarterfinal,3,
+mct_sea_2026_po_4,mct_sea,2026,1,3,fcon,ten,0,0,live,2026-12-11 - 20:40 ICT,,upper quarterfinal,3,
+mct_sea_2026_po_5,mct_sea,2026,1,4,flca,sgp,,,scheduled,2026-12-12 - 13:10 ICT,,upper semifinal,3,
+mct_sea_2026_po_6,mct_sea,2026,1,4,vgr,TBA,,,scheduled,2026-12-12 - 15:40 ICT,,upper semifinal,3,
+mct_sea_2026_po_7,mct_sea,2026,1,4,TBA,TBA,,,scheduled,2026-12-12 - 18:10 ICT,,lower semifinal,3,
+mct_sea_2026_po_8,mct_sea,2026,1,4,TBA,TBA,,,scheduled,2026-12-12 - 20:40 ICT,,upper final,3,
 mct_sea_2026_po_9,mct_sea,2026,1,5,TBA,TBA,,,scheduled,2026-12-13 - 13:10 ICT,,lower final,5,
-mct_sea_2026_po_10,mct_sea,2026,1,5,TBA,TBA,,,scheduled,2026-12-13 - 17:00 ICT,,grand final,7,
+mct_sea_2026_po_10,mct_sea,2026,1,5,TBA,TBA,,,scheduled,2026-12-13 - 17:20 ICT,,grand final,7,
 # MCT East Asia Ulaanbaatar
 mct_ea_2026_ulaanbaatar_gs_1,mct_ea,2026 Ulaanbaatar,1,1,mio,zrg,2,0,finished,2026-10-29 - 13:00 ULAT,,group,3,
 mct_ea_2026_ulaanbaatar_gs_2,mct_ea,2026 Ulaanbaatar,1,1,gzg,tc,2,0,finished,2026-10-29 - 14:30 ULAT,,group,3,
@@ -38,3 +38,36 @@ mct_ea_2026_ulaanbaatar_po_3,mct_ea,2026 Ulaanbaatar,1,2,gzg,dfyg,0,2,finished,2
 mct_ea_2026_ulaanbaatar_po_4,mct_ea,2026 Ulaanbaatar,1,2,mio,mglz,0,2,finished,2026-10-30 - 19:00 ULAT,,lower semifinal,3,
 mct_ea_2026_ulaanbaatar_po_5,mct_ea,2026 Ulaanbaatar,1,3,gzg,mglz,0,3,finished,2026-10-31 - 13:00 ULAT,,lower final,5,
 mct_ea_2026_ulaanbaatar_po_6,mct_ea,2026 Ulaanbaatar,1,3,dfyg,mglz,3,5,finished,2026-10-31 - 16:00 ULAT,,grand final,9,
+# MCT Americas 2026 Sao Paulo
+mct_amer_2026_sao_paulo_north_gs_1,mct_amer,2026 Sao Paulo,1,1,lyon,b2g,0,2,finished,2026-09-11 - 16:00 CT,,regular,3
+mct_amer_2026_sao_paulo_north_gs_2,mct_amer,2026 Sao Paulo,1,2,nh,u2,2,0,finished,2026-09-12 - 18:00 CT,,regular,3
+mct_amer_2026_sao_paulo_north_gs_3,mct_amer,2026 Sao Paulo,1,3,stmn,rto,1,2,finished,2026-09-13 - 16:00 CT,,regular,3
+mct_amer_2026_sao_paulo_north_gs_4,mct_amer,2026 Sao Paulo,1,3,vnd,tuna,2,0,finished,2026-09-13 - 18:00 CT,,regular,3
+mct_amer_2026_sao_paulo_north_gs_5,mct_amer,2026 Sao Paulo,2,1,lyon,stmn,2,0,finished,2026-09-18 - 16:00 CT,,regular,3
+mct_amer_2026_sao_paulo_north_gs_6,mct_amer,2026 Sao Paulo,2,2,b2g,rto,0,2,finished,2026-09-19 - 18:00 CT,,regular,3
+mct_amer_2026_sao_paulo_north_gs_7,mct_amer,2026 Sao Paulo,2,3,nh,vnd,0,2,finished,2026-09-20 - 16:00 CT,,regular,3
+mct_amer_2026_sao_paulo_north_gs_8,mct_amer,2026 Sao Paulo,2,3,tuna,u2,2,1,finished,2026-09-20 - 18:00 CT,,regular,3
+mct_amer_2026_sao_paulo_north_gs_9,mct_amer,2026 Sao Paulo,3,1,lyon,tuna,2,0,finished,2026-09-25 - 18:00 CT,,regular,3
+mct_amer_2026_sao_paulo_north_gs_10,mct_amer,2026 Sao Paulo,3,2,stmn,u2,3,1,finished,2026-09-26 - 16:00 CT,,regular,5
+mct_amer_2026_sao_paulo_north_gs_11,mct_amer,2026 Sao Paulo,3,2,b2g,nh,0,2,finished,2026-09-26 - 18:00 CT,,regular,3
+mct_amer_2026_sao_paulo_north_gs_12,mct_amer,2026 Sao Paulo,3,3,vnd,rto,3,0,finished,2026-09-27 - 18:00 CT,,regular,5
+mct_amer_2026_sao_paulo_north_gs_13,mct_amer,2026 Sao Paulo,4,1,b2g,stmn,3,0,finished,2026-10-02 - 19:00 CT,,regular,5
+mct_amer_2026_sao_paulo_north_gs_14,mct_amer,2026 Sao Paulo,4,2,lyon,tuna,3,0,finished,2026-10-03 - 16:30 CT,,regular,5
+mct_amer_2026_sao_paulo_north_gs_15,mct_amer,2026 Sao Paulo,4,2,nh,rto,3,2,finished,2026-10-03 - 19:00 CT,,regular,5
+mct_amer_2026_sao_paulo_north_gs_16,mct_amer,2026 Sao Paulo,4,3,b2g,rto,1,3,finished,2026-10-04 - 16:30 CT,,regular,5
+# mct_amer_2026_sao_paulo_south_gs_1,mct_amer,2026 Sao Paulo
+# mct_amer_2026_sao_paulo_south_gs_2,mct_amer,2026 Sao Paulo
+# mct_amer_2026_sao_paulo_south_gs_3,mct_amer,2026 Sao Paulo 
+# mct_amer_2026_sao_paulo_south_gs_4,mct_amer,2026 Sao Paulo
+# mct_amer_2026_sao_paulo_south_gs_5,mct_amer,2026 Sao Paulo
+# mct_amer_2026_sao_paulo_south_gs_6,mct_amer,2026 Sao Paulo
+# mct_amer_2026_sao_paulo_south_gs_7,mct_amer,2026 Sao Paulo
+# mct_amer_2026_sao_paulo_south_gs_8,mct_amer,2026 Sao Paulo
+# mct_amer_2026_sao_paulo_south_gs_9,mct_amer,2026 Sao Paulo
+# mct_amer_2026_sao_paulo_south_gs_10,mct_amer,2026 Sao Paulo
+# mct_amer_2026_sao_paulo_south_gs_11,mct_amer,2026 Sao Paulo
+# mct_amer_2026_sao_paulo_south_gs_12,mct_amer,2026 Sao Paulo
+# mct_amer_2026_sao_paulo_south_gs_13,mct_amer,2026 Sao Paulo
+# mct_amer_2026_sao_paulo_south_gs_14,mct_amer,2026 Sao Paulo
+# mct_amer_2026_sao_paulo_south_gs_15,mct_amer,2026 Sao Paulo
+# mct_amer_2026_sao_paulo_south_gs_16,mct_amer,2026 Sao Paulo# 
