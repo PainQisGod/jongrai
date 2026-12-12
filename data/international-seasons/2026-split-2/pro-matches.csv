@@ -55,19 +55,19 @@ mct_amer_2026_sao_paulo_north_gs_13,mct_amer,2026 Sao Paulo,4,1,b2g,stmn,3,0,fin
 mct_amer_2026_sao_paulo_north_gs_14,mct_amer,2026 Sao Paulo,4,2,lyon,tuna,3,0,finished,2026-10-03 - 16:30 CT,,regular,5
 mct_amer_2026_sao_paulo_north_gs_15,mct_amer,2026 Sao Paulo,4,2,nh,rto,3,2,finished,2026-10-03 - 19:00 CT,,regular,5
 mct_amer_2026_sao_paulo_north_gs_16,mct_amer,2026 Sao Paulo,4,3,b2g,rto,1,3,finished,2026-10-04 - 16:30 CT,,regular,5
-# mct_amer_2026_sao_paulo_south_gs_1,mct_amer,2026 Sao Paulo
-# mct_amer_2026_sao_paulo_south_gs_2,mct_amer,2026 Sao Paulo
-# mct_amer_2026_sao_paulo_south_gs_3,mct_amer,2026 Sao Paulo 
-# mct_amer_2026_sao_paulo_south_gs_4,mct_amer,2026 Sao Paulo
-# mct_amer_2026_sao_paulo_south_gs_5,mct_amer,2026 Sao Paulo
-# mct_amer_2026_sao_paulo_south_gs_6,mct_amer,2026 Sao Paulo
-# mct_amer_2026_sao_paulo_south_gs_7,mct_amer,2026 Sao Paulo
-# mct_amer_2026_sao_paulo_south_gs_8,mct_amer,2026 Sao Paulo
-# mct_amer_2026_sao_paulo_south_gs_9,mct_amer,2026 Sao Paulo
-# mct_amer_2026_sao_paulo_south_gs_10,mct_amer,2026 Sao Paulo
-# mct_amer_2026_sao_paulo_south_gs_11,mct_amer,2026 Sao Paulo
-# mct_amer_2026_sao_paulo_south_gs_12,mct_amer,2026 Sao Paulo
-# mct_amer_2026_sao_paulo_south_gs_13,mct_amer,2026 Sao Paulo
-# mct_amer_2026_sao_paulo_south_gs_14,mct_amer,2026 Sao Paulo
-# mct_amer_2026_sao_paulo_south_gs_15,mct_amer,2026 Sao Paulo
-# mct_amer_2026_sao_paulo_south_gs_16,mct_amer,2026 Sao Paulo# 
+mct_amer_2026_sao_paulo_south_gs_1,mct_amer,2026 Sao Paulo,1,1,infi,tec,2,1,finished,2026-09-11 - 14:00 CT,,regular,3
+mct_amer_2026_sao_paulo_south_gs_2,mct_amer,2026 Sao Paulo,1,2,a7,e7,1,2,finished,2026-09-12 - 14:00 CT,,regular,3
+mct_amer_2026_sao_paulo_south_gs_3,mct_amer,2026 Sao Paulo,1,2,9z,octa,2,0,finished,2026-09-12 - 16:00 CT,,regular,3
+mct_amer_2026_sao_paulo_south_gs_4,mct_amer,2026 Sao Paulo,1,3,dmx,drbr,2,0,finished,2026-09-13 - 14:00 CT,,regular,3
+mct_amer_2026_sao_paulo_south_gs_5,mct_amer,2026 Sao Paulo,2,1,octa,tec,2,0,finished,2026-09-18 - 14:00 CT,,regular,3
+mct_amer_2026_sao_paulo_south_gs_6,mct_amer,2026 Sao Paulo,2,2,e7,dmx,2,1,finished,2026-09-19 - 14:00 CT,,regular,3
+mct_amer_2026_sao_paulo_south_gs_7,mct_amer,2026 Sao Paulo,2,2,a7,drbr,2,1,finished,2026-09-19 - 16:00 CT,,regular,3
+mct_amer_2026_sao_paulo_south_gs_8,mct_amer,2026 Sao Paulo,2,3,9z,infi,2,0,finished,2026-09-20 - 14:00 CT,,regular,3
+mct_amer_2026_sao_paulo_south_gs_9,mct_amer,2026 Sao Paulo,3,1,dmx,infi,2,0,finished,2026-09-25 - 14:00 CT,,regular,3
+mct_amer_2026_sao_paulo_south_gs_10,mct_amer,2026 Sao Paulo,3,1,e7,9z,0,3,finished,2026-09-25 - 16:00 CT,,regular,5
+mct_amer_2026_sao_paulo_south_gs_11,mct_amer,2026 Sao Paulo,3,2,a7,octa,0,2,finished,2026-09-26 - 14:00 CT,,regular,3
+mct_amer_2026_sao_paulo_south_gs_12,mct_amer,2026 Sao Paulo,3,3,tec,drbr,2,3,finished,2026-09-27 - 14:00 CT,,regular,5
+mct_amer_2026_sao_paulo_south_gs_13,mct_amer,2026 Sao Paulo,4,1,e7,octa,0,3,finished,2026-10-02 - 14:00 CT,,regular,5
+mct_amer_2026_sao_paulo_south_gs_14,mct_amer,2026 Sao Paulo,4,1,a7,drbr,3,2,finished,2026-10-02 - 16:30 CT,,regular,5
+mct_amer_2026_sao_paulo_south_gs_15,mct_amer,2026 Sao Paulo,4,2,dmx,infi,3,0,finished,2026-10-03 - 14:00 CT,,regular,5
+mct_amer_2026_sao_paulo_south_gs_16,mct_amer,2026 Sao Paulo,4,3,a7,e7,3,0,finished,2026-10-04 - 14:00 CT,,regular,5
