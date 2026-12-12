@@ -71,3 +71,20 @@ mct_amer_2026_sao_paulo_south_gs_13,mct_amer,2026 Sao Paulo,4,1,e7,octa,0,3,fini
 mct_amer_2026_sao_paulo_south_gs_14,mct_amer,2026 Sao Paulo,4,1,a7,drbr,3,2,finished,2026-10-02 - 16:30 CT,,regular,5
 mct_amer_2026_sao_paulo_south_gs_15,mct_amer,2026 Sao Paulo,4,2,dmx,infi,3,0,finished,2026-10-03 - 14:00 CT,,regular,5
 mct_amer_2026_sao_paulo_south_gs_16,mct_amer,2026 Sao Paulo,4,3,a7,e7,3,0,finished,2026-10-04 - 14:00 CT,,regular,5
+mct_amer_2026_sao_paulo_north_po_1,mct_amer,2026 Sao Paulo,5,1,nh,lyon,2,3,finished,2026-10-16 - 16:30 CT,,upper semifinal,5
+mct_amer_2026_sao_paulo_north_po_2,mct_amer,2026 Sao Paulo,5,2,vnd,rto,3,2,finished,2026-10-17 - 16:30 CT,,upper semifinal,5
+mct_amer_2026_sao_paulo_north_po_3,mct_amer,2026 Sao Paulo,5,3,tuna,rto,3,0,finished,2026-10-18 - 16:30 CT,,lower quarterfinal,5
+mct_amer_2026_sao_paulo_north_po_4,mct_amer,2026 Sao Paulo,6,1,b2g,nh,3,1,finished,2026-10-23 - 16:30 CT,,lower quarterfinal,5
+mct_amer_2026_sao_paulo_north_po_5,mct_amer,2026 Sao Paulo,6,2,tuna,b2g,2,3,finished,2026-10-24 - 16:30 CT,,lower semifinal,5
+mct_amer_2026_sao_paulo_north_po_6,mct_amer,2026 Sao Paulo,6,3,vnd,lyon,3,0,finished,2026-10-25 - 16:30 CT,,upper final,5
+mct_amer_2026_sao_paulo_north_po_7,mct_amer,2026 Sao Paulo,7,1,lyon,b2g,3,0,finished,2026-10-30 - 16:30 CT,,lower final,5
+mct_amer_2026_sao_paulo_north_po_8,mct_amer,2026 Sao Paulo,7,3,vnd,lyon,3,4,finished,2026-11-01 - 14:00 CT,,grand final,7 
+mct_amer_2026_sao_paulo_south_po_1,mct_amer,2026 Sao Paulo,5,1,9z,a7,3,2,finished,2026-10-16 - 14:00 CT,,upper semifinal,5
+mct_amer_2026_sao_paulo_south_po_2,mct_amer,2026 Sao Paulo,5,2,octa,dmx,0,3,finished,2026-10-17 - 14:00 CT,,upper semifinal,5
+mct_amer_2026_sao_paulo_south_po_3,mct_amer,2026 Sao Paulo,5,3,infi,a7,0,3,finished,2026-10-18 - 14:00 CT,,lower quarterfinal,5
+mct_amer_2026_sao_paulo_south_po_4,mct_amer,2026 Sao Paulo,6,1,e7,octa,0,3,finished,2026-10-23 - 14:00 CT,,lower quarterfinal,5
+mct_amer_2026_sao_paulo_south_po_5,mct_amer,2026 Sao Paulo,6,2,9z,dmx,3,2,finished,2026-10-24 - 14:00 CT,,upper final,5
+mct_amer_2026_sao_paulo_south_po_6,mct_amer,2026 Sao Paulo,6,3,a7,octa,3,2,finished,2026-10-25 - 15:00 CT,,lower semifinal,5
+mct_amer_2026_sao_paulo_south_po_7,mct_amer,2026 Sao Paulo,7,1,dmx,a7,3,0,finished,2026-10-30 - 14:00 CT,,lower final,5
+mct_amer_2026_sao_paulo_south_po_8,mct_amer,2026 Sao Paulo,7,2,9z,dmx,2,4,finished,2026-10-31 - 14:00 CT,,grand final,7
+mct_amer_2026_sao_paulo_grand_final,mct_amer,2026 Sao Paulo,8,1,lyon,dmx,1,4,finished,2026-11-14 - 14:00 CT,,grand final,7

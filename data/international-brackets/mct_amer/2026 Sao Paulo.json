@@ -1,0 +1,218 @@
+{
+  "version": 1,
+  "brackets": [
+    {
+      "id": "playoffs_north",
+      "name": "Playoffs Group North",
+      "type": "double_elimination",
+      "connectors": false,
+      "rounds": [
+        {
+          "id": "upper_semifinal",
+          "name": "Upper Bracket Semifinal",
+          "matches": [
+            {
+              "match_id": "mct_amer_2026_sao_paulo_north_po_2",
+              "team1": { "type": "team", "id": "vnd" },
+              "team2": { "type": "team", "id": "rto" }
+            },
+            {
+              "match_id": "mct_amer_2026_sao_paulo_north_po_1",
+              "team1": { "type": "team", "id": "nh" },
+              "team2": { "type": "team", "id": "lyon" }
+            }
+          ],
+          "column": 1,
+          "lane": "upper"
+        },
+        {
+          "id": "lower_quarterfinal",
+          "name": "Lower Bracket Quarterfinal",
+          "matches": [
+            {
+              "match_id": "mct_amer_2026_sao_paulo_north_po_3",
+              "team1": { "type": "team", "id": "tuna" },
+              "team2": { "type": "team", "id": "rto" }
+            },
+            {
+              "match_id": "mct_amer_2026_sao_paulo_north_po_4",
+              "team1": { "type": "team", "id": "b2g" },
+              "team2": { "type": "team", "id": "nh" }
+            }
+          ],
+          "column": 1,
+          "lane": "lower"
+        },
+        {
+          "id": "lower_semifinal",
+          "name": "Lower Bracket Semifinal",
+          "matches": [
+            {
+              "match_id": "mct_amer_2026_sao_paulo_north_po_5",
+              "team1": { "type": "team", "id": "tuna" },
+              "team2": { "type": "team", "id": "b2g" }
+            }
+          ],
+          "column": 2,
+          "lane": "lower"
+        },
+        {
+          "id": "upper_final",
+          "name": "Upper Bracket Final",
+          "matches": [
+            {
+              "match_id": "mct_amer_2026_sao_paulo_north_po_6",
+              "team1": { "type": "team", "id": "vnd" },
+              "team2": { "type": "team", "id": "lyon" }
+            }
+          ],
+          "column": 3,
+          "lane": "upper"
+        },
+        {
+          "id": "lower_final",
+          "name": "Lower Bracket Final",
+          "matches": [
+            {
+              "match_id": "mct_amer_2026_sao_paulo_north_po_7",
+              "team1": { "type": "team", "id": "lyon" },
+              "team2": { "type": "team", "id": "b2g" }
+            }
+          ],
+          "column": 3,
+          "lane": "lower"
+        },
+        {
+          "id": "grand_final",
+          "name": "Grand Final",
+          "matches": [
+            {
+              "match_id": "mct_amer_2026_sao_paulo_north_po_8",
+              "team1": { "type": "team", "id": "vnd" },
+              "team2": { "type": "team", "id": "lyon" }
+            }
+          ],
+          "column": 4,
+          "lane": "final"
+        }
+      ]
+    },
+    {
+      "id": "playoffs_south",
+      "name": "Playoffs Group South",
+      "type": "double_elimination",
+      "connectors": false,
+      "rounds": [
+        {
+          "id": "upper_semifinal",
+          "name": "Upper Bracket Semifinal",
+          "matches": [
+            {
+              "match_id": "mct_amer_2026_sao_paulo_south_po_1",
+              "team1": { "type": "team", "id": "9z" },
+              "team2": { "type": "team", "id": "a7" }
+            },
+            {
+              "match_id": "mct_amer_2026_sao_paulo_south_po_2",
+              "team1": { "type": "team", "id": "octa" },
+              "team2": { "type": "team", "id": "dmx" }
+            }
+          ],
+          "column": 1,
+          "lane": "upper"
+        },
+        {
+          "id": "lower_quarterfinal",
+          "name": "Lower Bracket Quarterfinal",
+          "matches": [
+            {
+              "match_id": "mct_amer_2026_sao_paulo_south_po_3",
+              "team1": { "type": "team", "id": "infi" },
+              "team2": { "type": "team", "id": "a7" }
+            },
+            {
+              "match_id": "mct_amer_2026_sao_paulo_south_po_4",
+              "team1": { "type": "team", "id": "e7" },
+              "team2": { "type": "team", "id": "octa" }
+            }
+          ],
+          "column": 1,
+          "lane": "lower"
+        },
+        {
+          "id": "lower_semifinal",
+          "name": "Lower Bracket Semifinal",
+          "matches": [
+            {
+              "match_id": "mct_amer_2026_sao_paulo_south_po_6",
+              "team1": { "type": "team", "id": "a7" },
+              "team2": { "type": "team", "id": "octa" }
+            }
+          ],
+          "column": 2,
+          "lane": "lower"
+        },
+        {
+          "id": "upper_final",
+          "name": "Upper Bracket Final",
+          "matches": [
+            {
+              "match_id": "mct_amer_2026_sao_paulo_south_po_5",
+              "team1": { "type": "team", "id": "9z" },
+              "team2": { "type": "team", "id": "dmx" }
+            }
+          ],
+          "column": 3,
+          "lane": "upper"
+        },
+        {
+          "id": "lower_final",
+          "name": "Lower Bracket Final",
+          "matches": [
+            {
+              "match_id": "mct_amer_2026_sao_paulo_south_po_7",
+              "team1": { "type": "team", "id": "dmx" },
+              "team2": { "type": "team", "id": "a7" }
+            }
+          ],
+          "column": 3,
+          "lane": "lower"
+        },
+        {
+          "id": "grand_final",
+          "name": "Grand Final",
+          "matches": [
+            {
+              "match_id": "mct_amer_2026_sao_paulo_south_po_8",
+              "team1": { "type": "team", "id": "9z" },
+              "team2": { "type": "team", "id": "dmx" }
+            }
+          ],
+          "column": 4,
+          "lane": "final"
+        }
+      ]
+    },
+    {
+      "id": "grand_final",
+      "name": "Grand Final",
+      "type": "single_elimination",
+      "connectors": false,
+      "rounds": [
+        {
+          "id": "grand_final",
+          "name": "Grand Final",
+          "matches": [
+            {
+              "match_id": "mct_amer_2026_sao_paulo_grand_final",
+              "team1": { "type": "team", "id": "lyon" },
+              "team2": { "type": "team", "id": "dmx" }
+            }
+          ],
+          "column": 1,
+          "lane": "final"
+        }
+      ]
+    }
+  ]
+}
