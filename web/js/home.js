@@ -5,11 +5,11 @@ const cap=s=>String(s||'').charAt(0).toUpperCase()+String(s||'').slice(1).toLowe
 async function drawBoard(){
  const [s,a]=await Promise.all([call('/api/state'),call('/api/analysis')]);
  const el=$('#board');
- if(s.error){el.innerHTML=`<h2>${t('home.board.title','Live board')}</h2><p style="color:var(--ember)">${esc(s.error)}</p>`;return}
+ if(s.error){el.innerHTML=`<h3>${t('home.board.title','Live board')}</h3><p style="color:var(--ember)">${esc(s.error)}</p>`;return}
  const bansOn=store.get('jongrai-bans')!=='off',total=bansOn?20:10;
  const n=s.blue.picks.length+s.red.picks.length+(bansOn?s.blue.bans.length+s.red.bans.length:0);
  const five=(side,list)=>`<div class="five ${side}">${Array.from({length:5},(_,i)=>{const p=list[i],h=p&&byName[p.name];return h?`<span class="f" title="${esc(h.name)}"><img src="${icon(h.icon)}" alt="${esc(h.name)}"></span>`:'<span></span>'}).join('')}</div>`;
- el.innerHTML=`<h2>${t('home.board.title','Live board')} <small><span class="live on"><i></i></span>${n?t('home.board.steps','{n} of {total} steps in',{n,total}):bansOn?t('home.board.waitBan','waiting for the first ban'):t('home.board.waitPick','waiting for the first pick')}</small></h2>
+ el.innerHTML=`<h3>${t('home.board.title','Live board')} <small><span class="live on"><i></i></span>${n?t('home.board.steps','{n} of {total} steps in',{n,total}):bansOn?t('home.board.waitBan','waiting for the first ban'):t('home.board.waitPick','waiting for the first pick')}</small></h3>
   <div class="vs">${five('blue',s.blue.picks)}<div class="edge"><span class="b">${a.blueEdge??50}</span><i>:</i><span class="r">${a.redEdge??50}</span><small>${t('home.board.edge','EDGE')}</small></div>${five('red',s.red.picks)}</div>
   <div class="meter"><i style="width:${a.blueEdge??50}%"></i></div>
   <p>${n?esc(a.headline||''):(bansOn?t('home.board.clearBan','The board is clear. Blue bans first, then the snake order takes over.'):t('home.board.clearPick','The board is clear. Blue picks first, then the snake order takes over.'))} ${n?`<span style="color:var(--ink-3)">· ${t('home.board.bans','{n} bans placed',{n:s.blue.bans.length+s.red.bans.length})}</span>`:''}</p>
@@ -17,10 +17,10 @@ async function drawBoard(){
 }
 
 function drawPulse(){
- const tops=[...heroes].sort((x,y)=>y.winRate-x.winRate).slice(0,3);
- $('#tops').innerHTML=tops.map((h,i)=>`<a class="top" href="/heroes/${esc(h.slug)}"><img class="aura" src="${icon(h.icon)}" alt=""><span class="rk num">0${i+1}</span>
-  <img class="face" src="${icon(h.icon)}" alt=""><b>${esc(h.name)}</b><small>${esc(h.roles.map(cap).join(' / '))} · ${t('home.top.tier','tier')} ${esc(h.tier)}</small>
-  <small style="margin-top:10px;color:var(--ink-3)">${esc(h.lanes.map(cap).join(' / '))} · ${esc(t('spike.'+h.spike.toLowerCase(),cap(h.spike)+' spike'))}</small><div class="wrn">${h.winRate.toFixed(2)}%<span>${t('home.top.win','WIN')}</span></div></a>`).join('');
+ const tops=[...heroes].sort((x,y)=>y.winRate-x.winRate).slice(0,5);
+ $('#tops').innerHTML=tops.map((h,i)=>`<a class="top" href="/heroes/${esc(h.slug)}"><span class="rk num">0${i+1}</span>
+  <img class="face" src="${icon(h.icon)}" alt=""><span><b>${esc(h.name)}</b><small>${esc(h.roles.map(cap).join(' / '))} · ${t('home.top.tier','tier')} ${esc(h.tier)} · ${esc(h.lanes.map(cap).join(' / '))}</small></span>
+  <div class="wrn">${h.winRate.toFixed(2)}%<span>${t('home.top.win','WIN')}</span></div></a>`).join('');
  const banned=heroes.filter(h=>h.metaBan).sort((x,y)=>y.banRate-x.banRate).slice(0,7),max=banned[0]?banned[0].banRate:1;
  $('#bans').innerHTML=`<h3>${t('home.bans.title','Most banned')}</h3>`+banned.map((h,i)=>`<div class="brow"><img src="${icon(h.icon)}" alt=""><div class="bar"><i style="width:${h.banRate/max*100}%;animation-delay:${i*.07}s"></i><span>${esc(h.name)}</span></div><span class="num">${h.banRate.toFixed(1)}%</span></div>`).join('');
 }
@@ -46,7 +46,6 @@ async function drawNews(){
  const km=(a,en,k)=>LANG==='km'&&a[k]?a[k]:a[en];
  const left=a=>{if(!a.ends)return'';const end=new Date(a.ends+'T23:59:59'),d=Math.ceil((end-new Date())/864e5);
   return end<new Date()?'<span class="cd over">'+t('news.ended','Ended')+'</span>':`<span class="cd">${d<=1?t('news.endsToday','Ends today'):t('news.endsIn','Ends in {n} days',{n:d})}</span>`};
- $('#nws').className='nws n'+Math.min(list.length,3);
  $('#nws').innerHTML=list.slice(0,3).map(a=>`<a class="nw" href="/news/${encodeURIComponent(a.slug)}">
    <div class="cv">${a.image?`<img src="/news-media/${encodeURIComponent(a.image)}" alt="" loading="lazy">`:''}</div>
    <div class="tx"><div class="mt"><span class="ty ${esc(a.type)}">${esc(t('news.type.'+a.type,TY[a.type]||a.type))}</span><time>${esc(fmtDate(a.date))}</time>${left(a)}</div>
@@ -78,8 +77,11 @@ function renderMatches(){
  const showingLive=liveMatches.length>0;
  const showingUpcoming=upcoming.length>0;
  // Keep live fixtures first, but never hide the scheduled matches behind them.
- const list=(showingLive?[...liveMatches,...upcoming]:showingUpcoming?upcoming:results).slice(0,4);
- $('#home-matches-title').textContent=showingLive&&showingUpcoming?t('home.competition.liveUpcoming','Live & Upcoming Matches'):
+ // Live first, then upcoming; recent results fill the rest so the list never looks empty next to the ELO table.
+ const ahead=[...liveMatches,...upcoming].slice(0,5);
+ const list=[...ahead,...results.slice(0,Math.max(0,5-ahead.length))];
+ const mixed=ahead.length>0&&list.length>ahead.length;
+ $('#home-matches-title').textContent=mixed?t('home.competition.upcomingRecent','Upcoming & Recent'):showingLive&&showingUpcoming?t('home.competition.liveUpcoming','Live & Upcoming Matches'):
   showingLive?t('home.competition.liveMatches','Live Matches'):
   showingUpcoming?t('home.competition.matches','Upcoming Matches'):t('home.competition.latest','Latest Results');
  if(!list.length){host.innerHTML='<p class="leader-empty">'+t('home.competition.none','There are no upcoming fixtures recorded for this season yet.')+' <a href="/league">'+t('home.competition.schedule','View the full schedule ↗')+'</a></p>';return}
@@ -104,7 +106,7 @@ function renderElo(){
   <span class="leader-team"><b>${String(team.rank).padStart(2,'0')}</b>${team.logo?'<img src="/teams/'+encodeURIComponent(team.logo)+'" alt="" loading="lazy" onerror="this.remove()">':''}<span>${esc(team.name)}</span></span>
   <span>${team.mapWins}</span><span>${team.mapLosses}</span><strong>${Math.round(team.rating).toLocaleString()}</strong>
  </div>`).join(''):`<p class="leader-empty">${esc(t('home.leader.noneElo','No qualified teams in the global ELO ranking yet.'))}</p>`;
- link.href='/league/elo';link.textContent=t('home.leader.eloLink','Full ELO ranking ↗');
+ link.href='/elo';link.textContent=t('home.leader.eloLink','Full ELO ranking ↗');
 }
 async function homeData(path, timeoutMs=10000){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeoutMs);
@@ -183,4 +185,4 @@ async function drawCompetition(){
   strip.querySelectorAll('[data-to]').forEach(b=>countTo(b,vals[b.dataset.to]??+b.dataset.to,1100))}).observe(strip);
  drawPulse();tips();drawBoard();
  addEventListener('focus',drawBoard);
-})();
+})();

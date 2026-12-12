@@ -4,55 +4,79 @@
 <link rel="stylesheet" href="/kit.css">
 <link rel="stylesheet" href="/css/home.css"></head><body class="home-page">
 <main class="page">
+ <!-- Minimalist Elegance: one calm, centred hero, then quiet sections divided by hairlines. -->
  <section class="hero">
   <div class="art" aria-hidden="true"></div>
-  <div class="hero-intro">
-   <span class="eyebrow" data-i18n="home.eyebrow">MLBB draft room</span>
-   <div class="word"><img src="/icons/Jongrai_logo_full.png" alt="Jongrai" fetchpriority="high"></div>
-   <h1 class="say" data-i18n-html="home.say">The MLBB pro scene, <em>reimagined</em> for every fan.</h1>
-   <p class="sub" data-i18n="home.sub">Explore professional matches, global ELO ratings, hero statistics and live draft intelligence — all in one place.</p>
-   <div class="ctas"><a class="btn gold" href="/draft"><span data-i18n="home.cta.draft">Open the draft board</span> <span class="arr">→</span></a><a class="btn line" href="/heroes" data-i18n="home.cta.heroes">Browse the tier river</a></div>
+  <div class="halo" aria-hidden="true"></div>
+  <span class="eyebrow" data-i18n="home.eyebrow">MLBB draft room</span>
+  <h1 class="word"><span class="logo" role="img" aria-label="Jongrai"></span></h1>
+  <p class="kh-name" lang="km" aria-hidden="true">ចង្រៃ</p>
+  <p class="tagline" data-i18n="home.tagline">Analyze. Understand. Enjoy.</p>
+  <p class="sub" data-i18n="home.sub2">Draft help, pro league results, ELO ratings and hero stats for Mobile Legends, all in one place.</p>
+  <div class="ctas"><a class="btn gold" href="/draft"><span data-i18n="home.cta.start">Start a draft</span> <span class="arr">→</span></a><a class="btn line" href="/league" data-i18n="home.cta.league">Pro League</a></div>
+  <div class="strip" aria-label="What Jongrai tracks" data-i18n-label="home.strip.label">
+   <div><b class="num" data-to="hero">0</b><span data-i18n="home.strip.heroes">heroes tracked</span></div>
+   <div><b class="num" data-to="item">0</b><span data-i18n="home.strip.items">shop items</span></div>
+   <div><b class="num" data-to="20">0</b><span data-i18n="home.strip.steps">draft steps scored</span></div>
+   <div><b class="num" data-to="banned">0</b><span data-i18n="home.strip.bans">heroes the meta bans</span></div>
   </div>
-  <aside class="board panel" id="board" aria-live="polite"><h2><span data-i18n="home.board.title">Live board</span> <small><span class="live" id="dot"><i></i></span><span id="stamp" data-i18n="home.board.checking">checking…</span></small></h2><div class="skel" style="height:150px"></div></aside>
- </section>
- <div class="strip panel" style="max-width:1272px" aria-label="What Jongrai tracks" data-i18n-label="home.strip.label">
-  <div><b class="num" data-to="hero">0</b><span data-i18n="home.strip.heroes">heroes tracked</span></div>
-  <div><b class="num" data-to="item">0</b><span data-i18n="home.strip.items">shop items</span></div>
-  <div><b class="num" data-to="20">0</b><span data-i18n="home.strip.steps">draft steps scored</span></div>
-  <div><b class="num" data-to="banned">0</b><span data-i18n="home.strip.bans">heroes the meta bans</span></div>
- </div>
-
- <section class="s news" id="news" hidden>
-  <div class="s-h"><div><span class="eyebrow" data-i18n="home.news.eyebrow">The latest from the scene</span><h2>Jongrai <em>Newsroom</em></h2></div><a href="/news" data-i18n="home.news.all">All news →</a></div>
-  <div class="nws" id="nws"></div>
+  <a class="scroll-cue" href="#your-draft" aria-label="Scroll down" data-i18n-label="home.scroll"><i></i></a>
  </section>
 
- <section class="s competition-section" id="competition">
+ <section class="s draft-section" id="your-draft">
+  <div class="s-h"><div><span class="eyebrow" data-i18n="home.board.eyebrow">Pick up where you left off</span><h2 data-i18n="home.board.yours">Your draft</h2></div></div>
+  <div class="board" id="board" aria-live="polite"><h3><span data-i18n="home.board.title">Live board</span> <small><span class="live" id="dot"><i></i></span><span id="stamp" data-i18n="home.board.checking">checking…</span></small></h3><div class="skel" style="height:150px"></div></div>
+ </section>
+
+ <section class="s" id="competition">
   <div class="s-h"><div><span class="eyebrow" data-i18n="home.competition.eyebrow">Stay ahead of the game</span><h2 data-i18n-html="home.competition.title">The <em>Competition</em></h2></div><a href="/league" data-i18n="home.competition.all">View all matches ↗</a></div>
-  <div class="competition-layout">
-   <div class="competition-column">
-    <article class="matches panel">
-     <div class="panel-top"><h3 id="home-matches-title" data-i18n="home.competition.matches">Upcoming Matches</h3><span class="tiny-gold" id="match-season" data-i18n="home.competition.loading">ALL LEAGUES · LATEST SEASONS</span></div>
-     <div id="home-matches" aria-live="polite"><div class="skel" style="height:170px"></div></div>
-    </article>
-    </div>
-   <article class="leader panel" id="home-leaderboard">
-    <div class="panel-top"><div><span class="eyebrow" data-i18n="home.leader.eyebrow">The table never lies</span><h3 data-i18n="home.leader.title">ELO Ranking</h3></div><span class="tiny-gold" id="leader-season">GLOBAL · ALL LEAGUES</span></div>
+  <div class="duo">
+   <article class="matches">
+    <div class="sub-h"><h3 id="home-matches-title" data-i18n="home.competition.matches">Upcoming Matches</h3><span class="tiny" id="match-season">ALL LEAGUES · LATEST SEASONS</span></div>
+    <div id="home-matches" aria-live="polite"><div class="skel" style="height:170px"></div></div>
+   </article>
+   <article class="leader" id="home-leaderboard">
+    <div class="sub-h"><h3 data-i18n="home.leader.title">ELO Ranking</h3><span class="tiny" id="leader-season">GLOBAL · ALL LEAGUES</span></div>
     <div class="table-head"><span data-i18n="home.leader.team"># / Team</span><span data-i18n="home.leader.mapWins">MAP W</span><span data-i18n="home.leader.mapLosses">MAP L</span><span data-i18n="home.leader.eloValue">ELO</span></div>
     <div id="home-leader-rows" aria-live="polite"><p class="leader-empty" data-i18n="home.leader.loading">Loading standings…</p></div>
-    <a class="table-link" href="/league" id="leader-link" data-i18n="home.leader.full">Full standings ↗</a>
+    <div class="leader-links"><a href="/elo" id="leader-link" data-i18n="home.leader.eloLink">Full ELO ranking ↗</a><a href="/league/elo/nation" data-i18n="subnav.nationElo">Nation ELO</a></div>
    </article>
   </div>
  </section>
 
- <section class="s heroes-section" id="heroes">
+ <section class="s news" id="news">
+  <div class="s-h"><div><span class="eyebrow" data-i18n="home.news.eyebrow">The latest from the scene</span><h2 data-i18n="home.news.latest">Latest News</h2></div><a href="/news" data-i18n="home.news.all">All news →</a></div>
+  <div class="nws" id="nws"><p class="leader-empty" data-i18n="home.news.none">No news yet. Check back soon.</p></div>
+ </section>
+
+ <section class="s" id="heroes">
   <div class="s-h"><div><span class="eyebrow" data-i18n-html="home.pulse.eyebrow">The numbers behind the meta · patch <span data-patch></span> · as of <span data-updated></span></span><h2 data-i18n-html="home.heroes.title">Heroes in <em>Focus</em></h2></div><a href="/heroes" data-i18n-html="home.pulse.all">All <span data-hero-count></span> heroes →</a></div>
-  <div class="pulse"><div class="tops" id="tops"></div><div class="bans panel" id="bans"><h3 data-i18n="home.bans.title">Most banned</h3></div></div>
+  <div class="pulse">
+   <div class="tops-wrap"><h3 class="mini" data-i18n="home.heroes.topWin">Highest win rate</h3><div class="tops" id="tops"></div></div>
+   <div class="bans" id="bans"><h3 data-i18n="home.bans.title">Most banned</h3></div>
+  </div>
  </section>
 
  <section class="s tips-section" id="hero-tips">
-  <div class="s-h"><div><span class="eyebrow" data-i18n="home.tips.eyebrow">Play smarter</span><h2 data-i18n-html="home.tips.title">Tips from <em>the Heroes</em></h2></div><a href="/heroes" data-i18n="home.tips.guides">Explore hero guides ↗</a></div>
-  <div class="tipcard panel" id="tip" aria-live="polite"></div>
+  <span class="eyebrow" data-i18n="home.tips.eyebrow">Play smarter</span>
+  <div class="tipcard" id="tip" aria-live="polite"></div>
+  <a class="quiet-link" href="/heroes" data-i18n="home.tips.guides">Explore hero guides ↗</a>
+ </section>
+
+ <section class="s" id="explore">
+  <div class="s-h"><div><span class="eyebrow" data-i18n="home.explore.eyebrow">Everything in Jongrai</span><h2 data-i18n="home.explore.title">Explore</h2></div></div>
+  <nav class="explore" aria-label="Explore Jongrai" data-i18n-label="home.explore.title">
+   <a href="/draft"><b data-i18n="nav.draft">Draft</b><span data-i18n="home.explore.draft">Pick, ban and get suggestions</span></a>
+   <a href="/league"><b data-i18n="nav.league">League</b><span data-i18n="home.explore.league">Standings, matches and drafts</span></a>
+   <a href="/international"><b data-i18n="subnav.international">International Tournament</b><span data-i18n="home.explore.intl">Cross-region events</span></a>
+   <a href="/nation"><b data-i18n="subnav.national">National Tournament</b><span data-i18n="home.explore.nation">Country teams and groups</span></a>
+   <a href="/elo"><b data-i18n="subnav.clubElo">Club ELO</b><span data-i18n="home.explore.elo">Club ratings across leagues</span></a>
+   <a href="/league/elo/nation"><b data-i18n="subnav.nationElo">Nation ELO</b><span data-i18n="home.explore.nationElo">Ratings for national teams</span></a>
+   <a href="/heroes"><b data-i18n="nav.heroes">Heroes</b><span data-i18n="home.explore.heroes">Tiers, rates and matchups</span></a>
+   <a href="/items"><b data-i18n="nav.items">Items</b><span data-i18n="home.explore.items">Shop items and builds</span></a>
+   <a href="/news"><b data-i18n="nav.news">News</b><span data-i18n="home.explore.news">Patches, events and esports</span></a>
+   <a href="/about"><b data-i18n="nav.about">About</b><span data-i18n="home.explore.about">Data sources and credits</span></a>
+  </nav>
  </section>
 </main>
 <footer class="page"><span data-i18n="footer.fan">Fan-made, non-commercial. Not affiliated with or endorsed by Moonton.</span><span class="sp kh" lang="km">ចង្រៃ</span><span data-i18n-html="footer.patch">Data patch <span data-patch></span></span></footer>
