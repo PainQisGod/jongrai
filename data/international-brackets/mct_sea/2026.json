@@ -59,8 +59,8 @@
           "matches": [
             {
               "match_id": "mct_sea_2026_po_7",
-              "team1": { "type": "team", "id": "TBA" },
-              "team2": { "type": "team", "id": "TBA" }
+              "team1": { "type": "team", "id": "sgp" },
+              "team2": { "type": "team", "id": "vgr" }
             }
           ],
           "column": 2,
@@ -72,8 +72,8 @@
           "matches": [
             {
               "match_id": "mct_sea_2026_po_8",
-              "team1": { "type": "team", "id": "TBA" },
-              "team2": { "type": "team", "id": "TBA" }
+              "team1": { "type": "team", "id": "flca" },
+              "team2": { "type": "team", "id": "fcon" }
             }
           ],
           "column": 3,
