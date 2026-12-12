@@ -33,8 +33,8 @@ mct_sea_2026_po_5_g1,mct_sea_2026_po_5,mct_sea,2026,1,sgp,flca,Atlas;Selena;Marc
 mct_sea_2026_po_5_g2,mct_sea_2026_po_5,mct_sea,2026,2,sgp,flca,Atlas;Selena;Freya;Estes;Uranus,Nolan;Valir;Carmilla;Alice;Clint,Esmeralda;Hirara;Xavier;Masha;Claude,Arlott;Aulus;Rafaela;Kalea;Kimmy,,flca,2.2.23,Flying Cloud,14:00,Rhylie
 mct_sea_2026_po_6_g1,mct_sea_2026_po_6,mct_sea,2026,1,fcon,vgr,Yu Zhong;Paquito;Phoveus;Marcel;Claude,Bruno;Clint;Masha;Uranus;Esmeralda,Carmilla;Lunox;Valir;Kalea;Aulus,Freya;Hirara;Zetian;Atlas;Cici,,vgr,2.2.23,Revealing Wisps,17:33,Raa
 mct_sea_2026_po_6_g2,mct_sea_2026_po_6,mct_sea,2026,2,fcon,vgr,Paquito;Phoveus;Zetian;Yu Zhong;Esmeralda,Bruno;Clint;Masha;Alice;Barats,Uranus;Aulus;Eudora;Valir;Freya,Kalea;Hirara;Mathilda;Chou;Kimmy,,fcon,2.2.23,Flying Cloud,16:33,Lucky
-mct_sea_2026_po_6_g3,mct_sea_2026_po_6,mct_sea,2026,3,fcon,vgr,Kalea;Phoveus;Masha;Valir;Xavier,Bruno;Clint;Aulus;Eudora;Harley,Esmeralda;Nolan;Kimmy;Mathilda;Freya,Atlas;Hirara;Zhuxin;Obsidia;Marcel,,fcon,2.2.23,Flying Cloud,16:23,
-# mct_sea_2026_po_7_g1,mct_sea_2026_po_7,mct_sea,2026,1
+mct_sea_2026_po_6_g3,mct_sea_2026_po_6,mct_sea,2026,3,fcon,vgr,Kalea;Phoveus;Masha;Valir;Xavier,Bruno;Clint;Aulus;Eudora;Harley,Esmeralda;Nolan;Kimmy;Mathilda;Freya,Atlas;Hirara;Zhuxin;Obsidia;Marcel,,fcon,2.2.23,Flying Cloud,16:23,Lucky
+mct_sea_2026_po_7_g1,mct_sea_2026_po_7,mct_sea,2026,1,sgp,vgr,Yu Zhong;Phoveus;Masha;Mathilda;Zhuxin,Kalea;Freya;Esmeralda;Clint;Valir,Uranus;Aulus;Zetian;Marcel;Melissa,Alice;Hirara;Selena;Belerick;Bruno,,vgr,2.2.23,Revealing Wisps,11:20,
 # mct_sea_2026_po_7_g2,mct_sea_2026_po_7,mct_sea,2026,2
 # mct_sea_2026_po_7_g3,mct_sea_2026_po_7,mct_sea,2026,3
 # mct_sea_2026_po_8_g1,mct_sea_2026_po_8,mct_sea,2026,1

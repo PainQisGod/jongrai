@@ -1,6 +1,32 @@
 team_id,league_id,season,name,short_name,logo,founded,city,coach,status,group,club_id
+# M8
+btr,m,M8,Bigetron by VIT,BTR (MPL Indonesia),Bigetron.png,,,,active,,bigetron
+navi,m,M8,Natus Vincere,NAVI (MPL Indonesia),Natus_Vincere.png,,,,active,,natus_vincere
+rora,m,M8,Aurora Gaming PH,RORA (MPL Philippines),Aurora_Gaming.png,,,,active,,aurora_gaming_ph
+flcnph,m,M8,Team Falcons PH,FLCN (MPL Philippines),Team_Falcons.png,,,,active,,team_falcons_ph
+srg,m,M8,Selangor Red Giants,SRG (MPL Malaysia),Selangor_Red_Giants.png,,,,active,,selangor_red_giants
+tr,m,M8,Team Rey,TR (MPL Malaysia),Team_Rey.png,,,,active,,team_rey
+vgr,m,M8,Vigor Apex,VGR (MPL Cambodia and MCT SEA),Vigor_Apex.png,,,,active,,vigor_apex
+fcon,m,M8,Falcon Esports,FCON (MSL Myanmar and MCT SEA),Falcon_Esports.png,,,,active,,falcon_esports
+mglz,m,M8,The MongolZ,MGLZ (ESN Mongolia and MCT EA),The_MongolZ.png,,,,active,,the_mongolz
+dmx,m,M8,DreamMax,DMX (MCT AMER),DreamMax.png,,,,active,,dreammax
+flcn,m,M8,Team Falcons,FLCN (MPL MENA),Team_Falcons.png,,,,active,,team_falcons
+ts,m,M8,Team Spirit,TS (MCC),Team_Spirit.png,,,,active,,team_spirit
+aur,m,M8,Aurora Gaming,AUR (MTC),Aurora_Gaming.png,,,,active,,aurora_gaming
+tba1,m,M8,TBA,TBA (M8 Wildcard),,,,,active,,
+tba2,m,M8,TBA,TBA (M8 Wildcard),,,,,active,,
+tba3,m,M8,TBA,TBA (M8 Wildcard),,,,,active,,
 # M8 Wildcard
-
+sgp,m,M8 Wildcard,Saigon Phantom,SGP (Vietnam and MCT SEA),Saigon_Phantom.png,,,,active,,saigon_phantom
+ten,m,M8 Wildcard,Tenacity,TEN (MSL Thailand and MCT SEA),Tenacity.png,,,,active,,tenacity
+dfyg,m,M8 Wildcard,DianFengYaoGuai,DFYG (China Master and MCT EA),DFYG.png,,,,active,,dianfengyaoguai
+gzg,m,M8 Wildcard,Guangzhou Gaming,GZG (China Master and MCT EA),Guangzhou_Gaming.png,,,,active,,guangzhou_gaming
+lyon,m,M8 Wildcard,LYON,LYON (MCT AMER),LYON.png,,,,active,,lyon
+tec,m,M8 Wildcard,Titan Esports Club,TEC (MPL MENA),Titan_Esports_Club.png,,,,active,,titan_esports_Club
+arv,m,M8 Wildcard,Aurevia Team,ARV (MCC),Aurevia_Team.png,,,,active,,aurevia_team
+yndx,m,M8 Wildcard,Team Yandex,YNDX (MCC),Team_Yandex.png,,,,active,,team_yandex
+fut,m,M8 Wildcard,FUT Esports,FUT (MTC),FUT_Esports.png,,,,active,,fut_esports
+leon,m,M8 Wildcard,Leon Esports TH,LEON (MSL Thailand),Leon_Esports.png,,,,active,,leon_esports
 # MCT Southeast Asia 2026
 vgr,mct_sea,2026,Vigor Apex,VGR (MPL Cambodia),Vigor_Apex.png,,,,active,C,vigor_apex
 fcon,mct_sea,2026,Falcon Esports,FCON (MSL Myanmar),Falcon_Esports.png,,,,active,C,falcon_esports
