@@ -107,7 +107,7 @@ async function loadData(){
   heroIcons={};
   if(Array.isArray(heroes))heroes.forEach(h=>{heroIcons[String(h.name).toLowerCase()]={icon:h.icon||'',slug:h.slug||''}});
   renderStandings(standings);
-  renderMatches(matches);
+  renderMatches(matches,drafts);
   renderTeams(teams);
   renderDrafts(drafts,matches);
   await loadBracket(matches,standings);
@@ -242,34 +242,63 @@ function renderStandings(data){
 function matchTeam(id,state){
  const t=teamsById[id]||{name:id,logo:'',shortName:id};
  const logo=t.logo?`<img src="/teams/${esc(t.logo)}" alt="" loading="lazy" onerror="this.parentElement.classList.add('nologo');this.remove()">`:'';
- return `<div class="match-team ${state}"><div class="match-logo${t.logo?'':' nologo'}" data-s="${esc(teamShort(t)||t.name||id)}">${logo}</div><span class="match-team-name">${esc(t.name||id)}</span>${teamOrigin(t)?`<span class="match-team-origin">From ${esc(teamOrigin(t))}</span>`:''}</div>`;
+ return `<div class="match-team ${state}"><div class="match-logo${t.logo?'':' nologo'}" data-s="${esc(teamShort(t)||t.name||id)}">${logo}</div><span class="match-team-tx"><span class="match-team-name">${esc(t.name||id)}</span>${teamOrigin(t)?`<span class="match-team-origin">From ${esc(teamOrigin(t))}</span>`:''}</span></div>`;
 }
-function renderMatches(data){
+/* Matches and drafts are listed by day: the date is written once, each match is one quiet row. */
+function whenParts(v){
+ const m=/^(\d{4})-(\d{2})-(\d{2})\s*-?\s*(\d{1,2}:\d{2})\s*(\w+)?/.exec(v||'');
+ return m?{day:`${m[1]}-${m[2]}-${m[3]}`,time:m[4],tz:m[5]?t('tz.'+m[5],m[5]):''}:{day:'',time:'',tz:''};
+}
+function byDay(items,timeOf){
+ const days=new Map();
+ items.forEach(x=>{const d=whenParts(timeOf(x)).day||'tbd';if(!days.has(d))days.set(d,[]);days.get(d).push(x)});
+ return [...days];
+}
+const dayHead=(day,sub)=>`<div class="mday"><h4>${day==='tbd'?esc(t('pl.dateTbc','Date to be confirmed')):esc(fmtDate(day))}</h4>${sub?`<span>${esc(sub)}</span>`:''}</div>`;
+const rowWhen=v=>{const w=whenParts(v);return `<div class="mrow-when"><b>${esc(w.time||'—')}</b>${w.tz?`<small>${esc(w.tz)}</small>`:''}</div>`};
+let draftMatchIds=new Set();
+function renderMatches(data,drafts){
  const list=$('#matchesList'), empty=$('#matchesEmpty');
  if(!data.length){list.innerHTML='';empty.hidden=false;return}
  empty.hidden=true;
+ draftMatchIds=new Set((drafts||[]).map(d=>d.matchId));
  const stageOf=m=>String(m.matchType||'').trim().toLowerCase();
  const isGroupStage=m=>['group','group stage'].includes(stageOf(m));
  const isRegular=m=>stageOf(m)==='regular';
- const regular=data.filter(isRegular);
- const groupStage=data.filter(isGroupStage);
- const playoffs=data.filter(m=>!isRegular(m)&&!isGroupStage(m));
- const card=m=>{
-  const done=m.status==='completed'||m.status==='finished';
+ const byTime=(a,b)=>String(a.scheduledTime||'').localeCompare(String(b.scheduledTime||''));
+ const regular=data.filter(isRegular).sort(byTime);
+ const groupStage=data.filter(isGroupStage).sort(byTime);
+ const playoffs=data.filter(m=>!isRegular(m)&&!isGroupStage(m)).sort(byTime);
+ const row=m=>{
+  const done=m.status==='completed'||m.status==='finished'||m.status==='forfeit', live=m.status==='live';
   const ls=m.team1Score, rs=m.team2Score, bo=boOf(m,ls,rs,done);
+  const scored=done||(live&&ls>=0&&rs>=0);
   const s1=done&&ls<rs?'is-lose':'', s2=done&&rs<ls?'is-lose':'';
-  const score=done
-   ?`<div class="match-score"><span class="${ls>rs?'w':''}">${ls}</span> : <span class="${rs>ls?'w':''}">${rs}</span>${bo?`<small>(${bo})</small>`:''}</div>`
-   :`<div class="match-score vs">${t('pl.vs','vs')}${bo?`<small>(${bo})</small>`:''}</div>`;
-  return `<div class="match-card">
-   <div class="match-top"><span class="match-status ${STATUS_CLS[m.status]||''}">${esc(statusTxt(m.status))}</span><span class="match-meta">${isGroupStage(m)?t('pl.groupStage','Group Stage'):isRegular(m)?t('pl.weekDay','Week {w} · Day {d}',{w:m.week,d:m.day}):esc(roundTxt(m.matchType))}</span></div>
-   ${m.scheduledTime?`<div class="match-when"><span>${esc(fmtWhen(m.scheduledTime))}</span></div>`:''}
-   <div class="match-body">${matchTeam(m.team1Id,s1)}${score}${matchTeam(m.team2Id,s2)}</div>
+  const score=scored?`<span class="${ls>rs?'w':''}">${ls}</span><i>:</i><span class="${rs>ls?'w':''}">${rs}</span>`:`<em>${esc(t('pl.vs','vs'))}</em>`;
+  const round=isRegular(m)||isGroupStage(m)?'':roundTxt(m.matchType);
+  const tag=done?'':`<span class="mrow-status ${STATUS_CLS[m.status]||''}">${esc(statusTxt(m.status))}</span>`;
+  const open=draftMatchIds.has(m.id);
+  return `<div class="mrow${open?' has-draft':''}"${open?` data-match="${esc(m.id)}" role="button" tabindex="0" title="${esc(t('pl.openDraft','Open the draft'))}"`:''}>
+   ${rowWhen(m.scheduledTime)}${matchTeam(m.team1Id,'l '+s1)}<div class="mrow-score">${score}</div>${matchTeam(m.team2Id,'r '+s2)}
+   <div class="mrow-meta">${round?`<span class="mrow-round">${esc(round)}</span>`:''}${bo?`<span class="mrow-bo">${bo}</span>`:''}${tag}${open?'<span class="mrow-go" aria-hidden="true">›</span>':''}</div>
   </div>`;
  };
- const section=(title,items)=>items.length?`<section class="match-stage-section"><h3>${esc(title)}</h3><div class="match-stage-list">${items.map(card).join('')}</div></section>`:'';
- list.innerHTML=section(t('pl.regularStage','Regular Season'),regular)+section(t('pl.groupStage','Group Stage'),groupStage)+section(t('pl.playoffs','Playoffs'),playoffs);
+ const days=(items,sub)=>byDay(items,m=>m.scheduledTime).map(([day,ms])=>`<div class="mday-group">${dayHead(day,sub(ms[0]))}<div class="mrows">${ms.map(row).join('')}</div></div>`).join('');
+ const section=(title,items,sub)=>items.length?`<section class="match-stage-section"><h3>${esc(title)}</h3><div class="mday-grid">${days(items,sub)}</div></section>`:'';
+ list.innerHTML=section(t('pl.regularStage','Regular Season'),regular,m=>t('pl.weekDayShort','Week {w} · Day {d}',{w:m.week,d:m.day}))
+  +section(t('pl.groupStage','Group Stage'),groupStage,()=>'')
+  +section(t('pl.playoffs','Playoffs'),playoffs,()=>'');
 }
+// A match row with a recorded draft opens that draft in the Drafts tab.
+function openDraft(id){
+ setTab('drafts');
+ const el=document.getElementById('mc-'+id);
+ if(!el)return;
+ el.open=true;
+ requestAnimationFrame(()=>el.scrollIntoView({behavior:'smooth',block:'start'}));
+}
+$('#matchesList')?.addEventListener('click',e=>{const r=e.target.closest('.mrow[data-match]');if(r&&!e.target.closest('a'))openDraft(r.dataset.match)});
+$('#matchesList')?.addEventListener('keydown',e=>{const r=e.target.closest('.mrow[data-match]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openDraft(r.dataset.match)}});
 function renderTeams(data){
  const grid=$('#teamsGrid'), empty=$('#teamsEmpty');
  if(!data.length){grid.innerHTML='';empty.hidden=false;return}
@@ -296,13 +325,13 @@ function heroHtml(name,side){
  return h.slug?`<a class="hero-link" href="/heroes/${esc(h.slug)}" title="${esc(name)}">${pic}</a>`
               :`<span class="hero-link" title="${esc(name)}">${pic}</span>`;
 }
-function teamBox(id,right){
+function teamBox(id,right,state=''){
  const t=teamsById[id]||{name:id,logo:''};
  const full=t.name||id, short=teamShort(t)||full;
  const logo=t.logo?`<img src="/teams/${esc(t.logo)}" alt="" onerror="this.remove()">`:'';
  // collapsed card shows the short name, an opened card shows the full name (switched in CSS)
  const name=`<span class="nm nm-short" title="${esc(full)}">${esc(short)}</span><span class="nm nm-full">${esc(full)}</span>`;
- return `<div class="mc-team${right?' right':''}">${right?logo+name:name+logo}</div>`;
+ return `<div class="mc-team${right?' right':''}${state?' '+state:''}">${right?logo+name:name+logo}</div>`;
 }
 function gameBlock(d,leftId,matchMvp){
  const leftBlue=d.blueTeamId===leftId;
@@ -314,16 +343,16 @@ function gameBlock(d,leftId,matchMvp){
  const dur=fmtDur(d.duration);
  return `<div class="mc-game">
   <div class="mc-row">${res(lWon)}
-   <div class="mc-picks">${lPicks.map(h=>heroHtml(h,lSide)).join('')}</div>
+   <div class="mc-picks${d.winnerTeamId?(lWon?' won':' lost'):''}">${lPicks.map(h=>heroHtml(h,lSide)).join('')}</div>
    <div class="mc-center"><b>${dur||'-'}</b><small>${t('pl.game','Game {n}',{n:d.gameNumber})}</small></div>
-   <div class="mc-picks right">${rPicks.map(h=>heroHtml(h,rSide)).join('')}</div>
+   <div class="mc-picks right${d.winnerTeamId?(lWon?' lost':' won'):''}">${rPicks.map(h=>heroHtml(h,rSide)).join('')}</div>
    ${res(!lWon)}</div>
   <div class="mc-row mc-bans"><span></span>
    <div class="mc-picks">${lBans.map(h=>heroHtml(h,lSide)).join('')}</div>
    <div class="mc-center">${t('pl.bans','Bans')}</div>
    <div class="mc-picks right">${rBans.map(h=>heroHtml(h,rSide)).join('')}</div><span></span></div>
-  ${d.map?`<div class="mc-map"><span><i>${t('pl.map','Map')}</i> ${mapIcon(d.map)}${esc(d.map)}</span></div>`:''}
-  ${d.mvp?`<div class="mc-mvp">MVP: <b>${esc(d.mvp)}</b></div>`:matchMvp?'':`<div class="mc-mvp none">${t('pl.mvpNone','MVP: not recorded')}</div>`}
+  <div class="mc-foot">${d.map?`<div class="mc-map"><span><i>${t('pl.map','Map')}</i> ${mapIcon(d.map)}${esc(d.map)}</span></div>`:''}
+  ${d.mvp?`<div class="mc-mvp">MVP: <b>${esc(d.mvp)}</b></div>`:matchMvp?'':`<div class="mc-mvp none">${t('pl.mvpNone','MVP: not recorded')}</div>`}</div>
  </div>`;
 }
 function boOf(m,ls,rs,done){
@@ -342,15 +371,18 @@ function matchCard(m,games){
  else{ls=games.filter(g=>g.winnerTeamId===leftId).length;rs=games.filter(g=>g.winnerTeamId===rightId).length}
  const bo=boOf(m,ls,rs,done);
  const patches=[...new Set(games.map(g=>g.patch).filter(Boolean))];   // normally one patch per match; a match that spans two shows both
- return `<details class="mc">
-  <summary>
-   ${m&&m.scheduledTime?`<div class="mc-when"><span>${esc(fmtWhen(m.scheduledTime))}</span></div>`:''}
-   <div class="mc-head">${teamBox(leftId,false)}
-    <div class="mc-score"><span class="${ls>rs?'w':''}">${ls}</span> : <span class="${rs>ls?'w':''}">${rs}</span>${bo?`<small>(${bo})</small>`:''}${patches.length?`<small class="pt">${esc(t('pl.patch','Patch'))} ${patches.map(esc).join(' · ')}</small>`:''}</div>
-    ${teamBox(rightId,true)}</div>
-   <div class="mc-more" data-show="${esc(t('pl.showDraft','Show draft'))}" data-hide="${esc(t('pl.hideDraft','Hide draft'))}"></div>
+ const id=m?m.id:games[0].matchId;
+ const lanes=['EXP','Jungle','Mid','Gold','Roam'].map(l=>`<span>${esc(t('lane.'+l.toLowerCase(),l))}</span>`).join('');
+ return `<details class="mc" id="mc-${esc(id)}">
+  <summary class="mrow">
+   ${rowWhen(m&&m.scheduledTime)}
+   ${teamBox(leftId,false,ls<rs?'is-lose':'')}
+   <div class="mrow-score"><span class="${ls>rs?'w':''}">${ls}</span><i>:</i><span class="${rs>ls?'w':''}">${rs}</span></div>
+   ${teamBox(rightId,true,rs<ls?'is-lose':'')}
+   <div class="mrow-meta">${bo?`<span class="mrow-bo">${bo}</span>`:''}${patches.length?`<span class="mrow-patch">${esc(t('pl.patch','Patch'))} ${patches.map(esc).join(' · ')}</span>`:''}<span class="mc-more" data-show="${esc(t('pl.showDraft','Show draft'))}" data-hide="${esc(t('pl.hideDraft','Hide draft'))}"></span></div>
   </summary>
-  <div class="mc-body">${games.map(g=>gameBlock(g,leftId,m&&m.mvp)).join('')}
+  <div class="mc-body"><div class="mc-row mc-lanes"><span></span><div class="mc-picks">${lanes}</div><div class="mc-center"></div><div class="mc-picks right">${lanes}</div><span></span></div>
+   ${games.map(g=>gameBlock(g,leftId,m&&m.mvp)).join('')}
    ${m&&m.mvp?`<div class="mc-mvp match">${t('pl.matchMvp','Match MVP')}: <b>${esc(m.mvp)}</b></div>`:''}</div>
  </details>`;
 }
@@ -361,7 +393,9 @@ function renderDrafts(data,matches){
  const byId={}; (matches||[]).forEach(m=>byId[m.id]=m);
  const groups=new Map();
  data.forEach(d=>{if(!groups.has(d.matchId))groups.set(d.matchId,[]);groups.get(d.matchId).push(d)});
- list.innerHTML=[...groups].map(([id,g])=>matchCard(byId[id],g.sort((a,b)=>a.gameNumber-b.gameNumber))).join('');
+ const cards=[...groups].map(([id,g])=>({m:byId[id],g:g.sort((a,b)=>a.gameNumber-b.gameNumber)}))
+  .sort((a,b)=>String(a.m&&a.m.scheduledTime||'').localeCompare(String(b.m&&b.m.scheduledTime||'')));
+ list.innerHTML=byDay(cards,c=>c.m&&c.m.scheduledTime).map(([day,cs])=>`<div class="mday-group">${dayHead(day,'')}<div class="mrows">${cs.map(c=>matchCard(c.m,c.g)).join('')}</div></div>`).join('');
 }
 // load the Khmer strings first so the league and season bars are drawn in the chosen language
-i18nReady().then(()=>{shell(COMPETITION_CONFIG.route||'/league');loadLeagues()});
+i18nReady().then(()=>{shell(COMPETITION_CONFIG.route||'/league');loadLeagues()});

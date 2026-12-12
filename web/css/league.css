@@ -316,3 +316,119 @@ table.hs th.sorted::after{content:" " attr(data-dir);font-size:9px}
  }
  .bracket-rounds.is-double-elimination .bracket-round{width:min(78vw,300px)}
 }
+
+/* ======================================================================
+   Matches and drafts as quiet rows, grouped by day (Minimalist Elegance).
+   ====================================================================== */
+#matchesList,#draftsList{display:block}
+.match-stage-section{margin:8px 0 44px}
+.match-stage-section>h3{font:600 12px var(--display);letter-spacing:.2em;color:var(--gold);margin:0 0 6px}
+.mday-group{margin-top:22px}
+.mday{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 4px 10px;border-bottom:1px solid var(--hair-2)}
+.mday h4{margin:0;font:600 15px/1.3 var(--display);letter-spacing:.02em;color:var(--ink)}
+.mday span{font:500 10.5px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.lang-km .mday h4{font-family:var(--body)}
+.lang-km .mday span{font-family:var(--body);letter-spacing:0;text-transform:none;font-size:12px}
+
+/* one row: time | team | score | team | round, Bo and status */
+.mrow{display:grid;grid-template-columns:64px minmax(0,1fr) 92px minmax(0,1fr) 170px;align-items:center;gap:14px;
+  padding:14px 4px;border-bottom:1px solid var(--hair);transition:background .2s}
+.mrow.has-draft,details.mc>summary.mrow{cursor:pointer}
+.mrow.has-draft:hover,details.mc>summary.mrow:hover{background:linear-gradient(90deg,transparent,var(--gold-wash) 50%,transparent)}
+.mrow:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.mrow-when b{display:block;font:600 14px/1 var(--display);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.mrow-when small{display:block;margin-top:4px;font-size:10.5px;color:var(--ink-3)}
+.mrow-score{display:flex;justify-content:center;align-items:baseline;gap:6px;font:600 22px/1 var(--display);color:var(--ink-3);font-variant-numeric:tabular-nums}
+.mrow-score .w{color:var(--gold-hi)}
+.mrow-score i{font-style:normal;font-size:16px;color:var(--ink-3)}
+.mrow-score em{font:600 12px/1 var(--display);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.mrow-meta{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--ink-3);text-align:right}
+.mrow-round{font:600 10px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.mrow-bo,.mrow-patch{font:500 11px/1 var(--display);letter-spacing:.06em;color:var(--ink-3)}
+.mrow-status{font:600 10px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;border-radius:999px;border:1px solid var(--hair-2);color:var(--ink-2)}
+.mrow-status.live{color:var(--red-hi);border-color:rgba(255,80,98,.45)}
+.mrow-status.live::before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:var(--red);vertical-align:1px;animation:pulse 1.4s infinite}
+.mrow-status.scheduled{color:var(--gold-hi);border-color:var(--gold-lo)}
+.lang-km :is(.mrow-round,.mrow-status,.mrow-score em){font-family:var(--body);letter-spacing:0;text-transform:none;font-size:11.5px}
+.mrow-go{font-size:18px;line-height:1;color:var(--gold-lo);transition:transform .2s var(--ease-spring),color .2s}
+.mrow:hover .mrow-go{color:var(--gold-hi);transform:translateX(3px)}
+
+/* teams inside a row: logo beside the name, the left team mirrored */
+.mrow .match-team{flex-direction:row;align-items:center;gap:12px;text-align:left}
+.mrow .match-team.l{flex-direction:row-reverse;text-align:right}
+.mrow .match-team.is-lose{opacity:.55}
+.mrow .match-logo{width:34px;height:34px;flex:none}
+.mrow .match-logo.nologo::after{width:34px;height:34px;font-size:10px;border-radius:50%}
+.mrow .match-team-tx{display:flex;flex-direction:column;min-width:0}
+.mrow .match-team-name{font:600 14.5px/1.25 var(--display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;overflow-wrap:normal}
+.lang-km .mrow .match-team-name{font-family:var(--body)}
+
+/* drafts: the same row, opening into the games right below it */
+.mc{background:none;border:0;border-radius:0;overflow:visible}
+.mc[open]{grid-column:auto}
+details.mc>summary.mrow{list-style:none;padding:14px 4px}
+.mc>summary::-webkit-details-marker{display:none}
+.mc-team{gap:12px;font:600 14.5px/1.25 var(--display)}
+.mc-team img{width:34px;height:34px;border-radius:0;object-fit:contain}
+.mc-team.is-lose{opacity:.55}
+.mc:not([open]) .nm-full,.mc[open] .nm-full{display:inline}
+.mc:not([open]) .nm-short,.mc[open] .nm-short{display:none}
+.mc-more{margin:0;font-size:0;color:var(--gold-lo)}
+.mc-more::before,.mc[open] .mc-more::before{content:"";display:inline-block;width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s var(--ease-spring)}
+.mc[open] .mc-more::before{transform:rotate(-135deg) translate(-2px,-2px)}
+.mc>summary:hover .mc-more{color:var(--gold-hi)}
+.mc[open]>summary{background:linear-gradient(90deg,transparent,var(--gold-wash) 50%,transparent);border-bottom-color:var(--gold-lo)}
+.mc-body{max-width:900px;margin:0 auto;padding:6px 8px 22px;border-bottom:1px solid var(--hair-2)}
+.mc-lanes{padding:10px 0 2px}
+.mc-lanes .mc-picks span{width:42px;flex:none;text-align:center;font:600 9px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.mc-game{border-top:1px solid var(--hair);padding:14px 0}
+.mc-lanes+.mc-game{border-top:0}
+.mc-picks.lost .hero-ic{filter:saturate(.45) brightness(.7)}
+.mc-picks.won .hero-ic{box-shadow:0 0 0 1px rgba(228,181,83,.0),0 6px 16px -8px currentColor}
+.hero-ic{border-width:1.5px}
+.mc-res{width:auto;height:auto;background:none!important;font:700 11px/1 var(--display);letter-spacing:.1em}
+.mc-res.W{color:var(--jade)}.mc-res.L{color:var(--ink-3)}
+.mc-center b{font:600 15px/1 var(--display);color:var(--ink)}
+.mc-center small{display:block;margin-top:4px;font:500 10.5px/1 var(--display);letter-spacing:.08em;color:var(--ink-3)}
+.mc-bans .mc-center{font:600 9.5px/1 var(--display);letter-spacing:.16em}
+.mc-foot{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--ink-3)}
+.mc-foot .mc-map,.mc-foot .mc-mvp{margin:0}
+.mc-map span{background:none;border:0;padding:0;font-size:12px;color:var(--ink-2)}
+.mc-mvp,.mc-mvp.none{background:none;border:0;padding:0;font-size:12px;color:var(--gold)}
+.mc-mvp.none{color:var(--ink-3)}
+.mc-mvp.match{margin-top:16px;padding-top:14px;border-top:1px solid var(--hair);text-align:center;font:600 12px/1 var(--display);letter-spacing:.08em}
+
+@media(max-width:760px){
+  .mrow{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);grid-template-areas:"when when meta" "l score r";row-gap:10px;column-gap:10px;padding:14px 2px}
+  .mrow-when{grid-area:when;display:flex;align-items:baseline;gap:6px}
+  .mrow-when small{margin:0}
+  .mrow-meta{grid-area:meta}
+  .mrow>.match-team.l,.mrow>.mc-team:not(.right){grid-area:l}
+  .mrow>.match-team.r,.mrow>.mc-team.right{grid-area:r}
+  .mrow-score{grid-area:score;font-size:19px}
+  .mrow .match-team,.mrow .match-team.l{flex-direction:column;text-align:center;gap:6px}
+  .mrow .match-team-name{white-space:normal;font-size:13px}
+  .mrow .match-team-origin{display:none}
+  .mrow>.mc-team{flex-direction:column;gap:6px;justify-content:center;text-align:center;font-size:13px}
+  .mrow>.mc-team:not(.right) img{order:-1}
+  .mc-team .nm-full{white-space:normal}
+  .mc:not([open]) .nm-full,.mc[open] .nm-full{display:none}
+  .mc:not([open]) .nm-short,.mc[open] .nm-short{display:inline}
+  .mrow-patch{display:none}
+  .mc-lanes .mc-picks span{width:auto;flex:1;font-size:7.5px;letter-spacing:.02em}
+  .mc-body{padding:4px 0 18px}
+}
+/* wide screens: match days sit two side by side, so a season is half as long */
+@media(min-width:1100px){
+  .mday-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;align-items:start}
+  .mday-grid .mrow{grid-template-columns:48px minmax(0,1fr) 64px minmax(0,1fr) 100px;gap:12px}
+  .mday-grid .mrow-meta{gap:4px 8px}
+  .mday-grid .mrow-round{flex-basis:100%}
+  .mday-grid .mrow-patch{display:none}
+  .mday-grid .mrow .match-logo,.mday-grid .mc-team img{width:30px;height:30px}
+  .mday-grid .mrow .match-team-name,.mday-grid .mc-team{font-size:13.5px}
+  .mday-grid .mrow-score{font-size:20px}
+}
+}
+#draftsList .mrow{padding:11px 4px}
+.mc{scroll-margin-top:84px}

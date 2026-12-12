@@ -88,8 +88,15 @@ function formatNationalDateTime(value){
 function matchCountry(id,state){
  const team=nationalTeams[id]||{country_name:id,country_code:''};
  const flag=countryFlag(id);
- return '<div class="match-team '+state+'"><div class="match-logo">'+flag+'</div><span class="match-team-name">'+escN(team.country_name||id)+'</span></div>';
+ return '<div class="match-team '+state+'"><div class="match-logo">'+flag+'</div><span class="match-team-tx"><span class="match-team-name">'+escN(team.country_name||id)+'</span></span></div>';
 }
+function nWhen(v){
+ const m=/^([0-9]{4})-([0-9]{2})-([0-9]{2})\s*-?\s*(\d{1,2}:\d{2})\s*(\w+)?/.exec(String(v||''));
+ return m?{day:m[1]+'-'+m[2]+'-'+m[3],time:m[4],tz:m[5]?t('tz.'+m[5],m[5]):''}:{day:'',time:'',tz:''};
+}
+function nByDay(items,timeOf){const days=new Map();items.forEach(x=>{const d=nWhen(timeOf(x)).day||'tbd';if(!days.has(d))days.set(d,[]);days.get(d).push(x)});return[...days]}
+const nDayHead=day=>'<div class="mday"><h4>'+(day==='tbd'?escN(t('pl.dateTbc','Date to be confirmed')):escN(fmtDate(day)))+'</h4></div>';
+const nRowWhen=v=>{const w=nWhen(v);return '<div class="mrow-when"><b>'+escN(w.time||'—')+'</b>'+(w.tz?'<small>'+escN(w.tz)+'</small>':'')+'</div>'};
 function renderNationalMatches(){
  const panel=$n('matchesPanel');
  const isGroup=m=>m.match_type==='group'||m.match_type==='regular';
@@ -102,13 +109,17 @@ function renderNationalMatches(){
  const groups=[{id:'group',title:t('nt.groupStage','Group Stage'),items:rows.filter(isGroup)},{id:'playoffs',title:t('nt.playoffs','Playoffs'),items:rows.filter(m=>!isGroup(m))}];
  panel.innerHTML='<div id="matchesList">'+groups.map(group=>{
   if(!group.items.length)return'';
-  return '<section class="match-stage-section"><h3>'+escN(group.title)+'</h3><div class="match-stage-list">'+group.items.map(m=>{
-   const done=['finished','completed','forfeit'].includes(m.status),s1=m.team1_score,s2=m.team2_score;
+  const row=m=>{
+   const done=['finished','completed','forfeit'].includes(m.status),live=m.status==='live',s1=m.team1_score,s2=m.team2_score;
    const bo=m.best_of?'Bo'+m.best_of:'';
-   const score=done?'<div class="match-score"><span class="'+(s1>s2?'w':'')+'">'+s1+'</span> : <span class="'+(s2>s1?'w':'')+'">'+s2+'</span>'+(bo?'<small>('+bo+')</small>':'')+'</div>':'<div class="match-score vs">'+(m.status==='live'?'LIVE':t('pl.vs','vs'))+(bo?'<small>('+bo+')</small>':'')+'</div>';
-   const meta=isGroup(m)?t('nt.groupStage','Group Stage'):roundLabel(m.match_type);
-   return '<article class="match-card"><div class="match-top"><span class="match-status '+(statusClass[m.status]||'')+'">'+escN(statusLabel(m.status))+'</span><span class="match-meta">'+escN(meta)+'</span></div>'+(m.scheduled_time?'<div class="match-when"><span>'+escN(formatNationalDateTime(m.scheduled_time))+'</span></div>':'')+'<div class="match-body">'+matchCountry(m.team1_id,done&&s1<s2?'is-lose':'')+score+matchCountry(m.team2_id,done&&s2<s1?'is-lose':'')+'</div>'+(m.mvp?'<div class="mc-mvp">'+t('pl.matchMvp','Match MVP')+': <b>'+escN(m.mvp)+'</b></div>':'')+'</article>';
-  }).join('')+'</div></section>';
+   const scored=done||(live&&s1>=0&&s2>=0);
+   const score=scored?'<span class="'+(s1>s2?'w':'')+'">'+s1+'</span><i>:</i><span class="'+(s2>s1?'w':'')+'">'+s2+'</span>':'<em>'+escN(t('pl.vs','vs'))+'</em>';
+   const round=isGroup(m)?'':roundLabel(m.match_type);
+   const tag=done?'':'<span class="mrow-status '+(statusClass[m.status]||'')+'">'+escN(statusLabel(m.status))+'</span>';
+   return '<div class="mrow">'+nRowWhen(m.scheduled_time)+matchCountry(m.team1_id,'l '+(done&&s1<s2?'is-lose':''))+'<div class="mrow-score">'+score+'</div>'+matchCountry(m.team2_id,'r '+(done&&s2<s1?'is-lose':''))
+    +'<div class="mrow-meta">'+(round?'<span class="mrow-round">'+escN(round)+'</span>':'')+(bo?'<span class="mrow-bo">'+bo+'</span>':'')+tag+'</div></div>';
+  };
+  return '<section class="match-stage-section"><h3>'+escN(group.title)+'</h3><div class="mday-grid">'+nByDay(group.items,m=>m.scheduled_time).map(([day,ms])=>'<div class="mday-group">'+nDayHead(day)+'<div class="mrows">'+ms.map(row).join('')+'</div></div>').join('')+'</div></section>';
  }).join('')+'</div>';
 }
 
@@ -118,11 +129,11 @@ function renderNationalTeams(){
  $n('teamsPanel').innerHTML='<div class="grid" id="teamsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px">'+teams.map(team=>'<div class="card" style="text-align:center">'+flagSvg(team.country_code,team.country_name,'national-team-flag')+'<div class="team-name">'+escN(team.country_name)+'</div><div class="team-short">'+escN(team.team_name||team.country_code)+'</div>'+(team.coach?'<div class="team-short" style="margin-top:4px">'+t('pl.coach','Coach: {c}',{c:escN(team.coach)})+'</div>':'')+(team.group?'<div class="team-short" style="margin-top:4px">'+t('nt.group','Group')+' '+escN(team.group)+'</div>':'')+'<div style="margin-top:8px"><span class="badge" style="background:'+ (team.status==='active'?'var(--blue)':'var(--mut)')+'">'+escN(t('pl.team.'+team.status,team.status))+'</span></div></div>').join('')+'</div>';
 }
 
-function teamBox(id,right){
+function teamBox(id,right,state=''){
  const team=nationalTeams[id]||{country_name:id,country_code:''},flag=countryFlag(id);
  const full=team.country_name||id,short=team.team_name||team.country_code||full;
  const names='<span class="nm nm-short" title="'+escN(full)+'">'+escN(short)+'</span><span class="nm nm-full">'+escN(full)+'</span>';
- return '<div class="mc-team'+(right?' right':'')+'">'+(right?flag+names:names+flag)+'</div>';
+ return '<div class="mc-team'+(right?' right':'')+(state?' '+state:'')+'">'+(right?flag+names:names+flag)+'</div>';
 }
 function gameBlock(d,leftId){
  const leftBlue=d.blue_team_id===leftId,lSide=leftBlue?'blue':'red',rSide=leftBlue?'red':'blue';
@@ -130,7 +141,7 @@ function gameBlock(d,leftId){
  const lb=leftBlue?list(d.blue_bans):list(d.red_bans),rb=leftBlue?list(d.red_bans):list(d.blue_bans);
  const lWon=d.winner_team_id===leftId,known=!!d.winner_team_id;
  const res=won=>known?'<span class="mc-res '+(won?'W':'L')+'">'+(won?t('pl.w','W'):t('pl.l','L'))+'</span>':'<span></span>';
- return '<div class="mc-game"><div class="mc-row">'+res(lWon)+'<div class="mc-picks">'+lp.map(h=>heroHtml(h,lSide)).join('')+'</div><div class="mc-center"><b>'+escN(fmtDur(d.duration)||'-')+'</b><small>'+t('pl.game','Game {n}',{n:d.game_number})+'</small></div><div class="mc-picks right">'+rp.map(h=>heroHtml(h,rSide)).join('')+'</div>'+res(!lWon)+'</div><div class="mc-row mc-bans"><span></span><div class="mc-picks">'+lb.map(h=>heroHtml(h,lSide)).join('')+'</div><div class="mc-center">'+t('pl.bans','Bans')+'</div><div class="mc-picks right">'+rb.map(h=>heroHtml(h,rSide)).join('')+'</div><span></span></div>'+(d.map?'<div class="mc-map"><span><i>'+t('pl.map','Map')+'</i> '+mapIcon(d.map)+' '+escN(d.map)+'</span></div>':'')+(d.mvp?'<div class="mc-mvp">'+t('pl.mvp','MVP')+': <b>'+escN(d.mvp)+'</b></div>':'<div class="mc-mvp none">'+t('pl.mvpNone','MVP: not recorded')+'</div>')+'</div>';
+ return '<div class="mc-game"><div class="mc-row">'+res(lWon)+'<div class="mc-picks'+(known?(lWon?' won':' lost'):'')+'">'+lp.map(h=>heroHtml(h,lSide)).join('')+'</div><div class="mc-center"><b>'+escN(fmtDur(d.duration)||'-')+'</b><small>'+t('pl.game','Game {n}',{n:d.game_number})+'</small></div><div class="mc-picks right'+(known?(lWon?' lost':' won'):'')+'">'+rp.map(h=>heroHtml(h,rSide)).join('')+'</div>'+res(!lWon)+'</div><div class="mc-row mc-bans"><span></span><div class="mc-picks">'+lb.map(h=>heroHtml(h,lSide)).join('')+'</div><div class="mc-center">'+t('pl.bans','Bans')+'</div><div class="mc-picks right">'+rb.map(h=>heroHtml(h,rSide)).join('')+'</div><span></span></div><div class="mc-foot">'+(d.map?'<div class="mc-map"><span><i>'+t('pl.map','Map')+'</i> '+mapIcon(d.map)+' '+escN(d.map)+'</span></div>':'')+(d.mvp?'<div class="mc-mvp">'+t('pl.mvp','MVP')+': <b>'+escN(d.mvp)+'</b></div>':'<div class="mc-mvp none">'+t('pl.mvpNone','MVP: not recorded')+'</div>')+'</div></div>';
 }
 function nationalMatchDraftCard(m,games){
  const leftId=m?.team1_id||games[0].blue_team_id,rightId=m?.team2_id||games[0].red_team_id;
@@ -139,17 +150,21 @@ function nationalMatchDraftCard(m,games){
  let rs=done?m.team2_score:games.filter(g=>g.winner_team_id===rightId).length;
  const patches=[...new Set(games.map(g=>g.patch).filter(Boolean))];
  const bo=m?.best_of?'Bo'+m.best_of:'';
- const schedule=m?.scheduled_time?'<div class="mc-when"><span>'+escN(formatNationalDateTime(m.scheduled_time))+'</span></div>':'';
  const patch=patches.length?'<small class="pt">'+t('pl.patch','Patch')+' '+patches.map(escN).join(' · ')+'</small>':'';
  const matchMvp=m?.mvp?'<div class="mc-mvp match">'+t('pl.matchMvp','Match MVP')+': <b>'+escN(m.mvp)+'</b></div>':'';
- return '<details class="mc"><summary>'+schedule+'<div class="mc-head">'+teamBox(leftId,false)+'<div class="mc-score"><span class="'+(ls>rs?'w':'')+'">'+ls+'</span> : <span class="'+(rs>ls?'w':'')+'">'+rs+'</span>'+(bo?'<small>('+bo+')</small>':'')+patch+'</div>'+teamBox(rightId,true)+'</div><div class="mc-more" data-show="'+escN(t('pl.showDraft','Show draft'))+'" data-hide="'+escN(t('pl.hideDraft','Hide draft'))+'"></div></summary><div class="mc-body">'+games.map(g=>gameBlock(g,leftId)).join('')+matchMvp+'</div></details>';
+ const lanes=['EXP','Jungle','Mid','Gold','Roam'].map(l=>'<span>'+escN(t('lane.'+l.toLowerCase(),l))+'</span>').join('');
+ const meta=(bo?'<span class="mrow-bo">'+bo+'</span>':'')+(patches.length?'<span class="mrow-patch">'+t('pl.patch','Patch')+' '+patches.map(escN).join(' · ')+'</span>':'');
+ return '<details class="mc"'+(m?' id="mc-'+escN(m.match_id)+'"':'')+'><summary class="mrow">'+nRowWhen(m?.scheduled_time)+teamBox(leftId,false,ls<rs?'is-lose':'')+'<div class="mrow-score"><span class="'+(ls>rs?'w':'')+'">'+ls+'</span><i>:</i><span class="'+(rs>ls?'w':'')+'">'+rs+'</span></div>'+teamBox(rightId,true,rs<ls?'is-lose':'')
+  +'<div class="mrow-meta">'+meta+'<span class="mc-more" data-show="'+escN(t('pl.showDraft','Show draft'))+'" data-hide="'+escN(t('pl.hideDraft','Hide draft'))+'"></span></div></summary>'
+  +'<div class="mc-body"><div class="mc-row mc-lanes"><span></span><div class="mc-picks">'+lanes+'</div><div class="mc-center"></div><div class="mc-picks right">'+lanes+'</div><span></span></div>'+games.map(g=>gameBlock(g,leftId)).join('')+matchMvp+'</div></details>';
 }
 
 function renderNationalDrafts(){
  if(!nationalDrafts.length){panelMessage('draftsPanel',t('nt.drafts','Drafts'),t('nt.noDrafts','No game draft records have been added yet.'));return}
  const matchById=Object.fromEntries(nationalMatches.map(m=>[m.match_id,m])),groups={};
  nationalDrafts.forEach(d=>(groups[d.match_id]??=[]).push(d));
- $n('draftsPanel').innerHTML='<div id="draftsList">'+Object.entries(groups).map(([id,games])=>nationalMatchDraftCard(matchById[id],games.sort((a,b)=>a.game_number-b.game_number))).join('')+'</div>';
+ const cards=Object.entries(groups).map(([id,games])=>({m:matchById[id],g:games.sort((a,b)=>a.game_number-b.game_number)})).sort((a,b)=>String(a.m?.scheduled_time||'').localeCompare(String(b.m?.scheduled_time||'')));
+ $n('draftsPanel').innerHTML='<div id="draftsList">'+nByDay(cards,c=>c.m?.scheduled_time).map(([day,cs])=>'<div class="mday-group">'+nDayHead(day)+'<div class="mrows">'+cs.map(c=>nationalMatchDraftCard(c.m,c.g)).join('')+'</div></div>').join('')+'</div>';
 }
 let nationalHeroSort={key:'presence',dir:-1},nationalHeroMin=5,nationalHeroScope='event',nationalAllDrafts=null;
 async function refreshNationalHeroes(){

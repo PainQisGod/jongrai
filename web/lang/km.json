@@ -643,5 +643,8 @@
   "home.explore.items": "បង្គុំក្នុងហាង និង Build",
   "home.explore.news": "Patch ព្រឹត្តិការណ៍ និង Esports",
   "home.explore.about": "ប្រភពទិន្នន័យ និងការទទួលស្គាល់",
-  "home.competition.upcomingRecent": "ការប្រកួតនាពេលខាងមុខ និងលទ្ធផលថ្មីៗ"
+  "home.competition.upcomingRecent": "ការប្រកួតនាពេលខាងមុខ និងលទ្ធផលថ្មីៗ",
+  "pl.dateTbc": "មិនទាន់កំណត់កាលបរិច្ឆេទ",
+  "pl.weekDayShort": "សប្ដាហ៍ទី {w} · ថ្ងៃទី {d}",
+  "pl.openDraft": "បើក Draft"
 }
