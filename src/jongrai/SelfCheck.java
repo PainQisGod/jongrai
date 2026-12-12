@@ -338,6 +338,8 @@ public final class SelfCheck {
         check(rankOf(sw8, "").equals("VEN,LYO,ND,RET,B2G,STM,NOP,U2"), "default tiebreak sorts LYON over Night Horde on game difference: " + rankOf(sw8, ""));
         check(rankOf(sw8, "tiebreak=md>buchholz>h2h").equals("VEN,ND,LYO,RET,B2G,NOP,STM,U2"),
                 "tiebreak=md>buchholz>h2h reproduces the official Swiss table: " + rankOf(sw8, "tiebreak=md>buchholz>h2h"));
+        check(rankOf(sw8, "tiebreak=md>buchholzwr>h2h>name").equals("VEN,ND,LYO,RET,B2G,NOP,STM,U2"),
+                "buchholzwr ties Nopa and STMN (both 1.75), which then fall to name: " + rankOf(sw8, "tiebreak=md>buchholzwr>h2h>name"));
         check(PointsRule.parse("tiebreak=md>buchholz>h2h").tiebreak().equals(List.of("md", "buchholz", "h2h", "wins", "gd", "gf", "name")),
                 "md is a tiebreak criterion");
 
@@ -640,6 +642,9 @@ public final class SelfCheck {
         List<String> amerNorth = pro.standings("mct_amer", "2026 Sao Paulo").stream().limit(8).map(ProLeagueRepository.ProStanding::teamId).toList();
         check(amerNorth.equals(List.of("vnd", "nh", "lyon", "rto", "b2g", "tuna", "stmn", "u2")),
                 "MCT Americas North Swiss table follows its tiebreakers (match difference, Buchholz, head-to-head): " + amerNorth);
+        List<String> amerSouth = pro.standings("mct_amer", "2026 Sao Paulo").stream().skip(8).limit(8).map(ProLeagueRepository.ProStanding::teamId).toList();
+        check(amerSouth.equals(List.of("9z", "octa", "dmx", "a7", "e7", "infi", "drbr", "tec")),
+                "MCT Americas South Swiss table puts Infinity over Dragon Empire on Buchholz win rate: " + amerSouth);
         List<ProLeagueRepository.ProStanding> mctSeaStandings = pro.standings("mct_sea", "2026");
         Map<String, ProLeagueRepository.ProStanding> mctSeaByTeam = new LinkedHashMap<>();
         mctSeaStandings.forEach(row -> mctSeaByTeam.put(row.teamId(), row));

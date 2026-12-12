@@ -21,6 +21,10 @@ import java.util.function.Function;
  *   <li>{@code buchholz}: the sum of the final table points of every opponent a team has played
  *       (a rematch counts again). It rewards a team whose results came against stronger opposition,
  *       which is what separates Swiss-format teams that share a record;</li>
+ *   <li>{@code buchholzwr}: Buchholz over win rates: each different opponent a team has played counts once, as that
+ *       opponent's share of its series won (a draw counts half), and the shares are added up. A rematch does not
+ *       count twice and a team that has played fewer series is not penalised for it, which matches Swiss tables
+ *       that publish a "Buchholz" tiebreaker over uneven numbers of series;</li>
  *   <li>{@code name}: alphabetical, always the last resort.</li>
  * </ul>
  *
@@ -90,6 +94,22 @@ final class TableRanker {
             case "gd" -> teams.forEach(t -> k.put(t, (long) (row.get(t)[2] - row.get(t)[3])));
             case "gf" -> teams.forEach(t -> k.put(t, (long) row.get(t)[2]));
             case "buchholz" -> teams.forEach(t -> k.put(t, buchholz.getOrDefault(t, 0L)));
+            case "buchholzwr" -> {
+                Map<String, Set<String>> opponents = new HashMap<>();
+                for (Game g : games) {
+                    opponents.computeIfAbsent(g.a(), x -> new HashSet<>()).add(g.b());
+                    opponents.computeIfAbsent(g.b(), x -> new HashSet<>()).add(g.a());
+                }
+                for (String t : teams) {
+                    double sum = 0;
+                    for (String o : opponents.getOrDefault(t, Set.of())) {
+                        int[] r = row.get(o);
+                        int played = r[0] + r[1] + r[4];
+                        if (played > 0) sum += (r[0] + 0.5 * r[4]) / played;
+                    }
+                    k.put(t, Math.round(sum * 1_000_000_000d)); // rounded so 1.75 from different fractions compares equal
+                }
+            }
             case "h2h", "h2hgd" -> {
                 Set<String> block = new HashSet<>(teams);
                 teams.forEach(t -> k.put(t, 0L));

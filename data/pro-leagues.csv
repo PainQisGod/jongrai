@@ -12,6 +12,7 @@
 #                  wins = series won | gd = game difference | gf = games won | name = alphabetical (always last)
 #                  h2h = points in the series between the tied teams only | h2hgd = game difference in those series
 #                  buchholz = sum of the final points of every opponent played (for Swiss formats)
+#                  buchholzwr = Buchholz over win rates: each different opponent counts once, as its share of series won
 #                  Criteria you leave out follow in the order wins>gd>gf, then name. Blank = wins>gd>gf>name.
 #   Examples:  win=3   |   2-0=3:0;2-1=2:1   |   2-0=2:0;1-1=1:1   (a Bo2: 2 for a sweep, 1 each for a 1-1)
 #              win=3;tiebreak=h2h>gd   |   tiebreak=buchholz>h2h
