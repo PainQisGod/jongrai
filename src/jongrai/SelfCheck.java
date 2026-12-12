@@ -326,6 +326,21 @@ public final class SelfCheck {
         check(rankOf(swiss, "tiebreak=buchholz").equals("S,X,Y,W,Z"),
                 "buchholz ranks X over Y over W by opponents' points: " + rankOf(swiss, "tiebreak=buchholz"));
 
+        // A real 8-team Swiss table (tiebreakers: match difference, Buchholz, head-to-head); Vendetta, Night Horde, LYON and
+        // Retaliation all have 3 wins, and Nopa/STMN share a 1-3 record.
+        List<TableRanker.Game> sw8 = List.of(
+                new TableRanker.Game("VEN", "NOP", 2, 0), new TableRanker.Game("ND", "U2", 2, 0), new TableRanker.Game("LYO", "B2G", 0, 2),
+                new TableRanker.Game("RET", "STM", 2, 1), new TableRanker.Game("VEN", "ND", 2, 0), new TableRanker.Game("LYO", "STM", 2, 0),
+                new TableRanker.Game("RET", "B2G", 2, 0), new TableRanker.Game("NOP", "U2", 2, 1), new TableRanker.Game("VEN", "RET", 3, 0),
+                new TableRanker.Game("ND", "B2G", 2, 0), new TableRanker.Game("LYO", "NOP", 2, 0), new TableRanker.Game("STM", "U2", 3, 1),
+                new TableRanker.Game("ND", "RET", 3, 2), new TableRanker.Game("LYO", "NOP", 3, 0), new TableRanker.Game("B2G", "STM", 3, 0),
+                new TableRanker.Game("RET", "B2G", 3, 1));
+        check(rankOf(sw8, "").equals("VEN,LYO,ND,RET,B2G,STM,NOP,U2"), "default tiebreak sorts LYON over Night Horde on game difference: " + rankOf(sw8, ""));
+        check(rankOf(sw8, "tiebreak=md>buchholz>h2h").equals("VEN,ND,LYO,RET,B2G,NOP,STM,U2"),
+                "tiebreak=md>buchholz>h2h reproduces the official Swiss table: " + rankOf(sw8, "tiebreak=md>buchholz>h2h"));
+        check(PointsRule.parse("tiebreak=md>buchholz>h2h").tiebreak().equals(List.of("md", "buchholz", "h2h", "wins", "gd", "gf", "name")),
+                "md is a tiebreak criterion");
+
         // A three-way cycle (P beat Q, Q beat R, R beat P, all 2-1) cannot be split by h2h, so the next criterion decides.
         List<TableRanker.Game> cycle = List.of(
                 new TableRanker.Game("P", "Q", 2, 1), new TableRanker.Game("Q", "R", 2, 1), new TableRanker.Game("R", "P", 2, 1));
@@ -622,6 +637,9 @@ public final class SelfCheck {
         List<ProLeagueRepository.ProStanding> sgStandings = pro.standings("mpl_sg", "Season 12");
         check(sgStandings.size() == 10 && sgStandings.stream().filter(s -> s.position() <= 5).count() == 10,
                 "MPL Singapore group standings rank independently");
+        List<String> amerNorth = pro.standings("mct_amer", "2026 Sao Paulo").stream().limit(8).map(ProLeagueRepository.ProStanding::teamId).toList();
+        check(amerNorth.equals(List.of("vnd", "nh", "lyon", "rto", "b2g", "tuna", "stmn", "u2")),
+                "MCT Americas North Swiss table follows its tiebreakers (match difference, Buchholz, head-to-head): " + amerNorth);
         List<ProLeagueRepository.ProStanding> mctSeaStandings = pro.standings("mct_sea", "2026");
         Map<String, ProLeagueRepository.ProStanding> mctSeaByTeam = new LinkedHashMap<>();
         mctSeaStandings.forEach(row -> mctSeaByTeam.put(row.teamId(), row));

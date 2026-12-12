@@ -19,7 +19,7 @@ import java.util.Map;
  *   <li>{@code 2-1=2:1}: an override for one exact score, written winner's games - loser's games,
  *       then winner's points : loser's points. It beats win= and loss= for that score.</li>
  *   <li>{@code tiebreak=h2h>gd>buchholz}: what separates teams level on points, in priority order, joined with
- *       {@code >}. Criteria: {@code wins}, {@code gd}, {@code gf}, {@code h2h}, {@code h2hgd}, {@code buchholz},
+ *       {@code >}. Criteria: {@code wins}, {@code md}, {@code gd}, {@code gf}, {@code h2h}, {@code h2hgd}, {@code buchholz},
  *       {@code name}. Unlisted default criteria (wins, gd, gf) follow the listed ones, and {@code name}
  *       always decides last. See {@link TableRanker}.</li>
  * </ul>
@@ -32,7 +32,7 @@ public final class PointsRule {
 
     /** Every name the tiebreak= setting accepts. */
     static final List<String> TIEBREAK_CRITERIA =
-            List.of("wins", "gd", "gf", "h2h", "h2hgd", "buchholz", "name");
+            List.of("wins", "md", "gd", "gf", "h2h", "h2hgd", "buchholz", "name");
 
     private final int win;
     private final int draw;

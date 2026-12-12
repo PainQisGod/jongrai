@@ -13,7 +13,8 @@ import java.util.function.Function;
 /**
  * Orders a league table: points first, then the tiebreak criteria of the season's {@link PointsRule}.
  *
- * <p>Criteria ({@code wins} = series won, {@code gd}/{@code gf} = game difference / games won):
+ * <p>Criteria ({@code wins} = series won, {@code md} = series won minus series lost, {@code gd}/{@code gf} = game
+ * difference / games won):
  * <ul>
  *   <li>{@code h2h}: points earned in the series between the tied teams only (a mini-table);</li>
  *   <li>{@code h2hgd}: game difference in those same series;</li>
@@ -85,6 +86,7 @@ final class TableRanker {
         switch (criterion) {
             case "points" -> teams.forEach(t -> k.put(t, (long) row.get(t)[5]));
             case "wins" -> teams.forEach(t -> k.put(t, (long) row.get(t)[0]));
+            case "md" -> teams.forEach(t -> k.put(t, (long) (row.get(t)[0] - row.get(t)[1])));
             case "gd" -> teams.forEach(t -> k.put(t, (long) (row.get(t)[2] - row.get(t)[3])));
             case "gf" -> teams.forEach(t -> k.put(t, (long) row.get(t)[2]));
             case "buchholz" -> teams.forEach(t -> k.put(t, buchholz.getOrDefault(t, 0L)));
