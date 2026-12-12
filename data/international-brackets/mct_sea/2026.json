@@ -85,8 +85,8 @@
           "matches": [
             {
               "match_id": "mct_sea_2026_po_9",
-              "team1": { "type": "team", "id": "TBA" },
-              "team2": { "type": "team", "id": "TBA" }
+              "team1": { "type": "team", "id": "flca" },
+              "team2": { "type": "team", "id": "vgr" }
             }
           ],
           "column": 3,
@@ -98,12 +98,47 @@
           "matches": [
             {
               "match_id": "mct_sea_2026_po_10",
-              "team1": { "type": "team", "id": "TBA" },
+              "team1": { "type": "team", "id": "fcon" },
               "team2": { "type": "team", "id": "TBA" }
             }
           ],
           "column": 4,
           "lane": "final"
+        }
+      ]
+    },
+    {
+      "id": "fifth_place_tiebreaker",
+      "name": "Fifth-place Tiebreaker",
+      "type": "single_elimination",
+      "connectors": false,
+      "rounds": [
+        {
+          "id": "semifinal",
+          "name": "Semifinal",
+          "matches": [
+            {
+              "match_id": "mct_sea_2026_tb_1",
+              "team1": { "type": "team", "id": "ten" },
+              "team2": { "type": "team", "id": "evil" }
+            },
+            {
+              "match_id": "mct_sea_2026_tb_2",
+              "team1": { "type": "team", "id": "189" },
+              "team2": { "type": "team", "id": "3v" }
+            }
+          ]
+        },
+        {
+          "id": "grand_final",
+          "name": "Grand Final",
+          "matches": [
+            {
+              "match_id": "mct_sea_2026_tb_3",
+              "team1": { "type": "team", "id": "ten" },
+              "team2": { "type": "team", "id": "189" }
+            }
+          ]
         }
       ]
     }
