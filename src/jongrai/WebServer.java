@@ -550,9 +550,9 @@ public class WebServer {
         List<ProLeagueRepository.ProStanding> rows = new ArrayList<>(pro.standings(leagueId, season));
         for (String stage : pro.stages(leagueId, season)) rows.addAll(pro.standings(leagueId, season, stage));
         return rows.stream().map(s -> String.format(Locale.ROOT,
-                "{\"leagueId\":%s,\"teamId\":%s,\"season\":%s,\"position\":%d,\"played\":%d,\"won\":%d,\"lost\":%d,\"draw\":%d,\"gf\":%d,\"ga\":%d,\"gd\":%d,\"points\":%d,\"streak\":%s,\"form\":%s,\"lastUpdated\":%s,\"stage\":%s}",
+                "{\"leagueId\":%s,\"teamId\":%s,\"season\":%s,\"position\":%d,\"played\":%d,\"won\":%d,\"lost\":%d,\"draw\":%d,\"gf\":%d,\"ga\":%d,\"gd\":%d,\"points\":%d,\"streak\":%s,\"form\":%s,\"lastUpdated\":%s,\"stage\":%s,\"group\":%s}",
                 Json.str(s.leagueId()), Json.str(s.teamId()), Json.str(s.season()), s.position(), s.played(), s.won(), s.lost(),
-                s.draw(), s.gf(), s.ga(), s.gd(), s.points(), Json.str(s.streak()), Json.str(s.form()), Json.str(s.lastUpdated()), Json.str(s.stage())))
+                s.draw(), s.gf(), s.ga(), s.gd(), s.points(), Json.str(s.streak()), Json.str(s.form()), Json.str(s.lastUpdated()), Json.str(s.stage()), Json.str(s.group())))
                 .collect(Collectors.joining(",", "[", "]"));
     }
 
@@ -561,10 +561,10 @@ public class WebServer {
         return pro.matches(leagueId, season).stream()
                 .filter(m -> status == null || status.isBlank() || m.status().equals(status))
                 .map(m -> String.format(Locale.ROOT,
-                        "{\"id\":%s,\"leagueId\":%s,\"season\":%s,\"week\":%d,\"day\":%d,\"team1Id\":%s,\"team2Id\":%s,\"team1Score\":%d,\"team2Score\":%d,\"status\":%s,\"scheduledTime\":%s,\"completedTime\":%s,\"matchType\":%s,\"bestOf\":%d,\"mvp\":%s,\"stage\":%s}",
+                        "{\"id\":%s,\"leagueId\":%s,\"season\":%s,\"week\":%d,\"day\":%d,\"team1Id\":%s,\"team2Id\":%s,\"team1Score\":%d,\"team2Score\":%d,\"status\":%s,\"scheduledTime\":%s,\"completedTime\":%s,\"matchType\":%s,\"bestOf\":%d,\"mvp\":%s,\"stage\":%s,\"stageGroup\":%s}",
                         Json.str(m.id()), Json.str(m.leagueId()), Json.str(m.season()), m.week(), m.day(),
                         Json.str(m.team1Id()), Json.str(m.team2Id()), m.team1Score(), m.team2Score(),
-                        Json.str(m.status()), Json.str(m.scheduledTime()), Json.str(m.completedTime()), Json.str(m.matchType()), m.bestOf(), Json.str(m.mvp()), Json.str(m.stage())))
+                        Json.str(m.status()), Json.str(m.scheduledTime()), Json.str(m.completedTime()), Json.str(m.matchType()), m.bestOf(), Json.str(m.mvp()), Json.str(m.stage()), Json.str(m.stageGroup())))
                 .collect(Collectors.joining(",", "[", "]"));
     }
 

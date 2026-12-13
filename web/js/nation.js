@@ -52,13 +52,21 @@ function parseNationalPointsRule(text){
  });
  return rule;
 }
-function renderNationalStandings(){
+/* Standings stages, as on the league pages: matches with a stage name (column 16) form their own table,
+   split by their stage group (column 17) when they have one; everything else is the main group stage. */
+let nationalStage='';
+function nationalStageRows(stage){
  const rule=parseNationalPointsRule(nationalEvents.find(e=>e.event_id===currentNationalEventId)?.points_rule);
- const stats={};
- Object.values(nationalTeams).forEach(team=>stats[team.team_id]={id:team.team_id,group:team.group||'',played:0,w:0,l:0,d:0,gf:0,ga:0,points:0});
- nationalMatches.filter(m=>m.stage==='group'&&(m.status==='finished'||m.status==='completed'||m.status==='forfeit')).forEach(m=>{
-  const a=stats[m.team1_id]||(stats[m.team1_id]={id:m.team1_id,group:nationalTeams[m.team1_id]?.group||'',played:0,w:0,l:0,d:0,gf:0,ga:0,points:0});
-  const b=stats[m.team2_id]||(stats[m.team2_id]={id:m.team2_id,group:nationalTeams[m.team2_id]?.group||'',played:0,w:0,l:0,d:0,gf:0,ga:0,points:0});
+ const main=!stage, stats={};
+ const blank=(id,group)=>({id,group:group||'',played:0,w:0,l:0,d:0,gf:0,ga:0,points:0});
+ if(main)Object.values(nationalTeams).forEach(team=>stats[team.team_id]=blank(team.team_id,team.group));
+ else nationalMatches.filter(m=>m.table_stage===stage).forEach(m=>[m.team1_id,m.team2_id].forEach(id=>{
+  if(!stats[id])stats[id]=blank(id,m.stage_group);else if(!stats[id].group&&m.stage_group)stats[id].group=m.stage_group;
+ }));
+ const counts=m=>main?(!m.table_stage&&(m.match_type==='group'||m.match_type==='regular')):m.table_stage===stage;
+ nationalMatches.filter(m=>counts(m)&&(m.status==='finished'||m.status==='completed'||m.status==='forfeit')).forEach(m=>{
+  const a=stats[m.team1_id]||(stats[m.team1_id]=blank(m.team1_id,main?nationalTeams[m.team1_id]?.group:m.stage_group));
+  const b=stats[m.team2_id]||(stats[m.team2_id]=blank(m.team2_id,main?nationalTeams[m.team2_id]?.group:m.stage_group));
   const s1=Number(m.team1_score)||0,s2=Number(m.team2_score)||0;
   a.played++;b.played++;a.gf+=s1;a.ga+=s2;b.gf+=s2;b.ga+=s1;
   if(s1===s2){a.d++;b.d++;a.points+=rule.draw;b.points+=rule.draw}
@@ -68,10 +76,23 @@ function renderNationalStandings(){
    else{b.w++;a.l++;b.points+=override?override[0]:rule.win;a.points+=override?override[1]:rule.loss}
   }
  });
- const groups=[...new Set(Object.values(stats).map(x=>x.group).filter(Boolean))].sort();
+ return Object.values(stats);
+}
+function renderNationalStandings(){
+ const stages=[...new Set(nationalMatches.map(m=>m.table_stage).filter(Boolean))];
+ if(!stages.includes(nationalStage))nationalStage='';
  const sortRows=rows=>rows.sort((a,b)=>b.points-a.points||b.w-a.w||((b.gf-b.ga)-(a.gf-a.ga))||b.gf-a.gf||teamName(a.id).localeCompare(teamName(b.id)));
  const table=rows=>'<div class="stand-wrap"><table class="stand group-table"><thead><tr><th class="c-pos">#</th><th class="c-team">'+t('pl.col.team','Team')+'</th><th title="Matches played">'+t('pl.col.p','P')+'</th><th title="Wins">'+t('pl.col.w','W')+'</th><th title="Draws">'+t('pl.col.d','D')+'</th><th title="Losses">'+t('pl.col.l','L')+'</th><th title="Games won">GF</th><th title="Games lost">GA</th><th title="Game difference">GD</th><th title="Points">'+t('pl.col.pts','Pts')+'</th></tr></thead><tbody>'+rows.map((x,i)=>'<tr><td class="c-pos"><span class="rank'+(i<3?' r'+(i+1):'')+'">'+(i+1)+'</span></td><td class="c-team"><div class="team-cell">'+countryFlag(x.id).replace('competition-flag','team-logo')+'<div><div class="team-name">'+escN(teamName(x.id))+'</div><div class="team-short">'+escN(nationalTeams[x.id]?.team_name||nationalTeams[x.id]?.country_code||'')+'</div></div></div></td><td>'+x.played+'</td><td class="win'+(!x.w?' dim':'')+'">'+x.w+'</td><td class="draw'+(!x.d?' dim':'')+'">'+x.d+'</td><td class="loss'+(!x.l?' dim':'')+'">'+x.l+'</td><td>'+x.gf+'</td><td>'+x.ga+'</td><td class="'+(x.gf-x.ga>0?'win':x.gf-x.ga<0?'loss':'dim')+'">'+(x.gf-x.ga>0?'+':'')+(x.gf-x.ga)+'</td><td><span class="pts">'+x.points+'</span></td></tr>').join('')+'</tbody></table></div>';
- $n('standingsPanel').innerHTML=groups.map(group=>'<section class="group-standing"><h3>'+t('nt.group','Group')+' '+escN(group)+'</h3>'+table(sortRows(Object.values(stats).filter(x=>x.group===group)))+'</section>').join('');
+ const rows=nationalStageRows(nationalStage);
+ const groups=[...new Set(rows.map(x=>x.group).filter(Boolean))].sort();
+ const groupWord=t('nt.group','Group');
+ const head=g=>nationalStage?escN(nationalStage)+(g?' · '+groupWord+' '+escN(g):''):(g?groupWord+' '+escN(g):escN(t('nt.groupStage','Group Stage')));
+ const bar=stages.length?'<div class="stage-bar">'+[['',t('nt.groupStage','Group Stage')],...stages.map(x=>[x,x])].map(([k,n])=>'<button type="button" class="season-btn'+(k===nationalStage?' active':'')+'" data-stage="'+escN(k)+'" aria-pressed="'+(k===nationalStage)+'">'+escN(n)+'</button>').join('')+'</div>':'';
+ const body=groups.length
+  ?groups.map(g=>'<section class="group-standing"><h3>'+head(g)+'</h3>'+table(sortRows(rows.filter(x=>x.group===g)))+'</section>').join('')
+  :(rows.length?'<section class="group-standing"><h3>'+head('')+'</h3>'+table(sortRows(rows))+'</section>':'');
+ $n('standingsPanel').innerHTML=bar+body;
+ $n('standingsPanel').querySelectorAll('.stage-bar button').forEach(btn=>btn.onclick=()=>{nationalStage=btn.dataset.stage;renderNationalStandings()});
 }
 
 const heroIcons={};
@@ -109,7 +130,10 @@ function renderNationalMatches(){
  const statusLabel=v=>t('pl.status.'+v,v);
  const roundNames={'upper quarterfinal':'Upper Bracket Quarterfinals','upper semifinal':'Upper Bracket Semifinals','upper final':'Upper Bracket Final','lower quarterfinal':'Lower Bracket Quarterfinals','lower semifinal':'Lower Bracket Semifinals','lower final':'Lower Bracket Final','play-in semifinal':'Play-in Semifinals','play-in final':'Play-in Final','play-in':'Play-in','last chance':'Last Chance','grand final':'Grand Final','quarterfinal':'Quarterfinals','semifinal':'Semifinals','final':'Final'};
  const roundLabel=value=>{const key=String(value||'playoff').toLowerCase().replace(/\\s+/g,'-');return t('pl.round.'+key,roundNames[String(value||'').toLowerCase()]||String(value||'Playoffs').replace(/\\b\\w/g,c=>c.toUpperCase()))};
- const groups=[{id:'group',title:t('nt.groupStage','Group Stage'),items:rows.filter(isGroup)},{id:'playoffs',title:t('nt.playoffs','Playoffs'),items:rows.filter(m=>!isGroup(m))}];
+ const stageNames=[...new Set(rows.map(m=>m.table_stage).filter(Boolean))];
+ const groups=[{id:'group',title:t('nt.groupStage','Group Stage'),items:rows.filter(m=>isGroup(m)&&!m.table_stage)},
+  ...stageNames.map(st=>({id:'stage',title:st,items:rows.filter(m=>m.table_stage===st)})),
+  {id:'playoffs',title:t('nt.playoffs','Playoffs'),items:rows.filter(m=>!isGroup(m)&&!m.table_stage)}];
  panel.innerHTML='<div id="matchesList">'+groups.map(group=>{
   if(!group.items.length)return'';
   const row=m=>{
@@ -212,7 +236,7 @@ function nationalGroupRankings(){
  const rule=parseNationalPointsRule(nationalEvents.find(e=>e.event_id===currentNationalEventId)?.points_rule);
  const stats={};
  Object.values(nationalTeams).forEach(team=>{if(team.group)stats[team.team_id]={id:team.team_id,group:team.group,points:0,w:0,gf:0,ga:0}});
- nationalMatches.filter(m=>m.match_type==='group'&&['finished','completed','forfeit'].includes(m.status)).forEach(m=>{
+ nationalMatches.filter(m=>m.match_type==='group'&&!m.table_stage&&['finished','completed','forfeit'].includes(m.status)).forEach(m=>{
   const a=stats[m.team1_id],b=stats[m.team2_id];if(!a||!b)return;
   const x=Number(m.team1_score)||0,y=Number(m.team2_score)||0;
   a.gf+=x;a.ga+=y;b.gf+=y;b.ga+=x;
@@ -257,7 +281,7 @@ async function loadNationalEventData(){
  try{
   const [teams,matches,drafts]=await Promise.all([csv('teams.csv'),csv('matches.csv'),csv('drafts.csv')]);
   nationalTeams=Object.fromEntries(teams.map(r=>[r[0],{team_id:r[0],event_id:r[1],country_code:r[2],country_name:r[3],team_name:r[4],coach:r[5],status:r[6],group:r[7]||''}]));
-  nationalMatches=matches.map(r=>({match_id:r[0],event_id:r[1],season:r[2],round:num(r[3]),match_number:num(r[4]),team1_id:r[5],team2_id:r[6],team1_score:num(r[7]),team2_score:num(r[8]),status:r[9],scheduled_time:r[10],completed_time:r[11],match_type:r[12],stage:r[12],best_of:num(r[13]),mvp:r[14]||''}));
+  nationalMatches=matches.map(r=>({match_id:r[0],event_id:r[1],season:r[2],round:num(r[3]),match_number:num(r[4]),team1_id:r[5],team2_id:r[6],team1_score:num(r[7]),team2_score:num(r[8]),status:r[9],scheduled_time:r[10],completed_time:r[11],match_type:r[12],stage:r[12],best_of:num(r[13]),mvp:r[14]||'',table_stage:(r[15]||'').trim(),stage_group:(r[16]||'').trim()}));
   nationalDrafts=drafts.map(r=>({draft_id:r[0],match_id:r[1],event_id:r[2],season:r[3],game_number:num(r[4]),blue_team_id:r[5],red_team_id:r[6],blue_bans:r[7],red_bans:r[8],blue_picks:r[9],red_picks:r[10],blue_side:r[11],winner_team_id:r[12],patch:r[13],map:r[14],duration:r[15],mvp:r[16]}));
   try{const heroes=await fetch('/api/heroes').then(r=>r.ok?r.json():[]);if(Array.isArray(heroes))heroes.forEach(h=>heroIcons[String(h.name).toLowerCase()]={icon:h.icon||'',slug:h.slug||''})}catch(e){}
   renderNationalStandings();renderNationalMatches();renderNationalTeams();renderNationalDrafts();await loadNationalBracket();await refreshNationalHeroes();

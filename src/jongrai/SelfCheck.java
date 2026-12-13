@@ -62,6 +62,7 @@ public final class SelfCheck {
         section("National events", () -> nationalEvents(home));
         section("National event index", () -> nationalIndex(home));
         section("Competition tiers", SelfCheck::tiers);
+        section("Standings stages", SelfCheck::stageGroups);
         section("Bracket configs", () -> {
             // every league, international and national bracket file must load cleanly, the same check the server runs at startup
             List<String> problems = WebServer.validateBracketConfigs(home, ProLeagueRepository.load(home.resolve("data")));
@@ -435,6 +436,48 @@ public final class SelfCheck {
             boolean rejected = false;
             try { ProLeagueRepository.load(dir); } catch (java.io.IOException e) { rejected = e.getMessage().contains("one tier"); }
             check(rejected, "a competition id used in two tiers stops the data load");
+        } finally {
+            try (var paths = Files.walk(dir)) {
+                paths.sorted(java.util.Comparator.reverseOrder()).forEach(p -> p.toFile().delete());
+            }
+        }
+    }
+
+    /**
+     * A named stage with stage groups: its tables split by the stage_group of its matches, start from zero, and
+     * leave the main table alone. Built on a small throwaway data set.
+     */
+    private static void stageGroups() throws Exception {
+        Path dir = Files.createTempDirectory("jongrai-stages");
+        try {
+            Path season = dir.resolve("pro-seasons/2026-split-1");
+            Files.createDirectories(season);
+            Files.writeString(dir.resolve("pro-leagues.csv"),
+                    "league_id,name,region,country,season,year,status,logo,points_rule\nx1,Stage Cup,SEA,KH,S1,2026,completed,,\n");
+            StringBuilder teams = new StringBuilder("team_id,league_id,season,name,short_name,logo,founded,city,coach,status,group,club_id\n");
+            for (String id : List.of("a", "b", "c", "d")) {
+                teams.append(id).append(",x1,S1,").append(id.toUpperCase(java.util.Locale.ROOT)).append(',').append(id)
+                        .append(",,0,,,active,").append(id.compareTo("c") < 0 ? "1" : "2").append(',').append(id).append('\n');
+            }
+            Files.writeString(season.resolve("pro-teams.csv"), teams.toString());
+            Files.writeString(season.resolve("pro-matches.csv"),
+                    "match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp,stage,stage_group\n"
+                    + "x1_1,x1,S1,1,1,a,b,2,0,completed,2026-01-01 - 10:00 ICT,,group,3,\n"
+                    + "x1_2,x1,S1,1,1,c,d,2,1,completed,2026-01-01 - 12:00 ICT,,group,3,\n"
+                    + "x1_3,x1,S1,2,1,a,c,0,2,completed,2026-01-02 - 10:00 ICT,,second round,3,,Second Round,A\n"
+                    + "x1_4,x1,S1,2,1,b,d,2,1,completed,2026-01-02 - 12:00 ICT,,second round,3,,Second Round,B\n");
+            Files.writeString(season.resolve("pro-drafts.csv"),
+                    "draft_id,match_id,league_id,season,game_number,blue_team_id,red_team_id,blue_bans,red_bans,blue_picks,red_picks,blue_side,winner_team_id,patch,map,duration,mvp\n");
+            ProLeagueRepository repo = ProLeagueRepository.load(dir);
+            List<ProLeagueRepository.ProStanding> main = repo.standings("x1", "S1");
+            List<ProLeagueRepository.ProStanding> second = repo.standings("x1", "S1", "Second Round");
+            check(repo.stages("x1", "S1").equals(List.of("Second Round"))
+                            && main.stream().allMatch(r -> r.played() == 1 && r.stage().isEmpty()),
+                    "matches with a stage stay out of the main group tables");
+            check(second.size() == 4 && second.stream().allMatch(r -> r.played() == 1 && r.position() == (r.won() == 1 ? 1 : 2))
+                            && second.stream().filter(r -> r.group().equals("A")).map(ProLeagueRepository.ProStanding::teamId).toList().equals(List.of("c", "a"))
+                            && second.stream().filter(r -> r.group().equals("B")).map(ProLeagueRepository.ProStanding::teamId).toList().equals(List.of("b", "d")),
+                    "a stage splits into its stage_group tables (A: C, A; B: B, D), each starting from zero");
         } finally {
             try (var paths = Files.walk(dir)) {
                 paths.sorted(java.util.Comparator.reverseOrder()).forEach(p -> p.toFile().delete());

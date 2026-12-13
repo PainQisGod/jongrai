@@ -122,7 +122,7 @@ public final class ProLeagueRepository {
             for (Csv.Row r : Csv.read(file, 13)) {
                 ProMatch m = new ProMatch(r.text(0), r.text(1), r.text(2), r.integer(3, 0), r.integer(4, 0),
                         r.text(5), r.text(6), r.integer(7, -1), r.integer(8, -1),
-                        r.text(9), r.text(10), r.text(11), r.text(12), r.integer(13, 0), r.text(14), r.text(15));
+                        r.text(9), r.text(10), r.text(11), r.text(12), r.integer(13, 0), r.text(14), r.text(15), r.text(16));
                 if (!seen.add(m.id())) throw r.fail("duplicate match '" + m.id() + "'");
                 matches.computeIfAbsent(m.leagueId(), k -> new ArrayList<>()).add(m);
             }
@@ -278,8 +278,9 @@ public final class ProLeagueRepository {
 
     /**
      * One standings stage. stage "" is the main table: regular-season and group matches without a stage, every
-     * registered team, split by each team's group. A named stage is its own single table: only the matches
-     * tagged with that stage, and only the teams that play in them, starting from zero.
+     * registered team, split by each team's group. A named stage is its own table: only the matches tagged with
+     * that stage, and only the teams that play in them, starting from zero. When its matches carry a
+     * {@code stage_group} (for example "A"), the stage is split into those groups instead of one table.
      */
     public List<ProStanding> standings(String leagueId, String season, String stage) {
         boolean main = stage == null || stage.isBlank();
@@ -337,6 +338,13 @@ public final class ProLeagueRepository {
         Map<String, String> names = new LinkedHashMap<>();
         Map<String, String> groups = new LinkedHashMap<>();
         teamsInLeague(leagueId, season).forEach(t -> { names.put(t.id(), t.name()); if (main) groups.put(t.id(), t.group()); });
+        if (!main) {
+            for (ProMatch m : matches(leagueId, season)) {       // a team's group in this stage comes from its stage matches
+                if (!m.stage().equalsIgnoreCase(stage) || m.stageGroup().isBlank()) continue;
+                groups.putIfAbsent(m.team1Id(), m.stageGroup());
+                groups.putIfAbsent(m.team2Id(), m.stageGroup());
+            }
+        }
         List<String> order = TableRanker.rank(new ArrayList<>(row.keySet()), id -> groups.getOrDefault(id, ""),
                 id -> names.getOrDefault(id, id), row, played, rule);
         List<ProStanding> table = new ArrayList<>();
@@ -347,7 +355,7 @@ public final class ProLeagueRepository {
             int position = groupPositions.merge(groups.getOrDefault(id, ""), 1, Integer::sum);
             table.add(new ProStanding(leagueId, id, season, position, r[0] + r[1] + r[4], r[0], r[1], r[4],
                     r[2], r[3], r[2] - r[3], r[5], streak(res), res.length() > 5 ? res.substring(res.length() - 5) : res, last,
-                    main ? "" : stage));
+                    main ? "" : stage, groups.getOrDefault(id, "")));
         }
         return table;
     }
@@ -417,12 +425,12 @@ public final class ProLeagueRepository {
 
     public record ProStanding(String leagueId, String teamId, String season, int position,
                               int played, int won, int lost, int draw, int gf, int ga, int gd,
-                              int points, String streak, String form, String lastUpdated, String stage) {}
+                              int points, String streak, String form, String lastUpdated, String stage, String group) {}
 
     public record ProMatch(String id, String leagueId, String season, int week, int day,
                            String team1Id, String team2Id, int team1Score, int team2Score,
                            String status, String scheduledTime, String completedTime, String matchType,
-                           int bestOf, String mvp, String stage) {}
+                           int bestOf, String mvp, String stage, String stageGroup) {}
 
     public record ProDraft(String id, String matchId, String leagueId, String season, int gameNumber,
                            String blueTeamId, String redTeamId,

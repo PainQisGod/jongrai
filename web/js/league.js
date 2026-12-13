@@ -240,7 +240,11 @@ function renderStandings(data){
  if(standingsStage){
   $('#standingsPanel .stand-wrap').hidden=true;$('#standingsGroups').hidden=true;$('#standingsEmpty').hidden=true;
   extra.hidden=false;
-  extra.innerHTML=`<section class="group-standing"><h3>${esc(standingsStage)}</h3>${standTable(data.filter(s=>s.stage===standingsStage))}</section>`;
+  const stageRows=data.filter(s=>s.stage===standingsStage);
+  const stageGroups=[...new Set(stageRows.map(s=>(s.group||'').trim()).filter(Boolean))].sort();
+  extra.innerHTML=stageGroups.length
+   ? stageGroups.map(g=>`<section class="group-standing"><h3>${esc(standingsStage)} · ${esc(t('nt.group','Group'))} ${esc(g)}</h3>${standTable(stageRows.filter(s=>(s.group||'').trim()===g))}</section>`).join('')
+   : `<section class="group-standing"><h3>${esc(standingsStage)}</h3>${standTable(stageRows)}</section>`;
   return;
  }
  extra.hidden=true;extra.innerHTML='';
