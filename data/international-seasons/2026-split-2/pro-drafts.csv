@@ -41,14 +41,11 @@ mct_sea_2026_po_8_g2,mct_sea_2026_po_8,mct_sea,2026,2,flca,fcon,Nolan;Uranus;Mat
 mct_sea_2026_po_9_g1,mct_sea_2026_po_9,mct_sea,2026,1,vgr,flca,Phoveus;Esmeralda;Marcel;Estes;Barats,Freya;Kalea;Nolan;Chou;Atlas,Uranus;Paquito;Zetian;Belerick;Bruno,Carmilla;Hirara;Zhuxin;Masha;Clint,,vgr,2.2.23,Revealing Wisps,12:05,Vincen
 mct_sea_2026_po_9_g2,mct_sea_2026_po_9,mct_sea,2026,2,flca,vgr,Uranus;Valir;Phoveus;Selena;Zhuxin,Aulus;Esmeralda;Masha;Zetian;Estes,Freya;Hirara;Eudora;Belerick;Melissa,Alice;Nolan;Valentina;Kalea;Bruno,,flca,2.2.23,Golden Turret,14:20,Ishkael
 mct_sea_2026_po_9_g3,mct_sea_2026_po_9,mct_sea,2026,3,vgr,flca,Phoveus;Esmeralda;Atlas;Alice;Barats,Freya;Uranus;Masha;Xavier;Lylia,Kalea;Aulus;Zetian;Carmilla;Clint,Valir;Hirara;Zhuxin;Belerick;Bruno,,vgr,2.2.23,Revealing Wisps,14:10,Raa
-mct_sea_2026_po_9_g4,mct_sea_2026_po_9,mct_sea,2026,4,flca,vgr,Uranus;Atlas;Masha;Hirara;Nolan,Freya;Kalea;Esmeralda;Belerick;Marcel,Yu Zhong;Aulus;Zetian;Khaleed;Clint,Paquito;Alice;Selena;Carmilla;Bruno,,,2.2.23,Golden Turret,20:54,Detective
-# mct_sea_2026_po_10_g1,mct_sea_2026_po_10,mct_sea,2026,1
-# mct_sea_2026_po_10_g2,mct_sea_2026_po_10,mct_sea,2026,2
-# mct_sea_2026_po_10_g3,mct_sea_2026_po_10,mct_sea,2026,3
-# mct_sea_2026_po_10_g4,mct_sea_2026_po_10,mct_sea,2026,4
-# mct_sea_2026_po_10_g5,mct_sea_2026_po_10,mct_sea,2026,5
-# mct_sea_2026_po_10_g6,mct_sea_2026_po_10,mct_sea,2026,6
-# mct_sea_2026_po_10_g7,mct_sea_2026_po_10,mct_sea,2026,7
+mct_sea_2026_po_9_g4,mct_sea_2026_po_9,mct_sea,2026,4,flca,vgr,Uranus;Atlas;Masha;Hirara;Nolan,Freya;Kalea;Esmeralda;Belerick;Marcel,Yu Zhong;Aulus;Zetian;Khaleed;Clint,Paquito;Alice;Selena;Carmilla;Bruno,,vgr,2.2.23,Golden Turret,20:54,Detective
+mct_sea_2026_po_10_g1,mct_sea_2026_po_10,mct_sea,2026,1,fcon,vgr,Phoveus;Paquito;Zetian;Atlas;Belerick,Freya;Bruno;Clint;Kimmy;Zhuxin,Uranus;Hirara;Lunox;Kalea;Brody,Esmeralda;Aulus;Valir;Masha;Claude,,fcon,2.2.23,Golden Turret,12:10,Lucky 
+mct_sea_2026_po_10_g2,mct_sea_2026_po_10,mct_sea,2026,2,vgr,fcon,Phoveus;Atlas;Carmilla;Belerick;Mathilda,Freya;Kalea;Paquito;Zetian;Selena,Uranus;Nolan;Zhuxin;Masha;Claude,Alice;Aulus;Lunox;Valir;Bruno,,fcon,2.2.23,Golden Turret,17:54,KidX
+mct_sea_2026_po_10_g3,mct_sea_2026_po_10,mct_sea,2026,3,vgr,fcon,Phoveus;Carmilla;Valir;Esmeralda;Mathilda,Freya;Kalea;Paquito;Nolan;Hirara,Uranus;Suyou;Selena;Masha;Claude,Alice;Aulus;Lunox;Marcel;Bruno,,fcon,2.2.23,Healing Turtle,11:03,Lucky
+mct_sea_2026_po_10_g4,mct_sea_2026_po_10,mct_sea,2026,4,vgr,fcon,Carmilla;Phoveus;Valir;Uranus;Barats,Kalea;Freya;Paquito;Masha;Zetian,Alice;Hirara;Selena;Gloo;Bruno,Cici;Aulus;Eudora;Marcel;Clint,,fcon,2.2.23,Healing Turtle,12:40,Lucky
 mct_sea_2026_tb_1_g1,mct_sea_2026_tb_1,mct_sea,2026,1,evil,ten,Fanny;Paquito;Valir;Lylia;Barats,Freya;Uranus;Esmeralda;Yve;Estes,Alice;Suyou;Zhuxin;Kalea;Claude,Sora;Nolan;Xavier;Masha;Bruno,,ten,2.2.23,Flying Cloud,09:41,J4zBin
 mct_sea_2026_tb_2_g1,mct_sea_2026_tb_2,mct_sea,2026,1,189,3v,Marcel;Valir;Carmilla;Minotaur;Bruno,Freya;Masha;Kalea;Barats;Chou,Yu Zhong;Paquito;Lunox;Atlas;Miya,Uranus;Fanny;Zhuxin;Belerick;Obsidia,,189,2.2.23,Revealing Wisps,12:11,HalJordan
 mct_sea_2026_tb_3_g1,mct_sea_2026_tb_3,mct_sea,2026,1,189,ten,Fanny;Marcel;Valir;Esmeralda;Carmilla,Uranus;Freya;Paquito;Lunox;Clint,Masha;Aulus;Lylia;Atlas;Miya,Barats;Nolan;Valentina;Kalea;Bruno,,ten,2.2.23,Revealing Wisps,13:33,Songjinwoo

@@ -99,7 +99,7 @@
             {
               "match_id": "mct_sea_2026_po_10",
               "team1": { "type": "team", "id": "fcon" },
-              "team2": { "type": "team", "id": "TBA" }
+              "team2": { "type": "team", "id": "vgr" }
             }
           ],
           "column": 4,
