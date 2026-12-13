@@ -392,7 +392,7 @@ function matchCard(m,games){
  const bo=boOf(m,ls,rs,done);
  const patches=[...new Set(games.map(g=>g.patch).filter(Boolean))];   // normally one patch per match; a match that spans two shows both
  const id=m?m.id:games[0].matchId;
- const lanes=['EXP','Jungle','Mid','Gold','Roam'].map(l=>`<span>${esc(t('lane.'+l.toLowerCase(),l))}</span>`).join('');
+ const lanes=['EXP','Jungle','Mid','Roam','Gold'].map(l=>`<span>${esc(t('lane.'+l.toLowerCase(),l))}</span>`).join('');
  return `<details class="mc" id="mc-${esc(id)}">
   <summary class="mrow">
    ${rowWhen(m&&m.scheduledTime)}

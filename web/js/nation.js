@@ -153,7 +153,7 @@ function nationalMatchDraftCard(m,games){
  const bo=m?.best_of?'Bo'+m.best_of:'';
  const patch=patches.length?'<small class="pt">'+t('pl.patch','Patch')+' '+patches.map(escN).join(' · ')+'</small>':'';
  const matchMvp=m?.mvp?'<div class="mc-mvp match">'+t('pl.matchMvp','Match MVP')+': <b>'+escN(m.mvp)+'</b></div>':'';
- const lanes=['EXP','Jungle','Mid','Gold','Roam'].map(l=>'<span>'+escN(t('lane.'+l.toLowerCase(),l))+'</span>').join('');
+ const lanes=['EXP','Jungle','Mid','Roam','Gold'].map(l=>'<span>'+escN(t('lane.'+l.toLowerCase(),l))+'</span>').join('');
  const meta=(bo?'<span class="mrow-bo">'+bo+'</span>':'')+(patches.length?'<span class="mrow-patch">'+t('pl.patch','Patch')+' '+patches.map(escN).join(' · ')+'</span>':'');
  return '<details class="mc"'+(m?' id="mc-'+escN(m.match_id)+'"':'')+'><summary class="mrow">'+nRowWhen(m?.scheduled_time)+teamBox(leftId,false,ls<rs?'is-lose':'')+'<div class="mrow-score"><span class="'+(ls>rs?'w':'')+'">'+ls+'</span><i>:</i><span class="'+(rs>ls?'w':'')+'">'+rs+'</span></div>'+teamBox(rightId,true,rs<ls?'is-lose':'')
   +'<div class="mrow-meta">'+meta+'<span class="mc-more" data-show="'+escN(t('pl.showDraft','Show draft'))+'" data-hide="'+escN(t('pl.hideDraft','Hide draft'))+'"></span></div></summary>'
