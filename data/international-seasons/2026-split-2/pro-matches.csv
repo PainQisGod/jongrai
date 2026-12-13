@@ -23,7 +23,7 @@ mct_sea_2026_po_5,mct_sea,2026,1,4,flca,sgp,2,0,finished,2026-12-12 - 13:10 ICT,
 mct_sea_2026_po_6,mct_sea,2026,1,4,vgr,fcon,1,2,finished,2026-12-12 - 15:40 ICT,,upper semifinal,3,
 mct_sea_2026_po_7,mct_sea,2026,1,4,sgp,vgr,0,2,finished,2026-12-12 - 18:10 ICT,,lower semifinal,3,
 mct_sea_2026_po_8,mct_sea,2026,1,4,flca,fcon,0,2,finished,2026-12-12 - 20:40 ICT,,upper final,3,
-mct_sea_2026_po_9,mct_sea,2026,1,5,flca,vgr,0,0,live,2026-12-13 - 13:10 ICT,,lower final,5,
+mct_sea_2026_po_9,mct_sea,2026,1,5,flca,vgr,0,1,live,2026-12-13 - 13:10 ICT,,lower final,5,
 mct_sea_2026_po_10,mct_sea,2026,1,5,fcon,TBA,,,scheduled,2026-12-13 - 17:20 ICT,,grand final,7,
 mct_sea_2026_tb_1,mct_sea,2026,1,4,ten,evil,1,0,finished,2026-12-12 - 07:00 ICT,,semifinal,1
 mct_sea_2026_tb_2,mct_sea,2026,1,4,189,3v,1,0,finished,2026-12-12 - 07:00 ICT,,semifinal,1
