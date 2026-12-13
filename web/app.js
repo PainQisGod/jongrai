@@ -244,7 +244,7 @@ function eloMoreBar(host, state, total, redraw) {
   const shown = Math.min(state.limit, total);
   const buttons = shown < total
     ? `<button type="button" data-more="${Math.min(total, shown + ELO_STEP)}">${esc(t('elo.more', 'Show {n} more', {n: Math.min(ELO_STEP, total - shown)}))}</button>`
-      + (total - shown > ELO_STEP ? `<button type="button" class="all" data-more="${total}">${esc(t('elo.all', 'Show all {n}', {n: total}))}</button>` : '')
+      + (total - shown > ELO_STEP ? `<button type="button" class="all" data-more="${total}">${esc(t('elo.showAll', 'Show all {n}', {n: total}))}</button>` : '')
     : `<button type="button" data-more="${ELO_STEP}">${esc(t('elo.less', 'Show top 10 only'))}</button>`;
   host.innerHTML = `<span class="elo-count">${esc(t('elo.showing', 'Showing {a} of {b}', {a: shown, b: total}))}</span>` + buttons;
   host.querySelectorAll('[data-more]').forEach(b => b.onclick = () => {

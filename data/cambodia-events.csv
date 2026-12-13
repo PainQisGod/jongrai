@@ -1,0 +1,5 @@
+# Cambodian MLBB events (local cups, leagues and qualifiers in Cambodia): league_id, name, region, country, season, year, status, logo, points_rule, k_factor
+# One row per season or edition, newest first. league_id must not be used by any other competition file.
+# status: active, completed, upcoming. points_rule uses the pro-leagues.csv syntax.
+# k_factor: ignored here, Cambodian events are unrated.
+league_id,name,region,country,season,year,status,logo,points_rule,k_factor

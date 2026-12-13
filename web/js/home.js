@@ -152,16 +152,18 @@ async function drawCompetition(){
   homeElo=elo&&!elo.error&&Array.isArray(elo.teams)?elo.teams:[];
   renderElo();
  }).catch(()=>{ $('#home-leader-rows').innerHTML='<p class="leader-empty">'+t('home.leader.unavailable','ELO ranking is not available.')+'</p>'; });
- const [leagues,tournaments]=await Promise.all([
-  homeData('/api/leagues'),homeData('/api/international-tournaments')
+ const [leagues,tournaments,development,thirdParty,cambodia]=await Promise.all([
+  homeData('/api/leagues'),homeData('/api/international-tournaments'),
+  homeData('/api/development-leagues'),homeData('/api/third-party-events'),homeData('/api/cambodia-events')
  ]);
+ const arr=x=>Array.isArray(x)?x:[];
  // The homepage competition feed includes domestic leagues and international events.
  // Keep the same latest-season-per-competition behavior for both registries.
- const competitions=[
-  ...(Array.isArray(leagues)?leagues:[]),
-  ...(Array.isArray(tournaments)?tournaments:[])
- ];
- (Array.isArray(tournaments)?tournaments:[]).forEach(l=>{if(l&&l.id)homeRoute[l.id]='/international'});
+ const competitions=[...arr(leagues),...arr(tournaments),...arr(development),...arr(thirdParty),...arr(cambodia)];
+ arr(tournaments).forEach(l=>{if(l&&l.id)homeRoute[l.id]='/international'});
+ arr(development).forEach(l=>{if(l&&l.id)homeRoute[l.id]='/league/development'});
+ arr(thirdParty).forEach(l=>{if(l&&l.id)homeRoute[l.id]='/league/third-party'});
+ arr(cambodia).forEach(l=>{if(l&&l.id)homeRoute[l.id]='/league/cambodia'});
  if(!competitions.length){
   host.innerHTML='<p class="leader-empty">'+t('home.competition.unavailable','Competition data is not available yet.')+' <a href="/league">'+t('home.competition.open','Open Pro League ↗')+'</a></p>';
   return;

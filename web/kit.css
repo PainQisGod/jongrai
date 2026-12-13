@@ -280,3 +280,8 @@ body > .build{position:fixed;right:8px;bottom:6px;z-index:2;color:var(--stone-4)
 .elo-more button.all{background:transparent;border-color:var(--hair-2);color:var(--ink-2)}
 .elo-more button:hover{border-color:var(--gold);color:var(--gold-hi)}
 .lang-km .elo-more button{font-family:var(--body);letter-spacing:0;text-transform:none;font-size:13px}
+/* Club ELO: a small tag for development and third-party clubs and results */
+.elo-level{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;font:600 9px/1.3 var(--display);letter-spacing:.1em;text-transform:uppercase;vertical-align:1px;border:1px solid var(--hair-2);color:var(--ink-2)}
+.elo-level.development{color:var(--jade);border-color:color-mix(in srgb,var(--jade) 45%,transparent)}
+.elo-level.third-party{color:var(--blue-hi);border-color:color-mix(in srgb,var(--blue) 45%,transparent)}
+.lang-km .elo-level{font-family:var(--body);letter-spacing:0;text-transform:none;font-size:10.5px}

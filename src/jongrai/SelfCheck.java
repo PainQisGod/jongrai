@@ -61,6 +61,7 @@ public final class SelfCheck {
         section("Authentication", SelfCheck::auth);
         section("National events", () -> nationalEvents(home));
         section("National event index", () -> nationalIndex(home));
+        section("Competition tiers", SelfCheck::tiers);
         section("Bracket configs", () -> {
             // every league, international and national bracket file must load cleanly, the same check the server runs at startup
             List<String> problems = WebServer.validateBracketConfigs(home, ProLeagueRepository.load(home.resolve("data")));
@@ -373,6 +374,74 @@ public final class SelfCheck {
         return String.join(",", TableRanker.rank(new java.util.ArrayList<>(row.keySet()), id -> "", id -> id, row, games, rule));
     }
 
+    /**
+     * Club ELO weights each tier: professional K 16, development K 8 (clubs start at 1400), third-party K 12 or the
+     * event's own k_factor, and Cambodian events are never rated. Built on a small throwaway data set.
+     */
+    private static void tiers() throws Exception {
+        Path dir = Files.createTempDirectory("jongrai-tiers");
+        try {
+            String teamHead = "team_id,league_id,season,name,short_name,logo,founded,city,coach,status,group,club_id\n";
+            String matchHead = "match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp\n";
+            String draftHead = "draft_id,match_id,league_id,season,game_number,blue_team_id,red_team_id,blue_bans,red_bans,blue_picks,red_picks,blue_side,winner_team_id,patch,map,duration,mvp\n";
+            String registryHead = "league_id,name,region,country,season,year,status,logo,points_rule,k_factor\n";
+            java.util.function.BiFunction<String, String, String> team = (id, league) ->
+                    id + "," + league + ",S1," + id.toUpperCase(java.util.Locale.ROOT) + "," + id + ",,0,,,active,," + id + "\n";
+            java.util.function.Function<String[], String> match = m ->
+                    m[0] + "," + m[1] + ",S1,1,1," + m[2] + "," + m[3] + "," + m[4] + "," + m[5] + ",completed," + m[6] + ",,regular,3,\n";
+            Files.writeString(dir.resolve("pro-leagues.csv"), registryHead + "p1,Pro One,SEA,KH,S1,2026,completed,,,\n");
+            Files.writeString(dir.resolve("development-leagues.csv"), registryHead + "d1,Dev One,SEA,KH,S1,2026,completed,,,\n");
+            Files.writeString(dir.resolve("third-party-events.csv"), registryHead
+                    + "t1,Open Cup,SEA,KH,S1,2026,completed,,,\n" + "t2,Major Cup,SEA,KH,S1,2026,completed,,,20\n");
+            Files.writeString(dir.resolve("cambodia-events.csv"), registryHead + "k1,Phnom Penh Cup,Cambodia,KH,S1,2026,completed,,,\n");
+            String[][] folders = {
+                    {"pro-seasons", "p1", "a", "b", "p1_1,p1,a,b,2,0,2026-01-01 - 10:00 ICT"},
+                    {"development-seasons", "d1", "c", "d", "d1_1,d1,c,d,2,0,2026-01-02 - 10:00 ICT"},
+                    {"third-party-seasons", "t1", "b", "d", "t1_1,t1,b,d,2,1,2026-01-03 - 10:00 ICT"},
+                    {"cambodia-seasons", "k1", "a", "e", "k1_1,k1,a,e,0,2,2026-01-04 - 10:00 ICT"}};
+            for (String[] f : folders) {
+                Path season = dir.resolve(f[0]).resolve("2026-split-1");
+                Files.createDirectories(season);
+                String teams = teamHead + team.apply(f[2], f[1]) + team.apply(f[3], f[1]);
+                String matches = matchHead + match.apply(f[4].split(","));
+                if (f[1].equals("t1")) {   // the k_factor event lives in the same third-party folder
+                    teams += team.apply("b", "t2") + team.apply("d", "t2");
+                    matches += match.apply("t2_1,t2,b,d,2,0,2026-01-05 - 10:00 ICT".split(","));
+                }
+                Files.writeString(season.resolve("pro-teams.csv"), teams);
+                Files.writeString(season.resolve("pro-matches.csv"), matches);
+                Files.writeString(season.resolve("pro-drafts.csv"), draftHead);
+            }
+            ProLeagueRepository repo = ProLeagueRepository.load(dir);
+            check(repo.tierOf("d1") == CompetitionTier.DEVELOPMENT && repo.tierOf("k1") == CompetitionTier.CAMBODIA
+                    && repo.competition("t2", "S1").effectiveK() == 20 && repo.competition("t1", "S1").effectiveK() == 12
+                    && repo.competition("k1", "S1").effectiveK() == 0,
+                    "each registry loads into its tier, with k_factor overriding the tier's K");
+            EloRankingService.Result elo = new EloRankingService().calculate(repo, java.time.Instant.parse("2026-02-01T00:00:00Z"));
+            Map<String, EloRankingService.TeamRating> byKey = new java.util.HashMap<>();
+            elo.teams().forEach(t -> byKey.put(t.teamKey(), t));
+            EloRankingService.TeamRating a = byKey.get("club::a"), c = byKey.get("club::c");
+            check(a != null && Math.abs(a.rating() - 1516) < 1e-9 && "pro".equals(a.level()),
+                    "a professional 2-0 between equal clubs moves 16 per map, and an unrated loss changes nothing: " + (a == null ? "-" : a.rating()));
+            check(c != null && Math.abs(c.rating() - 1408) < 1e-9 && "development".equals(c.level()),
+                    "a development club starts at 1400 and a development 2-0 moves 8 per map: " + (c == null ? "-" : c.rating()));
+            check(!byKey.containsKey("club::e") && elo.unratedMatches() == 1,
+                    "Cambodian events add no clubs and no rated series (unrated " + elo.unratedMatches() + ")");
+            List<EloRankingService.HistoryEntry> bHistory = elo.history().getOrDefault("club::b", List.of());
+            check(bHistory.stream().anyMatch(h -> h.leagueId().equals("t1") && h.kFactor() == 12 && h.tier().equals("third-party"))
+                            && bHistory.stream().anyMatch(h -> h.leagueId().equals("t2") && h.kFactor() == 20),
+                    "third-party series use K 12, or the event's own k_factor");
+            Files.writeString(dir.resolve("cambodia-events.csv"), registryHead + "p1,Copy,Cambodia,KH,S1,2026,completed,,,\n");
+            boolean rejected = false;
+            try { ProLeagueRepository.load(dir); } catch (java.io.IOException e) { rejected = e.getMessage().contains("one tier"); }
+            check(rejected, "a competition id used in two tiers stops the data load");
+        } finally {
+            try (var paths = Files.walk(dir)) {
+                paths.sorted(java.util.Comparator.reverseOrder()).forEach(p -> p.toFile().delete());
+            }
+        }
+    }
+
     /** The points_rule column: parsing, bad input, and a rule changing a real season's table. */
     private static void pointsRules(Path home) throws Exception {
         PointsRule d = PointsRule.parse("");
@@ -665,9 +734,9 @@ public final class SelfCheck {
                         "MPL KH S11 double-elimination progression uses winner/loser sources");
             }
         }
-        check(!pro.leagues().isEmpty()
-                        && pro.allCompetitions().size() == pro.leagues().size() + pro.internationalTournaments().size(),
-                "domestic leagues and international tournaments load from separate registries");
+        check(!pro.leagues().isEmpty() && pro.allCompetitions().size() == java.util.Arrays.stream(CompetitionTier.values())
+                        .mapToInt(t -> pro.competitions(t).size()).sum(),
+                "every competition tier loads from its own registry");
         check(pro.currentDrafts().size() <= pro.allDrafts().size(),
                 "current-edition drafts are a subset of all archived drafts");
         check(EloRankingService.teamKey("flash", "mpl_kh", "flkh")
@@ -830,4 +899,4 @@ public final class SelfCheck {
         check(teamWarnings.isEmpty(),
                 "every match names a listed team (or uses an explicit TBD/TBA placeholder): " + teamWarnings);
     }
-}
+}

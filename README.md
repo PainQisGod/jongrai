@@ -20,6 +20,7 @@ Hero data is from **patch 2.2.23**.
 - **Google sign-in** (optional) with admin accounts.
 - **Console mode**: the same engine from the command line.
 
+- **Club competition tiers**: besides professional leagues (`pro-leagues.csv`, `pro-seasons/`) and international events (`international-tournaments.csv`, `international-seasons/`), Jongrai tracks development leagues (`development-leagues.csv`, `development-seasons/`), third-party events (`third-party-events.csv`, `third-party-seasons/`) and Cambodian events (`cambodia-events.csv`, `cambodia-seasons/`). All five use the same team, match and draft columns, each has its own League sub-tab, and brackets go in `data/<tier>-brackets/<league_id>/<season>.json`. A `league_id` may appear in only one registry. Club ELO weights them by K per map: 16 professional and international, 12 third-party, 8 development; a registry row can set its own K in the optional `k_factor` column. Clubs that never play a professional league or international event start at 1400 instead of 1500. Cambodian events are unrated: they are shown on the site but never change a rating, and their drafts stay out of the hero meta. See the README in each `*-seasons/` folder.
 - **National tournaments**: every event's details (name, edition, host, dates, status, folder, logo, points rule) live in one place, `data/national-events/events.csv`; each event's folder holds only its `teams.csv`, `matches.csv`, `drafts.csv` and optional `brackets.json`. Country teams remain event-specific; national `matches.csv` and `drafts.csv` use the exact same column layouts as `pro-matches.csv` and `pro-drafts.csv`. Each event in `data/national-events/events.csv` has its own optional `points_rule`, using the same syntax as `pro-leagues.csv` (`win=3`, `draw=1`, `loss=0`, or score overrides such as `2-1=2:1`, plus `tiebreak=`, below). Blank defaults to 1 point per series win. Group standings apply that rule and show W/L/D, GF/GA/GD and points. National team flags are bundled locally in `web/flags/` and shown in standings, match cards and team cards.
 
 ## Quick start
@@ -239,4 +240,4 @@ docs/          readable overview of every hero's counters and synergies
 
 The code is released under the [MIT License](LICENSE).
 
-That covers this project's own code and writing only. Hero, item and map names and artwork belong to Moonton, and the third-party data keeps its own license (see [NOTICE](NOTICE)).
+That covers this project's own code and writing only. Hero, item and map names and artwork belong to Moonton, and the third-party data keeps its own license (see [NOTICE](NOTICE)).

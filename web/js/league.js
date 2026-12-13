@@ -289,7 +289,7 @@ function renderMatches(data,drafts){
   const open=draftMatchIds.has(m.id);
   return `<div class="mrow${open?' has-draft':''}" id="match-${esc(m.id)}"${open?` data-match="${esc(m.id)}" role="button" tabindex="0" title="${esc(t('pl.openDraft','Open the draft'))}"`:''}>
    ${rowWhen(m.scheduledTime)}${matchTeam(m.team1Id,'l '+s1)}<div class="mrow-score">${score}</div>${matchTeam(m.team2Id,'r '+s2)}
-   <div class="mrow-meta">${round?`<span class="mrow-round">${esc(round)}</span>`:''}${bo?`<span class="mrow-bo">${bo}</span>`:''}${tag}${open?'<span class="mrow-go" aria-hidden="true">›</span>':''}</div>
+   <div class="mrow-meta">${round?`<span class="mrow-round">${esc(round)}</span>`:''}${bo?`<span class="mrow-bo">${bo}</span>`:''}${done&&COMPETITION_CONFIG.unrated?`<span class="mrow-unrated" title="${esc(t('pl.unratedT','Cambodian events do not change Club ELO'))}">${esc(t('pl.unrated','Unrated'))}</span>`:''}${tag}${open?'<span class="mrow-go" aria-hidden="true">›</span>':''}</div>
   </div>`;
  };
  const days=(items,sub)=>byDay(items,m=>m.scheduledTime).map(([day,ms])=>`<div class="mday-group">${dayHead(day,sub(ms[0]))}<div class="mrows">${ms.map(row).join('')}</div></div>`).join('');

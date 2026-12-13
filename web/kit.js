@@ -27,16 +27,20 @@ async function shell(current) {
   <span class="langsw" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="${LANG === 'en'}">${FLAG_EN}EN</button><button type="button" data-l="km" lang="km" aria-pressed="${LANG === 'km'}">${FLAG_KM}ខ្មែរ</button></span>
   <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navPanel" aria-label="${esc(t('nav.menu', 'Menu'))}"><span></span><span></span><span></span></button></header>`);
   navMenu();
-  const competitionSection = ['/league','/international','/nation'].includes(current);
+  const TIER_PAGES = {'/league/development': 'development', '/league/third-party': 'third-party', '/league/cambodia': 'cambodia'};
+  const competitionSection = ['/league','/international','/nation'].includes(current) || !!TIER_PAGES[current];
   const elo = current === '/elo' || current.startsWith('/league/elo');
   if (competitionSection || elo) {
-    const activeCompetition = current === '/international' ? 'international' : current === '/nation' ? 'nation' : current === '/league' ? 'league' : '';
+    const activeCompetition = TIER_PAGES[current] || (current === '/international' ? 'international' : current === '/nation' ? 'nation' : current === '/league' ? 'league' : '');
     document.querySelector('.bar').insertAdjacentHTML('afterend', `
       <div class="section-nav page" aria-label="League sections">
         <nav class="section-nav-inner">
           <a href="/league" ${activeCompetition === 'league' ? 'aria-current="page"' : ''}>${esc(t('subnav.league', 'League'))}</a>
           <a href="/international" ${activeCompetition === 'international' ? 'aria-current="page"' : ''}>${esc(t('subnav.international', 'International Tournament'))}</a>
           <a href="/nation" ${activeCompetition === 'nation' ? 'aria-current="page"' : ''}>${esc(t('subnav.national', 'National Tournament'))}</a>
+          <a href="/league/development" ${activeCompetition === 'development' ? 'aria-current="page"' : ''}>${esc(t('subnav.development', 'Development'))}</a>
+          <a href="/league/third-party" ${activeCompetition === 'third-party' ? 'aria-current="page"' : ''}>${esc(t('subnav.thirdParty', 'Third-Party'))}</a>
+          <a href="/league/cambodia" ${activeCompetition === 'cambodia' ? 'aria-current="page"' : ''}>${esc(t('subnav.cambodia', 'Cambodia'))}</a>
           <a href="/elo" ${elo ? 'aria-current="page"' : ''}>${esc(t('subnav.elo', 'ELO Ranking'))}</a>
         </nav>
       </div>`);
@@ -119,4 +123,4 @@ function countTo(el, to, ms = 700) {
     if (k < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
-}
+}

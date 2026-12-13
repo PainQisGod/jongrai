@@ -12,39 +12,56 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-/** Loads professional league data. Every file is required and read through {@link Csv}; standings are calculated, not stored. */
+/**
+ * Loads club competition data for every {@link CompetitionTier}: professional leagues, international events,
+ * development leagues, third-party events and Cambodian events. Each tier has its own registry and season
+ * folders, and all of them share the same team, match and draft columns. Every file is read through
+ * {@link Csv}; standings are calculated, not stored. Only professional league data is required.
+ */
 public final class ProLeagueRepository {
 
-    private final Map<String, ProLeague> leagues;          // domestic league seasons, keyed by id|season
-    private final Map<String, ProLeague> internationalTournaments;
+    private final Map<CompetitionTier, Map<String, ProLeague>> registries;   // per tier, keyed by id|season
     private final Map<String, ProTeam> teams;
     private final Map<String, List<ProMatch>> matches;
     private final Map<String, List<ProDraft>> drafts;
 
-    private ProLeagueRepository(Map<String, ProLeague> leagues, Map<String, ProLeague> internationalTournaments,
+    private ProLeagueRepository(Map<CompetitionTier, Map<String, ProLeague>> registries,
                                 Map<String, ProTeam> teams, Map<String, List<ProMatch>> matches,
                                 Map<String, List<ProDraft>> drafts) {
-        this.leagues = leagues;
-        this.internationalTournaments = internationalTournaments;
+        this.registries = registries;
         this.teams = teams;
         this.matches = matches;
         this.drafts = drafts;
     }
 
     public static ProLeagueRepository load(Path base) throws IOException {
-        return new ProLeagueRepository(
-                loadLeagues(base.resolve("pro-leagues.csv")),
-                loadLeagues(base.resolve("international-tournaments.csv")),
+        Map<CompetitionTier, Map<String, ProLeague>> registries = new java.util.EnumMap<>(CompetitionTier.class);
+        Map<String, CompetitionTier> tierOfId = new LinkedHashMap<>();
+        for (CompetitionTier tier : CompetitionTier.values()) {
+            Path file = base.resolve(tier.registryFile());
+            Map<String, ProLeague> found = tier == CompetitionTier.PRO || Files.isRegularFile(file)
+                    ? loadLeagues(file, tier) : new LinkedHashMap<>();
+            for (ProLeague l : found.values()) {
+                CompetitionTier other = tierOfId.putIfAbsent(l.id(), tier);
+                if (other != null && other != tier) {
+                    throw new IOException(file + ": competition id '" + l.id() + "' is already used in " + other.registryFile()
+                            + " (each competition id belongs to one tier)");
+                }
+            }
+            registries.put(tier, found);
+        }
+        return new ProLeagueRepository(registries,
                 loadTeams(seasonFiles(base, "pro-teams.csv")),
                 loadMatches(seasonFiles(base, "pro-matches.csv")),
                 loadDrafts(seasonFiles(base, "pro-drafts.csv")));
     }
 
-    /** Domestic and international competitions use the same team, match and draft schemas. */
+    /** Every tier uses the same team, match and draft schemas; only professional seasons are required. */
     private static List<Path> seasonFiles(Path base, String filename) throws IOException {
         List<Path> files = new ArrayList<>();
-        collectSeasonFiles(base.resolve("pro-seasons"), filename, true, files);
-        collectSeasonFiles(base.resolve("international-seasons"), filename, false, files);
+        for (CompetitionTier tier : CompetitionTier.values()) {
+            collectSeasonFiles(base.resolve(tier.seasonsDir()), filename, tier == CompetitionTier.PRO, files);
+        }
         return List.copyOf(files);
     }
 
@@ -64,11 +81,13 @@ public final class ProLeagueRepository {
         }
     }
 
-    private static Map<String, ProLeague> loadLeagues(Path file) throws IOException {
+    private static Map<String, ProLeague> loadLeagues(Path file, CompetitionTier tier) throws IOException {
         Map<String, ProLeague> leagues = new LinkedHashMap<>();
         for (Csv.Row r : Csv.read(file, 8)) {
+            double k = r.decimal(9, 0.0);    // optional k_factor column; blank keeps the tier's K
+            if (k < 0 || k > 64) throw r.fail("column 10 (k_factor) must be between 0 and 64, found " + r.text(9));
             ProLeague l = new ProLeague(r.text(0), r.text(1), r.text(2), r.text(3),
-                    r.text(4), r.integer(5, 0), r.text(6), r.text(7), r.text(8));
+                    r.text(4), r.integer(5, 0), r.text(6), r.text(7), r.text(8), tier, k);
             try {
                 PointsRule.parse(l.pointsRule());
             } catch (IllegalArgumentException e) {
@@ -183,22 +202,39 @@ public final class ProLeagueRepository {
     }
 
     public List<ProLeague> leagues() {
-        return List.copyOf(leagues.values());
+        return competitions(CompetitionTier.PRO);
     }
 
     public List<ProLeague> internationalTournaments() {
-        return List.copyOf(internationalTournaments.values());
+        return competitions(CompetitionTier.INTERNATIONAL);
     }
 
+    /** One tier's competition seasons, in registry file order (newest first). */
+    public List<ProLeague> competitions(CompetitionTier tier) {
+        return List.copyOf(registries.getOrDefault(tier, Map.of()).values());
+    }
+
+    /** Every competition season of every tier. */
     public List<ProLeague> allCompetitions() {
-        List<ProLeague> all = new ArrayList<>(leagues.values());
-        all.addAll(internationalTournaments.values());
+        List<ProLeague> all = new ArrayList<>();
+        registries.values().forEach(r -> all.addAll(r.values()));
         return List.copyOf(all);
     }
 
     public ProLeague competition(String id, String season) {
-        ProLeague competition = leagues.get(id + "|" + season);
-        return competition != null ? competition : internationalTournaments.get(id + "|" + season);
+        for (Map<String, ProLeague> registry : registries.values()) {
+            ProLeague competition = registry.get(id + "|" + season);
+            if (competition != null) return competition;
+        }
+        return null;
+    }
+
+    /** The tier a competition id belongs to, or null when no registry lists it. */
+    public CompetitionTier tierOf(String competitionId) {
+        for (Map.Entry<CompetitionTier, Map<String, ProLeague>> e : registries.entrySet()) {
+            if (e.getValue().values().stream().anyMatch(l -> l.id().equals(competitionId))) return e.getKey();
+        }
+        return null;
     }
 
     /** Every team record across all archived league and international tournament seasons. */
@@ -295,10 +331,13 @@ public final class ProLeagueRepository {
                 .filter(m -> m.season().equals(season)).toList();
     }
 
-    /** Pro games from each league's newest season only (the first row per league in pro-leagues.csv), so older metas don't mix in. */
+    /**
+     * Pro games from each league's newest season only (the first row per league in pro-leagues.csv), so older
+     * metas don't mix in. Only professional and international play shapes the meta.
+     */
     public List<ProDraft> currentDrafts() {
         Map<String, String> newest = new LinkedHashMap<>();
-        for (ProLeague l : allCompetitions()) newest.putIfAbsent(l.id(), l.season());
+        for (ProLeague l : allCompetitions()) if (l.tier().countsForMeta()) newest.putIfAbsent(l.id(), l.season());
         return allDrafts().stream().filter(d -> d.season().equals(newest.get(d.leagueId()))).toList();
     }
 
@@ -308,12 +347,16 @@ public final class ProLeagueRepository {
     }
 
     public List<ProDraft> allLeagueDrafts() {
-        Set<String> ids = leagues.values().stream().map(ProLeague::id).collect(java.util.stream.Collectors.toSet());
-        return allDrafts().stream().filter(d -> ids.contains(d.leagueId())).toList();
+        return allDrafts(CompetitionTier.PRO);
     }
 
     public List<ProDraft> allInternationalDrafts() {
-        Set<String> ids = internationalTournaments.values().stream().map(ProLeague::id).collect(java.util.stream.Collectors.toSet());
+        return allDrafts(CompetitionTier.INTERNATIONAL);
+    }
+
+    /** Every recorded game of one tier, all competitions and seasons. */
+    public List<ProDraft> allDrafts(CompetitionTier tier) {
+        Set<String> ids = competitions(tier).stream().map(ProLeague::id).collect(java.util.stream.Collectors.toSet());
         return allDrafts().stream().filter(d -> ids.contains(d.leagueId())).toList();
     }
 
@@ -322,8 +365,17 @@ public final class ProLeagueRepository {
                 .filter(d -> d.season().equals(season)).toList();
     }
 
+    /** One competition season. kFactor 0 means "use the tier's K" ({@link #effectiveK()}). */
     public record ProLeague(String id, String name, String region, String country,
-                            String season, int year, String status, String logo, String pointsRule) {}
+                            String season, int year, String status, String logo, String pointsRule,
+                            CompetitionTier tier, double kFactor) {
+
+        /** The Club ELO K per map for this competition: its own k_factor, else its tier's; 0 when unrated. */
+        public double effectiveK() {
+            if (!tier.rated()) return 0.0;
+            return kFactor > 0 ? kFactor : tier.defaultK();
+        }
+    }
 
     public record ProTeam(String id, String leagueId, String season, String name, String shortName,
                           String logo, int founded, String city, String coach, String status, String group, String clubId) {}
@@ -343,4 +395,4 @@ public final class ProLeagueRepository {
                            List<String> bluePicks, List<String> redPicks,
                            boolean blueSide, String winnerTeamId, String patch,
                            String map, int duration, String mvp) {}
-}
+}

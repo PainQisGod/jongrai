@@ -78,6 +78,9 @@ public class WebServer {
             Map.entry("/league/elo/nation", "nation-elo.html"),
             Map.entry("/league/international", "international.html"),
             Map.entry("/league/nation", "nation.html"),
+            Map.entry("/league/development", "development.html"),
+            Map.entry("/league/third-party", "third-party.html"),
+            Map.entry("/league/cambodia", "cambodia.html"),
             Map.entry("/international", "international.html"), // legacy bookmark
             Map.entry("/nation", "nation.html"), // legacy bookmark
             Map.entry("/nation/elo", "nation-elo.html"), // legacy bookmark
@@ -300,7 +303,7 @@ public class WebServer {
         if (DRAFT_PATHS.contains(path)) CURRENT.set(sessionFor(ex).draft);
         switch (path) {
             case "/" -> servePage(ex, "home.html");
-            case "/home", "/heroes", "/league", "/elo", "/league/elo", "/league/elo/nation", "/league/international", "/league/nation", "/international", "/nation", "/nation/elo", "/draft", "/about", "/items", "/news", "/index.html" -> servePage(ex, PAGES.get(path));
+            case "/home", "/heroes", "/league", "/elo", "/league/elo", "/league/elo/nation", "/league/international", "/league/nation", "/league/development", "/league/third-party", "/league/cambodia", "/international", "/nation", "/nation/elo", "/draft", "/about", "/items", "/news", "/index.html" -> servePage(ex, PAGES.get(path));
             case "/app.js", "/kit.css", "/kit.js", "/pages.css" -> serveFile(ex, "web", path.substring(1), false);
             case "/api/meta" -> sendJson(ex, 200, "{\"patch\":" + Json.str(HeroRepository.PATCH) + ",\"updated\":" + Json.str(HeroRepository.DATA_DATE)
                     + ",\"heroes\":" + pool.size() + ",\"items\":" + gear.items().size() + "}");
@@ -309,6 +312,9 @@ public class WebServer {
             case "/api/builds" -> sendJson(ex, 200, buildsJson(q.getOrDefault("hero", "")));
             case "/api/leagues" -> sendJson(ex, 200, leaguesJson());
             case "/api/international-tournaments" -> sendJson(ex, 200, internationalTournamentsJson());
+            case "/api/development-leagues" -> sendJson(ex, 200, competitionRegistryJson(pro.competitions(CompetitionTier.DEVELOPMENT)));
+            case "/api/third-party-events" -> sendJson(ex, 200, competitionRegistryJson(pro.competitions(CompetitionTier.THIRD_PARTY)));
+            case "/api/cambodia-events" -> sendJson(ex, 200, competitionRegistryJson(pro.competitions(CompetitionTier.CAMBODIA)));
             case "/api/elo" -> sendJson(ex, 200, eloRankingJson());
             case "/api/elo/history" -> sendJson(ex, 200, eloHistoryJson(q.getOrDefault("team", "")));
             case "/api/nation-elo" -> sendJson(ex, 200, nationEloRankingJson());
@@ -466,15 +472,15 @@ public class WebServer {
     private static String eloRankingJson() {
         EloRankingService.Result result = eloResult();
         String teams = result.teams().stream().map(t -> String.format(Locale.ROOT,
-                "{\"teamKey\":%s,\"teamId\":%s,\"leagueId\":%s,\"leagueName\":%s,\"region\":%s,\"country\":%s,\"name\":%s,\"shortName\":%s,\"logo\":%s,\"rating\":%.2f,\"mapWins\":%d,\"mapLosses\":%d,\"mapsPlayed\":%d,\"seriesPlayed\":%d,\"mapWinRate\":%.4f,\"lastMatch\":%s,\"status\":%s,\"qualified\":%b,\"rank\":%d}",
-                Json.str(t.teamKey()),Json.str(t.teamId()),Json.str(t.leagueId()),Json.str(t.leagueName()),Json.str(t.region()),Json.str(t.country()),Json.str(t.name()),Json.str(t.shortName()),Json.str(t.logo()),t.rating(),t.mapWins(),t.mapLosses(),t.mapsPlayed(),t.seriesPlayed(),t.mapWinRate(),Json.str(t.lastMatch()),Json.str(t.status()),t.qualified(),t.rank())).collect(Collectors.joining(",", "[", "]"));
-        return "{\"generatedAt\":"+Json.str(result.generatedAt().toString())+",\"includedMatches\":"+result.includedMatches()+",\"skippedMatches\":"+result.skippedMatches()+",\"teams\":"+teams+"}";
+                "{\"teamKey\":%s,\"teamId\":%s,\"leagueId\":%s,\"leagueName\":%s,\"region\":%s,\"country\":%s,\"name\":%s,\"shortName\":%s,\"logo\":%s,\"rating\":%.2f,\"mapWins\":%d,\"mapLosses\":%d,\"mapsPlayed\":%d,\"seriesPlayed\":%d,\"mapWinRate\":%.4f,\"lastMatch\":%s,\"status\":%s,\"qualified\":%b,\"rank\":%d,\"level\":%s}",
+                Json.str(t.teamKey()),Json.str(t.teamId()),Json.str(t.leagueId()),Json.str(t.leagueName()),Json.str(t.region()),Json.str(t.country()),Json.str(t.name()),Json.str(t.shortName()),Json.str(t.logo()),t.rating(),t.mapWins(),t.mapLosses(),t.mapsPlayed(),t.seriesPlayed(),t.mapWinRate(),Json.str(t.lastMatch()),Json.str(t.status()),t.qualified(),t.rank(),Json.str(t.level()))).collect(Collectors.joining(",", "[", "]"));
+        return "{\"generatedAt\":"+Json.str(result.generatedAt().toString())+",\"includedMatches\":"+result.includedMatches()+",\"skippedMatches\":"+result.skippedMatches()+",\"unratedMatches\":"+result.unratedMatches()+",\"teams\":"+teams+"}";
     }
     private static String eloHistoryJson(String teamKey) {
         if(teamKey==null||teamKey.isBlank()) return "[]";
         return eloResult().history().getOrDefault(teamKey,List.of()).stream().map(h -> String.format(Locale.ROOT,
-                "{\"matchId\":%s,\"date\":%s,\"opponent\":%s,\"leagueName\":%s,\"leagueId\":%s,\"score\":%s,\"ratingBefore\":%.2f,\"ratingAfter\":%.2f,\"change\":%.2f,\"mapsWon\":%d,\"mapsLost\":%d}",
-                Json.str(h.matchId()),Json.str(h.date().toString()),Json.str(h.opponent()),Json.str(h.leagueName()),Json.str(h.leagueId()),Json.str(h.score()),h.ratingBefore(),h.ratingAfter(),h.change(),h.mapsWon(),h.mapsLost())).collect(Collectors.joining(",", "[", "]"));
+                "{\"matchId\":%s,\"date\":%s,\"opponent\":%s,\"leagueName\":%s,\"leagueId\":%s,\"score\":%s,\"ratingBefore\":%.2f,\"ratingAfter\":%.2f,\"change\":%.2f,\"mapsWon\":%d,\"mapsLost\":%d,\"tier\":%s,\"kFactor\":%.1f}",
+                Json.str(h.matchId()),Json.str(h.date().toString()),Json.str(h.opponent()),Json.str(h.leagueName()),Json.str(h.leagueId()),Json.str(h.score()),h.ratingBefore(),h.ratingAfter(),h.change(),h.mapsWon(),h.mapsLost(),Json.str(h.tier()),h.kFactor())).collect(Collectors.joining(",", "[", "]"));
     }
 
     private static NationEloRankingService.Result nationEloResult() throws IOException {
@@ -519,9 +525,10 @@ public class WebServer {
 
     private static String competitionRegistryJson(List<ProLeagueRepository.ProLeague> competitions) {
         return competitions.stream().map(l -> String.format(Locale.ROOT,
-                "{\"id\":%s,\"name\":%s,\"region\":%s,\"country\":%s,\"season\":%s,\"year\":%d,\"status\":%s,\"logo\":%s}",
+                "{\"id\":%s,\"name\":%s,\"region\":%s,\"country\":%s,\"season\":%s,\"year\":%d,\"status\":%s,\"logo\":%s,\"tier\":%s,\"rated\":%b,\"kFactor\":%.1f}",
                 Json.str(l.id()), Json.str(l.name()), Json.str(l.region()), Json.str(l.country()),
-                Json.str(l.season()), l.year(), Json.str(l.status()), Json.str(l.logo())))
+                Json.str(l.season()), l.year(), Json.str(l.status()), Json.str(l.logo()),
+                Json.str(l.tier().id()), l.tier().rated(), l.effectiveK()))
                 .collect(Collectors.joining(",", "[", "]"));
     }
 
@@ -559,11 +566,14 @@ public class WebServer {
     }
 
     private static String draftsJson(String leagueId, String season, String matchId) {
-        boolean all = "all".equals(leagueId);
-        boolean allInternational = "all-international".equals(leagueId);
-        if (!all && !allInternational && (leagueId == null || leagueId.isBlank() || season == null || season.isBlank())) return "[]";
-        List<ProLeagueRepository.ProDraft> source = all ? pro.allLeagueDrafts()
-                : allInternational ? pro.allInternationalDrafts() : pro.drafts(leagueId, season);
+        // "all" = every professional league game; "all-<tier>" = every game of that tier (all-international, all-development, ...)
+        CompetitionTier allOf = null;
+        if ("all".equals(leagueId)) allOf = CompetitionTier.PRO;
+        else if (leagueId != null && leagueId.startsWith("all-")) {
+            try { allOf = CompetitionTier.fromId(leagueId.substring(4)); } catch (IllegalArgumentException e) { return "[]"; }
+        }
+        if (allOf == null && (leagueId == null || leagueId.isBlank() || season == null || season.isBlank())) return "[]";
+        List<ProLeagueRepository.ProDraft> source = allOf != null ? pro.allDrafts(allOf) : pro.drafts(leagueId, season);
         return source.stream()
                 .filter(d -> matchId == null || matchId.isBlank() || d.matchId().equals(matchId))
                 .map(d -> String.format(Locale.ROOT,
@@ -784,37 +794,22 @@ public class WebServer {
                 }
             }
         }
-        Path proRoot = root.resolve("data/pro-brackets");
-        if (Files.isDirectory(proRoot)) {
-            for (ProLeagueRepository.ProLeague league : leagues.leagues()) {
-                Path config = proRoot.resolve(league.id()).resolve(league.season() + ".json");
+        // club competitions of every tier keep optional brackets at data/<tier brackets dir>/<competition id>/<season>.json
+        for (CompetitionTier tier : CompetitionTier.values()) {
+            Path tierRoot = root.resolve("data").resolve(tier.bracketsDir());
+            if (!Files.isDirectory(tierRoot)) continue;
+            for (ProLeagueRepository.ProLeague competition : leagues.competitions(tier)) {
+                Path config = tierRoot.resolve(competition.id()).resolve(competition.season() + ".json");
                 if (!Files.isRegularFile(config)) continue;
                 try {
-                    List<BracketRepository.SourceMatch> source = leagues.matches(league.id(), league.season()).stream()
+                    List<BracketRepository.SourceMatch> source = leagues.matches(competition.id(), competition.season()).stream()
                             .map(m -> new BracketRepository.SourceMatch(m.id(), m.leagueId(), m.season(),
                                     m.team1Id(), m.team2Id(), m.team1Score(), m.team2Score(), m.status())).toList();
-                    List<BracketRepository.Team> teams = leagues.teamsInLeague(league.id(), league.season()).stream()
+                    List<BracketRepository.Team> teams = leagues.teamsInLeague(competition.id(), competition.season()).stream()
                             .map(t -> new BracketRepository.Team(t.id(), t.group())).toList();
-                    BracketRepository.load(config, league.id(), league.season(), source, teams);
+                    BracketRepository.load(config, competition.id(), competition.season(), source, teams);
                 } catch (IOException | RuntimeException e) {
-                    warnings.add("bracket config " + config + ": " + e.getMessage());
-                }
-            }
-        }
-        Path internationalRoot = root.resolve("data/international-brackets");
-        if (Files.isDirectory(internationalRoot)) {
-            for (ProLeagueRepository.ProLeague tournament : leagues.internationalTournaments()) {
-                Path config = internationalRoot.resolve(tournament.id()).resolve(tournament.season() + ".json");
-                if (!Files.isRegularFile(config)) continue;
-                try {
-                    List<BracketRepository.SourceMatch> source = leagues.matches(tournament.id(), tournament.season()).stream()
-                            .map(m -> new BracketRepository.SourceMatch(m.id(), m.leagueId(), m.season(),
-                                    m.team1Id(), m.team2Id(), m.team1Score(), m.team2Score(), m.status())).toList();
-                    List<BracketRepository.Team> teams = leagues.teamsInLeague(tournament.id(), tournament.season()).stream()
-                            .map(t -> new BracketRepository.Team(t.id(), t.group())).toList();
-                    BracketRepository.load(config, tournament.id(), tournament.season(), source, teams);
-                } catch (IOException | RuntimeException e) {
-                    warnings.add("international bracket config " + config + ": " + e.getMessage());
+                    warnings.add(tier.id() + " bracket config " + config + ": " + e.getMessage());
                 }
             }
         }
@@ -971,4 +966,4 @@ public class WebServer {
             out.write(bytes);
         }
     }
-}
+}

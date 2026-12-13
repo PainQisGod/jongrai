@@ -22,6 +22,10 @@ import static java.util.Map.entry;
 /** Reproducible global, map-based ELO ratings derived from all archived professional matches. */
 public final class EloRankingService {
     public static final double STARTING_RATING = 1500.0;
+    /** Clubs never registered in a professional league or international event start lower, so academy and
+        open-circuit teams that mostly play each other cannot drift above the professional field. */
+    public static final double DEVELOPING_STARTING_RATING = 1400.0;
+    /** K per map for professional and international play; other tiers use {@link CompetitionTier#defaultK()}. */
     public static final double K_FACTOR = 16.0;
     public static final double RATING_SCALE = 400.0;
     public static final int MINIMUM_RATED_MAPS = 10;
@@ -52,20 +56,29 @@ public final class EloRankingService {
         Map<String, ProLeagueRepository.ProTeam> clubs = new LinkedHashMap<>();
         Map<String, Set<String>> clubCompetitions = new LinkedHashMap<>();
         Map<String, String> registrationClubs = new LinkedHashMap<>();
+        Map<String, CompetitionTier> clubTier = new LinkedHashMap<>();   // the highest tier a club is registered in
         for (ProLeagueRepository.ProTeam team : repository.allTeams()) {
+            ProLeagueRepository.ProLeague league = leagues.get(team.leagueId());
+            CompetitionTier tier = league == null ? CompetitionTier.PRO : league.tier();
+            if (!tier.rated()) continue;                                    // unrated events never create or move a rating
             String registration = registrationKey(team.leagueId(), team.season(), team.id());
             String club = teamKey(team.clubId(), team.leagueId(), team.id());
             registrations.put(registration, team);
             registrationClubs.put(registration, club);
             clubs.putIfAbsent(club, team);
-            ProLeagueRepository.ProLeague league = leagues.get(team.leagueId());
+            clubTier.merge(club, tier, (a, b) -> a.ordinal() <= b.ordinal() ? a : b);
             clubCompetitions.computeIfAbsent(club, ignored -> new LinkedHashSet<>())
                     .add(league == null ? team.leagueId() : league.name());
         }
 
         List<TimedMatch> ordered = new ArrayList<>();
-        int skipped = 0;
+        int skipped = 0, unrated = 0;
         for (ProLeagueRepository.ProMatch match : repository.allMatches()) {
+            ProLeagueRepository.ProLeague competition = leagues.get(match.leagueId());
+            if (competition != null && !competition.tier().rated()) {
+                unrated++;
+                continue;
+            }
             Instant at = matchInstant(match);
             String registrationA = registrationKey(match.leagueId(), match.season(), match.team1Id());
             String registrationB = registrationKey(match.leagueId(), match.season(), match.team2Id());
@@ -84,13 +97,15 @@ public final class EloRankingService {
             ProLeagueRepository.ProMatch match = timed.match();
             String keyA = registrationClubs.get(registrationKey(match.leagueId(), match.season(), match.team1Id()));
             String keyB = registrationClubs.get(registrationKey(match.leagueId(), match.season(), match.team2Id()));
-            RatingState a = states.computeIfAbsent(keyA, ignored -> new RatingState());
-            RatingState b = states.computeIfAbsent(keyB, ignored -> new RatingState());
+            RatingState a = states.computeIfAbsent(keyA, key -> new RatingState(startingRating(clubTier.get(key))));
+            RatingState b = states.computeIfAbsent(keyB, key -> new RatingState(startingRating(clubTier.get(key))));
+            ProLeagueRepository.ProLeague matchLeague = leagues.get(match.leagueId());
+            double k = matchLeague == null ? K_FACTOR : matchLeague.effectiveK();
             double beforeA = a.rating;
             double beforeB = b.rating;
             int totalMaps = match.team1Score() + match.team2Score();
             double expectedA = expectedScore(beforeA, beforeB);
-            double changeA = K_FACTOR * (match.team1Score() - totalMaps * expectedA);
+            double changeA = k * (match.team1Score() - totalMaps * expectedA);
             double afterA = beforeA + changeA;
             double afterB = beforeB - changeA;
 
@@ -109,14 +124,14 @@ public final class EloRankingService {
 
             String nameA = clubs.get(keyA).name();
             String nameB = clubs.get(keyB).name();
-            ProLeagueRepository.ProLeague matchLeague = leagues.get(match.leagueId());
             String competition = matchLeague == null ? match.leagueId() : matchLeague.name();
+            String tierId = matchLeague == null ? CompetitionTier.PRO.id() : matchLeague.tier().id();
             history.computeIfAbsent(keyA, ignored -> new ArrayList<>()).add(new HistoryEntry(match.id(), timed.at(), nameB,
                     competition, match.leagueId(), match.team1Score() + "-" + match.team2Score(), beforeA, afterA, afterA - beforeA,
-                    match.team1Score(), match.team2Score()));
+                    match.team1Score(), match.team2Score(), tierId, k));
             history.computeIfAbsent(keyB, ignored -> new ArrayList<>()).add(new HistoryEntry(match.id(), timed.at(), nameA,
                     competition, match.leagueId(), match.team2Score() + "-" + match.team1Score(), beforeB, afterB, afterB - beforeB,
-                    match.team2Score(), match.team1Score()));
+                    match.team2Score(), match.team1Score(), tierId, k));
         }
 
         List<TeamRating> result = new ArrayList<>();
@@ -124,7 +139,8 @@ public final class EloRankingService {
             String key = entry.getKey();
             ProLeagueRepository.ProTeam team = entry.getValue();
             ProLeagueRepository.ProLeague league = leagues.get(team.leagueId());
-            RatingState state = states.getOrDefault(key, new RatingState());
+            CompetitionTier tier = clubTier.getOrDefault(key, CompetitionTier.PRO);
+            RatingState state = states.getOrDefault(key, new RatingState(startingRating(tier)));
             double current = state.rating;
             long inactiveDays = state.lastMatch == null ? Long.MAX_VALUE
                     : Math.max(0, Duration.between(state.lastMatch, now).toDays());
@@ -138,7 +154,7 @@ public final class EloRankingService {
                     state.mapsPlayed, state.seriesPlayed,
                     state.mapsPlayed == 0 ? 0.0 : (double) state.mapWins / state.mapsPlayed,
                     state.lastMatch == null ? "" : state.lastMatch.toString(), status,
-                    state.mapsPlayed >= MINIMUM_RATED_MAPS, 0));
+                    state.mapsPlayed >= MINIMUM_RATED_MAPS, 0, clubLevel(tier)));
         }
         result.sort(Comparator.comparing(TeamRating::qualified).reversed()
                 .thenComparing(TeamRating::rating, Comparator.reverseOrder())
@@ -151,11 +167,22 @@ public final class EloRankingService {
             ranked.add(new TeamRating(team.teamKey(), team.teamId(), team.leagueId(), team.leagueName(), team.region(),
                     team.country(), team.name(), team.shortName(), team.logo(), team.rating(), team.mapWins(),
                     team.mapLosses(), team.mapsPlayed(), team.seriesPlayed(), team.mapWinRate(), team.lastMatch(),
-                    team.status(), team.qualified(), position));
+                    team.status(), team.qualified(), position, team.level()));
         }
         Map<String, List<HistoryEntry>> immutableHistory = new LinkedHashMap<>();
         history.forEach((key, entries) -> immutableHistory.put(key, List.copyOf(entries)));
-        return new Result(now, List.copyOf(ranked), Map.copyOf(immutableHistory), ordered.size(), skipped);
+        return new Result(now, List.copyOf(ranked), Map.copyOf(immutableHistory), ordered.size(), skipped, unrated);
+    }
+
+    /** 1500 for clubs that play professional or international events, 1400 for everyone else. */
+    static double startingRating(CompetitionTier highestTier) {
+        return highestTier == null || highestTier.topTier() ? STARTING_RATING : DEVELOPING_STARTING_RATING;
+    }
+
+    /** The level shown on the ranking: "pro" (professional or international), "development" or "third-party". */
+    static String clubLevel(CompetitionTier highestTier) {
+        if (highestTier == null || highestTier.topTier()) return "pro";
+        return highestTier.id();
     }
 
     private static String registrationKey(String leagueId, String season, String teamId) {
@@ -220,7 +247,8 @@ public final class EloRankingService {
     }
 
     private static final class RatingState {
-        private double rating = STARTING_RATING;
+        private double rating;
+        private RatingState(double start) { rating = start; }
         private int mapWins;
         private int mapLosses;
         private int mapsPlayed;
@@ -233,14 +261,16 @@ public final class EloRankingService {
     public record TeamRating(String teamKey, String teamId, String leagueId, String leagueName,
                              String region, String country, String name, String shortName, String logo,
                              double rating, int mapWins, int mapLosses, int mapsPlayed, int seriesPlayed,
-                             double mapWinRate, String lastMatch, String status, boolean qualified, int rank) {}
+                             double mapWinRate, String lastMatch, String status, boolean qualified, int rank,
+                             String level) {}
 
     public record HistoryEntry(String matchId, Instant date, String opponent,
                                String leagueName, String leagueId, String score,
                                double ratingBefore, double ratingAfter, double change,
-                               int mapsWon, int mapsLost) {}
+                               int mapsWon, int mapsLost, String tier, double kFactor) {}
 
+    /** unratedMatches: series from unrated tiers (Cambodian events), left out on purpose rather than skipped as invalid. */
     public record Result(Instant generatedAt, List<TeamRating> teams,
                          Map<String, List<HistoryEntry>> history,
-                         int includedMatches, int skippedMatches) {}
-}
+                         int includedMatches, int skippedMatches, int unratedMatches) {}
+}
