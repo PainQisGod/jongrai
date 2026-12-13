@@ -4,7 +4,7 @@ This folder is the archive for the Asian Games 2026 main event only. Qualifiers 
 
 ## Files
 
-- `event.csv` — event-level metadata.
+- Event details (name, edition, host, dates, status, points rule) live in `data/national-events/events.csv`, not in this folder.
 - `teams.csv` — participating national teams. Use stable country/team IDs (for example, `kh`, `id`, `my`) rather than club IDs.
 - `matches.csv` — match schedule and results, including group stage and playoffs.
 - `drafts.csv` — one row per game/map, linked to `match_id`.

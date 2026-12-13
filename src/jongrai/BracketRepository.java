@@ -24,6 +24,9 @@ public final class BracketRepository {
         this.bracketMatches = Map.copyOf(bracketMatches);
     }
 
+    /** Team id used in data for a slot whose team is not known yet. */
+    public static final String TBA = "TBA";
+
     /** A source match from the event/league CSV. Scores are -1 when not recorded. */
     public record SourceMatch(String id, String scopeId, String season, String team1Id, String team2Id,
                               int team1Score, int team2Score, String status) {}
@@ -139,7 +142,7 @@ public final class BracketRepository {
                     String mp = rp + ".matches[" + mi + "]";
                     Map<String, Object> m = object(rawMatches.get(mi), mp, errors);
                     if (m == null) continue;
-                    allowed(m, Set.of("match_id", "team1", "team2"), mp, errors);
+                    allowed(m, Set.of("match_id", "team1", "team2", "label"), mp, errors);   // label: optional caption shown above the match
                     String mid = requiredString(m, "match_id", mp, errors);
                     validId(mid, mp + ".match_id", errors);
                     Slot one = parseSlot(m.get("team1"), mp + ".team1", errors);
@@ -216,7 +219,10 @@ public final class BracketRepository {
                                      Map<String, SourceMatch> source, Map<String, Team> teams, List<String> errors) {
         if (slot == null) return;
         switch (slot.type()) {
-            case "team" -> { if (!teams.containsKey(slot.id())) errors.add(path + ": unknown team '" + slot.id() + "'"); }
+            case "team" -> {
+                // "TBA" is the placeholder for a team that is not known yet; it shows as TBA until the data names the team.
+                if (!slot.id().equalsIgnoreCase(TBA) && !teams.containsKey(slot.id())) errors.add(path + ": unknown team '" + slot.id() + "'");
+            }
             case "winner", "loser" -> {
                 if (!definitions.containsKey(slot.matchId())) errors.add(path + ": references unknown bracket match '" + slot.matchId() + "'");
                 if (!source.containsKey(slot.matchId())) errors.add(path + ": referenced source match '" + slot.matchId() + "' does not exist");

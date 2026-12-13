@@ -20,7 +20,7 @@ Hero data is from **patch 2.2.23**.
 - **Google sign-in** (optional) with admin accounts.
 - **Console mode**: the same engine from the command line.
 
-- **National tournaments**: event metadata and country teams remain event-specific; national `matches.csv` and `drafts.csv` use the exact same column layouts as `pro-matches.csv` and `pro-drafts.csv`. Each event in `data/national-events/events.csv` has its own optional `points_rule`, using the same syntax as `pro-leagues.csv` (`win=3`, `draw=1`, `loss=0`, or score overrides such as `2-1=2:1`, plus `tiebreak=`, below). Blank defaults to 1 point per series win. Group standings apply that rule and show W/L/D, GF/GA/GD and points. National team flags are bundled locally in `web/flags/` and shown in standings, match cards and team cards.
+- **National tournaments**: every event's details (name, edition, host, dates, status, folder, logo, points rule) live in one place, `data/national-events/events.csv`; each event's folder holds only its `teams.csv`, `matches.csv`, `drafts.csv` and optional `brackets.json`. Country teams remain event-specific; national `matches.csv` and `drafts.csv` use the exact same column layouts as `pro-matches.csv` and `pro-drafts.csv`. Each event in `data/national-events/events.csv` has its own optional `points_rule`, using the same syntax as `pro-leagues.csv` (`win=3`, `draw=1`, `loss=0`, or score overrides such as `2-1=2:1`, plus `tiebreak=`, below). Blank defaults to 1 point per series win. Group standings apply that rule and show W/L/D, GF/GA/GD and points. National team flags are bundled locally in `web/flags/` and shown in standings, match cards and team cards.
 
 ## Quick start
 
@@ -177,7 +177,7 @@ All plain CSV with `#` comment lines, so you can edit them freely. A malformed r
 - `pro-seasons/<year>-split-<n>/pro-drafts.csv`: `draft_id,match_id,league_id,season,game_number,blue_team_id,red_team_id,blue_bans,red_bans,blue_picks,red_picks,blue_side,winner_team_id,patch,map,duration,mvp`
   - Each folder is one cross-league split (for example, `2026-split-2`) and contains the three CSVs for every league tracked in that period. Add a new folder for the next split; the loader combines all folders automatically. Keep each row's league-specific `season` value and existing IDs unchanged.
   - `group` is optional and assigns a team to a regular-season group (for example, `A` or `B`). Grouped seasons show one standings table per group; leave it blank for leagues with one table.\n  - `draft_id` is the match id plus `_g<game number>`, and every id includes the season.
-  - Picks are listed in lane order: EXP, Jungle, Mid, Gold, Roam.
+  - Picks are listed in lane order: EXP, Jungle, Mid, Roam, Gold.
 
 Standings are not stored: they are calculated from the finished `regular` rows in each split folder's `pro-matches.csv`, using each league season's `points_rule` in `pro-leagues.csv` (for example, MTC Season 8 awards 3 points for a 2-0 win and 2 points for a 2-1 win). Restart the server after changing league data.
 
@@ -239,4 +239,4 @@ docs/          readable overview of every hero's counters and synergies
 
 The code is released under the [MIT License](LICENSE).
 
-That covers this project's own code and writing only. Hero, item and map names and artwork belong to Moonton, and the third-party data keeps its own license (see [NOTICE](NOTICE)).
+That covers this project's own code and writing only. Hero, item and map names and artwork belong to Moonton, and the third-party data keeps its own license (see [NOTICE](NOTICE)).

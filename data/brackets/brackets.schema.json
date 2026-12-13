@@ -124,6 +124,10 @@
         },
         "team2": {
           "$ref": "#/$defs/slot"
+        },
+        "label": {
+          "type": "string",
+          "description": "Optional caption shown above the match, for example \"Third place\"."
         }
       }
     },

@@ -60,6 +60,13 @@ public final class SelfCheck {
         section("JSON", SelfCheck::json);
         section("Authentication", SelfCheck::auth);
         section("National events", () -> nationalEvents(home));
+        section("National event index", () -> nationalIndex(home));
+        section("Bracket configs", () -> {
+            // every league, international and national bracket file must load cleanly, the same check the server runs at startup
+            List<String> problems = WebServer.validateBracketConfigs(home, ProLeagueRepository.load(home.resolve("data")));
+            problems.forEach(p -> System.err.println("  bracket: " + p));
+            check(problems.isEmpty(), "every bracket config loads without errors (" + problems.size() + " problem(s))");
+        });
         section("Nation ELO", () -> nationElo(home));
         section("Professional competitions", () -> pro(home));
 
@@ -413,6 +420,44 @@ public final class SelfCheck {
     }
 
 
+    /** events.csv is the single source of national event details; every folder it names holds the event's data. */
+    private static void nationalIndex(Path home) throws Exception {
+        Path root = home.resolve("data/national-events").normalize();
+        List<Csv.Row> events = Csv.readRows(root.resolve("events.csv"), 10, "event_id");
+        check(!events.isEmpty(), "national events.csv lists at least one event");
+        java.util.Set<String> ids = new java.util.HashSet<>(), paths = new java.util.HashSet<>();
+        java.util.Set<String> statuses = java.util.Set.of("scheduled", "ongoing", "active", "live", "completed", "cancelled", "postponed");
+        for (Csv.Row e : events) {
+            String id = e.text(0), path = e.text(8);
+            check(ids.add(id), "national event id " + id + " is listed once");
+            check(paths.add(path), "national event folder " + path + " is used by one event only");
+            check(statuses.contains(e.text(7).toLowerCase(java.util.Locale.ROOT)),
+                    "national event " + id + " has a known status (" + e.text(7) + ")");
+            Path dir = root.resolve(path).normalize();
+            boolean folder = !path.isBlank() && dir.startsWith(root) && Files.isDirectory(dir);
+            check(folder, "national event " + id + ": data_path " + path + " is a folder");
+            if (!folder) continue;
+            for (String file : List.of("teams.csv", "matches.csv", "drafts.csv")) {
+                check(Files.isRegularFile(dir.resolve(file)), "national event " + id + " has " + file);
+            }
+            check(!Files.exists(dir.resolve("event.csv")) && !Files.exists(dir.resolve("events.csv")),
+                    "national event " + id + " keeps its details only in data/national-events/events.csv");
+            if (Files.isRegularFile(dir.resolve("matches.csv"))) {
+                List<Csv.Row> matches = Csv.read(dir.resolve("matches.csv"), 13);
+                check(matches.stream().allMatch(m -> m.text(1).equals(id)),
+                        "every match of " + id + " names the event id in league_id");
+                check(matches.stream().map(m -> m.text(2)).distinct().count() <= 1,
+                        "the matches of " + id + " share one season value");
+            }
+        }
+        try (var walk = Files.walk(root, 3)) {
+            for (Path matches : walk.filter(p -> p.getFileName().toString().equals("matches.csv")).toList()) {
+                String rel = root.relativize(matches.getParent()).toString().replace('\\', '/');
+                check(paths.contains(rel), "national folder " + rel + " is listed in events.csv");
+            }
+        }
+    }
+
     /** National event matches and drafts share the professional CSV column layouts. */
     private static void nationalEvents(Path home) throws Exception {
         Path dir = home.resolve("data/national-events/asian-games/2026");
@@ -496,18 +541,19 @@ public final class SelfCheck {
                 "sea-games/2025-women", "sea-games/2025-men",
                 "iesf/2026-women", "iesf/2026-men")) {
             Path eventDir = home.resolve("data/national-events").resolve(relative);
-            Csv.Row event = Csv.read(eventDir.resolve("event.csv"), 7).get(0);
+            Csv.Row event = Csv.readRows(home.resolve("data/national-events/events.csv"), 10, "event_id").stream()
+                    .filter(e -> e.text(8).equals(relative)).findFirst().orElseThrow();
             List<BracketRepository.SourceMatch> eventMatches = new java.util.ArrayList<>();
             for (Csv.Row r : Csv.read(eventDir.resolve("matches.csv"), 14)) {
                 eventMatches.add(new BracketRepository.SourceMatch(r.text(0), r.text(1), r.text(2),
                         r.text(5), r.text(6), r.integer(7, -1), r.integer(8, -1), r.text(9)));
             }
             List<BracketRepository.Team> eventTeams = new java.util.ArrayList<>();
-            for (Csv.Row r : Csv.read(eventDir.resolve("teams.csv"), 7)) {
+            for (Csv.Row r : Csv.readRows(eventDir.resolve("teams.csv"), 7, "team_id")) {
                 eventTeams.add(new BracketRepository.Team(r.text(0), r.text(7)));
             }
             BracketRepository eventBracket = BracketRepository.load(eventDir.resolve("brackets.json"),
-                    event.text(0), event.text(3), eventMatches, eventTeams);
+                    event.text(0), eventMatches.isEmpty() ? "" : eventMatches.get(0).season(), eventMatches, eventTeams);
             check(!eventBracket.matches().isEmpty(),
                     relative + " national playoff bracket loads and links to existing matches");
         }
@@ -784,4 +830,4 @@ public final class SelfCheck {
         check(teamWarnings.isEmpty(),
                 "every match names a listed team (or uses an explicit TBD/TBA placeholder): " + teamWarnings);
     }
-}
+}

@@ -744,33 +744,44 @@ public class WebServer {
 
 
     /** Validate every optional bracket archive at startup using the same source records the pages display. */
-    private static List<String> validateBracketConfigs(Path root, ProLeagueRepository leagues) {
+    static List<String> validateBracketConfigs(Path root, ProLeagueRepository leagues) {   // also run by SelfCheck
         List<String> warnings = new ArrayList<>();
-        Path nationalRoot = root.resolve("data/national-events");
-        if (Files.isDirectory(nationalRoot)) {
-            try (var paths = Files.walk(nationalRoot, 3)) {
-                for (Path config : paths.filter(p -> p.getFileName().toString().equals("brackets.json")).toList()) {
-                    Path dir = config.getParent();
-                    try {
-                        List<Csv.Row> eventRows = Csv.read(dir.resolve("event.csv"), 7);
-                        List<Csv.Row> matchRows = Csv.read(dir.resolve("matches.csv"), 13);
-                        List<Csv.Row> teamRows = Csv.read(dir.resolve("teams.csv"), 6);
-                        if (eventRows.isEmpty()) throw new IOException("event.csv has no event row");
-                        String eventId = eventRows.get(0).text(0), edition = eventRows.get(0).text(3);
-                        List<BracketRepository.SourceMatch> source = new ArrayList<>();
-                        for (Csv.Row r : matchRows) {
-                            source.add(new BracketRepository.SourceMatch(r.text(0), r.text(1), r.text(2),
-                                    r.text(5), r.text(6), r.integer(7, -1), r.integer(8, -1), r.text(9)));
-                        }
-                        List<BracketRepository.Team> teams = teamRows.stream().map(r ->
-                                new BracketRepository.Team(r.text(0), r.text(7))).toList();
-                        BracketRepository.load(config, eventId, edition, source, teams);
-                    } catch (IOException | RuntimeException e) {
-                        warnings.add("bracket config " + config + ": " + e.getMessage());
-                    }
-                }
+        Path nationalRoot = root.resolve("data/national-events").normalize();
+        Path nationalIndex = nationalRoot.resolve("events.csv");
+        if (Files.isRegularFile(nationalIndex)) {
+            // events.csv is the one place event details live; each row points at its folder through data_path.
+            List<Csv.Row> events;
+            try {
+                events = Csv.readRows(nationalIndex, 9, "event_id");
             } catch (IOException e) {
-                warnings.add("could not scan national bracket configs: " + e.getMessage());
+                events = List.of();
+                warnings.add("could not read " + nationalIndex + ": " + e.getMessage());
+            }
+            for (Csv.Row event : events) {
+                String eventId = event.text(0), dataPath = event.text(8);
+                Path dir = nationalRoot.resolve(dataPath).normalize();
+                if (dataPath.isBlank() || !dir.startsWith(nationalRoot) || !Files.isDirectory(dir)) {
+                    warnings.add("national event " + eventId + ": data_path '" + dataPath + "' is not a folder under data/national-events");
+                    continue;
+                }
+                Path config = dir.resolve("brackets.json");
+                if (!Files.isRegularFile(config)) continue;
+                try {
+                    List<Csv.Row> matchRows = Csv.read(dir.resolve("matches.csv"), 13);
+                    List<Csv.Row> teamRows = Csv.readRows(dir.resolve("teams.csv"), 6, "team_id");
+                    // the bracket's season is the one the event's match rows use (for example "2026")
+                    String season = matchRows.isEmpty() ? "" : matchRows.get(0).text(2);
+                    List<BracketRepository.SourceMatch> source = new ArrayList<>();
+                    for (Csv.Row r : matchRows) {
+                        source.add(new BracketRepository.SourceMatch(r.text(0), r.text(1), r.text(2),
+                                r.text(5), r.text(6), r.integer(7, -1), r.integer(8, -1), r.text(9)));
+                    }
+                    List<BracketRepository.Team> teams = teamRows.stream().map(r ->
+                            new BracketRepository.Team(r.text(0), r.text(7))).toList();
+                    BracketRepository.load(config, eventId, season, source, teams);
+                } catch (IOException | RuntimeException e) {
+                    warnings.add("bracket config " + config + ": " + e.getMessage());
+                }
             }
         }
         Path proRoot = root.resolve("data/pro-brackets");
@@ -960,4 +971,4 @@ public class WebServer {
             out.write(bytes);
         }
     }
-}
+}

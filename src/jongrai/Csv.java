@@ -83,6 +83,31 @@ public final class Csv {
         return rows;
     }
 
+    /**
+     * Reads a file whose rows start straight away, with no column-name row (the national
+     * {@code events.csv} index and the national {@code teams.csv} files). If the first row does start
+     * with {@code headerName} (for example "event_id"), it is treated as a column-name row and skipped.
+     */
+    public static List<Row> readRows(Path file, int required, String headerName) throws IOException {
+        List<String> lines = Files.readAllLines(file);
+        List<Row> rows = new ArrayList<>();
+        boolean first = true;
+        for (int n = 0; n < lines.size(); n++) {
+            String line = lines.get(n);
+            if (n == 0 && line.startsWith("\uFEFF")) line = line.substring(1);
+            if (line.isBlank() || line.startsWith("#")) continue;
+            List<String> cells = split(line);
+            if (first) {
+                first = false;
+                if (!cells.isEmpty() && cells.get(0).trim().equalsIgnoreCase(headerName)) continue;
+            }
+            Row row = new Row(file, n + 1, List.copyOf(cells));
+            if (cells.size() < required) throw row.fail("expected at least " + required + " fields, found " + cells.size());
+            rows.add(row);
+        }
+        return rows;
+    }
+
     static List<String> split(String line) {
         List<String> cells = new ArrayList<>();
         StringBuilder cell = new StringBuilder();
