@@ -646,5 +646,13 @@
   "home.competition.upcomingRecent": "ការប្រកួតនាពេលខាងមុខ និងលទ្ធផលថ្មីៗ",
   "pl.dateTbc": "មិនទាន់កំណត់កាលបរិច្ឆេទ",
   "pl.weekDayShort": "សប្ដាហ៍ទី {w} · ថ្ងៃទី {d}",
-  "pl.openDraft": "បើក Draft"
+  "pl.openDraft": "បើក Draft",
+  "cd.now": "កំពុងចាប់ផ្ដើម",
+  "cd.late": "គួរតែបានចាប់ផ្ដើមហើយ",
+  "cd.days": "ក្នុងរយៈពេល {n} ថ្ងៃ",
+  "cd.hm": "ក្នុងរយៈពេល {h}ម៉ោង {m}នាទី",
+  "cd.ms": "ក្នុងរយៈពេល {t}",
+  "cd.dClock": "{d}ថ្ងៃ {c}",
+  "home.next.title": "ការប្រកួតបន្ទាប់",
+  "home.next.yourTime": "ម៉ោងរបស់អ្នក"
 }

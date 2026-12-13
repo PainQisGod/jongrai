@@ -177,3 +177,59 @@ function tipSections(tip) {
     return m ? {label: m[1].trim(), text: m[2].trim()} : {label: '', text: s};
   });
 }
+/* ---------- match countdowns ----------
+   Match times in the data look like "2026-12-13 - 13:10 ICT". Each label maps to a real time zone,
+   so a countdown is right for every visitor wherever they are. US Central (CT) follows daylight saving. */
+const MATCH_ZONES = {
+  ICT: 'Asia/Phnom_Penh', PHT: 'Asia/Manila', WIB: 'Asia/Jakarta', MYT: 'Asia/Kuala_Lumpur', SGT: 'Asia/Singapore',
+  MMT: 'Asia/Yangon', JST: 'Asia/Tokyo', ULAT: 'Asia/Ulaanbaatar', MSK: 'Europe/Moscow', TRT: 'Europe/Istanbul',
+  AST: 'Asia/Riyadh',          // Arabia time (MPL MENA)
+  CST: 'Asia/Shanghai',        // China Standard Time
+  CT: 'America/Chicago'        // US Central time
+};
+/** Minutes a zone is ahead of UTC at a given moment (handles daylight saving). */
+function zoneOffsetMin(zone, utcMs) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone: zone, hourCycle: 'h23',
+    year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit'})
+    .formatToParts(new Date(utcMs)).map(x => [x.type, x.value]));
+  return (Date.UTC(+p.year, p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second) - utcMs) / 60000;
+}
+/** "2026-12-13 - 13:10 ICT" -> milliseconds since 1970, or NaN when the text has no usable time. */
+function matchEpoch(text) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})\s*-?\s*(\d{1,2}):(\d{2})\s*([A-Za-z]+)?/.exec(String(text || '').trim());
+  if (!m) return NaN;
+  const zone = MATCH_ZONES[(m[6] || 'ICT').toUpperCase()];
+  if (!zone) return NaN;
+  const wall = Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5]);
+  let utc = wall - zoneOffsetMin(zone, wall) * 60000;
+  utc = wall - zoneOffsetMin(zone, utc) * 60000;   // second pass settles daylight-saving edges
+  return utc;
+}
+const pad2 = n => String(n).padStart(2, '0');
+/** Short text for a list row: "in 3 days", "in 2h 14m", "in 14:52", then "Starting now" / "Should be underway". */
+function countdownShort(ms) {
+  const s = Math.round(ms / 1000);
+  if (s <= 0) return s > -15 * 60 ? t('cd.now', 'Starting now') : t('cd.late', 'Should be underway');
+  const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+  if (d >= 2) return t('cd.days', 'in {n} days', {n: d});
+  if (s >= 3600) return t('cd.hm', 'in {h}h {m}m', {h: d * 24 + h, m});
+  return t('cd.ms', 'in {t}', {t: m + ':' + pad2(s % 60)});
+}
+/** Clock text for the big home countdown: "2d 03:14:37" or "03:14:37". */
+function countdownClock(ms) {
+  const s = Math.max(0, Math.round(ms / 1000));
+  const d = Math.floor(s / 86400), clock = pad2(Math.floor(s % 86400 / 3600)) + ':' + pad2(Math.floor(s % 3600 / 60)) + ':' + pad2(s % 60);
+  return d ? t('cd.dClock', '{d}d {c}', {d, c: clock}) : clock;
+}
+/** Every element with data-start="<ms>" keeps its countdown fresh; data-cd="clock" uses the big clock form. */
+function tickCountdowns() {
+  const now = Date.now();
+  document.querySelectorAll('[data-start]').forEach(el => {
+    const left = +el.dataset.start - now;
+    const text = el.dataset.cd === 'clock' && left > 0 ? countdownClock(left) : countdownShort(left);
+    if (el.textContent !== text) el.textContent = text;
+    el.classList.toggle('cd-soon', left > 0 && left < 3600000);
+    el.classList.toggle('cd-due', left <= 0);
+  });
+}
+setInterval(tickCountdowns, 1000);

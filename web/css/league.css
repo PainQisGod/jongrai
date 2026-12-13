@@ -432,3 +432,8 @@ details.mc>summary.mrow{list-style:none;padding:14px 4px}
 }
 #draftsList .mrow{padding:11px 4px}
 .mc{scroll-margin-top:84px}
+/* countdown for an upcoming match (filled in by app.js every second) */
+.mrow-cd{font:600 11px/1 var(--display);letter-spacing:.06em;color:var(--gold-hi);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mrow-cd.cd-soon{color:var(--ember)}
+.mrow-cd.cd-due{color:var(--ink-3)}
+.lang-km .mrow-cd{font-family:var(--body);letter-spacing:0;font-size:11.5px}

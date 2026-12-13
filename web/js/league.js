@@ -276,7 +276,8 @@ function renderMatches(data,drafts){
   const s1=done&&ls<rs?'is-lose':'', s2=done&&rs<ls?'is-lose':'';
   const score=scored?`<span class="${ls>rs?'w':''}">${ls}</span><i>:</i><span class="${rs>ls?'w':''}">${rs}</span>`:`<em>${esc(t('pl.vs','vs'))}</em>`;
   const round=isRegular(m)||isGroupStage(m)?'':roundTxt(m.matchType);
-  const tag=done?'':`<span class="mrow-status ${STATUS_CLS[m.status]||''}">${esc(statusTxt(m.status))}</span>`;
+  const at=m.status==='scheduled'?matchEpoch(m.scheduledTime):NaN;
+  const tag=done?'':!isNaN(at)&&at>Date.now()-6*3600e3?`<span class="mrow-cd" data-start="${at}">${esc(countdownShort(at-Date.now()))}</span>`:`<span class="mrow-status ${STATUS_CLS[m.status]||''}">${esc(statusTxt(m.status))}</span>`;
   const open=draftMatchIds.has(m.id);
   return `<div class="mrow${open?' has-draft':''}"${open?` data-match="${esc(m.id)}" role="button" tabindex="0" title="${esc(t('pl.openDraft','Open the draft'))}"`:''}>
    ${rowWhen(m.scheduledTime)}${matchTeam(m.team1Id,'l '+s1)}<div class="mrow-score">${score}</div>${matchTeam(m.team2Id,'r '+s2)}
@@ -398,4 +399,4 @@ function renderDrafts(data,matches){
  list.innerHTML=byDay(cards,c=>c.m&&c.m.scheduledTime).map(([day,cs])=>`<div class="mday-group">${dayHead(day,'')}<div class="mrows">${cs.map(c=>matchCard(c.m,c.g)).join('')}</div></div>`).join('');
 }
 // load the Khmer strings first so the league and season bars are drawn in the chosen language
-i18nReady().then(()=>{shell(COMPETITION_CONFIG.route||'/league');loadLeagues()});
+i18nReady().then(()=>{shell(COMPETITION_CONFIG.route||'/league');loadLeagues()});

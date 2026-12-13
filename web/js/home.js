@@ -70,8 +70,11 @@ function renderMatches(){
  const host=$('#home-matches');
  const liveMatches=homeAllMatches.filter(m=>String(m.status).toLowerCase()==='live')
   .sort((a,b)=>String(a.scheduledTime||'').localeCompare(String(b.scheduledTime||'')));
+ // Upcoming = scheduled and not yet more than a few hours past its start, in real time order across time zones.
+ const now=Date.now();
  const upcoming=homeAllMatches.filter(m=>['scheduled','schedule'].includes(String(m.status).toLowerCase()))
-  .sort((a,b)=>String(a.scheduledTime||'').localeCompare(String(b.scheduledTime||'')));
+  .map(m=>({m,at:matchEpoch(m.scheduledTime)})).filter(x=>isNaN(x.at)||x.at>now-6*3600e3)
+  .sort((a,b)=>(isNaN(a.at)?Infinity:a.at)-(isNaN(b.at)?Infinity:b.at)).map(x=>x.m);
  const results=homeAllMatches.filter(m=>['completed','finished','forfeit'].includes(String(m.status).toLowerCase()))
   .sort((a,b)=>String(b.scheduledTime||'').localeCompare(String(a.scheduledTime||'')));
  const showingLive=liveMatches.length>0;
@@ -85,14 +88,27 @@ function renderMatches(){
   showingLive?t('home.competition.liveMatches','Live Matches'):
   showingUpcoming?t('home.competition.matches','Upcoming Matches'):t('home.competition.latest','Latest Results');
  if(!list.length){host.innerHTML='<p class="leader-empty">'+t('home.competition.none','There are no upcoming fixtures recorded for this season yet.')+' <a href="/league">'+t('home.competition.schedule','View the full schedule ↗')+'</a></p>';return}
- host.innerHTML=list.map(m=>{
+ // The very next match gets a big ticking countdown above the list.
+ const next=upcoming.find(m=>!isNaN(matchEpoch(m.scheduledTime)));
+ let nextHtml='';
+ if(next){
+  const at=matchEpoch(next.scheduledTime),a=teamData(next.team1Id,next.leagueId),b=teamData(next.team2Id,next.leagueId);
+  const local=new Date(at).toLocaleString(LANG==='km'?'km-KH':undefined,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  nextHtml=`<a class="next-match" href="/league">
+   <span class="nm-eyebrow">${esc(t('home.next.title','Next match'))} · ${esc(homeLeagueNames[next.leagueId]||next.leagueId||'')} · ${esc(stageLabel(next))}</span>
+   <span class="nm-teams"><span class="nm-team">${teamMark(a)}<b>${esc(a.name||a.shortName||next.team1Id)}</b></span><i>${esc(t('pl.vs','vs'))}</i><span class="nm-team r"><b>${esc(b.name||b.shortName||next.team2Id)}</b>${teamMark(b)}</span></span>
+   <span class="nm-clock num" data-start="${at}" data-cd="clock">${esc(countdownClock(at-Date.now()))}</span>
+   <span class="nm-when">${esc(t('home.next.yourTime','Your time'))}: ${esc(local)}${next.bestOf?' · Bo'+esc(next.bestOf):''}</span>
+  </a>`;
+ }
+ host.innerHTML=nextHtml+list.filter(m=>m!==next).map(m=>{
   const a=teamData(m.team1Id,m.leagueId),b=teamData(m.team2Id,m.leagueId);
   const status=String(m.status).toLowerCase(),live=status==='live',done=['completed','finished','forfeit'].includes(status);
   const hasScore=Number(m.team1Score)>=0&&Number(m.team2Score)>=0;
   // Live fixtures without a real score yet (the feed sends -1 : -1) show LIVE instead of the placeholder.
   const score=live&&!hasScore?t('home.competition.live','LIVE'):done||live?esc(m.team1Score+' : '+m.team2Score):'VS';
   return `<a class="home-match" href="/league">
-   <span class="home-match-meta"><span class="home-match-date">${esc(dateTimeLabel(m.scheduledTime))} · ${esc(homeLeagueNames[m.leagueId]||m.leagueId||'')}</span><span class="home-match-stage">${esc(stageLabel(m))}</span><span class="home-match-state ${live?'is-live':''}">${live?t('home.competition.live','LIVE'):done?t('home.competition.final','FINAL'):esc(m.bestOf?'BO'+m.bestOf:t('home.competition.upcoming','UPCOMING'))}</span></span>
+   <span class="home-match-meta"><span class="home-match-date">${esc(dateTimeLabel(m.scheduledTime))} · ${esc(homeLeagueNames[m.leagueId]||m.leagueId||'')}</span><span class="home-match-stage">${esc(stageLabel(m))}</span>${!live&&!done&&!isNaN(matchEpoch(m.scheduledTime))?`<span class="home-match-state cd" data-start="${matchEpoch(m.scheduledTime)}">${esc(countdownShort(matchEpoch(m.scheduledTime)-Date.now()))}</span>`:`<span class="home-match-state ${live?'is-live':''}">${live?t('home.competition.live','LIVE'):done?t('home.competition.final','FINAL'):esc(m.bestOf?'BO'+m.bestOf:t('home.competition.upcoming','UPCOMING'))}</span>`}</span>
    <span class="home-match-team home-match-left">${teamMark(a)}<b>${esc(a.name||a.shortName||m.team1Id)}</b></span>
    <strong class="home-match-vs">${score}</strong>
    <span class="home-match-team home-match-right"><b>${esc(b.name||b.shortName||m.team2Id)}</b>${teamMark(b)}</span>
@@ -185,4 +201,4 @@ async function drawCompetition(){
   strip.querySelectorAll('[data-to]').forEach(b=>countTo(b,vals[b.dataset.to]??+b.dataset.to,1100))}).observe(strip);
  drawPulse();tips();drawBoard();
  addEventListener('focus',drawBoard);
-})();
+})();

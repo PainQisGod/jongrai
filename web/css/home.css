@@ -223,3 +223,25 @@ footer .sp{margin-left:auto}
   .tipcard{min-height:260px}
   footer .sp{margin-left:0}
 }
+
+/* ---------- next match: a big ticking countdown above the match list ---------- */
+.next-match{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;margin:18px 0 6px;padding:22px 16px 20px;
+  border:1px solid rgba(228,181,83,.2);border-radius:var(--r-lg);text-decoration:none;color:inherit;
+  background:radial-gradient(ellipse 70% 90% at 50% 0%,rgba(228,181,83,.09),transparent 70%);transition:border-color .2s}
+.next-match:hover{border-color:var(--gold-lo)}
+.nm-eyebrow{font:600 10px/1.4 var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.lang-km .nm-eyebrow{font-family:var(--body);letter-spacing:0;text-transform:none;font-size:12px}
+.nm-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;width:100%}
+.nm-team{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:0}
+.nm-team.r{justify-content:flex-start}
+.nm-team b{font:600 15px/1.2 var(--display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm-team img,.nm-team .home-team-mark{width:34px;height:34px;flex:none;object-fit:contain}
+.nm-teams i{font:600 11px var(--display);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.nm-clock{font:600 clamp(30px,4vw,40px)/1 var(--display);letter-spacing:.04em;color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.nm-clock.cd-soon{color:var(--ember)}
+.nm-clock.cd-due{font-size:22px;color:var(--ink-2)}
+.lang-km .nm-clock{font-family:var(--display)}
+.nm-when{font-size:12px;color:var(--ink-3)}
+.home-match-state.cd{color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.home-match-state.cd.cd-soon{color:var(--ember)}
+@media (max-width:600px){.nm-team{flex-direction:column-reverse;gap:6px}.nm-team.r{flex-direction:column}.nm-team b{white-space:normal;font-size:13px}}

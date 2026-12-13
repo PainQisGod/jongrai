@@ -115,7 +115,8 @@ function renderNationalMatches(){
    const scored=done||(live&&s1>=0&&s2>=0);
    const score=scored?'<span class="'+(s1>s2?'w':'')+'">'+s1+'</span><i>:</i><span class="'+(s2>s1?'w':'')+'">'+s2+'</span>':'<em>'+escN(t('pl.vs','vs'))+'</em>';
    const round=isGroup(m)?'':roundLabel(m.match_type);
-   const tag=done?'':'<span class="mrow-status '+(statusClass[m.status]||'')+'">'+escN(statusLabel(m.status))+'</span>';
+   const at=m.status==='scheduled'?matchEpoch(m.scheduled_time):NaN;
+   const tag=done?'':!isNaN(at)&&at>Date.now()-6*3600e3?'<span class="mrow-cd" data-start="'+at+'">'+escN(countdownShort(at-Date.now()))+'</span>':'<span class="mrow-status '+(statusClass[m.status]||'')+'">'+escN(statusLabel(m.status))+'</span>';
    return '<div class="mrow">'+nRowWhen(m.scheduled_time)+matchCountry(m.team1_id,'l '+(done&&s1<s2?'is-lose':''))+'<div class="mrow-score">'+score+'</div>'+matchCountry(m.team2_id,'r '+(done&&s2<s1?'is-lose':''))
     +'<div class="mrow-meta">'+(round?'<span class="mrow-round">'+escN(round)+'</span>':'')+(bo?'<span class="mrow-bo">'+bo+'</span>':'')+tag+'</div></div>';
   };
