@@ -2,13 +2,13 @@ team_id,league_id,season,name,short_name,logo,founded,city,coach,status,group,cl
 # MDL Indonesia Season 14
 aex,mdl_id,Season 14,Alter Ego X,AEX,Alter_Ego_X.png,,,,active,,alter_ego_x
 btra,mdl_id,Season 14,Bigetron Academy,BTRA,Bigetron_Academy.png,,,,active,,bigetron_academy
-dewa,mdl_id,Season 14,Dewa United Heka,DEWA,Dewa_United_Heka.png,,,,active,,dewa_united_heka
+duh,mdl_id,Season 14,Dewa United Heka,DEWA,Dewa_United_Heka.png,,,,active,,dewa_united_heka
 evos,mdl_id,Season 14,EVOS Icon,EVOS,EVOS_Icon.png,,,,active,,evos_icon
-geek,mdl_id,Season 14,Geek Fam Jr,GEEK,Geek_Fam.png,,,,active,,geek_fam_jr
-navi,mdl_id,Season 14,Natus Vincere Junior,NAVI,Natus_Vincere_Junior.png,,,,active,,natus_vincere_junior
+gfjr,mdl_id,Season 14,Geek Fam Jr,GEEK,Geek_Fam.png,,,,active,,geek_fam_jr
+nvjr,mdl_id,Season 14,Natus Vincere Junior,NAVI,Natus_Vincere_Junior.png,,,,active,,natus_vincere_junior
 oncp,mdl_id,Season 14,ONIC Prime,ONCP,ONIC_Esports.png,,,,active,,onic_prime
-rrq,mdl_id,Season 14,RRQ Sena,RRQ,RRQ.png,,,,active,,rrq_sena
-tlid,mdl_id,Season 14,Team Liquid Academy ID,TLID,Team_Liquid.png,,,,active,,team_liquid_id_academy
+rrqs,mdl_id,Season 14,RRQ Sena,RRQ,RRQ.png,,,,active,,rrq_sena
+tlid,mdl_id,Season 14,Team Liquid Academy ID,TLID,Team_Liquid.png,,,,active,,team_liquid_academy_id
 trix,mdl_id,Season 14,Ixon TRB,TRIX,Ixon_TRB.png,,,,active,,ixon_trb
 kage,mdl_id,Season 14,Kagendra,KAGE,Kagendra.png,,,,active,,kagendra
 sdw,mdl_id,Season 14,Shadow Esports,SDW,Shadow_Esports.png,,,,active,,shadow_esports
@@ -16,3 +16,29 @@ cfg,mdl_id,Season 14,Cosmic Frogs,CFG,Cosmic_Frogs.png,,,,active,,cosmic_frogs
 vl,mdl_id,Season 14,VL Team,VL,VL_Team.png,,,,active,,vl_team
 vesa,mdl_id,Season 14,Vesakha Esports,VESA,Vesakha_Esports.png,,,,active,,vesakha_esports
 onpw,mdl_id,Season 14,ONIC Pertiwi,ONPW,ONIC_Esports.png,,,,active,,onic_pertiwi
+# MDL Philippines Season 8
+rorh,mdl_ph,Season 8,Aurora Hunters,RORH,Aurora_Gaming.png,,,,active,A,aurora_hunters
+oncu,mdl_ph,Season 8,ONIC Uprising,ONCU,ONIC_Esports.png,,,,active,B,onic_uprising
+flca,mdl_ph,Season 8,Team Falcons Academy,FLCA,Team_Falcons.png,,,,active,B,team_falcons_academy
+tlph,mdl_ph,Season 8,Team Liquid Academy PH,TLPH,Team_Liquid.png,,,,active,A,team_liquid_academy_ph
+tncv,mdl_ph,Season 8,TNC x Voltes PH,TNCV,TNC_x_Voltes_PH.png,,,,active,B,tnc_x_voltes_ph
+twrw,mdl_ph,Season 8,Twisted Minds RWE,TWRW,Twisted_Minds_RWE.png,,,,active,A,twisted_minds_rwe
+mnrv,mdl_ph,Season 8,Minerva Esports,MNRV,Minerva_Esports.png,,,,active,A,minerva_esports
+mmtm,mdl_ph,Season 8,Martial Mayhem TM,MMTM,Martial_Mayhem_TM.png,,,,active,B,martial_mayhem_tm
+duph,mdl_ph,Season 8,Dewa United PH,DUPH,Dewa_United_PH.png,,,,active,A,dewa_united_ph
+fire,mdl_ph,Season 8,Team Fuego,FIRE,TEAM_FUEGO.png,,,,active,B,team_fuego
+rawr,mdl_ph,Season 8,Panthera DE,RAWR,MDL_Philippines.png,,,,active,B,panthera_de
+sxt,mdl_ph,Season 8,Shinori x Totch Esports,SXT,MDL_Philippines.png,,,,active,A,shinori_x_totch_esports
+# MAL Malaysia Season 6
+srga,mal_my,Season 6,Selangor Red Giants Academy,SRGA,Selangor_Red_Giants.png,,,,active,A,selangor_red_giants_academy
+pdrm,mal_my,Season 6,Team Rey x PDRM Esports,PDRM,Team_Rey_x_PDRM_Esports.png,,,,active,B,team_rey_x_pdrm_esports
+pix,mal_my,Season 6,Pixel Esports,PIX,Pixel_Esports.png,,,,active,A,pixel_esports
+gmxk,mal_my,Season 6,GamesMY Kelantan,GMXK,GamesMY_Kelantan.png,,,,active,B,gamesmy_kelantan
+ar,mal_my,Season 6,Arif Esports,AR,Arif_Esports.png,,,,active,A,arif_esports
+oust,mal_my,Season 6,Outcast,OUST,Outcast.png,,,,active,B,outcast
+arc,mal_my,Season 6,Borneo Arcanis Fusion Esports,ARC,Borneo_Arcanis_Fusion_Esports.png,,,,active,B,borneo_arcanis_fusion_esports
+op,mal_my,Season 6,On Point Esports,OP,On_Point_Esports.png,,,,active,A,on_point_esports
+king,mal_my,Season 6,DX Kingz,KING,DX_Kingz.png,,,,active,A,dx_kingz
+so,mal_my,Season 6,Stark Origin,SO,Stark_Origin.png,,,,active,B,stark_origin
+vlad,mal_my,Season 6,VLAD Esports,VLAD,VLAD_Esports.png,,,,active,A,vlad_esports
+hgoz,mal_my,Season 6,HG x Originz,HGOZ,HG_x_ORIGINZ.png,,,,active,B,hg_x_originz
