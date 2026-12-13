@@ -443,3 +443,8 @@ details.mc>summary.mrow{list-style:none;padding:14px 4px}
 /* Cambodian events never change Club ELO: their finished matches say so */
 .mrow-unrated{font:600 9.5px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);padding:3px 7px;border:1px dashed var(--hair-2);border-radius:999px}
 .lang-km .mrow-unrated{font-family:var(--body);letter-spacing:0;text-transform:none;font-size:11px}
+
+/* standings with more than one stage (for example Group Stage + Last Chance): pills switch the table */
+.stage-bar{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.stage-bar[hidden]{display:none}
+#standingsPanel [hidden]{display:none!important}   /* hidden tables stay hidden even where a class sets display */

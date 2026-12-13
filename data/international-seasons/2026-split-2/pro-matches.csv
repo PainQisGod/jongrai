@@ -1,4 +1,4 @@
-match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduledd_time,completed_time,match_type,best_of,mvp
+match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp,stage
 # MCT Southeast Asia 2026
 mct_sea_2026_gs_1,mct_sea,2026,1,1,esb,189,0,1,finished,2026-12-09 - 13:10 ICT,,group,1,SuperJ1nzhi
 mct_sea_2026_gs_2,mct_sea,2026,1,1,ten,evil,0,1,finished,2026-12-09 - 14:10 ICT,,group,1,Brayyy
@@ -9,9 +9,9 @@ mct_sea_2026_gs_6,mct_sea,2026,1,1,fcon,vgr,1,0,finished,2026-12-09 - 18:10 ICT,
 mct_sea_2026_gs_7,mct_sea,2026,1,1,189,sgp,0,1,finished,2026-12-09 - 19:10 ICT,,group,1,Daylight
 mct_sea_2026_gs_8,mct_sea,2026,1,1,evil,3v,1,0,finished,2026-12-09 - 20:10 ICT,,group,1,Vennn
 mct_sea_2026_gs_9,mct_sea,2026,1,1,bac,vgr,0,1,finished,2026-12-09 - 21:10 ICT,,group,1,BOXI
-mct_sea_2026_lc_1,mct_sea,2026,1,2,esb,3v,0,1,finished,2026-12-10 - 13:10 ICT,,last chance,1,Raizel
-mct_sea_2026_lc_2,mct_sea,2026,1,2,esb,bac,1,0,finished,2026-12-10 - 14:10 ICT,,last chance,1,Cepp
-mct_sea_2026_lc_3,mct_sea,2026,1,2,3v,bac,1,0,finished,2026-12-10 - 15:10 ICT,,last chance,1,Jack
+mct_sea_2026_lc_1,mct_sea,2026,1,2,esb,3v,0,1,finished,2026-12-10 - 13:10 ICT,,last chance,1,Raizel,Last Chance
+mct_sea_2026_lc_2,mct_sea,2026,1,2,esb,bac,1,0,finished,2026-12-10 - 14:10 ICT,,last chance,1,Cepp,Last Chance
+mct_sea_2026_lc_3,mct_sea,2026,1,2,3v,bac,1,0,finished,2026-12-10 - 15:10 ICT,,last chance,1,Jack,Last Chance
 mct_sea_2026_gs_10,mct_sea,2026,1,2,flca,btra,2,1,finished,2026-12-10 - 16:10 ICT,,group,3,
 mct_sea_2026_gs_11,mct_sea,2026,1,2,flca,srga,2,0,finished,2026-12-10 - 18:40 ICT,,group,3,
 mct_sea_2026_gs_12,mct_sea,2026,1,2,btra,srga,2,0,finished,2026-12-10 - 21:10 ICT,,group,3,
@@ -90,4 +90,4 @@ mct_amer_2026_sao_paulo_south_po_5,mct_amer,2026 Sao Paulo,6,2,9z,dmx,3,2,finish
 mct_amer_2026_sao_paulo_south_po_6,mct_amer,2026 Sao Paulo,6,3,a7,octa,3,2,finished,2026-10-25 - 15:00 CT,,lower semifinal,5
 mct_amer_2026_sao_paulo_south_po_7,mct_amer,2026 Sao Paulo,7,1,dmx,a7,3,0,finished,2026-10-30 - 14:00 CT,,lower final,5
 mct_amer_2026_sao_paulo_south_po_8,mct_amer,2026 Sao Paulo,7,2,9z,dmx,2,4,finished,2026-10-31 - 14:00 CT,,grand final,7
-mct_amer_2026_sao_paulo_grand_final,mct_amer,2026 Sao Paulo,8,1,lyon,dmx,1,4,finished,2026-11-14 - 14:00 CT,,grand final,7
+mct_amer_2026_sao_paulo_grand_final,mct_amer,2026 Sao Paulo,8,1,lyon,dmx,1,4,finished,2026-11-14 - 14:00 CT,,grand final,7

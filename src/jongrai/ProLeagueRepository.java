@@ -122,7 +122,7 @@ public final class ProLeagueRepository {
             for (Csv.Row r : Csv.read(file, 13)) {
                 ProMatch m = new ProMatch(r.text(0), r.text(1), r.text(2), r.integer(3, 0), r.integer(4, 0),
                         r.text(5), r.text(6), r.integer(7, -1), r.integer(8, -1),
-                        r.text(9), r.text(10), r.text(11), r.text(12), r.integer(13, 0), r.text(14));
+                        r.text(9), r.text(10), r.text(11), r.text(12), r.integer(13, 0), r.text(14), r.text(15));
                 if (!seen.add(m.id())) throw r.fail("duplicate match '" + m.id() + "'");
                 matches.computeIfAbsent(m.leagueId(), k -> new ArrayList<>()).add(m);
             }
@@ -261,20 +261,54 @@ public final class ProLeagueRepository {
      * appears, so a team that has not played yet shows 0-0.
      */
     public List<ProStanding> standings(String leagueId, String season) {
+        return standings(leagueId, season, "");
+    }
+
+    /**
+     * The extra standings stages of a season, in the order they first appear in the schedule: the distinct
+     * non-blank {@code stage} values of its matches (for example "Last Chance"). The main table ("") is not listed.
+     */
+    public List<String> stages(String leagueId, String season) {
+        List<String> stages = new ArrayList<>();
+        for (ProMatch m : matches(leagueId, season)) {
+            if (!m.stage().isBlank() && stages.stream().noneMatch(x -> x.equalsIgnoreCase(m.stage()))) stages.add(m.stage());
+        }
+        return List.copyOf(stages);
+    }
+
+    /**
+     * One standings stage. stage "" is the main table: regular-season and group matches without a stage, every
+     * registered team, split by each team's group. A named stage is its own single table: only the matches
+     * tagged with that stage, and only the teams that play in them, starting from zero.
+     */
+    public List<ProStanding> standings(String leagueId, String season, String stage) {
+        boolean main = stage == null || stage.isBlank();
         ProLeague league = competition(leagueId, season);
         PointsRule rule = league == null ? PointsRule.DEFAULT : PointsRule.parse(league.pointsRule());
         Map<String, int[]> row = new LinkedHashMap<>();           // won, lost, gf, ga, drawn, points
         Map<String, StringBuilder> results = new LinkedHashMap<>(); // W/L/D in date order
         List<TableRanker.Game> played = new ArrayList<>();          // every counted series, for the tiebreakers
-        for (ProTeam t : teamsInLeague(leagueId, season)) {
-            row.put(t.id(), new int[6]);
-            results.put(t.id(), new StringBuilder());
+        if (main) {
+            for (ProTeam t : teamsInLeague(leagueId, season)) {
+                row.put(t.id(), new int[6]);
+                results.put(t.id(), new StringBuilder());
+            }
+        } else {
+            for (ProMatch m : matches(leagueId, season)) {          // every team scheduled in the stage, even before it plays
+                if (!m.stage().equalsIgnoreCase(stage)) continue;
+                for (String id : List.of(m.team1Id(), m.team2Id())) {
+                    row.putIfAbsent(id, new int[6]);
+                    results.putIfAbsent(id, new StringBuilder());
+                }
+            }
         }
         String last = "";
         for (ProMatch m : matches(leagueId, season)) {          // already sorted by scheduled time
             boolean done = m.status().equals("finished") || m.status().equals("completed") || m.status().equals("forfeit");
-            String stage = m.matchType() == null ? "" : m.matchType().trim().toLowerCase(Locale.ROOT);
-            boolean tableStage = stage.equals("regular") || stage.equals("group") || stage.equals("group stage");
+            String type = m.matchType() == null ? "" : m.matchType().trim().toLowerCase(Locale.ROOT);
+            boolean tableStage = main
+                    ? m.stage().isBlank() && (type.equals("regular") || type.equals("group") || type.equals("group stage"))
+                    : m.stage().equalsIgnoreCase(stage);
             if (!done || !tableStage || m.team1Score() < 0 || m.team2Score() < 0) continue;
             int[] a = row.computeIfAbsent(m.team1Id(), k -> new int[6]);
             int[] b = row.computeIfAbsent(m.team2Id(), k -> new int[6]);
@@ -302,7 +336,7 @@ public final class ProLeagueRepository {
         }
         Map<String, String> names = new LinkedHashMap<>();
         Map<String, String> groups = new LinkedHashMap<>();
-        teamsInLeague(leagueId, season).forEach(t -> { names.put(t.id(), t.name()); groups.put(t.id(), t.group()); });
+        teamsInLeague(leagueId, season).forEach(t -> { names.put(t.id(), t.name()); if (main) groups.put(t.id(), t.group()); });
         List<String> order = TableRanker.rank(new ArrayList<>(row.keySet()), id -> groups.getOrDefault(id, ""),
                 id -> names.getOrDefault(id, id), row, played, rule);
         List<ProStanding> table = new ArrayList<>();
@@ -312,7 +346,8 @@ public final class ProLeagueRepository {
             String res = results.getOrDefault(id, new StringBuilder()).toString();
             int position = groupPositions.merge(groups.getOrDefault(id, ""), 1, Integer::sum);
             table.add(new ProStanding(leagueId, id, season, position, r[0] + r[1] + r[4], r[0], r[1], r[4],
-                    r[2], r[3], r[2] - r[3], r[5], streak(res), res.length() > 5 ? res.substring(res.length() - 5) : res, last));
+                    r[2], r[3], r[2] - r[3], r[5], streak(res), res.length() > 5 ? res.substring(res.length() - 5) : res, last,
+                    main ? "" : stage));
         }
         return table;
     }
@@ -382,12 +417,12 @@ public final class ProLeagueRepository {
 
     public record ProStanding(String leagueId, String teamId, String season, int position,
                               int played, int won, int lost, int draw, int gf, int ga, int gd,
-                              int points, String streak, String form, String lastUpdated) {}
+                              int points, String streak, String form, String lastUpdated, String stage) {}
 
     public record ProMatch(String id, String leagueId, String season, int week, int day,
                            String team1Id, String team2Id, int team1Score, int team2Score,
                            String status, String scheduledTime, String completedTime, String matchType,
-                           int bestOf, String mvp) {}
+                           int bestOf, String mvp, String stage) {}
 
     public record ProDraft(String id, String matchId, String leagueId, String season, int gameNumber,
                            String blueTeamId, String redTeamId,

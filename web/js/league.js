@@ -195,20 +195,8 @@ $$('#heroesPanel th[data-sort]').forEach(th=>th.onclick=()=>{
 });
 $('#hsMin').onchange=()=>renderHeroes(hsShown);
 $('#hsScope').onchange=e=>{hsScope=e.target.value;refreshHeroes()};
-function renderStandings(data){
- const body=$('#standingsBody'), empty=$('#standingsEmpty');
- const normalWrap=$('#standingsPanel .stand-wrap'), groupsWrap=$('#standingsGroups');
- const grouped=data.some(s=>(teamsById[s.teamId]?.group||'').trim());
- if(!data.length){body.innerHTML='';groupsWrap.innerHTML='';groupsWrap.hidden=true;normalWrap.hidden=false;empty.hidden=false;return}
- empty.hidden=true;
- if(grouped){
-  normalWrap.hidden=true;groupsWrap.hidden=false;
-  const groups=[...new Set(data.map(s=>(teamsById[s.teamId]?.group||'').trim()).filter(Boolean))].sort();
-  groupsWrap.innerHTML=groups.map(group=>{
-   const rows=data.filter(s=>(teamsById[s.teamId]?.group||'').trim()===group);
-   return `<section class="group-standing">
-    <h3>Group ${esc(group)}</h3>
-    <div class="stand-wrap"><table class="stand group-table"><thead><tr>
+/* One standings table (a group, or a whole extra stage such as "Last Chance"). */
+const standTable=rows=>`<div class="stand-wrap"><table class="stand group-table"><thead><tr>
      <th class="c-pos">#</th><th class="c-team">${esc(t('pl.col.team','Team'))}</th>
      <th title="Matches played">${esc(t('pl.col.p','P'))}</th>
      <th title="Wins">${esc(t('pl.col.w','W'))}</th>
@@ -228,7 +216,51 @@ function renderStandings(data){
       <td class="${s.gd>0?'win':s.gd<0?'loss':'dim'}">${s.gd>0?'+':''}${s.gd}</td>
       <td><span class="pts">${s.points}</span></td>
      </tr>`;
-    }).join('')}</tbody></table></div>
+    }).join('')}</tbody></table></div>`;
+
+/* Standings: the main table (split into groups when teams have one), plus any extra stage of the season.
+   Extra stages come from the matches' stage column; pills switch between them. */
+let standingsStage='';
+function renderStandings(data){
+ const main=data.filter(s=>!s.stage), stages=[...new Set(data.filter(s=>s.stage).map(s=>s.stage))];
+ let bar=$('#standingsStageBar'), extra=$('#standingsStages');
+ if(!bar){
+  bar=document.createElement('div');bar.id='standingsStageBar';bar.className='stage-bar';
+  $('#standingsPanel').prepend(bar);
+  extra=document.createElement('div');extra.id='standingsStages';extra.className='standings-groups';
+  $('#standingsPanel').append(extra);
+ }
+ if(!stages.includes(standingsStage))standingsStage='';
+ if(stages.length){
+  const mainName=main.some(s=>(teamsById[s.teamId]?.group||'').trim())?t('pl.groupStage','Group Stage'):t('pl.regularStage','Regular Season');
+  bar.hidden=false;
+  bar.innerHTML=[['',mainName],...stages.map(x=>[x,x])].map(([k,n])=>`<button type="button" class="season-btn${k===standingsStage?' active':''}" data-stage="${esc(k)}" aria-pressed="${k===standingsStage}">${esc(n)}</button>`).join('');
+  bar.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{standingsStage=btn.dataset.stage;renderStandings(data)});
+ }else{bar.hidden=true;bar.innerHTML=''}
+ if(standingsStage){
+  $('#standingsPanel .stand-wrap').hidden=true;$('#standingsGroups').hidden=true;$('#standingsEmpty').hidden=true;
+  extra.hidden=false;
+  extra.innerHTML=`<section class="group-standing"><h3>${esc(standingsStage)}</h3>${standTable(data.filter(s=>s.stage===standingsStage))}</section>`;
+  return;
+ }
+ extra.hidden=true;extra.innerHTML='';
+ renderMainStandings(main);
+}
+
+function renderMainStandings(data){
+ const body=$('#standingsBody'), empty=$('#standingsEmpty');
+ const normalWrap=$('#standingsPanel .stand-wrap'), groupsWrap=$('#standingsGroups');
+ const grouped=data.some(s=>(teamsById[s.teamId]?.group||'').trim());
+ if(!data.length){body.innerHTML='';groupsWrap.innerHTML='';groupsWrap.hidden=true;normalWrap.hidden=false;empty.hidden=false;return}
+ empty.hidden=true;
+ if(grouped){
+  normalWrap.hidden=true;groupsWrap.hidden=false;
+  const groups=[...new Set(data.map(s=>(teamsById[s.teamId]?.group||'').trim()).filter(Boolean))].sort();
+  groupsWrap.innerHTML=groups.map(group=>{
+   const rows=data.filter(s=>(teamsById[s.teamId]?.group||'').trim()===group);
+   return `<section class="group-standing">
+    <h3>Group ${esc(group)}</h3>
+    ${standTable(rows)}
    </section>`;
   }).join('');
   body.innerHTML='';
@@ -274,9 +306,11 @@ function renderMatches(data,drafts){
  const isGroupStage=m=>['group','group stage'].includes(stageOf(m));
  const isRegular=m=>stageOf(m)==='regular';
  const byTime=(a,b)=>String(a.scheduledTime||'').localeCompare(String(b.scheduledTime||''));
- const regular=data.filter(isRegular).sort(byTime);
- const groupStage=data.filter(isGroupStage).sort(byTime);
- const playoffs=data.filter(m=>!isRegular(m)&&!isGroupStage(m)).sort(byTime);
+ const staged=m=>!!(m.stage||'').trim();
+ const regular=data.filter(m=>isRegular(m)&&!staged(m)).sort(byTime);
+ const groupStage=data.filter(m=>isGroupStage(m)&&!staged(m)).sort(byTime);
+ const extraStages=[...new Set(data.filter(staged).map(m=>m.stage.trim()))];
+ const playoffs=data.filter(m=>!isRegular(m)&&!isGroupStage(m)&&!staged(m)).sort(byTime);
  const row=m=>{
   const done=m.status==='completed'||m.status==='finished'||m.status==='forfeit', live=m.status==='live';
   const ls=m.team1Score, rs=m.team2Score, bo=boOf(m,ls,rs,done);
@@ -296,6 +330,7 @@ function renderMatches(data,drafts){
  const section=(title,items,sub)=>items.length?`<section class="match-stage-section"><h3>${esc(title)}</h3><div class="mday-grid">${days(items,sub)}</div></section>`:'';
  list.innerHTML=section(t('pl.regularStage','Regular Season'),regular,m=>t('pl.weekDayShort','Week {w} · Day {d}',{w:m.week,d:m.day}))
   +section(t('pl.groupStage','Group Stage'),groupStage,()=>'')
+  +extraStages.map(st=>section(st,data.filter(m=>(m.stage||'').trim()===st).sort(byTime),()=>'')).join('')
   +section(t('pl.playoffs','Playoffs'),playoffs,()=>'');
 }
 // Show one match from a link: open the Matches tab, scroll to its row and let it glow for a moment.

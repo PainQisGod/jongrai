@@ -766,6 +766,11 @@ public final class SelfCheck {
         check(mctSeaStandings.size() == 12
                         && mctSeaStandings.stream().mapToInt(ProLeagueRepository.ProStanding::played).sum() == 24,
                 "MCT SEA group-stage standings include its twelve finished matches and all twelve teams");
+        List<ProLeagueRepository.ProStanding> lastChance = pro.standings("mct_sea", "2026", "Last Chance");
+        check(pro.stages("mct_sea", "2026").equals(List.of("Last Chance")) && lastChance.size() == 3
+                        && lastChance.get(0).teamId().equals("3v") && lastChance.get(0).points() == 2
+                        && lastChance.stream().allMatch(r -> r.played() == 2 && r.stage().equals("Last Chance")),
+                "MCT SEA's Last Chance is its own single round-robin table (3 teams, 3V first), kept out of the group tables");
         check(mctSeaByTeam.get("fcon") != null && mctSeaByTeam.get("fcon").played() == 2
                         && mctSeaByTeam.get("fcon").won() == 2 && mctSeaByTeam.get("fcon").points() == 2,
                 "MCT SEA group-stage wins update the team's played, wins, and points");
