@@ -657,5 +657,7 @@
   "home.next.yourTime": "ម៉ោងរបស់អ្នក",
   "elo.more": "បង្ហាញ {n} ទៀត",
   "elo.less": "បង្ហាញតែ ១០ ដំបូង",
-  "elo.showing": "កំពុងបង្ហាញ {a} ក្នុងចំណោម {b}"
+  "elo.showing": "កំពុងបង្ហាញ {a} ក្នុងចំណោម {b}",
+  "home.next.started": "បានចាប់ផ្ដើម {n} នាទីមុន",
+  "home.next.follow": "តាមដានការប្រកួត →"
 }

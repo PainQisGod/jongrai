@@ -91,20 +91,27 @@ function renderMatches(){
   showingLive?t('home.competition.liveMatches','Live Matches'):
   showingUpcoming?t('home.competition.matches','Upcoming Matches'):t('home.competition.latest','Latest Results');
  if(!list.length){host.innerHTML='<p class="leader-empty">'+t('home.competition.none','There are no upcoming fixtures recorded for this season yet.')+' <a href="/league">'+t('home.competition.schedule','View the full schedule ↗')+'</a></p>';return}
- // The very next match gets a big ticking countdown above the list.
- const next=upcoming.find(m=>!isNaN(matchEpoch(m.scheduledTime)));
- let nextHtml='';
- if(next){
-  const at=matchEpoch(next.scheduledTime),a=teamData(next.team1Id,next.leagueId),b=teamData(next.team2Id,next.leagueId);
-  const local=new Date(at).toLocaleString(LANG==='km'?'km-KH':undefined,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-  nextHtml=`<a class="next-match" href="${esc(matchLink(next))}">
-   <span class="nm-eyebrow">${esc(t('home.next.title','Next match'))} · ${esc(homeLeagueNames[next.leagueId]||next.leagueId||'')} · ${esc(stageLabel(next))}</span>
-   <span class="nm-teams"><span class="nm-team">${teamMark(a)}<b>${esc(a.name||a.shortName||next.team1Id)}</b></span><i>${esc(t('pl.vs','vs'))}</i><span class="nm-team r"><b>${esc(b.name||b.shortName||next.team2Id)}</b>${teamMark(b)}</span></span>
-   <span class="nm-clock num" data-start="${at}" data-cd="clock">${esc(countdownClock(at-Date.now()))}</span>
-   <span class="nm-when">${esc(t('home.next.yourTime','Your time'))}: ${esc(local)}${next.bestOf?' · Bo'+esc(next.bestOf):''}</span>
-  </a>`;
- }
- host.innerHTML=nextHtml+list.filter(m=>m!==next).map(m=>{
+ // Spotlight: every live match first (big score, pulsing LIVE); with nothing live, the next match and its countdown.
+ const spotOf=(m,isLive)=>{
+  const at=matchEpoch(m.scheduledTime),a=teamData(m.team1Id,m.leagueId),b=teamData(m.team2Id,m.leagueId);
+  const head=`<span class="nm-eyebrow">${isLive?`<b class="nm-live">${esc(t('home.competition.live','LIVE'))}</b>`:esc(t('home.next.title','Next match'))} · ${esc(homeLeagueNames[m.leagueId]||m.leagueId||'')} · ${esc(stageLabel(m))}</span>`;
+  const teams=`<span class="nm-teams"><span class="nm-team">${teamMark(a)}<b>${esc(a.name||a.shortName||m.team1Id)}</b></span><i>${esc(t('pl.vs','vs'))}</i><span class="nm-team r"><b>${esc(b.name||b.shortName||m.team2Id)}</b>${teamMark(b)}</span></span>`;
+  let mid,foot;
+  if(isLive){
+   const s1=Number(m.team1Score),s2=Number(m.team2Score),scored=s1>=0&&s2>=0;
+   mid=`<span class="nm-score num">${scored?`<span class="${s1>s2?'w':''}">${s1}</span><i>:</i><span class="${s2>s1?'w':''}">${s2}</span>`:esc(t('home.competition.live','LIVE'))}</span>`;
+   const started=!isNaN(at)&&at<Date.now()?Math.round((Date.now()-at)/60000):null;
+   foot=`<span class="nm-when">${started!==null?esc(t('home.next.started','Started {n} min ago',{n:started}))+' · ':''}${m.bestOf?'Bo'+esc(m.bestOf)+' · ':''}${esc(t('home.next.follow','Follow the match →'))}</span>`;
+  }else{
+   const local=new Date(at).toLocaleString(LANG==='km'?'km-KH':undefined,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+   mid=`<span class="nm-clock num" data-start="${at}" data-cd="clock">${esc(countdownClock(at-Date.now()))}</span>`;
+   foot=`<span class="nm-when">${esc(t('home.next.yourTime','Your time'))}: ${esc(local)}${m.bestOf?' · Bo'+esc(m.bestOf):''}</span>`;
+  }
+  return `<a class="next-match${isLive?' is-live':''}" href="${esc(matchLink(m))}">${head}${teams}${mid}${foot}</a>`;
+ };
+ const spot=liveMatches.length?liveMatches:upcoming.filter(m=>!isNaN(matchEpoch(m.scheduledTime))).slice(0,1);
+ const nextHtml=spot.map(m=>spotOf(m,liveMatches.length>0)).join('');
+ host.innerHTML=nextHtml+list.filter(m=>!spot.includes(m)).map(m=>{
   const a=teamData(m.team1Id,m.leagueId),b=teamData(m.team2Id,m.leagueId);
   const status=String(m.status).toLowerCase(),live=status==='live',done=['completed','finished','forfeit'].includes(status);
   const hasScore=Number(m.team1Score)>=0&&Number(m.team2Score)>=0;
