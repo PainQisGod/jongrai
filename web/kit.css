@@ -250,8 +250,9 @@ kbd{font:600 11px/1 var(--display);padding:3px 5px;border-radius:4px;border:1px 
 .sub-page .tabs{overflow-x:auto;scrollbar-width:none}
 .sub-page .tabs::-webkit-scrollbar{display:none}
 .sub-page .tab{flex:none;white-space:nowrap}
-/* build stamp: tiny and out of the way on every page (the draft board does not load pages.css) */
-.build{position:fixed;right:8px;bottom:6px;z-index:2;color:var(--stone-4);font:10px ui-monospace,Consolas,monospace}
+/* build stamp: tiny and out of the way on every page (the draft board does not load pages.css).
+   Only the stamp the server adds right inside <body>: hero build cards also use the class "build". */
+body > .build{position:fixed;right:8px;bottom:6px;z-index:2;color:var(--stone-4);font:10px ui-monospace,Consolas,monospace}
 
 /* phones: the bar keeps everything inside the screen, in compact form */
 @media (max-width:520px){

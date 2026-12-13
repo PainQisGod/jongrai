@@ -26,4 +26,4 @@ main input:focus,main select:focus{border-color:var(--gold-lo);outline:none}
 footer{border-top:1px solid var(--hair);margin-top:48px;padding:20px 24px;color:var(--ink-3);font-size:12px;
   display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 footer .sp{margin-left:auto}
-.build{position:fixed;right:8px;bottom:6px;z-index:2;color:var(--stone-4);font:10px ui-monospace,Consolas,monospace}
+body > .build{position:fixed;right:8px;bottom:6px;z-index:2;color:var(--stone-4);font:10px ui-monospace,Consolas,monospace}
