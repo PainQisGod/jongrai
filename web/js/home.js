@@ -54,6 +54,9 @@ async function drawNews(){
 }
 
 let homeLeague=null,homeTeams={},homeLeagueNames={},homeAllMatches=[],homeElo=[];
+// Which page shows each competition: domestic leagues live on /league, international events on /international.
+const homeRoute={},homeSeason={};
+const matchLink=m=>(homeRoute[m.leagueId]||'/league')+'?league='+encodeURIComponent(m.leagueId||'')+'&season='+encodeURIComponent(m.season||homeSeason[m.leagueId]||'')+'&match='+encodeURIComponent(m.id||'');
 function teamData(id,leagueId){return homeTeams[String(leagueId||'')+'|'+String(id)]||{id,name:id,shortName:id,logo:''}}
 function teamMark(team){return team.logo?'<img src="/teams/'+encodeURIComponent(team.logo)+'" alt="" loading="lazy" onerror="this.remove()">':'<span class="home-team-mark">'+esc((team.shortName||team.name||'?').slice(0,2))+'</span>'}
 function dateTimeLabel(value){
@@ -94,7 +97,7 @@ function renderMatches(){
  if(next){
   const at=matchEpoch(next.scheduledTime),a=teamData(next.team1Id,next.leagueId),b=teamData(next.team2Id,next.leagueId);
   const local=new Date(at).toLocaleString(LANG==='km'?'km-KH':undefined,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-  nextHtml=`<a class="next-match" href="/league">
+  nextHtml=`<a class="next-match" href="${esc(matchLink(next))}">
    <span class="nm-eyebrow">${esc(t('home.next.title','Next match'))} · ${esc(homeLeagueNames[next.leagueId]||next.leagueId||'')} · ${esc(stageLabel(next))}</span>
    <span class="nm-teams"><span class="nm-team">${teamMark(a)}<b>${esc(a.name||a.shortName||next.team1Id)}</b></span><i>${esc(t('pl.vs','vs'))}</i><span class="nm-team r"><b>${esc(b.name||b.shortName||next.team2Id)}</b>${teamMark(b)}</span></span>
    <span class="nm-clock num" data-start="${at}" data-cd="clock">${esc(countdownClock(at-Date.now()))}</span>
@@ -107,7 +110,7 @@ function renderMatches(){
   const hasScore=Number(m.team1Score)>=0&&Number(m.team2Score)>=0;
   // Live fixtures without a real score yet (the feed sends -1 : -1) show LIVE instead of the placeholder.
   const score=live&&!hasScore?t('home.competition.live','LIVE'):done||live?esc(m.team1Score+' : '+m.team2Score):'VS';
-  return `<a class="home-match" href="/league">
+  return `<a class="home-match" href="${esc(matchLink(m))}">
    <span class="home-match-meta"><span class="home-match-date">${esc(dateTimeLabel(m.scheduledTime))} · ${esc(homeLeagueNames[m.leagueId]||m.leagueId||'')}</span><span class="home-match-stage">${esc(stageLabel(m))}</span>${!live&&!done&&!isNaN(matchEpoch(m.scheduledTime))?`<span class="home-match-state cd" data-start="${matchEpoch(m.scheduledTime)}">${esc(countdownShort(matchEpoch(m.scheduledTime)-Date.now()))}</span>`:`<span class="home-match-state ${live?'is-live':''}">${live?t('home.competition.live','LIVE'):done?t('home.competition.final','FINAL'):esc(m.bestOf?'BO'+m.bestOf:t('home.competition.upcoming','UPCOMING'))}</span>`}</span>
    <span class="home-match-team home-match-left">${teamMark(a)}<b>${esc(a.name||a.shortName||m.team1Id)}</b></span>
    <strong class="home-match-vs">${score}</strong>
@@ -151,6 +154,7 @@ async function drawCompetition(){
   ...(Array.isArray(leagues)?leagues:[]),
   ...(Array.isArray(tournaments)?tournaments:[])
  ];
+ (Array.isArray(tournaments)?tournaments:[]).forEach(l=>{if(l&&l.id)homeRoute[l.id]='/international'});
  if(!competitions.length){
   host.innerHTML='<p class="leader-empty">'+t('home.competition.unavailable','Competition data is not available yet.')+' <a href="/league">'+t('home.competition.open','Open Pro League ↗')+'</a></p>';
   return;
@@ -180,6 +184,7 @@ async function drawCompetition(){
  await Promise.all(Array.from({length:Math.min(3,latestLeagues.length)},worker));
  packs.filter(Boolean).forEach(p=>{
   homeLeagueNames[p.league.id]=p.league.name;
+  homeSeason[p.league.id]=p.league.season;
   p.teams.forEach(tm=>homeTeams[p.league.id+'|'+tm.id]=tm);
  });
  homeAllMatches=packs.filter(Boolean).flatMap(p=>p.matches);

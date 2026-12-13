@@ -30,7 +30,15 @@ async function loadLeagues(){
   leagues=await call(COMPETITION_CONFIG.endpoint||'/api/leagues');
   if(leagues.error)throw new Error(leagues.error);
   leagueOrder=[...new Set(leagues.map(l=>l.id))];
-  if(leagues.length) selectLeague(leagues[0].id);
+  // A link like /league?league=mpl-kh&season=2026-split-2&match=M123 (used by the home page) opens that exact match.
+  const want=new URLSearchParams(location.search);
+  const wantLeague=want.get('league'),wantSeason=want.get('season'),wantMatch=want.get('match');
+  if(wantLeague&&leagues.some(l=>l.id===wantLeague)){
+   if(wantSeason&&leagues.some(l=>l.id===wantLeague&&l.season===wantSeason))lastSeason[wantLeague]=wantSeason;
+   await selectLeague(wantLeague);
+   if(wantMatch)focusMatch(wantMatch);
+  }
+  else if(leagues.length) selectLeague(leagues[0].id);
   else if(COMPETITION_CONFIG.emptyText){
    $('#leagueBar').innerHTML=`<span class="empty">${esc(COMPETITION_CONFIG.emptyText)}</span>`;
    $('#seasonBar').innerHTML=''; $('#tabs').hidden=true;
@@ -279,7 +287,7 @@ function renderMatches(data,drafts){
   const at=m.status==='scheduled'?matchEpoch(m.scheduledTime):NaN;
   const tag=done?'':!isNaN(at)&&at>Date.now()-6*3600e3?`<span class="mrow-cd" data-start="${at}">${esc(countdownShort(at-Date.now()))}</span>`:`<span class="mrow-status ${STATUS_CLS[m.status]||''}">${esc(statusTxt(m.status))}</span>`;
   const open=draftMatchIds.has(m.id);
-  return `<div class="mrow${open?' has-draft':''}"${open?` data-match="${esc(m.id)}" role="button" tabindex="0" title="${esc(t('pl.openDraft','Open the draft'))}"`:''}>
+  return `<div class="mrow${open?' has-draft':''}" id="match-${esc(m.id)}"${open?` data-match="${esc(m.id)}" role="button" tabindex="0" title="${esc(t('pl.openDraft','Open the draft'))}"`:''}>
    ${rowWhen(m.scheduledTime)}${matchTeam(m.team1Id,'l '+s1)}<div class="mrow-score">${score}</div>${matchTeam(m.team2Id,'r '+s2)}
    <div class="mrow-meta">${round?`<span class="mrow-round">${esc(round)}</span>`:''}${bo?`<span class="mrow-bo">${bo}</span>`:''}${tag}${open?'<span class="mrow-go" aria-hidden="true">›</span>':''}</div>
   </div>`;
@@ -289,6 +297,17 @@ function renderMatches(data,drafts){
  list.innerHTML=section(t('pl.regularStage','Regular Season'),regular,m=>t('pl.weekDayShort','Week {w} · Day {d}',{w:m.week,d:m.day}))
   +section(t('pl.groupStage','Group Stage'),groupStage,()=>'')
   +section(t('pl.playoffs','Playoffs'),playoffs,()=>'');
+}
+// Show one match from a link: open the Matches tab, scroll to its row and let it glow for a moment.
+function focusMatch(id){
+ setTab('matches');
+ const row=document.getElementById('match-'+id);
+ if(!row)return;
+ requestAnimationFrame(()=>{
+  row.scrollIntoView({behavior:'smooth',block:'center'});
+  row.classList.add('is-target');
+  setTimeout(()=>row.classList.remove('is-target'),4200);
+ });
 }
 // A match row with a recorded draft opens that draft in the Drafts tab.
 function openDraft(id){
