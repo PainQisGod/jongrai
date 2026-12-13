@@ -4,9 +4,9 @@
 # match_type: group for group-stage matches; playoff for knockout matches.
 # status: scheduled, live, finished, forfeit, postponed, cancelled.
 match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp
-iesf_2026_women_po_1,iesf_2026_women,2026,1,1,idn,tur,,,scheduled,2026-12-15 - 00:00 WIB,,upper semifinal,3,
-iesf_2026_women_po_2,iesf_2026_women,2026,1,1,egy,arg,,,scheduled,2026-12-15 - 00:00 WIB,,upper semifinal,3,
-iesf_2026_women_po_3,iesf_2026_women,2026,1,2,TBA,TBA,,,scheduled,2026-12-16 - 00:00 WIB,,upper final,3,
-iesf_2026_women_po_4,iesf_2026_women,2026,1,2,TBA,TBA,,,scheduled,2026-12-16 - 00:00 WIB,,lower semifinal,3,
-iesf_2026_women_po_5,iesf_2026_women,2026,1,4,TBA,TBA,,,scheduled,2026-12-18 - 00:00 WIB,,lower final,3,
-iesf_2026_women_po_6,iesf_2026_women,2026,1,4,TBA,TBA,,,scheduled,2026-12-18 - 00:00 WIB,,grand final,5,
+iesf_2026_women_po_1,iesf_2026_women,2026,1,1,idn,tur,,,scheduled,2026-12-15 - 10:00 WIB,,upper semifinal,3,
+iesf_2026_women_po_2,iesf_2026_women,2026,1,1,egy,arg,,,scheduled,2026-12-15 - 12:00 WIB,,upper semifinal,3,
+iesf_2026_women_po_3,iesf_2026_women,2026,1,2,TBA,TBA,,,scheduled,2026-12-16 - 16:00 WIB,,upper final,3,
+iesf_2026_women_po_4,iesf_2026_women,2026,1,2,TBA,TBA,,,scheduled,2026-12-16 - 16:00 WIB,,lower semifinal,3,
+iesf_2026_women_po_5,iesf_2026_women,2026,1,4,TBA,TBA,,,scheduled,2026-12-18 - 16:00 WIB,,lower final,3,
+iesf_2026_women_po_6,iesf_2026_women,2026,1,4,TBA,TBA,,,scheduled,2026-12-18 - 19:00 WIB,,grand final,5,
