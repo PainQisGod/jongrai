@@ -375,3 +375,7 @@ select.ghost option{background:var(--stone-2);color:var(--ink)}
   .deck .lotus svg{width:100%;max-width:380px;justify-self:center}
   .deck .lotus text{font-size:10px}
 }
+@media (max-width:380px){
+  .notches{flex-wrap:wrap;row-gap:12px;gap:2px}.notches .pick{width:6px}.notches .ban{margin:0 1px 4px}.notches .gap{width:6px;margin:0 2px 12px}
+}
+@media (max-width:640px){.tools{flex-wrap:wrap;justify-content:center;max-width:100%}.music{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:8px}}
