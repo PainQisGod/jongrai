@@ -270,3 +270,12 @@ kbd{font:600 11px/1 var(--display);padding:3px 5px;border-radius:4px;border:1px 
   .bar > .mark{width:104px}.bar > .mark .brand-full{width:104px}
   .bar .langsw button,.bar .langsw button[lang=km]{padding:5px}
 }
+/* ELO tables: "Showing 10 of 48 · Show 10 more · Show all" */
+.elo-more{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:20px 0 4px}
+.elo-more:empty{display:none}
+.elo-more .elo-count{font-size:12px;color:var(--ink-3);margin-right:6px}
+.elo-more button{height:38px;padding:0 18px;border-radius:999px;border:1px solid var(--gold-lo);background:var(--gold-wash);color:var(--gold-hi);
+  font:600 11px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:border-color .2s,background .2s}
+.elo-more button.all{background:transparent;border-color:var(--hair-2);color:var(--ink-2)}
+.elo-more button:hover{border-color:var(--gold);color:var(--gold-hi)}
+.lang-km .elo-more button{font-family:var(--body);letter-spacing:0;text-transform:none;font-size:13px}

@@ -654,5 +654,8 @@
   "cd.ms": "ក្នុងរយៈពេល {t}",
   "cd.dClock": "{d}ថ្ងៃ {c}",
   "home.next.title": "ការប្រកួតបន្ទាប់",
-  "home.next.yourTime": "ម៉ោងរបស់អ្នក"
+  "home.next.yourTime": "ម៉ោងរបស់អ្នក",
+  "elo.more": "បង្ហាញ {n} ទៀត",
+  "elo.less": "បង្ហាញតែ ១០ ដំបូង",
+  "elo.showing": "កំពុងបង្ហាញ {a} ក្នុងចំណោម {b}"
 }

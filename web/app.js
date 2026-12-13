@@ -233,3 +233,25 @@ function tickCountdowns() {
   });
 }
 setInterval(tickCountdowns, 1000);
+
+/* ---------- ELO tables: the top 10 first, more on request ---------- */
+const ELO_STEP = 10;
+/** Draws "Showing 10 of 48 · Show 10 more · Show all 48" (or "Show top 10") under an ELO table.
+    state.limit is how many rows the table shows; redraw() renders the table again. */
+function eloMoreBar(host, state, total, redraw) {
+  if (!host) return;
+  if (total <= ELO_STEP) { host.innerHTML = ''; return; }
+  const shown = Math.min(state.limit, total);
+  const buttons = shown < total
+    ? `<button type="button" data-more="${Math.min(total, shown + ELO_STEP)}">${esc(t('elo.more', 'Show {n} more', {n: Math.min(ELO_STEP, total - shown)}))}</button>`
+      + (total - shown > ELO_STEP ? `<button type="button" class="all" data-more="${total}">${esc(t('elo.all', 'Show all {n}', {n: total}))}</button>` : '')
+    : `<button type="button" data-more="${ELO_STEP}">${esc(t('elo.less', 'Show top 10 only'))}</button>`;
+  host.innerHTML = `<span class="elo-count">${esc(t('elo.showing', 'Showing {a} of {b}', {a: shown, b: total}))}</span>` + buttons;
+  host.querySelectorAll('[data-more]').forEach(b => b.onclick = () => {
+    const next = +b.dataset.more, collapsing = next < state.limit;
+    state.limit = next;
+    redraw();
+    // back to the top of the table after collapsing, so the reader is not left far below it
+    if (collapsing) host.parentElement.querySelector('.elo-table-wrap')?.scrollIntoView({behavior: 'smooth', block: 'start'});
+  });
+}
