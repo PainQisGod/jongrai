@@ -286,3 +286,13 @@ body > .build{position:fixed;right:8px;bottom:6px;z-index:2;color:var(--stone-4)
 .elo-level.development{color:var(--jade);border-color:color-mix(in srgb,var(--jade) 45%,transparent)}
 .elo-level.third-party{color:var(--blue-hi);border-color:color-mix(in srgb,var(--blue) 45%,transparent)}
 .lang-km .elo-level{font-family:var(--body);letter-spacing:0;text-transform:none;font-size:10.5px}
+
+/* National Tournament uses the same competition pills and section tabs as the League and International pages
+   (competition.css draws them squarer and larger; these selectors are stronger). */
+body.sub-page .competition-bar .league-btn{border-radius:999px;padding:6px 14px 6px 8px;background:transparent;border-color:var(--hair-2);transition:border-color .2s,color .2s,background .2s}
+body.sub-page .competition-bar .league-btn:hover{border-color:var(--gold-lo)}
+body.sub-page .competition-bar .league-btn.active{background:var(--gold-wash);border-color:var(--gold-lo);color:var(--gold-hi)}
+body.sub-page .competition-tabs{gap:2px}
+body.sub-page .competition-tabs .tab{font-family:var(--display);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:12px 16px;border-bottom-width:1px}
+body.sub-page .competition-tabs .tab.active{color:var(--gold-hi);border-bottom-color:var(--gold)}
+.lang-km body.sub-page .competition-tabs .tab{font-family:var(--body);letter-spacing:0;text-transform:none;font-size:13px}

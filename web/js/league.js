@@ -241,8 +241,8 @@ function renderStandings(data){
   return `<tr>
    <td class="c-pos"><span class="rank${s.position<=3?' r'+s.position:''}">${s.position}</span></td>
    <td class="c-team"><div class="team-cell"><img class="team-logo" src="/teams/${esc(team.logo||'')}" alt="" onerror="this.remove()"><div><div class="team-name">${esc(team.name||s.teamId)}</div><div class="team-short">${esc(teamShort(team))}</div>${teamOrigin(team)?`<div class="team-origin">From ${esc(teamOrigin(team))}</div>`:''}</div></div></td>
-   <td>${s.played}</td><td class="win${dim(s.won)}">${s.won}</td><td class="loss${dim(s.lost)}">${s.lost}</td>
-   <td class="draw${dim(s.draw)}">${s.draw}</td><td>${s.gf}</td><td>${s.ga}</td>
+   <td>${s.played}</td><td class="win${dim(s.won)}">${s.won}</td><td class="draw${dim(s.draw)}">${s.draw}</td>
+   <td class="loss${dim(s.lost)}">${s.lost}</td><td>${s.gf}</td><td>${s.ga}</td>
    <td class="${s.gd>0?'win':s.gd<0?'loss':'dim'}">${s.gd>0?'+':''}${s.gd}</td><td><span class="pts">${s.points}</span></td>
   </tr>`;
  }).join('');
