@@ -62,6 +62,7 @@ public final class SelfCheck {
         section("National events", () -> nationalEvents(home));
         section("National event index", () -> nationalIndex(home));
         section("National repository", () -> nationalRepository(home));
+        section("Drafts belong to their match", () -> draftTeams(home));
         section("Competition tiers", SelfCheck::tiers);
         section("Standings stages", SelfCheck::stageGroups);
         section("Bracket configs", () -> {
@@ -637,6 +638,39 @@ public final class SelfCheck {
         } finally {
             try (var paths = Files.walk(dir)) {
                 paths.sorted(java.util.Comparator.reverseOrder()).forEach(p -> p.toFile().delete());
+            }
+        }
+    }
+
+    /**
+     * Every recorded game is filed under a match between the same two teams. A draft filed under the wrong match
+     * shows on the wrong match card and counts toward the wrong series in hero statistics.
+     */
+    private static void draftTeams(Path home) throws Exception {
+        List<String> wrong = new ArrayList<>();
+        ProLeagueRepository pro = ProLeagueRepository.load(home.resolve("data"));
+        for (CompetitionTier tier : CompetitionTier.values()) {
+            for (ProLeagueRepository.ProLeague league : pro.competitions(tier)) {
+                checkDraftTeams(pro.matches(league.id(), league.season()), pro.drafts(league.id(), league.season()), wrong);
+            }
+        }
+        NationalRepository national = NationalRepository.load(home.resolve("data/national-events"));
+        for (NationalRepository.NationalEvent event : national.events()) {
+            checkDraftTeams(national.matches(event.id()), national.drafts(event.id()), wrong);
+        }
+        check(wrong.isEmpty(), "every draft's teams are the teams of its match " + (wrong.isEmpty() ? "" : wrong));
+    }
+
+    private static void checkDraftTeams(List<ProLeagueRepository.ProMatch> matches, List<ProLeagueRepository.ProDraft> drafts,
+                                        List<String> wrong) {
+        Map<String, ProLeagueRepository.ProMatch> byId = new HashMap<>();
+        matches.forEach(m -> byId.put(m.id(), m));
+        for (ProLeagueRepository.ProDraft d : drafts) {
+            ProLeagueRepository.ProMatch m = byId.get(d.matchId());
+            if (m == null) continue;                              // unknown matches are reported by the server
+            if (!java.util.Set.copyOf(List.of(d.blueTeamId(), d.redTeamId())).equals(java.util.Set.copyOf(List.of(m.team1Id(), m.team2Id())))) {
+                wrong.add(d.id() + " (" + d.blueTeamId() + " vs " + d.redTeamId() + ", match is "
+                        + m.team1Id() + " vs " + m.team2Id() + ")");
             }
         }
     }
