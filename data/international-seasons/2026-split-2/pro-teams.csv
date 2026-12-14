@@ -19,8 +19,8 @@ tba3,m,M8,TBA,TBA (M8 Wildcard),,,,,active,,
 # M8 Wildcard
 sgp,m,M8 Wildcard,Saigon Phantom,SGP (Vietnam and MCT SEA),Saigon_Phantom.png,,,,active,,saigon_phantom
 ten,m,M8 Wildcard,Tenacity,TEN (MSL Thailand and MCT SEA),Tenacity.png,,,,active,,tenacity
-dfyg,m,M8 Wildcard,DianFengYaoGuai,DFYG (China Master and MCT EA),DFYG.png,,,,active,,dianfengyaoguai
-gzg,m,M8 Wildcard,Guangzhou Gaming,GZG (China Master and MCT EA),Guangzhou_Gaming.png,,,,active,,guangzhou_gaming
+dfyg,m,M8 Wildcard,DianFengYaoGuai,DFYG (China Masters and MCT EA),DFYG.png,,,,active,,dianfengyaoguai
+gzg,m,M8 Wildcard,Guangzhou Gaming,GZG (China Masters and MCT EA),Guangzhou_Gaming.png,,,,active,,guangzhou_gaming
 lyon,m,M8 Wildcard,LYON,LYON (MCT AMER),LYON.png,,,,active,,lyon
 tec,m,M8 Wildcard,Titan Esports Club,TEC (MPL MENA),Titan_Esports_Club.png,,,,active,,titan_esports_Club
 arv,m,M8 Wildcard,Aurevia Team,ARV (MCC),Aurevia_Team.png,,,,active,,aurevia_team
@@ -41,8 +41,8 @@ esb,mct_sea,2026,ESB Titans,ESB (Brunei),ESB_Titans.png,,,,active,A,esb_titans
 bac,mct_sea,2026,Bacon Time,BAC (MSL Thailand),Bacon_Time.png,,,,active,C,bacon_time
 ten,mct_sea,2026,Tenacity,TEN (MSL Thailand),Tenacity.png,,,,active,B,tenacity
 # MCT East Asia 2026 Ulaanbaatar
-dfyg,mct_ea,2026 Ulaanbaatar,DianFengYaoGuai,DFYG (China Master),DFYG.png,,,,active,A,dianfengyaoguai
-gzg,mct_ea,2026 Ulaanbaatar,Guangzhou Gaming,GZG (China Master),Guangzhou_Gaming.png,,,,active,B,guangzhou_gaming
+dfyg,mct_ea,2026 Ulaanbaatar,DianFengYaoGuai,DFYG (China Masters),DFYG.png,,,,active,A,dianfengyaoguai
+gzg,mct_ea,2026 Ulaanbaatar,Guangzhou Gaming,GZG (China Masters),Guangzhou_Gaming.png,,,,active,B,guangzhou_gaming
 mglz,mct_ea,2026 Ulaanbaatar,The MongolZ,MGLZ (ESN Mongolia),The_MongolZ.png,,,,active,B,the_mongolz
 mio,mct_ea,2026 Ulaanbaatar,Team Mio,MIO (ESN Mongolia),Team_Mio.png,,,,active,A,team_mio
 tc,mct_ea,2026 Ulaanbaatar,Tokyo Cinnamon,TC (Japan),Tokyo_Cinnamon.png,,,,active,B,tokyo_cinnamon

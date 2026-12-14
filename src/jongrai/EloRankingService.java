@@ -54,7 +54,9 @@ public final class EloRankingService {
         repository.allCompetitions().forEach(l -> leagues.putIfAbsent(l.id(), l));
         Map<String, ProLeagueRepository.ProTeam> registrations = new LinkedHashMap<>();
         Map<String, ProLeagueRepository.ProTeam> clubs = new LinkedHashMap<>();
-        Map<String, Set<String>> clubCompetitions = new LinkedHashMap<>();
+        Map<String, Set<String>> clubCompetitions = new LinkedHashMap<>();   // the club's own leagues (any tier but international)
+        Map<String, Set<String>> clubEvents = new LinkedHashMap<>();         // international events it entered
+        Map<String, ProLeagueRepository.ProTeam> clubHome = new LinkedHashMap<>(); // its first own-league registration
         Map<String, String> registrationClubs = new LinkedHashMap<>();
         Map<String, CompetitionTier> clubTier = new LinkedHashMap<>();   // the highest tier a club is registered in
         for (ProLeagueRepository.ProTeam team : repository.allTeams()) {
@@ -67,8 +69,10 @@ public final class EloRankingService {
             registrationClubs.put(registration, club);
             clubs.putIfAbsent(club, team);
             clubTier.merge(club, tier, (a, b) -> a.ordinal() <= b.ordinal() ? a : b);
-            clubCompetitions.computeIfAbsent(club, ignored -> new LinkedHashSet<>())
-                    .add(league == null ? team.leagueId() : league.name());
+            String competitionName = league == null ? team.leagueId() : league.name();
+            (tier == CompetitionTier.INTERNATIONAL ? clubEvents : clubCompetitions)
+                    .computeIfAbsent(club, ignored -> new LinkedHashSet<>()).add(competitionName);
+            if (tier != CompetitionTier.INTERNATIONAL) clubHome.putIfAbsent(club, team);
         }
 
         List<TimedMatch> ordered = new ArrayList<>();
@@ -138,7 +142,6 @@ public final class EloRankingService {
         for (Map.Entry<String, ProLeagueRepository.ProTeam> entry : clubs.entrySet()) {
             String key = entry.getKey();
             ProLeagueRepository.ProTeam team = entry.getValue();
-            ProLeagueRepository.ProLeague league = leagues.get(team.leagueId());
             CompetitionTier tier = clubTier.getOrDefault(key, CompetitionTier.PRO);
             RatingState state = states.getOrDefault(key, new RatingState(startingRating(tier)));
             double current = state.rating;
@@ -146,9 +149,13 @@ public final class EloRankingService {
                     : Math.max(0, Duration.between(state.lastMatch, now).toDays());
             String status = state.lastMatch == null ? "unranked"
                     : inactiveDays >= INACTIVE_AFTER_DAYS ? "inactive" : "active";
-            String competitionNames = String.join(" · ", clubCompetitions.getOrDefault(key, Set.of()));
-            result.add(new TeamRating(key, team.id(), team.leagueId(), competitionNames.isBlank()
-                    ? (league == null ? team.leagueId() : league.name()) : competitionNames,
+            // The League column names the club's own leagues; international events only when it has none.
+            Set<String> own = clubCompetitions.getOrDefault(key, Set.of());
+            String competitionNames = String.join(" · ", own.isEmpty() ? clubEvents.getOrDefault(key, Set.of()) : own);
+            ProLeagueRepository.ProTeam home = clubHome.getOrDefault(key, team);
+            ProLeagueRepository.ProLeague league = leagues.get(home.leagueId());
+            result.add(new TeamRating(key, team.id(), home.leagueId(), competitionNames.isBlank()
+                    ? (league == null ? home.leagueId() : league.name()) : competitionNames,
                     league == null ? "" : league.region(), league == null ? "" : league.country(),
                     team.name(), team.shortName(), team.logo(), current, state.mapWins, state.mapLosses,
                     state.mapsPlayed, state.seriesPlayed,

@@ -400,7 +400,7 @@ mtc_s8_po_7,mtc,Season 8,7,2,pcf,fut,0,3,finished,2026-10-25 - 14:40 TRT,,lower 
 mtc_s8_po_8,mtc,Season 8,7,2,aur,dia,3,0,finished,2026-10-25 - 17:00 TRT,,upper final,5,
 mtc_s8_po_9,mtc,Season 8,7,2,dia,fut,0,3,finished,2026-10-25 - 19:20 TRT,,lower final,5,
 mtc_s8_po_10,mtc,Season 8,8,1,aur,fut,4,3,finished,2026-11-07 - 16:00 TRT,,grand final,7,
-# MLBB Continential Championship Season 8
+# MLBB Continental Championship Season 8
 mcc_s8_w1_d1_m1,mcc,Season 8,1,1,rune,ts,0,2,finished,2026-08-28 - 14:00 MSK,,regular,3,
 mcc_s8_w1_d1_m2,mcc,Season 8,1,1,omnx,yndx,0,2,finished,2026-08-28 - 16:00 MSK,,regular,3,
 mcc_s8_w1_d1_m3,mcc,Season 8,1,1,rkz,lvl,1,2,finished,2026-08-28 - 18:00 MSK,,regular,3,
@@ -531,7 +531,7 @@ mpl_sg_s12_po_5,mpl_sg,Season 12,2,2,nxr,ign,0,2,finished,2026-10-24 - 11:00 SGT
 mpl_sg_s12_po_6,mpl_sg,Season 12,2,2,evil,az,3,0,finished,2026-10-24 - 13:00 SGT,,upper final,5,
 mpl_sg_s12_po_7,mpl_sg,Season 12,2,2,az,ign,3,0,finished,2026-10-24 - 16:00 SGT,,lower final,5,
 mpl_sg_s12_po_8,mpl_sg,Season 12,2,3,evil,az,4,2,finished,2026-10-25 - 13:00 SGT,,grand final,7,
-# China Master
+# China Masters
 cnm_s3_w1_d1_m1,cnm,Season 3,1,1,dfyg,gzg,2,1,finished,2026-09-10 - 17:00 CST,,regular,3
 cnm_s3_w1_d1_m2,cnm,Season 3,1,1,osg,qtg,0,2,finished,2026-09-10 - 18:30 CST,,regular,3
 cnm_s3_w1_d1_m3,cnm,Season 3,1,1,ae,tk,2,0,finished,2026-09-10 - 20:00 CST,,regular,3
