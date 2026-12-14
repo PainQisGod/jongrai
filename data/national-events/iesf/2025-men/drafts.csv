@@ -1,6 +1,5 @@
 # National event drafts use the same columns as pro-drafts.csv.
-# draft_id,match_id,league_id,season,game_number,blue_team_id,red_team_id,blue_bans,red_bans,blue_picks,red_picks,blue_side,winner_team_id,patch,map,duration,mvp
-# league_id contains the event_id. Picks and bans are semicolon-separated hero names in lane order: EXP, Jungle, Mid, Gold, Roam.
+# league_id contains the event_id. Picks and bans are semicolon-separated hero names in lane order: EXP, Jungle, Mid, Roam, Gold.
 # draft_id must equal match_id plus _g<game_number>; duration uses MM:SS or seconds.
 draft_id,match_id,league_id,season,game_number,blue_team_id,red_team_id,blue_bans,red_bans,blue_picks,red_picks,blue_side,winner_team_id,patch,map,duration,mvp
 iesf_2025_men_gs_1_g1,iesf_2025_men_gs_1,iesf_2025_men,2025,1,ira,mas,Arlott;Fanny;Lancelot;Lapu-Lapu;Esmeralda,Baxia;Fredrinn;Grock;Khaleed;Hilda,Yu Zhong;Hayabusa;Kagura;Hylos;Harith,Uranus;Yi Sun-shin;Selena;Gatotkaca;Lunox,,mas,,Flying Cloud,13:00,

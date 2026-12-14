@@ -1,9 +1,9 @@
 # National event matches use the same columns as pro-matches.csv.
-# match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp
 # league_id contains the event_id; week is the round; day is the match number.
-# match_type: group for group-stage matches; playoff for knockout matches.
+# match_type: group for group-stage matches; playoff (or the round name) for knockout matches.
+# stage / stage_group (optional): name a stage to give it its own standings table, split into stage groups when set.
 # status: scheduled, live, finished, forfeit, postponed, cancelled.
-match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp
+match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp,stage,stage_group
 # Southeast Asia
 asian_games_2026_qual_sea_1,asian_games_2026_qualifier,2026,1,1,idn,lao,2,0,finished,2026-06-18 - 17:00 SGT,,group,3,
 asian_games_2026_qual_sea_2,asian_games_2026_qualifier,2026,1,1,sgp,vie,0,2,finished,2026-06-18 - 17:00 SGT,,group,3,
@@ -22,7 +22,7 @@ asian_games_2026_qual_sea_14,asian_games_2026_qualifier,2026,1,3,cam,sgp,2,0,fin
 asian_games_2026_qual_sea_15,asian_games_2026_qualifier,2026,1,3,idn,mas,1,2,finished,2026-06-20 - 18:45 SGT,,group,3,
 asian_games_2026_qual_sea_16,asian_games_2026_qualifier,2026,1,3,vie,phi,1,2,finished,2026-06-20 - 18:45 SGT,,group,3,
 asian_games_2026_qual_sea_17,asian_games_2026_qualifier,2026,1,3,sgp,mas,0,2,finished,2026-06-20 - 20:30 SGT,,group,3,
-asian_games_2026_qual_sea_20,asian_games_2026_qualifier,2026,1,3,mya,lao,2,0,finished,2026-06-20 - 20:30 SGT,,group,3,
+asian_games_2026_qual_sea_18,asian_games_2026_qualifier,2026,1,3,mya,lao,2,0,finished,2026-06-20 - 20:30 SGT,,group,3,
 asian_games_2026_qual_sea_19,asian_games_2026_qualifier,2026,1,3,idn,phi,0,2,finished,2026-06-20 - 09:00 SGT,,group,3,
 asian_games_2026_qual_sea_20,asian_games_2026_qualifier,2026,1,3,vie,lao,2,0,finished,2026-06-20 - 09:00 SGT,,group,3,
 asian_games_2026_qual_sea_21,asian_games_2026_qualifier,2026,1,4,mas,cam,0,2,finished,2026-06-21 - 15:15 SGT,,group,3,

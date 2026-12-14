@@ -1,7 +1,6 @@
 package jongrai;
 
 import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.time.Instant;
@@ -21,43 +20,42 @@ public final class NationEloRankingService {
     }
 
     public Result calculate(Instant now) throws IOException {
+        return calculate(NationalRepository.current(dataRoot), now);
+    }
+
+    /** The ratings from already-loaded national event data. */
+    public Result calculate(NationalRepository data, Instant now) throws IOException {
         Map<String, Nation> nations = new LinkedHashMap<>();
-        Map<String, Map<String, NationRegistration>> registrations = new LinkedHashMap<>();
         List<TimedMatch> ordered = new ArrayList<>();
         int skipped = 0;
 
-        for (Csv.Row event : readRecords(dataRoot.resolve("events.csv"), 10)) {
-            String eventId = event.text(0);
-            String eventName = event.text(2);
-            String dataPath = event.text(8);
-            if (dataPath.isBlank() || Path.of(dataPath).isAbsolute() || dataPath.contains("..")) {
-                throw event.fail("invalid data_path for event " + eventId);
+        for (NationalRepository.NationalEvent event : data.events()) {
+            String eventId = event.id();
+            String eventName = event.name();
+            if (data.eventError(eventId) != null) {     // never rate from a half-read event
+                throw new IOException("national event " + eventId + ": " + data.eventError(eventId));
             }
-            Path folder = dataRoot.resolve(dataPath).normalize();
             Map<String, NationRegistration> eventTeams = new LinkedHashMap<>();
-            for (Csv.Row row : readRecords(folder.resolve("teams.csv"), 8)) {
-                String teamId = row.text(0), countryCode = row.text(2).toUpperCase(Locale.ROOT);
-                String countryName = row.text(3);
-                if (teamId.isBlank() || countryCode.length() != 2 || countryName.isBlank()) {
-                    throw row.fail("team requires team_id, two-letter country_code and country_name");
+            for (NationalRepository.NationalTeam team : data.teams(eventId)) {
+                String countryCode = team.countryCode(), countryName = team.countryName();
+                if (countryCode.length() != 2 || countryName.isBlank()) {
+                    throw new IOException("national event " + eventId + ", team " + team.id()
+                            + ": team requires a two-letter country_code and a country_name");
                 }
                 Nation nation = nations.computeIfAbsent(countryCode, key -> new Nation(key, countryName));
-                if (!nation.name.equals(countryName) && !nation.name.equalsIgnoreCase(countryName)) {
-                    throw row.fail("country_code " + countryCode + " has inconsistent country names");
+                if (!nation.name.equalsIgnoreCase(countryName)) {
+                    throw new IOException("national event " + eventId + ", team " + team.id()
+                            + ": country_code " + countryCode + " has inconsistent country names");
                 }
-                NationRegistration registration = new NationRegistration(nation, row.text(4).isBlank() ? countryName : row.text(4));
-                if (eventTeams.putIfAbsent(teamId, registration) != null) throw row.fail("duplicate team_id " + teamId);
+                eventTeams.put(team.id(), new NationRegistration(nation, team.teamName().isBlank() ? countryName : team.teamName()));
             }
-            registrations.put(eventId, eventTeams);
 
-            for (Csv.Row row : Csv.read(folder.resolve("matches.csv"), 15)) {
-                String leagueId = row.text(1);
-                if (!leagueId.equals(eventId)) throw row.fail("league_id must match event_id " + eventId);
-                NationRegistration a = eventTeams.get(row.text(5)), b = eventTeams.get(row.text(6));
-                Instant at = EloRankingService.parseTimestamp(row.text(11));
-                if (at == null) at = EloRankingService.parseTimestamp(row.text(10));
-                int first = row.integer(7, -1), second = row.integer(8, -1), bestOf = row.integer(13, 0);
-                String status = row.text(9).toLowerCase(Locale.ROOT);
+            for (ProLeagueRepository.ProMatch row : data.matches(eventId)) {
+                NationRegistration a = eventTeams.get(row.team1Id()), b = eventTeams.get(row.team2Id());
+                Instant at = EloRankingService.parseTimestamp(row.completedTime());
+                if (at == null) at = EloRankingService.parseTimestamp(row.scheduledTime());
+                int first = row.team1Score(), second = row.team2Score(), bestOf = row.bestOf();
+                String status = row.status();
                 boolean valid = (status.equals("finished") || status.equals("completed"))
                         && a != null && b != null && a.nation != b.nation && at != null
                         && first >= 0 && second >= 0 && first + second > 0 && first + second <= 7
@@ -65,7 +63,7 @@ public final class NationEloRankingService {
                         : first <= (bestOf == 2 ? 2 : (bestOf + 1) / 2)
                         && second <= (bestOf == 2 ? 2 : (bestOf + 1) / 2) && first + second <= bestOf);
                 if (!valid) { skipped++; continue; }
-                ordered.add(new TimedMatch(row.text(0), eventId, eventName, at, a.nation, b.nation, first, second));
+                ordered.add(new TimedMatch(row.id(), eventId, eventName, at, a.nation, b.nation, first, second));
             }
         }
         ordered.sort(Comparator.comparing(TimedMatch::at).thenComparing(TimedMatch::matchId));
@@ -120,25 +118,6 @@ public final class NationEloRankingService {
         Map<String, List<HistoryEntry>> immutable = new LinkedHashMap<>();
         history.forEach((key, entries) -> immutable.put(key, List.copyOf(entries)));
         return new Result(now, List.copyOf(ranked), Map.copyOf(immutable), ordered.size(), skipped);
-    }
-
-    /** Event index and national team files use commented headers, so retain their first data row. */
-    private static List<Csv.Row> readRecords(Path file, int required) throws IOException {
-        List<Csv.Row> rows = new ArrayList<>();
-        int width = -1;
-        List<String> lines = Files.readAllLines(file);
-        for (int i = 0; i < lines.size(); i++) {
-            String line = lines.get(i);
-            if (i == 0 && line.startsWith("\uFEFF")) line = line.substring(1);
-            if (line.isBlank() || line.startsWith("#")) continue;
-            List<String> cells = Csv.split(line);
-            Csv.Row row = new Csv.Row(file, i + 1, List.copyOf(cells));
-            if (cells.size() < required) throw row.fail("expected at least " + required + " fields, found " + cells.size());
-            if (width < 0) width = cells.size();
-            if (cells.size() != width) throw row.fail("expected " + width + " fields, found " + cells.size());
-            rows.add(row);
-        }
-        return rows;
     }
 
     private static final class Nation {

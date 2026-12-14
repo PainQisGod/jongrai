@@ -1,9 +1,9 @@
 # National event matches use the same columns as pro-matches.csv.
-# match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp
 # league_id contains the event_id; week is the round; day is the match number.
-# match_type: group for group-stage matches; playoff for knockout matches.
+# match_type: group for group-stage matches; playoff (or the round name) for knockout matches.
+# stage / stage_group (optional): name a stage to give it its own standings table, split into stage groups when set.
 # status: scheduled, live, finished, forfeit, postponed, cancelled.
-match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp
+match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp,stage,stage_group
 # Southeast Asia and Oceania
 enc_2027_qualifier_seaoc_1,enc_2027_qualifier,2027,1,1,tls,gua,2,0,finished,2026-08-15 - 17:00 ICT,,upper quarterfinal,3,
 enc_2027_qualifier_seaoc_2,enc_2027_qualifier,2027,1,1,tha,aus,1,2,finished,2026-08-15 - 17:00 ICT,,upper quarterfinal,3,
@@ -151,4 +151,4 @@ enc_2027_qualifier_seaf_10,enc_2027_qualifier,2027,1,1,zam,som,1,2,finished,2026
 enc_2027_qualifier_seaf_11,enc_2027_qualifier,2027,1,1,mad,sud,2,1,finished,2026-08-16 - 02:00 ICT,,lower quarterfinal,3,
 enc_2027_qualifier_seaf_12,enc_2027_qualifier,2027,1,1,som,mad,2,1,finished,2026-08-16 - 03:00 ICT,,lower semifinal,3,
 enc_2027_qualifier_seaf_13,enc_2027_qualifier,2027,1,2,ken,som,2,0,finished,2026-08-16 - 21:00 ICT,,lower final,3,
-enc_2027_qualifier_seaf_14,enc_2027_qualifier,2027,1,2,zaf,ken,3,0,finished,2026-08-16 - 23:00 ICT,,grand final,5,
+enc_2027_qualifier_seaf_14,enc_2027_qualifier,2027,1,2,zaf,ken,3,0,finished,2026-08-16 - 23:00 ICT,,grand final,5,

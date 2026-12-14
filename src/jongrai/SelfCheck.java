@@ -61,6 +61,7 @@ public final class SelfCheck {
         section("Authentication", SelfCheck::auth);
         section("National events", () -> nationalEvents(home));
         section("National event index", () -> nationalIndex(home));
+        section("National repository", () -> nationalRepository(home));
         section("Competition tiers", SelfCheck::tiers);
         section("Standings stages", SelfCheck::stageGroups);
         section("Bracket configs", () -> {
@@ -570,6 +571,76 @@ public final class SelfCheck {
         }
     }
 
+    /**
+     * The server's national data: every real event loads, standings match the teams, the files keep a column-name
+     * row, the old commented-header format still reads, a stage with stage groups splits, and an edited file is
+     * picked up without a restart.
+     */
+    private static void nationalRepository(Path home) throws Exception {
+        Path root = home.resolve("data/national-events");
+        NationalRepository real = NationalRepository.load(root);
+        check(!real.events().isEmpty() && real.events().stream().allMatch(e -> real.eventError(e.id()) == null),
+                "every national event's teams and matches load (" + real.events().stream()
+                        .filter(e -> real.eventError(e.id()) != null).map(e -> e.id() + ": " + real.eventError(e.id())).toList() + ")");
+        check(real.events().stream().allMatch(e -> real.standings(e.id(), "").size() == real.teams(e.id()).size()),
+                "each national main table lists every team of its event");
+        check(real.standings("caec_2026", "").stream().filter(r -> r.group().equals("A")).findFirst()
+                        .map(r -> r.position() == 1 && r.played() > 0).orElse(false),
+                "China-ASEAN 2026 group A has a ranked leader with games played");
+        for (String file : List.of("events.csv", "asian-games/2026/teams.csv", "asian-games/2026/matches.csv", "asian-games/2026/drafts.csv")) {
+            String first = Files.readAllLines(root.resolve(file)).stream()
+                    .filter(l -> !l.isBlank() && !l.startsWith("#")).findFirst().orElse("");
+            check(first.matches("(event|team|match|draft)_id,.*"), "national " + file + " starts with a column-name row");
+        }
+
+        Path dir = Files.createTempDirectory("jongrai-national");
+        try {
+            Path event = Files.createDirectories(dir.resolve("cup/2026"));
+            // the old format: column names only in comments, so the first row is already data
+            Files.writeString(dir.resolve("events.csv"),
+                    "# event_id,event_group,event_name,edition,host,start_date,end_date,status,data_path,logo,points_rule\n"
+                    + "cup_2026,cup,Test Cup,2026,Cambodia,2026-01-01,2026-01-02,completed,cup/2026,,\n");
+            Files.writeString(event.resolve("teams.csv"), "# team_id, event_id, country_code, country_name, team_name, coach, status, group\n"
+                    + "a,cup_2026,KH,Cambodia,,,active,1\nb,cup_2026,PH,Philippines,,,active,1\n"
+                    + "c,cup_2026,ID,Indonesia,,,active,2\nd,cup_2026,MY,Malaysia,,,active,2\n");
+            Files.writeString(event.resolve("matches.csv"),
+                    "match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp,stage,stage_group\n"
+                    + "cup_1,cup_2026,2026,1,1,a,b,2,0,completed,2026-01-01 - 10:00 ICT,,group,3,\n"
+                    + "cup_2,cup_2026,2026,1,2,c,d,2,1,completed,2026-01-01 - 12:00 ICT,,group,3,\n"
+                    + "cup_3,cup_2026,2026,2,1,a,c,0,2,completed,2026-01-02 - 10:00 ICT,,group,3,,Second Round,X\n"
+                    + "cup_4,cup_2026,2026,2,2,b,d,2,1,completed,2026-01-02 - 12:00 ICT,,group,3,,Second Round,Y\n");
+            Files.writeString(event.resolve("drafts.csv"), "");
+            NationalRepository old = NationalRepository.current(dir);
+            check(old.events().size() == 1 && old.teams("cup_2026").size() == 4 && old.matches("cup_2026").size() == 4,
+                    "the old commented-header national format still loads (1 event, 4 teams, 4 matches)");
+            check(old.standings("cup_2026", "").stream().allMatch(r -> r.played() == 1)
+                            && old.stages("cup_2026").equals(List.of("Second Round")),
+                    "national stage matches stay out of the main group table");
+            check(old.standings("cup_2026", "Second Round").stream().map(r -> r.group() + r.position() + r.teamId()).toList()
+                            .equals(List.of("X1c", "X2a", "Y1b", "Y2d")),
+                    "a national stage splits into its stage_group tables, each ranked from zero");
+
+            Thread.sleep(20);
+            Files.writeString(event.resolve("matches.csv"), Files.readString(event.resolve("matches.csv"))
+                    .replace("cup_1,cup_2026,2026,1,1,a,b,2,0", "cup_1,cup_2026,2026,1,1,a,b,0,2"));
+            NationalRepository edited = NationalRepository.current(dir);
+            check(edited != old && edited.standings("cup_2026", "").stream()
+                            .anyMatch(r -> r.teamId().equals("b") && r.position() == 1 && r.group().equals("1")),
+                    "an edited national file is picked up on the next request, without a restart");
+
+            Files.writeString(event.resolve("matches.csv"), Files.readString(event.resolve("matches.csv"))
+                    .replace("cup_2,", "cup_1,"));
+            NationalRepository broken = NationalRepository.current(dir);
+            check(broken.eventError("cup_2026") != null && broken.eventError("cup_2026").contains("duplicate match")
+                            && broken.matches("cup_2026").isEmpty(),
+                    "a broken national event is reported on its own instead of half-loading");
+        } finally {
+            try (var paths = Files.walk(dir)) {
+                paths.sorted(java.util.Comparator.reverseOrder()).forEach(p -> p.toFile().delete());
+            }
+        }
+    }
+
     /** National event matches and drafts share the professional CSV column layouts. */
     private static void nationalEvents(Path home) throws Exception {
         Path dir = home.resolve("data/national-events/asian-games/2026");
@@ -581,7 +652,7 @@ public final class SelfCheck {
                 .filter(line -> !line.isBlank() && !line.startsWith("#")).findFirst().orElseThrow());
         check(matchHeader.equals(List.of("match_id", "league_id", "season", "week", "day", "team1_id",
                 "team2_id", "team1_score", "team2_score", "status", "scheduled_time", "completed_time",
-                "match_type", "best_of", "mvp")), "national matches use the exact pro-matches.csv columns");
+                "match_type", "best_of", "mvp", "stage", "stage_group")), "national matches use the exact pro-matches.csv columns");
         check(draftHeader.equals(List.of("draft_id", "match_id", "league_id", "season", "game_number",
                 "blue_team_id", "red_team_id", "blue_bans", "red_bans", "blue_picks", "red_picks",
                 "blue_side", "winner_team_id", "patch", "map", "duration", "mvp")),

@@ -1,9 +1,9 @@
 # National event matches use the same columns as pro-matches.csv.
-# match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp
 # league_id contains the event_id; week is the round; day is the match number.
-# match_type: group for group-stage matches; playoff for knockout matches.
+# match_type: group for group-stage matches; playoff (or the round name) for knockout matches.
+# stage / stage_group (optional): name a stage to give it its own standings table, split into stage groups when set.
 # status: scheduled, live, finished, forfeit, postponed, cancelled.
-match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp
+match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp,stage,stage_group
 iesf_2025_women_gs_1,iesf_2025_women,2025,1,1,mas,ira,2,0,finished,2025-12-03 - 10:30 MYT,,group,3,
 iesf_2025_women_gs_2,iesf_2025_women,2025,1,1,idn,uzb,2,0,finished,2025-12-03 - 10:30 MYT,,group,3,
 iesf_2025_women_gs_3,iesf_2025_women,2025,1,1,cam,mgl,2,1,finished,2025-12-03 - 10:30 MYT,,group,3,

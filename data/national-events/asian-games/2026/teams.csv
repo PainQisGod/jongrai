@@ -1,5 +1,5 @@
-# National teams template
-# team_id, event_id, country_code, country_name, team_name, coach, status, group
+# National teams of this event. event_id is the event in events.csv; group is blank when the event has no groups.
+team_id,event_id,country_code,country_name,team_name,coach,status,group
 cam,asian_games_2026,KH,Cambodia,Cambodia,,active,D
 phi,asian_games_2026,PH,Philippines,Philippines,,active,C
 idn,asian_games_2026,ID,Indonesia,Indonesia,,active,B

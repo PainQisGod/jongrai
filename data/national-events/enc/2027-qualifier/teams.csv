@@ -1,6 +1,6 @@
-# National teams template
-# team_id, event_id, country_code, country_name, team_name, coach, status, group
+# National teams of this event. event_id is the event in events.csv; group is blank when the event has no groups.
 # Southeast Asia and Oceania
+team_id,event_id,country_code,country_name,team_name,coach,status,group
 aus,enc_2027_qualifier,AU,Australia,Australia,,active,Southeast Asia and Oceania
 bru,enc_2027_qualifier,BN,Brunei,Brunei,,active,Southeast Asia and Oceania
 gua,enc_2027_qualifier,GU,Guam,Guam,,active,Southeast Asia and Oceania

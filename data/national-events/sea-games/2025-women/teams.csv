@@ -1,5 +1,5 @@
-# National teams template
-# team_id, event_id, country_code, country_name, team_name, coach, status, group
+# National teams of this event. event_id is the event in events.csv; group is blank when the event has no groups.
+team_id,event_id,country_code,country_name,team_name,coach,status,group
 mya,sea_games_2025_women,MM,Myanmar,Myanmar,,active,B
 idn,sea_games_2025_women,ID,Indonesia,Indonesia,,active,B
 mas,sea_games_2025_women,MY,Malaysia,Malaysia,,active,B

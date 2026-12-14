@@ -111,6 +111,11 @@ public class WebServer {
         warnings.addAll(gear.validate(pool.keySet(), home.resolve("web/icons")));
         warnings.addAll(pro.validate(pool.keySet(), home.resolve("web/teams")));
         warnings.addAll(validateBracketConfigs(home, pro));
+        try {
+            warnings.addAll(NationalRepository.current(nationalRoot()).validate(pool.keySet()));
+        } catch (IOException e) {
+            warnings.add("national event data: " + e.getMessage());
+        }
         mapEffects.unknownHeroes(pool.keySet()).forEach(b -> warnings.add("hero-traits.csv names an unknown hero " + b));
         news = new NewsRepository(home.resolve("data/news"));
         warnings.addAll(news.validate(pool.keySet(), home.resolve("web/news")));
@@ -298,7 +303,6 @@ public class WebServer {
         if (path.startsWith("/lang/")) { serveFile(ex, "web/lang", path.substring(6), false); return; }
         if (path.startsWith("/video/")) { serveFile(ex, "web/video", path.substring(7), true); return; }
         if (path.startsWith("/news-media/")) { serveFile(ex, "web/news", path.substring(12), true); return; }
-        if (path.startsWith("/national-data/")) { serveFile(ex, "data/national-events", path.substring(15), false); return; }
         if (path.startsWith("/bracket-data/")) { serveFile(ex, "data", path.substring(14), false); return; }
         if (DRAFT_PATHS.contains(path)) CURRENT.set(sessionFor(ex).draft);
         switch (path) {
@@ -317,6 +321,11 @@ public class WebServer {
             case "/api/cambodia-events" -> sendJson(ex, 200, competitionRegistryJson(pro.competitions(CompetitionTier.CAMBODIA)));
             case "/api/elo" -> sendJson(ex, 200, eloRankingJson());
             case "/api/elo/history" -> sendJson(ex, 200, eloHistoryJson(q.getOrDefault("team", "")));
+            case "/api/national-events" -> sendJson(ex, 200, nationalJson(n -> nationalEventsJson(n)));
+            case "/api/national-event" -> sendJson(ex, 200, nationalJson(n -> nationalEventJson(n, q.getOrDefault("event", ""))));
+            case "/api/national-drafts" -> sendJson(ex, 200, nationalJson(n -> draftsJson(n.allDrafts())));
+            case "/api/national-feed" -> sendJson(ex, 200, nationalJson(WebServer::nationalFeedJson));
+            case "/api/national-bracket" -> nationalBracket(ex, q.getOrDefault("event", ""));
             case "/api/nation-elo" -> sendJson(ex, 200, nationEloRankingJson());
             case "/api/nation-elo/history" -> sendJson(ex, 200, nationEloHistoryJson(q.getOrDefault("country", "")));
             case "/api/teams" -> sendJson(ex, 200, teamsJson(q.getOrDefault("league", ""), q.getOrDefault("season", "")));
@@ -484,7 +493,7 @@ public class WebServer {
     }
 
     private static NationEloRankingService.Result nationEloResult() throws IOException {
-        return new NationEloRankingService(home).calculate(Instant.now());
+        return new NationEloRankingService(home).calculate(NationalRepository.current(nationalRoot()), Instant.now());
     }
     private static String nationEloRankingJson() {
         try {
@@ -513,6 +522,80 @@ public class WebServer {
         } catch (IOException e) {
             return "{\"error\":"+Json.str("Nation ELO data error: "+e.getMessage())+"}";
         }
+    }
+
+    // ---- national events -------------------------------------------------------------------------------------
+
+    private static Path nationalRoot() {
+        return home.resolve("data/national-events");
+    }
+
+    private interface NationalView { String json(NationalRepository data) throws IOException; }
+
+    /** Runs a national endpoint on the current national data; a data error becomes {"error":...} for the page to show. */
+    private static String nationalJson(NationalView view) {
+        try {
+            return view.json(NationalRepository.current(nationalRoot()));
+        } catch (IOException | RuntimeException e) {
+            return "{\"error\":" + Json.str("National event data error: " + e.getMessage()) + "}";
+        }
+    }
+
+    private static String nationalEventJson(NationalRepository.NationalEvent e) {
+        return String.format(Locale.ROOT,
+                "{\"id\":%s,\"group\":%s,\"name\":%s,\"edition\":%s,\"host\":%s,\"startDate\":%s,\"endDate\":%s,\"status\":%s,\"logo\":%s,\"pointsRule\":%s}",
+                Json.str(e.id()), Json.str(e.group()), Json.str(e.name()), Json.str(e.edition()), Json.str(e.host()),
+                Json.str(e.startDate()), Json.str(e.endDate()), Json.str(e.status()), Json.str(e.logo()), Json.str(e.pointsRule()));
+    }
+
+    private static String nationalEventsJson(NationalRepository data) {
+        return data.events().stream().map(WebServer::nationalEventJson).collect(Collectors.joining(",", "[", "]"));
+    }
+
+    private static String nationalTeamJson(NationalRepository.NationalTeam t) {
+        return String.format(Locale.ROOT,
+                "{\"id\":%s,\"eventId\":%s,\"countryCode\":%s,\"countryName\":%s,\"teamName\":%s,\"name\":%s,\"coach\":%s,\"status\":%s,\"group\":%s}",
+                Json.str(t.id()), Json.str(t.eventId()), Json.str(t.countryCode()), Json.str(t.countryName()), Json.str(t.teamName()),
+                Json.str(t.displayName()), Json.str(t.coach()), Json.str(t.status()), Json.str(t.group()));
+    }
+
+    /** Everything one event's page shows: details, teams, matches, drafts, every standings table, and its stages. */
+    private static String nationalEventJson(NationalRepository data, String eventId) {
+        NationalRepository.NationalEvent e = data.event(eventId);
+        if (e == null) return "{\"error\":" + Json.str("Unknown national event '" + eventId + "'") + "}";
+        if (data.eventError(eventId) != null) return "{\"error\":" + Json.str(data.eventError(eventId)) + "}";
+        return "{\"event\":" + nationalEventJson(e)
+                + ",\"teams\":" + data.teams(eventId).stream().map(WebServer::nationalTeamJson).collect(Collectors.joining(",", "[", "]"))
+                + ",\"matches\":" + matchesJson(data.matches(eventId))
+                + ",\"drafts\":" + draftsJson(data.drafts(eventId))
+                + ",\"standings\":" + standingsJson(data.allStandings(eventId))
+                + ",\"stages\":" + data.stages(eventId).stream().map(Json::str).collect(Collectors.joining(",", "[", "]"))
+                + ",\"hasBracket\":" + (data.bracketFile(eventId) != null) + "}";
+    }
+
+    /** Every national event, team and match at once, for the home page's live, upcoming and results feed. */
+    private static String nationalFeedJson(NationalRepository data) {
+        List<NationalRepository.NationalTeam> teams = new ArrayList<>();
+        List<ProLeagueRepository.ProMatch> matches = new ArrayList<>();
+        for (NationalRepository.NationalEvent e : data.events()) {
+            teams.addAll(data.teams(e.id()));
+            matches.addAll(data.matches(e.id()));
+        }
+        return "{\"events\":" + nationalEventsJson(data)
+                + ",\"teams\":" + teams.stream().map(WebServer::nationalTeamJson).collect(Collectors.joining(",", "[", "]"))
+                + ",\"matches\":" + matchesJson(matches) + "}";
+    }
+
+    /** An event's brackets.json as written, or 404 when it has none. */
+    private static void nationalBracket(HttpExchange ex, String eventId) throws IOException {
+        Path config;
+        try {
+            config = NationalRepository.current(nationalRoot()).bracketFile(eventId);
+        } catch (IOException | RuntimeException e) {
+            config = null;
+        }
+        if (config == null) { sendJson(ex, 404, "{\"error\":\"No bracket for this event\"}"); return; }
+        sendJson(ex, 200, Files.readString(config));
     }
 
     private static String leaguesJson() {
@@ -549,6 +632,10 @@ public class WebServer {
         // the main table first, then each extra stage (for example "Last Chance"); every row names its stage ("" = main)
         List<ProLeagueRepository.ProStanding> rows = new ArrayList<>(pro.standings(leagueId, season));
         for (String stage : pro.stages(leagueId, season)) rows.addAll(pro.standings(leagueId, season, stage));
+        return standingsJson(rows);
+    }
+
+    private static String standingsJson(List<ProLeagueRepository.ProStanding> rows) {
         return rows.stream().map(s -> String.format(Locale.ROOT,
                 "{\"leagueId\":%s,\"teamId\":%s,\"season\":%s,\"position\":%d,\"played\":%d,\"won\":%d,\"lost\":%d,\"draw\":%d,\"gf\":%d,\"ga\":%d,\"gd\":%d,\"points\":%d,\"streak\":%s,\"form\":%s,\"lastUpdated\":%s,\"stage\":%s,\"group\":%s}",
                 Json.str(s.leagueId()), Json.str(s.teamId()), Json.str(s.season()), s.position(), s.played(), s.won(), s.lost(),
@@ -558,8 +645,12 @@ public class WebServer {
 
     private static String matchesJson(String leagueId, String season, String status) {
         if (leagueId == null || leagueId.isBlank() || season == null || season.isBlank()) return "[]";
-        return pro.matches(leagueId, season).stream()
-                .filter(m -> status == null || status.isBlank() || m.status().equals(status))
+        return matchesJson(pro.matches(leagueId, season).stream()
+                .filter(m -> status == null || status.isBlank() || m.status().equals(status)).toList());
+    }
+
+    private static String matchesJson(List<ProLeagueRepository.ProMatch> source) {
+        return source.stream()
                 .map(m -> String.format(Locale.ROOT,
                         "{\"id\":%s,\"leagueId\":%s,\"season\":%s,\"week\":%d,\"day\":%d,\"team1Id\":%s,\"team2Id\":%s,\"team1Score\":%d,\"team2Score\":%d,\"status\":%s,\"scheduledTime\":%s,\"completedTime\":%s,\"matchType\":%s,\"bestOf\":%d,\"mvp\":%s,\"stage\":%s,\"stageGroup\":%s}",
                         Json.str(m.id()), Json.str(m.leagueId()), Json.str(m.season()), m.week(), m.day(),
@@ -577,8 +668,12 @@ public class WebServer {
         }
         if (allOf == null && (leagueId == null || leagueId.isBlank() || season == null || season.isBlank())) return "[]";
         List<ProLeagueRepository.ProDraft> source = allOf != null ? pro.allDrafts(allOf) : pro.drafts(leagueId, season);
+        return draftsJson(source.stream()
+                .filter(d -> matchId == null || matchId.isBlank() || d.matchId().equals(matchId)).toList());
+    }
+
+    private static String draftsJson(List<ProLeagueRepository.ProDraft> source) {
         return source.stream()
-                .filter(d -> matchId == null || matchId.isBlank() || d.matchId().equals(matchId))
                 .map(d -> String.format(Locale.ROOT,
                         "{\"id\":%s,\"matchId\":%s,\"leagueId\":%s,\"season\":%s,\"gameNumber\":%d,\"blueTeamId\":%s,\"redTeamId\":%s,\"blueBans\":%s,\"redBans\":%s,\"bluePicks\":%s,\"redPicks\":%s,\"blueSide\":%b,\"winnerTeamId\":%s,\"patch\":%s,\"map\":%s,\"duration\":%d,\"mvp\":%s}",
                         Json.str(d.id()), Json.str(d.matchId()), Json.str(d.leagueId()), Json.str(d.season()), d.gameNumber(),
@@ -759,43 +854,18 @@ public class WebServer {
     /** Validate every optional bracket archive at startup using the same source records the pages display. */
     static List<String> validateBracketConfigs(Path root, ProLeagueRepository leagues) {   // also run by SelfCheck
         List<String> warnings = new ArrayList<>();
-        Path nationalRoot = root.resolve("data/national-events").normalize();
-        Path nationalIndex = nationalRoot.resolve("events.csv");
-        if (Files.isRegularFile(nationalIndex)) {
-            // events.csv is the one place event details live; each row points at its folder through data_path.
-            List<Csv.Row> events;
-            try {
-                events = Csv.readRows(nationalIndex, 9, "event_id");
-            } catch (IOException e) {
-                events = List.of();
-                warnings.add("could not read " + nationalIndex + ": " + e.getMessage());
-            }
-            for (Csv.Row event : events) {
-                String eventId = event.text(0), dataPath = event.text(8);
-                Path dir = nationalRoot.resolve(dataPath).normalize();
-                if (dataPath.isBlank() || !dir.startsWith(nationalRoot) || !Files.isDirectory(dir)) {
-                    warnings.add("national event " + eventId + ": data_path '" + dataPath + "' is not a folder under data/national-events");
-                    continue;
-                }
-                Path config = dir.resolve("brackets.json");
-                if (!Files.isRegularFile(config)) continue;
+        // national events: each event folder may hold a brackets.json, linked to that event's matches and teams
+        try {
+            NationalRepository national = NationalRepository.load(root.resolve("data/national-events"));
+            for (NationalRepository.NationalEvent e : national.events()) {
                 try {
-                    List<Csv.Row> matchRows = Csv.read(dir.resolve("matches.csv"), 13);
-                    List<Csv.Row> teamRows = Csv.readRows(dir.resolve("teams.csv"), 6, "team_id");
-                    // the bracket's season is the one the event's match rows use (for example "2026")
-                    String season = matchRows.isEmpty() ? "" : matchRows.get(0).text(2);
-                    List<BracketRepository.SourceMatch> source = new ArrayList<>();
-                    for (Csv.Row r : matchRows) {
-                        source.add(new BracketRepository.SourceMatch(r.text(0), r.text(1), r.text(2),
-                                r.text(5), r.text(6), r.integer(7, -1), r.integer(8, -1), r.text(9)));
-                    }
-                    List<BracketRepository.Team> teams = teamRows.stream().map(r ->
-                            new BracketRepository.Team(r.text(0), r.text(7))).toList();
-                    BracketRepository.load(config, eventId, season, source, teams);
-                } catch (IOException | RuntimeException e) {
-                    warnings.add("bracket config " + config + ": " + e.getMessage());
+                    national.loadBracket(e.id());
+                } catch (IOException | RuntimeException ex) {
+                    warnings.add("bracket config " + national.bracketFile(e.id()) + ": " + ex.getMessage());
                 }
             }
+        } catch (IOException e) {
+            warnings.add("national event data: " + e.getMessage());
         }
         // club competitions of every tier keep optional brackets at data/<tier brackets dir>/<competition id>/<season>.json
         for (CompetitionTier tier : CompetitionTier.values()) {

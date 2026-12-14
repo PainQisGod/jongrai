@@ -54,17 +54,22 @@ async function drawNews(){
 }
 
 let homeLeague=null,homeTeams={},homeLeagueNames={},homeAllMatches=[],homeElo=[];
-// Which page shows each competition: domestic leagues live on /league, international events on /international.
-const homeRoute={},homeSeason={};
-const matchLink=m=>(homeRoute[m.leagueId]||'/league')+'?league='+encodeURIComponent(m.leagueId||'')+'&season='+encodeURIComponent(m.season||homeSeason[m.leagueId]||'')+'&match='+encodeURIComponent(m.id||'');
+// Which page shows each competition: domestic leagues live on /league, international events on /international,
+// national-team events on /nation (linked by event id instead of league and season).
+const homeRoute={},homeSeason={},homeNational=new Set();
+const matchLink=m=>homeNational.has(m.leagueId)
+ ?'/nation?event='+encodeURIComponent(m.leagueId||'')+'&match='+encodeURIComponent(m.id||'')
+ :(homeRoute[m.leagueId]||'/league')+'?league='+encodeURIComponent(m.leagueId||'')+'&season='+encodeURIComponent(m.season||homeSeason[m.leagueId]||'')+'&match='+encodeURIComponent(m.id||'');
 function teamData(id,leagueId){return homeTeams[String(leagueId||'')+'|'+String(id)]||{id,name:id,shortName:id,logo:''}}
-function teamMark(team){return team.logo?'<img src="/teams/'+encodeURIComponent(team.logo)+'" alt="" loading="lazy" onerror="this.remove()">':'<span class="home-team-mark">'+esc((team.shortName||team.name||'?').slice(0,2))+'</span>'}
+function teamMark(team){if(team.countryCode)return flagSvg(team.countryCode,team.name,'home-flag');return team.logo?'<img src="/teams/'+encodeURIComponent(team.logo)+'" alt="" loading="lazy" onerror="this.remove()">':'<span class="home-team-mark">'+esc((team.shortName||team.name||'?').slice(0,2))+'</span>'}
 function dateTimeLabel(value){
  const m=/^(\d{4})-(\d{2})-(\d{2})\s*-?\s*(\d{1,2}:\d{2})\s*(\w+)?/.exec(value||'');
  if(!m)return value||'Time TBC';
  return `${fmtDate(`${m[1]}-${m[2]}-${m[3]}`)} · ${m[4]}${m[5]?' '+m[5]:''}`;
 }
 function stageLabel(match){
+ // a named standings stage (for example "Last Chance" or "Second Round") names the match, with its stage group if any
+ if(String(match.stage||'').trim())return match.stage.trim()+(match.stageGroup?` · ${t('nt.group','Group')} ${match.stageGroup}`:'');
  const type=String(match.matchType||'').trim();
  if(!type||type.toLowerCase()==='regular')return `Regular Season · Week ${match.week||'—'}`;
  return type.replace(/\b\w/g,c=>c.toUpperCase());
@@ -78,8 +83,10 @@ function renderMatches(){
  const upcoming=homeAllMatches.filter(m=>['scheduled','schedule'].includes(String(m.status).toLowerCase()))
   .map(m=>({m,at:matchEpoch(m.scheduledTime)})).filter(x=>isNaN(x.at)||x.at>now-6*3600e3)
   .sort((a,b)=>(isNaN(a.at)?Infinity:a.at)-(isNaN(b.at)?Infinity:b.at)).map(x=>x.m);
+ // Newest first in real time, so results in different time zones (ICT, CT, WIB...) still line up correctly.
+ const when=m=>{const at=matchEpoch(m.scheduledTime);return isNaN(at)?-Infinity:at};
  const results=homeAllMatches.filter(m=>['completed','finished','forfeit'].includes(String(m.status).toLowerCase()))
-  .sort((a,b)=>String(b.scheduledTime||'').localeCompare(String(a.scheduledTime||'')));
+  .sort((a,b)=>when(b)-when(a));
  const showingLive=liveMatches.length>0;
  const showingUpcoming=upcoming.length>0;
  // Keep live fixtures first, but never hide the scheduled matches behind them.
@@ -152,10 +159,17 @@ async function drawCompetition(){
   homeElo=elo&&!elo.error&&Array.isArray(elo.teams)?elo.teams:[];
   renderElo();
  }).catch(()=>{ $('#home-leader-rows').innerHTML='<p class="leader-empty">'+t('home.leader.unavailable','ELO ranking is not available.')+'</p>'; });
- const [leagues,tournaments,development,thirdParty,cambodia]=await Promise.all([
+ const [leagues,tournaments,development,thirdParty,cambodia,national]=await Promise.all([
   homeData('/api/leagues'),homeData('/api/international-tournaments'),
-  homeData('/api/development-leagues'),homeData('/api/third-party-events'),homeData('/api/cambodia-events')
+  homeData('/api/development-leagues'),homeData('/api/third-party-events'),homeData('/api/cambodia-events'),
+  homeData('/api/national-feed')
  ]);
+ // National-team events: every event's matches arrive in one request; teams show their country flag.
+ const nationalMatches=national&&!national.error&&Array.isArray(national.matches)?national.matches:[];
+ if(nationalMatches.length){
+  (national.events||[]).forEach(e=>{homeNational.add(e.id);homeLeagueNames[e.id]=[e.name,e.edition].filter(Boolean).join(' ')});
+  (national.teams||[]).forEach(tm=>homeTeams[tm.eventId+'|'+tm.id]={id:tm.id,name:tm.name,shortName:tm.teamName||tm.countryCode,countryCode:tm.countryCode,logo:''});
+ }
  const arr=x=>Array.isArray(x)?x:[];
  // The homepage competition feed includes domestic leagues and international events.
  // Keep the same latest-season-per-competition behavior for both registries.
@@ -164,16 +178,16 @@ async function drawCompetition(){
  arr(development).forEach(l=>{if(l&&l.id)homeRoute[l.id]='/league/development'});
  arr(thirdParty).forEach(l=>{if(l&&l.id)homeRoute[l.id]='/league/third-party'});
  arr(cambodia).forEach(l=>{if(l&&l.id)homeRoute[l.id]='/league/cambodia'});
- if(!competitions.length){
+ if(!competitions.length&&!nationalMatches.length){
   host.innerHTML='<p class="leader-empty">'+t('home.competition.unavailable','Competition data is not available yet.')+' <a href="/league">'+t('home.competition.open','Open Pro League ↗')+'</a></p>';
   return;
  }
  const latestByLeague=new Map();
  competitions.forEach(l=>{if(l&&l.id&&!latestByLeague.has(l.id))latestByLeague.set(l.id,l)});
  const latestLeagues=[...latestByLeague.values()];
- if(!latestLeagues.length){host.innerHTML='<p class="leader-empty">'+t('home.competition.unavailable','Pro League data is not available yet.')+'</p>';return;}
- homeLeague=latestLeagues.find(l=>l.status==='active')||latestLeagues[0];
- $('#match-season').textContent='ALL LEAGUES · LATEST SEASONS';
+ if(!latestLeagues.length&&!nationalMatches.length){host.innerHTML='<p class="leader-empty">'+t('home.competition.unavailable','Pro League data is not available yet.')+'</p>';return;}
+ homeLeague=latestLeagues.find(l=>l.status==='active')||latestLeagues[0]||{};
+ $('#match-season').textContent='CLUBS & NATIONS · LATEST';
  $('#leader-season').textContent='GLOBAL · ALL LEAGUES';
  // #home-league-title / #home-league-meta no longer exist in home.html; setting them threw a TypeError
  // that aborted drawCompetition before any match was fetched. Guarded so a missing node can never do that again.
@@ -196,7 +210,7 @@ async function drawCompetition(){
   homeSeason[p.league.id]=p.league.season;
   p.teams.forEach(tm=>homeTeams[p.league.id+'|'+tm.id]=tm);
  });
- homeAllMatches=packs.filter(Boolean).flatMap(p=>p.matches);
+ homeAllMatches=[...packs.filter(Boolean).flatMap(p=>p.matches),...nationalMatches];
  renderMatches();
  if(!homeAllMatches.length&&packs.some(p=>p.error)){
   host.innerHTML='<p class="leader-empty">Could not load match data. <a href="/league">Open the league page ↗</a></p>';

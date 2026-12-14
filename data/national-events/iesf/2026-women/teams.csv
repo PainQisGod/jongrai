@@ -1,5 +1,5 @@
-# National teams template
-# team_id, event_id, country_code, country_name, team_name, coach, status, group
+# National teams of this event. event_id is the event in events.csv; group is blank when the event has no groups.
+team_id,event_id,country_code,country_name,team_name,coach,status,group
 arg,iesf_2026_women,AR,Argentina,Argentina,,active,
 egy,iesf_2026_women,EG,Egypt,Egypt,,active,
 idn,iesf_2026_women,ID,Indonesia,Indonesia,,active,

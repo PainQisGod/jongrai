@@ -145,7 +145,7 @@ public final class ProLeagueRepository {
     }
 
     /** A game length as "MM:SS" ("35:21"), "H:MM:SS", or plain seconds ("2121"). Blank gives -1. */
-    private static int duration(Csv.Row r, int i) throws IOException {
+    static int duration(Csv.Row r, int i) throws IOException {
         String t = r.text(i);
         if (t.isEmpty()) return -1;
         if (!t.contains(":")) return r.integer(i, -1);
@@ -269,8 +269,13 @@ public final class ProLeagueRepository {
      * non-blank {@code stage} values of its matches (for example "Last Chance"). The main table ("") is not listed.
      */
     public List<String> stages(String leagueId, String season) {
+        return stagesOf(matches(leagueId, season));
+    }
+
+    /** The distinct non-blank {@code stage} values of a match list, in schedule order (shared with national events). */
+    static List<String> stagesOf(List<ProMatch> matches) {
         List<String> stages = new ArrayList<>();
-        for (ProMatch m : matches(leagueId, season)) {
+        for (ProMatch m : matches) {
             if (!m.stage().isBlank() && stages.stream().noneMatch(x -> x.equalsIgnoreCase(m.stage()))) stages.add(m.stage());
         }
         return List.copyOf(stages);
@@ -283,19 +288,33 @@ public final class ProLeagueRepository {
      * {@code stage_group} (for example "A"), the stage is split into those groups instead of one table.
      */
     public List<ProStanding> standings(String leagueId, String season, String stage) {
-        boolean main = stage == null || stage.isBlank();
         ProLeague league = competition(leagueId, season);
         PointsRule rule = league == null ? PointsRule.DEFAULT : PointsRule.parse(league.pointsRule());
+        List<Entrant> entrants = teamsInLeague(leagueId, season).stream()
+                .map(t -> new Entrant(t.id(), t.name(), t.group())).toList();
+        return table(leagueId, season, entrants, matches(leagueId, season), rule, stage);
+    }
+
+    /** A team as a standings table needs it: id, the name used as the last tiebreaker, and its main-table group. */
+    record Entrant(String id, String name, String group) {}
+
+    /**
+     * The standings calculation itself, shared by club competitions and national events. {@code matches} must be one
+     * competition's series in scheduled-time order; see {@link #standings(String, String, String)} for what a stage is.
+     */
+    static List<ProStanding> table(String leagueId, String season, List<Entrant> entrants, List<ProMatch> matches,
+                                   PointsRule rule, String stage) {
+        boolean main = stage == null || stage.isBlank();
         Map<String, int[]> row = new LinkedHashMap<>();           // won, lost, gf, ga, drawn, points
         Map<String, StringBuilder> results = new LinkedHashMap<>(); // W/L/D in date order
         List<TableRanker.Game> played = new ArrayList<>();          // every counted series, for the tiebreakers
         if (main) {
-            for (ProTeam t : teamsInLeague(leagueId, season)) {
+            for (Entrant t : entrants) {
                 row.put(t.id(), new int[6]);
                 results.put(t.id(), new StringBuilder());
             }
         } else {
-            for (ProMatch m : matches(leagueId, season)) {          // every team scheduled in the stage, even before it plays
+            for (ProMatch m : matches) {                         // every team scheduled in the stage, even before it plays
                 if (!m.stage().equalsIgnoreCase(stage)) continue;
                 for (String id : List.of(m.team1Id(), m.team2Id())) {
                     row.putIfAbsent(id, new int[6]);
@@ -304,7 +323,7 @@ public final class ProLeagueRepository {
             }
         }
         String last = "";
-        for (ProMatch m : matches(leagueId, season)) {          // already sorted by scheduled time
+        for (ProMatch m : matches) {                             // already sorted by scheduled time
             boolean done = m.status().equals("finished") || m.status().equals("completed") || m.status().equals("forfeit");
             String type = m.matchType() == null ? "" : m.matchType().trim().toLowerCase(Locale.ROOT);
             boolean tableStage = main
@@ -337,9 +356,9 @@ public final class ProLeagueRepository {
         }
         Map<String, String> names = new LinkedHashMap<>();
         Map<String, String> groups = new LinkedHashMap<>();
-        teamsInLeague(leagueId, season).forEach(t -> { names.put(t.id(), t.name()); if (main) groups.put(t.id(), t.group()); });
+        entrants.forEach(t -> { names.put(t.id(), t.name()); if (main) groups.put(t.id(), t.group()); });
         if (!main) {
-            for (ProMatch m : matches(leagueId, season)) {       // a team's group in this stage comes from its stage matches
+            for (ProMatch m : matches) {                         // a team's group in this stage comes from its stage matches
                 if (!m.stage().equalsIgnoreCase(stage) || m.stageGroup().isBlank()) continue;
                 groups.putIfAbsent(m.team1Id(), m.stageGroup());
                 groups.putIfAbsent(m.team2Id(), m.stageGroup());
@@ -438,4 +457,4 @@ public final class ProLeagueRepository {
                            List<String> bluePicks, List<String> redPicks,
                            boolean blueSide, String winnerTeamId, String patch,
                            String map, int duration, String mvp) {}
-}
+}
