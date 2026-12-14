@@ -107,9 +107,31 @@
     }).join('')+'</div></section>').join('')+'</div></section>'
   ).join('');
   container.querySelectorAll('.bracket-rounds').forEach(track=>{track.scrollLeft=0});
+  /* A round that holds a placement match (a third-place match: both teams are losers of earlier
+     matches) next to its main match (the grand final): the main match is centred between the two
+     matches that feed it, level with the semifinals, and the placement match sits below it. */
+  const placeMatches=(track,bracket)=>{
+   (bracket.rounds||[]).forEach(round=>{
+    const defs=round.matches||[];
+    const placement=defs.filter(d=>d.team1?.type==='loser'&&d.team2?.type==='loser');
+    const main=defs.find(d=>!placement.includes(d)&&[d.team1,d.team2].some(t=>t?.type==='winner'));
+    if(!placement.length||!main)return;
+    const card=track.querySelector('[data-match="'+CSS.escape(main.match_id)+'"]');if(!card)return;
+    const list=card.parentElement;
+    list.classList.add('has-placement');
+    card.style.marginTop='0px';
+    const feeders=[main.team1,main.team2].filter(t=>t?.type==='winner')
+     .map(t=>track.querySelector('[data-match="'+CSS.escape(t.match_id)+'"]')).filter(Boolean);
+    if(!feeders.length)return;
+    const middle=feeders.reduce((sum,f)=>{const r=f.getBoundingClientRect();return sum+r.top+r.height/2},0)/feeders.length;
+    const top=card.getBoundingClientRect().top;
+    card.style.marginTop=Math.max(0,middle-card.offsetHeight/2-top)+'px';
+   });
+  };
   const draw=()=>{
    container.querySelectorAll('.bracket-rounds').forEach((track,bi)=>{
     const bracket=brackets[bi];
+    placeMatches(track,bracket);
     const linked=bracket.connectors!==false;
     track.classList.toggle('has-connectors',linked);   // connectors replace the plain column dividers
     if(!linked){track.querySelector('.bracket-connectors')?.remove();return;}

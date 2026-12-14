@@ -16,11 +16,6 @@
               "team2": { "type": "team", "id": "mgl" }
             },
             {
-              "match_id": "iesf_2025_men_po_2",
-              "team1": { "type": "team", "id": "mya" },
-              "team2": { "type": "team", "id": "tur" }
-            },
-            {
               "match_id": "iesf_2025_men_po_3",
               "team1": { "type": "team", "id": "idn" },
               "team2": { "type": "team", "id": "nep" }
@@ -29,6 +24,11 @@
               "match_id": "iesf_2025_men_po_4",
               "team1": { "type": "team", "id": "cam" },
               "team2": { "type": "team", "id": "kaz" }
+            },
+            {
+              "match_id": "iesf_2025_men_po_2",
+              "team1": { "type": "team", "id": "mya" },
+              "team2": { "type": "team", "id": "tur" }
             }
           ]
         },
