@@ -296,6 +296,7 @@ public class WebServer {
         if (path.startsWith("/flags/")) { serveFile(ex, "web/flags", path.substring(7), true); return; }
         if (path.startsWith("/bracket/")) { serveFile(ex, "web/bracket", path.substring(9), true); return; }
         if (path.startsWith("/icons/")) { serveFile(ex, "web/icons", path.substring(7), true); return; }
+        if (path.startsWith("/art/")) { serveFile(ex, "web/art", path.substring(5), true); return; }
         if (path.startsWith("/teams/")) { serveFile(ex, "web/teams", path.substring(7), true); return; }
         if (path.startsWith("/leagues/")) { serveFile(ex, "web/league", path.substring(9), true); return; }
         if (path.startsWith("/css/")) { serveFile(ex, "web/css", path.substring(5), false); return; }

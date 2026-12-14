@@ -139,7 +139,7 @@ With no client id and secret the site runs without sign-in. Signing in never mak
 | `/items` | `web/items.html` | All items, or one item at `/items/<slug>` |
 | `/about` | `web/about.html` | Data sources and credits |
 
-Shared styling lives in `web/kit.css` (the "Dusk at the Temple" design) plus `web/pages.css` for Items, Pro League, About and 404. The shared scripts are `web/app.js` (data loading and the language system) and `web/kit.js` (top bar and language switch). Each page keeps its own styles in `web/css/<page>.css` and its script in `web/js/<page>.js`. Hero, item and map icons go in `web/icons/`, team logos in `web/teams/`, league logos in `web/league/`.
+Shared styling lives in `web/kit.css` (the "Dusk at the Temple" design) plus `web/pages.css` for Items, Pro League, About and 404. The shared scripts are `web/app.js` (data loading and the language system) and `web/kit.js` (top bar and language switch). Each page keeps its own styles in `web/css/<page>.css` and its script in `web/js/<page>.js`. Hero, item and map icons go in `web/icons/` (served at `/icons/`), full-size artwork such as the home page background in `web/art/` (`/art/`), team logos in `web/teams/`, league logos in `web/league/`.
 
 ## Languages
 
@@ -205,7 +205,7 @@ help, quit
 
 ```
 src/jongrai/   Java source (engine, analyzer, map stats and effects, pro leagues, web server, AI coach, sign-in, SelfCheck)
-web/           pages, kit.css, pages.css, app.js, kit.js, css/, js/, lang/, icons/, teams/, league/, video/
+web/           pages, kit.css, pages.css, app.js, kit.js, css/, js/, lang/, icons/, art/, teams/, league/, video/
 data/          heroes, items, builds, icons, maps, map effects, hero traits, pro-leagues.csv, pro-seasons/
 docs/          readable overview of every hero's counters and synergies
 ```
