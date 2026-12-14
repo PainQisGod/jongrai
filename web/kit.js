@@ -65,7 +65,7 @@ async function shell(current) {
   return m;
 }
 
-/** The one footer every page shares: project, Moonton disclaimer, data patch, and where the data comes from. */
+/** The one footer every page shares: project, Moonton disclaimer, data patch, and credits for game assets and data. */
 function siteFooter() {
   const link = (href, label) => `<a href="${href}" target="_blank" rel="noopener">${label}</a>`;
   const footer = `<footer class="site-footer page">
@@ -73,6 +73,7 @@ function siteFooter() {
       <span>${esc(t('footer.fan', 'Fan-made, non-commercial. Not affiliated with or endorsed by Moonton.'))}</span>
       <span class="sp">${esc(t('footer.patchLabel', 'Data patch'))} <span data-patch>-</span></span></div>
     <div class="ft-row ft-credits">
+      <span>${esc(t('footer.assets', 'Game assets:'))} Mobile Legends: Bang Bang © ${link('https://www.moonton.com', 'Moonton')}</span>
       <span>${esc(t('footer.matchData', 'Match results data:'))} ${link('https://liquipedia.net/mobilelegends', 'Liquipedia')} (${link('https://creativecommons.org/licenses/by-sa/3.0/', 'CC-BY-SA 3.0')})</span>
       <span>${esc(t('footer.heroData', 'Hero and item data:'))} ${link('https://mlbbhub.com', 'mlbbhub.com')}</span></div>
   </footer>`;
