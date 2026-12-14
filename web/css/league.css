@@ -255,6 +255,11 @@ table.hs th.sorted::after{content:" " attr(data-dir);font-size:9px}
  border-color:var(--gold);
 }
 @media(max-width:700px){.bracket-round[data-lane="final"]{padding:12px}}
+/* A final round that also holds a placement (third-place) match: no frame around the whole round;
+   the grand final card alone carries the gold championship look. */
+.bracket-round[data-lane="final"].has-placement{align-self:stretch;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.bracket-round[data-lane="final"].has-placement .bracket-round-heading{border-bottom:0;padding-bottom:0}
+.bracket-match.is-championship{border-color:var(--gold-lo);background:linear-gradient(160deg,var(--gold-wash),var(--card) 58%);box-shadow:0 8px 28px rgba(0,0,0,.22),0 0 0 1px rgba(228,181,83,.08)}
 
 /* Double-elimination: preserve the National Tournament round-column styling,
    while giving the upper and lower brackets their own spacious lanes. */

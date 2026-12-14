@@ -119,6 +119,9 @@
     const card=track.querySelector('[data-match="'+CSS.escape(main.match_id)+'"]');if(!card)return;
     const list=card.parentElement;
     list.classList.add('has-placement');
+    // only the grand final gets the gold championship frame; the placement match stays a plain card
+    card.classList.add('is-championship');
+    card.closest('.bracket-round')?.classList.add('has-placement');
     card.style.marginTop='0px';
     const feeders=[main.team1,main.team2].filter(t=>t?.type==='winner')
      .map(t=>track.querySelector('[data-match="'+CSS.escape(t.match_id)+'"]')).filter(Boolean);
@@ -169,7 +172,11 @@
    });
   };
   requestAnimationFrame(draw);
-  if(!container._bracketResize){container._bracketResize=new ResizeObserver(()=>requestAnimationFrame(draw));container._bracketResize.observe(container)}
+  // One size watcher per container, always calling the drawing code of the bracket shown now. It used to
+  // keep the first render's code, so after switching event or season (or opening the Bracket tab after
+  // choosing one) it redrew a bracket no longer on screen and the lines disappeared.
+  container._bracketDraw=draw;
+  if(!container._bracketResize){container._bracketResize=new ResizeObserver(()=>requestAnimationFrame(()=>container._bracketDraw&&container._bracketDraw()));container._bracketResize.observe(container)}
   container.querySelectorAll('.bracket-rounds').forEach(track=>track.addEventListener('scroll',()=>requestAnimationFrame(draw),{passive:true}));
  }
  window.JongraiBracket={render};
