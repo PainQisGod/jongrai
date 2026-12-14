@@ -110,7 +110,9 @@
   const draw=()=>{
    container.querySelectorAll('.bracket-rounds').forEach((track,bi)=>{
     const bracket=brackets[bi];
-    if(bracket.connectors===false){track.querySelector('.bracket-connectors')?.remove();return;}
+    const linked=bracket.connectors!==false;
+    track.classList.toggle('has-connectors',linked);   // connectors replace the plain column dividers
+    if(!linked){track.querySelector('.bracket-connectors')?.remove();return;}
     const bounds=track.getBoundingClientRect();
     let paths='';
     (bracket.rounds||[]).forEach(round=>(round.matches||[]).forEach(def=>{
@@ -120,25 +122,22 @@
       // earlier column, so its line would run backwards across the cards; brackets conventionally leave it out.
       const slot=def[side];if(!slot||slot.type!=='winner')return;
       const source=track.querySelector('[data-match="'+CSS.escape(slot.match_id)+'"]');if(!source)return;
-      const sourceMatch=byId.get(slot.match_id);
-      const sa=Number(sourceMatch?.team1Score??sourceMatch?.team1_score),sb=Number(sourceMatch?.team2Score??sourceMatch?.team2_score);
-      const hasResult=done(sourceMatch)&&Number.isFinite(sa)&&Number.isFinite(sb)&&sa!==sb;
-      let sourceSide=source;
-      if(hasResult){
-       const firstWon=sa>sb,sourceRow=(slot.type==='winner'?(firstWon?0:1):(firstWon?1:0));
-       sourceSide=source.querySelectorAll('.bracket-side')[sourceRow];
-      }
-      const targetRow=side==='team1'?0:1;
-      const targetSide=target.querySelectorAll('.bracket-side')[targetRow];
-      if(!sourceSide||!targetSide)return;
-      const a=sourceSide.getBoundingClientRect(),b=targetSide.getBoundingClientRect();
-      const x1=a.right-bounds.left+track.scrollLeft,y1=a.top+a.height/2-bounds.top;
-      const x2=b.left-bounds.left+track.scrollLeft,y2=b.top+b.height/2-bounds.top;
+      // Every line looks the same: it leaves the middle of the source card (between its two team rows),
+      // runs level, bends a fixed short distance before the next card, and enters that card at the
+      // row the team takes there. The winning row is already highlighted on the card itself.
+      const rows=source.querySelectorAll('.bracket-side');
+      const targetSide=target.querySelectorAll('.bracket-side')[side==='team1'?0:1];
+      if(rows.length<2||!targetSide)return;
+      const top=rows[0].getBoundingClientRect(),bottom=rows[rows.length-1].getBoundingClientRect();
+      const card=source.getBoundingClientRect(),b=targetSide.getBoundingClientRect();
+      const x1=card.right-bounds.left+track.scrollLeft,y1=(top.top+bottom.bottom)/2-bounds.top;
+      // Stop at the edge of the target's round: the grand final sits in its own gold box, and a line
+      // that ran on to the inner card would bend right on that box's border.
+      const entry=(target.closest('.bracket-round')||target).getBoundingClientRect().left;
+      const x2=Math.min(entry,b.left)-bounds.left+track.scrollLeft,y2=b.top+b.height/2-bounds.top;
       if(x2<=x1)return;   // never draw a line backwards (target not to the right of its source)
-      const outcome=slot.type==='winner'?'winner':'loser';
-      const gap=x2-x1;
-      const lane=x1+gap*(outcome==='winner'?.38:.68);
-      paths+='<path class="bracket-path-'+outcome+'" d="M '+x1+' '+y1+' H '+lane+' V '+y2+' H '+x2+'"/>';
+      const bend=x2-Math.min((x2-x1)/2,18);
+      paths+='<path class="bracket-path-winner" d="M '+x1+' '+y1+' H '+bend+' V '+y2+' H '+x2+'"/>';
      });
     }));
     let svg=track.querySelector('.bracket-connectors');

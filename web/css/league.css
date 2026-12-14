@@ -193,6 +193,7 @@ table.hs th.sorted::after{content:" " attr(data-dir);font-size:9px}
 .bracket-rounds{position:relative;display:flex;align-items:stretch;gap:34px;overflow-x:auto;padding:0 2px 16px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .bracket-round{position:relative;z-index:1;display:flex;flex:1 0 260px;flex-direction:column;min-width:260px;max-width:390px}
 .bracket-round:not(:last-child)::after{content:"";position:absolute;z-index:0;top:45px;right:-19px;width:1px;height:calc(100% - 70px);background:var(--line)}
+.bracket-rounds.has-connectors .bracket-round::after{display:none}
 .bracket-round-heading{display:flex;align-items:center;gap:9px;min-height:30px;margin-bottom:13px}
 .bracket-round-index{display:grid;place-items:center;width:23px;height:23px;border:1px solid var(--gold-lo);border-radius:6px;color:var(--gold-hi);font:600 9px var(--display);flex:none}
 .bracket-round-heading h3{margin:0;color:var(--gold);font:600 11px var(--display);letter-spacing:.12em;text-transform:uppercase}

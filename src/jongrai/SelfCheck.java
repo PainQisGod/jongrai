@@ -867,14 +867,24 @@ public final class SelfCheck {
                             .allMatch(round -> round.column() > 0 && !round.lane().isBlank()),
                     entry.getKey() + " " + entry.getValue() + " playoff rounds define a valid visual lane");
             if (entry.getKey().equals("mpl_kh")) {
-                // Regression guard: the Java validator must accept the same static-image metadata
-                // already allowed by brackets.schema.json and used by the web bracket renderer.
-                Map<?, ?> mplBracketConfig = (Map<?, ?>) Json.parse(
-                        Files.readString(config));
-                check("/bracket/MPL_Cambodia_S11_Bracket.png".equals(mplBracketConfig.get("image"))
-                                && "MPL Cambodia Season 11".equals(mplBracketConfig.get("imageTitle"))
-                                && "MPL Cambodia Season 11 tournament bracket".equals(mplBracketConfig.get("imageAlt")),
-                        "MPL KH S11 static bracket image metadata is accepted by the Java bracket loader");
+                // Regression guard: the Java validator must accept the static-image metadata that
+                // brackets.schema.json allows and the web bracket renderer uses. Tested on a copy of
+                // the real bracket with an image added, so the site itself shows the drawn bracket.
+                String withImage = Files.readString(config).replaceFirst("\\{",
+                        "{ \"image\": \"/bracket/Test_Bracket.png\", \"imageTitle\": \"Test bracket\", \"imageAlt\": \"Test bracket image\",");
+                Path imageConfig = Files.createTempFile("jongrai-bracket-image", ".json");
+                try {
+                    Files.writeString(imageConfig, withImage);
+                    BracketRepository imageBracket = BracketRepository.load(imageConfig, entry.getKey(),
+                            entry.getValue(), bracketSources, leagueTeams);
+                    Map<?, ?> parsed = (Map<?, ?>) Json.parse(withImage);
+                    check(imageBracket.matches().size() == bracketMatchCounts.get(entry.getKey())
+                                    && "/bracket/Test_Bracket.png".equals(parsed.get("image"))
+                                    && "Test bracket".equals(parsed.get("imageTitle")),
+                            "static bracket image metadata is accepted by the Java bracket loader");
+                } finally {
+                    Files.deleteIfExists(imageConfig);
+                }
                 BracketRepository.BracketMatch lower = bracket.match("mpl_kh_s11_po_5");
                 BracketRepository.BracketMatch grand = bracket.match("mpl_kh_s11_po_8");
                 check(lower.team1().type().equals("loser") && lower.team2().type().equals("loser")
