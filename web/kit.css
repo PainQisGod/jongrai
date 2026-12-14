@@ -235,8 +235,16 @@ body.sub-page .page-hero :is(h1,h2){font:700 clamp(28px,4vw,40px)/1.1 var(--disp
 .lang-km .sub-page .elo-stat span{font-family:var(--body);letter-spacing:0;text-transform:none;font-size:12px}
 .sub-page .elo-stat{display:flex;flex-direction:column;gap:8px}
 
-/* footer like the home page */
-.sub-page footer{max-width:1180px;margin:clamp(60px,8vw,100px) auto 0;padding:26px 16px 40px;border-top:1px solid var(--hair)}
+/* the shared site footer (kit.js siteFooter) */
+.site-footer{position:relative;z-index:1;display:grid;gap:12px;max-width:1200px;margin:clamp(60px,8vw,100px) auto 0;padding:26px 24px 40px;border-top:1px solid var(--hair);font-size:12px;line-height:1.6;color:var(--ink-3)}
+.site-footer .ft-row{display:flex;gap:8px 20px;flex-wrap:wrap;align-items:baseline}
+.site-footer .ft-brand{color:var(--ink-2)}
+.site-footer .kh{font-family:var(--khmer);color:var(--gold-lo);margin-left:4px}
+.site-footer .sp{margin-left:auto}
+.site-footer .ft-credits{font-size:11.5px;color:var(--ink-3)}
+.site-footer a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--hair-2);transition:color .2s,border-color .2s}
+.site-footer a:hover,.site-footer a:focus-visible{color:var(--gold-hi);border-color:var(--gold-lo)}
+@media (max-width:700px){.site-footer{padding:22px 16px 34px}.site-footer .sp{margin-left:0}}
 
 @media (max-width:700px){
   .sub-page .page-hero{padding-top:34px}

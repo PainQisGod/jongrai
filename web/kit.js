@@ -56,12 +56,29 @@ async function shell(current) {
     }
   }
   document.querySelectorAll('.langsw button').forEach(b => b.onclick = () => { if (b.dataset.l !== LANG) setLang(b.dataset.l); });
+  siteFooter();
   embers();
   const m = await meta();
   const live = document.getElementById('live');
   live.classList.add(m.error ? 'off' : 'on');
   live.title = m.error || t('shell.engineLive', 'Engine live: {heroes} heroes, {items} items', {heroes: m.heroes, items: m.items});
   return m;
+}
+
+/** The one footer every page shares: project, Moonton disclaimer, data patch, and where the data comes from. */
+function siteFooter() {
+  const link = (href, label) => `<a href="${href}" target="_blank" rel="noopener">${label}</a>`;
+  const footer = `<footer class="site-footer page">
+    <div class="ft-row"><span class="ft-brand">Project Jongrai <span class="kh" lang="km">ចង្រៃ</span></span>
+      <span>${esc(t('footer.fan', 'Fan-made, non-commercial. Not affiliated with or endorsed by Moonton.'))}</span>
+      <span class="sp">${esc(t('footer.patchLabel', 'Data patch'))} <span data-patch>-</span></span></div>
+    <div class="ft-row ft-credits">
+      <span>${esc(t('footer.matchData', 'Match results data:'))} ${link('https://liquipedia.net/mobilelegends', 'Liquipedia')} (${link('https://creativecommons.org/licenses/by-sa/3.0/', 'CC-BY-SA 3.0')})</span>
+      <span>${esc(t('footer.heroData', 'Hero and item data:'))} ${link('https://mlbbhub.com', 'mlbbhub.com')}</span></div>
+  </footer>`;
+  const mains = document.querySelectorAll('body > main');
+  if (mains.length) mains[mains.length - 1].insertAdjacentHTML('afterend', footer);
+  else document.body.insertAdjacentHTML('beforeend', footer);
 }
 
 /** Phone menu (750px and narrower): the three-stripe button opens the nav in a dropdown. Esc, a tap outside or a link closes it. */
@@ -123,4 +140,4 @@ function countTo(el, to, ms = 700) {
     if (k < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
-}
+}
