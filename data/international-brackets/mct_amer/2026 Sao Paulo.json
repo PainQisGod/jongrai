@@ -5,7 +5,6 @@
       "id": "playoffs_north",
       "name": "Playoffs Group North",
       "type": "double_elimination",
-      "connectors": false,
       "rounds": [
         {
           "id": "upper_semifinal",
@@ -32,12 +31,12 @@
             {
               "match_id": "mct_amer_2026_sao_paulo_north_po_3",
               "team1": { "type": "team", "id": "tuna" },
-              "team2": { "type": "team", "id": "rto" }
+              "team2": { "type": "loser", "match_id": "mct_amer_2026_sao_paulo_north_po_2" }
             },
             {
               "match_id": "mct_amer_2026_sao_paulo_north_po_4",
               "team1": { "type": "team", "id": "b2g" },
-              "team2": { "type": "team", "id": "nh" }
+              "team2": { "type": "loser", "match_id": "mct_amer_2026_sao_paulo_north_po_1" }
             }
           ],
           "column": 1,
@@ -49,8 +48,8 @@
           "matches": [
             {
               "match_id": "mct_amer_2026_sao_paulo_north_po_5",
-              "team1": { "type": "team", "id": "tuna" },
-              "team2": { "type": "team", "id": "b2g" }
+              "team1": { "type": "winner", "match_id": "mct_amer_2026_sao_paulo_north_po_3" },
+              "team2": { "type": "winner", "match_id": "mct_amer_2026_sao_paulo_north_po_4" }
             }
           ],
           "column": 2,
@@ -62,8 +61,8 @@
           "matches": [
             {
               "match_id": "mct_amer_2026_sao_paulo_north_po_6",
-              "team1": { "type": "team", "id": "vnd" },
-              "team2": { "type": "team", "id": "lyon" }
+              "team1": { "type": "winner", "match_id": "mct_amer_2026_sao_paulo_north_po_2" },
+              "team2": { "type": "winner", "match_id": "mct_amer_2026_sao_paulo_north_po_1" }
             }
           ],
           "column": 3,
@@ -75,8 +74,8 @@
           "matches": [
             {
               "match_id": "mct_amer_2026_sao_paulo_north_po_7",
-              "team1": { "type": "team", "id": "lyon" },
-              "team2": { "type": "team", "id": "b2g" }
+              "team1": { "type": "loser", "match_id": "mct_amer_2026_sao_paulo_north_po_6" },
+              "team2": { "type": "winner", "match_id": "mct_amer_2026_sao_paulo_north_po_5" }
             }
           ],
           "column": 3,
@@ -88,8 +87,8 @@
           "matches": [
             {
               "match_id": "mct_amer_2026_sao_paulo_north_po_8",
-              "team1": { "type": "team", "id": "vnd" },
-              "team2": { "type": "team", "id": "lyon" }
+              "team1": { "type": "winner", "match_id": "mct_amer_2026_sao_paulo_north_po_6" },
+              "team2": { "type": "winner", "match_id": "mct_amer_2026_sao_paulo_north_po_7" }
             }
           ],
           "column": 4,
@@ -101,7 +100,6 @@
       "id": "playoffs_south",
       "name": "Playoffs Group South",
       "type": "double_elimination",
-      "connectors": false,
       "rounds": [
         {
           "id": "upper_semifinal",
@@ -128,12 +126,12 @@
             {
               "match_id": "mct_amer_2026_sao_paulo_south_po_3",
               "team1": { "type": "team", "id": "infi" },
-              "team2": { "type": "team", "id": "a7" }
+              "team2": { "type": "loser", "match_id": "mct_amer_2026_sao_paulo_south_po_1" }
             },
             {
               "match_id": "mct_amer_2026_sao_paulo_south_po_4",
               "team1": { "type": "team", "id": "e7" },
-              "team2": { "type": "team", "id": "octa" }
+              "team2": { "type": "loser", "match_id": "mct_amer_2026_sao_paulo_south_po_2" }
             }
           ],
           "column": 1,
@@ -145,8 +143,8 @@
           "matches": [
             {
               "match_id": "mct_amer_2026_sao_paulo_south_po_6",
-              "team1": { "type": "team", "id": "a7" },
-              "team2": { "type": "team", "id": "octa" }
+              "team1": { "type": "winner", "match_id": "mct_amer_2026_sao_paulo_south_po_3" },
+              "team2": { "type": "winner", "match_id": "mct_amer_2026_sao_paulo_south_po_4" }
             }
           ],
           "column": 2,
@@ -158,8 +156,8 @@
           "matches": [
             {
               "match_id": "mct_amer_2026_sao_paulo_south_po_5",
-              "team1": { "type": "team", "id": "9z" },
-              "team2": { "type": "team", "id": "dmx" }
+              "team1": { "type": "winner", "match_id": "mct_amer_2026_sao_paulo_south_po_1" },
+              "team2": { "type": "winner", "match_id": "mct_amer_2026_sao_paulo_south_po_2" }
             }
           ],
           "column": 3,
@@ -171,8 +169,8 @@
           "matches": [
             {
               "match_id": "mct_amer_2026_sao_paulo_south_po_7",
-              "team1": { "type": "team", "id": "dmx" },
-              "team2": { "type": "team", "id": "a7" }
+              "team1": { "type": "loser", "match_id": "mct_amer_2026_sao_paulo_south_po_5" },
+              "team2": { "type": "winner", "match_id": "mct_amer_2026_sao_paulo_south_po_6" }
             }
           ],
           "column": 3,
@@ -184,8 +182,8 @@
           "matches": [
             {
               "match_id": "mct_amer_2026_sao_paulo_south_po_8",
-              "team1": { "type": "team", "id": "9z" },
-              "team2": { "type": "team", "id": "dmx" }
+              "team1": { "type": "winner", "match_id": "mct_amer_2026_sao_paulo_south_po_5" },
+              "team2": { "type": "winner", "match_id": "mct_amer_2026_sao_paulo_south_po_7" }
             }
           ],
           "column": 4,
@@ -197,7 +195,6 @@
       "id": "grand_final",
       "name": "Grand Final",
       "type": "single_elimination",
-      "connectors": false,
       "rounds": [
         {
           "id": "grand_final",

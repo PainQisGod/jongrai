@@ -5,7 +5,6 @@
       "id": "playoffs",
       "name": "Playoffs",
       "type": "double_elimination",
-      "connectors": false,
       "rounds": [
         {
           "id": "upper_semifinal",

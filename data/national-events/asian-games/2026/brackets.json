@@ -4,7 +4,6 @@
     {
       "id": "main",
       "name": "Playoffs",
-      "connectors": false,
       "type": "single_elimination",
       "rounds": [
         {
@@ -39,13 +38,13 @@
           "matches": [
             {
               "match_id": "asian_games_2026_po_5",
-              "team1": { "type": "team", "id": "mya" },
-              "team2": { "type": "team", "id": "mas" }
+              "team1": { "type": "winner", "match_id": "asian_games_2026_po_1" },
+              "team2": { "type": "winner", "match_id": "asian_games_2026_po_2" }
             },
             {
               "match_id": "asian_games_2026_po_6",
-              "team1": { "type": "team", "id": "idn" },
-              "team2": { "type": "team", "id": "mgl" }
+              "team1": { "type": "winner", "match_id": "asian_games_2026_po_3" },
+              "team2": { "type": "winner", "match_id": "asian_games_2026_po_4" }
             }
           ]
         },
@@ -55,8 +54,8 @@
           "matches": [
             {
               "match_id": "asian_games_2026_po_7",
-              "team1": { "type": "team", "id": "mya" },
-              "team2": { "type": "team", "id": "idn" }
+              "team1": { "type": "winner", "match_id": "asian_games_2026_po_5" },
+              "team2": { "type": "winner", "match_id": "asian_games_2026_po_6" }
             }
           ]
         }

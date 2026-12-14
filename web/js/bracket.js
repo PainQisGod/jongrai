@@ -28,7 +28,7 @@
   if(config.combineSections===true&&!doubleElimination&&sourceBrackets.length>1){
    brackets=[{
     id:'combined-playoffs',name:'Playoffs',type:sourceBrackets[0].type||'Tournament',
-    connectors:false,
+    connectors:sourceBrackets.every(bracket=>bracket.connectors!==false),
     rounds:sourceBrackets.flatMap(bracket=>bracket.rounds||[])
    }];
   }
@@ -116,7 +116,9 @@
     (bracket.rounds||[]).forEach(round=>(round.matches||[]).forEach(def=>{
      const target=track.querySelector('[data-match="'+CSS.escape(def.match_id)+'"]');if(!target)return;
      ['team1','team2'].forEach(side=>{
-      const slot=def[side];if(!slot||!['winner','loser'].includes(slot.type))return;
+      // Lines follow winners only. A loser dropping into the lower bracket often lands in the same or an
+      // earlier column, so its line would run backwards across the cards; brackets conventionally leave it out.
+      const slot=def[side];if(!slot||slot.type!=='winner')return;
       const source=track.querySelector('[data-match="'+CSS.escape(slot.match_id)+'"]');if(!source)return;
       const sourceMatch=byId.get(slot.match_id);
       const sa=Number(sourceMatch?.team1Score??sourceMatch?.team1_score),sb=Number(sourceMatch?.team2Score??sourceMatch?.team2_score);
@@ -132,6 +134,7 @@
       const a=sourceSide.getBoundingClientRect(),b=targetSide.getBoundingClientRect();
       const x1=a.right-bounds.left+track.scrollLeft,y1=a.top+a.height/2-bounds.top;
       const x2=b.left-bounds.left+track.scrollLeft,y2=b.top+b.height/2-bounds.top;
+      if(x2<=x1)return;   // never draw a line backwards (target not to the right of its source)
       const outcome=slot.type==='winner'?'winner':'loser';
       const gap=x2-x1;
       const lane=x1+gap*(outcome==='winner'?.38:.68);

@@ -5,7 +5,6 @@
       "id": "playoffs",
       "name": "Playoffs",
       "type": "double_elimination",
-      "connectors": false,
       "rounds": [
         {
           "id": "last_chance",
@@ -32,12 +31,12 @@
             {
               "match_id": "msl_mm_s4_pi_1",
               "team1": { "type": "team", "id": "tecbg" },
-              "team2": { "type": "team", "id": "wyv" }
+              "team2": { "type": "winner", "match_id": "msl_mm_s4_w6_d1_m1" }
             },
             {
               "match_id": "msl_mm_s4_pi_2",
               "team1": { "type": "team", "id": "secret" },
-              "team2": { "type": "team", "id": "aies" }
+              "team2": { "type": "winner", "match_id": "msl_mm_s4_w6_d1_m2" }
             }
           ],
           "column": 2,
@@ -50,12 +49,12 @@
             {
               "match_id": "msl_mm_s4_pi_3",
               "team1": { "type": "team", "id": "fcon" },
-              "team2": { "type": "team", "id": "wyv" }
+              "team2": { "type": "winner", "match_id": "msl_mm_s4_pi_1" }
             },
             {
               "match_id": "msl_mm_s4_pi_4",
               "team1": { "type": "team", "id": "yg" },
-              "team2": { "type": "team", "id": "secret" }
+              "team2": { "type": "winner", "match_id": "msl_mm_s4_pi_2" }
             }
           ],
           "column": 3,
@@ -67,8 +66,8 @@
           "matches": [
             {
               "match_id": "msl_mm_s4_po_1",
-              "team1": { "type": "team", "id": "fcon" },
-              "team2": { "type": "team", "id": "yg" }
+              "team1": { "type": "winner", "match_id": "msl_mm_s4_pi_3" },
+              "team2": { "type": "winner", "match_id": "msl_mm_s4_pi_4" }
             }
           ],
           "column": 4,
@@ -80,8 +79,8 @@
           "matches": [
             {
               "match_id": "msl_mm_s4_po_2",
-              "team1": { "type": "team", "id": "wyv" },
-              "team2": { "type": "team", "id": "secret" }
+              "team1": { "type": "loser", "match_id": "msl_mm_s4_pi_3" },
+              "team2": { "type": "loser", "match_id": "msl_mm_s4_pi_4" }
             }
           ],
           "column": 3,
@@ -93,8 +92,8 @@
           "matches": [
             {
               "match_id": "msl_mm_s4_po_3",
-              "team1": { "type": "team", "id": "yg" },
-              "team2": { "type": "team", "id": "secret" }
+              "team1": { "type": "loser", "match_id": "msl_mm_s4_po_1" },
+              "team2": { "type": "winner", "match_id": "msl_mm_s4_po_2" }
             }
           ],
           "column": 4,
@@ -106,8 +105,8 @@
           "matches": [
             {
               "match_id": "msl_mm_s4_po_4",
-              "team1": { "type": "team", "id": "fcon" },
-              "team2": { "type": "team", "id": "yg" }
+              "team1": { "type": "winner", "match_id": "msl_mm_s4_po_1" },
+              "team2": { "type": "winner", "match_id": "msl_mm_s4_po_3" }
             }
           ],
           "column": 5,

@@ -5,7 +5,6 @@
       "id": "playoffs",
       "name": "Playoffs",
       "type": "double_elimination",
-      "connectors": false,
       "rounds": [
         {
           "id": "upper_semifinal",
@@ -31,8 +30,8 @@
           "matches": [
             {
               "match_id": "iesf_2025_women_po_7",
-              "team1": { "type": "team", "id": "egy" },
-              "team2": { "type": "team", "id": "idn" }
+              "team1": { "type": "winner", "match_id": "iesf_2025_women_po_1" },
+              "team2": { "type": "winner", "match_id": "iesf_2025_women_po_2" }
             }
           ],
           "column": 4,
@@ -62,13 +61,13 @@
           "matches": [
             {
               "match_id": "iesf_2025_women_po_5",
-              "team1": { "type": "team", "id": "cam" },
-              "team2": { "type": "team", "id": "tur" }
+              "team1": { "type": "loser", "match_id": "iesf_2025_women_po_2" },
+              "team2": { "type": "winner", "match_id": "iesf_2025_women_po_3" }
             },
             {
               "match_id": "iesf_2025_women_po_6",
-              "team1": { "type": "team", "id": "mas" },
-              "team2": { "type": "team", "id": "arg" }
+              "team1": { "type": "loser", "match_id": "iesf_2025_women_po_1" },
+              "team2": { "type": "winner", "match_id": "iesf_2025_women_po_4" }
             }
           ],
           "column": 2,
@@ -80,8 +79,8 @@
           "matches": [
             {
               "match_id": "iesf_2025_women_po_8",
-              "team1": { "type": "team", "id": "cam" },
-              "team2": { "type": "team", "id": "mas" }
+              "team1": { "type": "winner", "match_id": "iesf_2025_women_po_5" },
+              "team2": { "type": "winner", "match_id": "iesf_2025_women_po_6" }
             }
           ],
           "column": 3,
@@ -93,8 +92,8 @@
           "matches": [
             {
               "match_id": "iesf_2025_women_po_9",
-              "team1": { "type": "team", "id": "egy" },
-              "team2": { "type": "team", "id": "cam" }
+              "team1": { "type": "loser", "match_id": "iesf_2025_women_po_7" },
+              "team2": { "type": "winner", "match_id": "iesf_2025_women_po_8" }
             }
           ],
           "column": 4,
@@ -106,8 +105,8 @@
           "matches": [
             {
               "match_id": "iesf_2025_women_po_10",
-              "team1": { "type": "team", "id": "idn" },
-              "team2": { "type": "team", "id": "cam" }
+              "team1": { "type": "winner", "match_id": "iesf_2025_women_po_7" },
+              "team2": { "type": "winner", "match_id": "iesf_2025_women_po_9" }
             }
           ],
           "column": 5,

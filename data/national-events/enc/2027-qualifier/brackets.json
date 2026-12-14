@@ -1,4 +1,3 @@
-
 {
   "version": 1,
   "brackets": [
@@ -6,7 +5,6 @@
       "id": "southeast_asia_oceania",
       "name": "Southeast Asia and Oceania",
       "type": "double_elimination",
-      "connectors": false,
       "rounds": [
         {
           "id": "upper_quarterfinal",
@@ -38,12 +36,12 @@
             {
               "match_id": "enc_2027_qualifier_seaoc_5",
               "team1": { "type": "team", "id": "vie" },
-              "team2": { "type": "team", "id": "tls" }
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_seaoc_1" }
             },
             {
               "match_id": "enc_2027_qualifier_seaoc_6",
-              "team1": { "type": "team", "id": "aus" },
-              "team2": { "type": "team", "id": "bru" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_seaoc_2" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_seaoc_3" }
             }
           ],
           "column": 2,
@@ -55,8 +53,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_seaoc_10",
-              "team1": { "type": "team", "id": "vie" },
-              "team2": { "type": "team", "id": "bru" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_seaoc_5" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_seaoc_6" }
             }
           ],
           "column": 4,
@@ -68,8 +66,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_seaoc_4",
-              "team1": { "type": "team", "id": "tha" },
-              "team2": { "type": "team", "id": "nzl" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_seaoc_2" },
+              "team2": { "type": "loser", "match_id": "enc_2027_qualifier_seaoc_3" }
             }
           ],
           "column": 1,
@@ -81,13 +79,13 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_seaoc_7",
-              "team1": { "type": "team", "id": "aus" },
-              "team2": { "type": "team", "id": "gua" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_seaoc_6" },
+              "team2": { "type": "loser", "match_id": "enc_2027_qualifier_seaoc_1" }
             },
             {
               "match_id": "enc_2027_qualifier_seaoc_8",
-              "team1": { "type": "team", "id": "tls" },
-              "team2": { "type": "team", "id": "tha" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_seaoc_5" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_seaoc_4" }
             }
           ],
           "column": 2,
@@ -99,8 +97,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_seaoc_9",
-              "team1": { "type": "team", "id": "aus" },
-              "team2": { "type": "team", "id": "tls" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_seaoc_7" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_seaoc_8" }
             }
           ],
           "column": 3,
@@ -112,8 +110,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_seaoc_11",
-              "team1": { "type": "team", "id": "bru" },
-              "team2": { "type": "team", "id": "tls" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_seaoc_10" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_seaoc_9" }
             }
           ],
           "column": 4,
@@ -125,7 +123,6 @@
       "id": "south_asia",
       "name": "South Asia",
       "type": "double_elimination",
-      "connectors": false,
       "rounds": [
         {
           "id": "upper_quarterfinal",
@@ -147,7 +144,7 @@
             {
               "match_id": "enc_2027_qualifier_sa_2",
               "team1": { "type": "team", "id": "nep" },
-              "team2": { "type": "team", "id": "pak" }
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_sa_1" }
             },
             {
               "match_id": "enc_2027_qualifier_sa_3",
@@ -164,8 +161,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_sa_4",
-              "team1": { "type": "team", "id": "nep" },
-              "team2": { "type": "team", "id": "mdv" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_sa_2" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_sa_3" }
             }
           ],
           "column": 3,
@@ -177,8 +174,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_sa_5",
-              "team1": { "type": "team", "id": "ban" },
-              "team2": { "type": "team", "id": "sri" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_sa_1" },
+              "team2": { "type": "loser", "match_id": "enc_2027_qualifier_sa_3" }
             }
           ],
           "column": 1,
@@ -190,8 +187,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_sa_6",
-              "team1": { "type": "team", "id": "ban" },
-              "team2": { "type": "team", "id": "pak" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_sa_5" },
+              "team2": { "type": "loser", "match_id": "enc_2027_qualifier_sa_2" }
             }
           ],
           "column": 2,
@@ -203,8 +200,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_sa_7",
-              "team1": { "type": "team", "id": "mdv" },
-              "team2": { "type": "team", "id": "pak" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_sa_4" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_sa_6" }
             }
           ],
           "column": 3,
@@ -216,8 +213,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_sa_8",
-              "team1": { "type": "team", "id": "nep" },
-              "team2": { "type": "team", "id": "pak" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_sa_4" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_sa_7" }
             }
           ],
           "column": 4,
@@ -229,7 +226,6 @@
       "id": "east_asia",
       "name": "East Asia",
       "type": "double_elimination",
-      "connectors": false,
       "rounds": [
         {
           "id": "upper_semifinal",
@@ -251,7 +247,7 @@
             {
               "match_id": "enc_2027_qualifier_ea_2",
               "team1": { "type": "team", "id": "jpn" },
-              "team2": { "type": "team", "id": "kor" }
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_ea_1" }
             }
           ],
           "column": 2,
@@ -263,8 +259,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_ea_3",
-              "team1": { "type": "team", "id": "jpn" },
-              "team2": { "type": "team", "id": "hkg" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_ea_2" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_ea_2" }
             }
           ],
           "column": 2,
@@ -276,8 +272,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_ea_4",
-              "team1": { "type": "team", "id": "kor" },
-              "team2": { "type": "team", "id": "hkg" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_ea_1" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_ea_3" }
             }
           ],
           "column": 3,
@@ -289,7 +285,6 @@
       "id": "europe",
       "name": "Europe",
       "type": "double_elimination",
-      "connectors": false,
       "rounds": [
         {
           "id": "upper_quarterfinal",
@@ -325,13 +320,13 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_eu_5",
-              "team1": { "type": "team", "id": "esp" },
-              "team2": { "type": "team", "id": "por" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_eu_1" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_eu_2" }
             },
             {
               "match_id": "enc_2027_qualifier_eu_6",
-              "team1": { "type": "team", "id": "ita" },
-              "team2": { "type": "team", "id": "ukm" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_eu_3" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_eu_4" }
             }
           ],
           "column": 2,
@@ -343,13 +338,13 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_eu_7",
-              "team1": { "type": "team", "id": "aut" },
-              "team2": { "type": "team", "id": "ire" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_eu_1" },
+              "team2": { "type": "loser", "match_id": "enc_2027_qualifier_eu_2" }
             },
             {
               "match_id": "enc_2027_qualifier_eu_8",
-              "team1": { "type": "team", "id": "fra" },
-              "team2": { "type": "team", "id": "ned" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_eu_3" },
+              "team2": { "type": "loser", "match_id": "enc_2027_qualifier_eu_4" }
             }
           ],
           "column": 1,
@@ -361,13 +356,13 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_eu_9",
-              "team1": { "type": "team", "id": "ukm" },
-              "team2": { "type": "team", "id": "aut" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_eu_6" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_eu_7" }
             },
             {
               "match_id": "enc_2027_qualifier_eu_10",
-              "team1": { "type": "team", "id": "por" },
-              "team2": { "type": "team", "id": "fra" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_eu_5" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_eu_8" }
             }
           ],
           "column": 2,
@@ -379,8 +374,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_eu_11",
-              "team1": { "type": "team", "id": "ukm" },
-              "team2": { "type": "team", "id": "fra" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_eu_9" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_eu_10" }
             }
           ],
           "column": 3,
@@ -392,8 +387,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_eu_12",
-              "team1": { "type": "team", "id": "esp" },
-              "team2": { "type": "team", "id": "ita" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_eu_5" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_eu_6" }
             }
           ],
           "column": 4,
@@ -405,8 +400,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_eu_13",
-              "team1": { "type": "team", "id": "ita" },
-              "team2": { "type": "team", "id": "fra" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_eu_12" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_eu_11" }
             }
           ],
           "column": 4,
@@ -418,7 +413,6 @@
       "id": "mena",
       "name": "Middle East and North Africa",
       "type": "double_elimination",
-      "connectors": false,
       "rounds": [
         {
           "id": "upper_round_1",
@@ -470,22 +464,22 @@
             {
               "match_id": "enc_2027_qualifier_mena_8",
               "team1": { "type": "team", "id": "jor" },
-              "team2": { "type": "team", "id": "oma" }
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_mena_1" }
             },
             {
               "match_id": "enc_2027_qualifier_mena_9",
-              "team1": { "type": "team", "id": "tun" },
-              "team2": { "type": "team", "id": "uae" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_mena_2" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_mena_3" }
             },
             {
               "match_id": "enc_2027_qualifier_mena_10",
-              "team1": { "type": "team", "id": "irq" },
-              "team2": { "type": "team", "id": "irn" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_mena_4" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_mena_5" }
             },
             {
               "match_id": "enc_2027_qualifier_mena_11",
-              "team1": { "type": "team", "id": "mar" },
-              "team2": { "type": "team", "id": "kuw" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_mena_6" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_mena_7" }
             }
           ],
           "column": 2,
@@ -497,18 +491,18 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_mena_12",
-              "team1": { "type": "team", "id": "pal" },
-              "team2": { "type": "team", "id": "geo" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_mena_2" },
+              "team2": { "type": "loser", "match_id": "enc_2027_qualifier_mena_3" }
             },
             {
               "match_id": "enc_2027_qualifier_mena_13",
-              "team1": { "type": "team", "id": "syr" },
-              "team2": { "type": "team", "id": "yem" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_mena_4" },
+              "team2": { "type": "loser", "match_id": "enc_2027_qualifier_mena_5" }
             },
             {
               "match_id": "enc_2027_qualifier_mena_14",
-              "team1": { "type": "team", "id": "bhr" },
-              "team2": { "type": "team", "id": "azb" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_mena_6" },
+              "team2": { "type": "loser", "match_id": "enc_2027_qualifier_mena_7" }
             }
           ],
           "column": 1,
@@ -520,13 +514,13 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_mena_15",
-              "team1": { "type": "team", "id": "jor" },
-              "team2": { "type": "team", "id": "uae" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_mena_8" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_mena_9" }
             },
             {
               "match_id": "enc_2027_qualifier_mena_16",
-              "team1": { "type": "team", "id": "irn" },
-              "team2": { "type": "team", "id": "mar" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_mena_10" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_mena_11" }
             }
           ],
           "column": 4,
@@ -538,23 +532,23 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_mena_17",
-              "team1": { "type": "team", "id": "kuw" },
-              "team2": { "type": "team", "id": "lbn" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_mena_11" },
+              "team2": { "type": "loser", "match_id": "enc_2027_qualifier_mena_1" }
             },
             {
               "match_id": "enc_2027_qualifier_mena_18",
-              "team1": { "type": "team", "id": "irq" },
-              "team2": { "type": "team", "id": "geo" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_mena_10" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_mena_12" }
             },
             {
               "match_id": "enc_2027_qualifier_mena_19",
-              "team1": { "type": "team", "id": "tun" },
-              "team2": { "type": "team", "id": "yem" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_mena_9" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_mena_13" }
             },
             {
               "match_id": "enc_2027_qualifier_mena_20",
-              "team1": { "type": "team", "id": "oma" },
-              "team2": { "type": "team", "id": "bhr" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_mena_8" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_mena_14" }
             }
           ],
           "column": 2,
@@ -566,13 +560,13 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_mena_21",
-              "team1": { "type": "team", "id": "lbn" },
-              "team2": { "type": "team", "id": "geo" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_mena_17" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_mena_18" }
             },
             {
               "match_id": "enc_2027_qualifier_mena_22",
-              "team1": { "type": "team", "id": "tun" },
-              "team2": { "type": "team", "id": "bhr" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_mena_19" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_mena_20" }
             }
           ],
           "column": 3,
@@ -584,13 +578,13 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_mena_23",
-              "team1": { "type": "team", "id": "uae" },
-              "team2": { "type": "team", "id": "geo" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_mena_15" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_mena_21" }
             },
             {
               "match_id": "enc_2027_qualifier_mena_24",
-              "team1": { "type": "team", "id": "irn" },
-              "team2": { "type": "team", "id": "tun" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_mena_16" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_mena_22" }
             }
           ],
           "column": 4,
@@ -602,8 +596,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_mena_25",
-              "team1": { "type": "team", "id": "uae" },
-              "team2": { "type": "team", "id": "irn" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_mena_23" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_mena_24" }
             }
           ],
           "column": 5,
@@ -615,8 +609,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_mena_26",
-              "team1": { "type": "team", "id": "jor" },
-              "team2": { "type": "team", "id": "mar" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_mena_15" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_mena_16" }
             }
           ],
           "column": 6,
@@ -628,8 +622,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_mena_27",
-              "team1": { "type": "team", "id": "mar" },
-              "team2": { "type": "team", "id": "irn" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_mena_26" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_mena_25" }
             }
           ],
           "column": 6,
@@ -641,7 +635,6 @@
       "id": "eeca",
       "name": "Eastern Europe and Central Asia",
       "type": "double_elimination",
-      "connectors": false,
       "rounds": [
         {
           "id": "upper_round_1",
@@ -688,22 +681,22 @@
             {
               "match_id": "enc_2027_qualifier_eeca_7",
               "team1": { "type": "team", "id": "pol" },
-              "team2": { "type": "team", "id": "hun" }
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_eeca_1" }
             },
             {
               "match_id": "enc_2027_qualifier_eeca_8",
-              "team1": { "type": "team", "id": "rou" },
-              "team2": { "type": "team", "id": "mda" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_eeca_2" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_eeca_3" }
             },
             {
               "match_id": "enc_2027_qualifier_eeca_9",
               "team1": { "type": "team", "id": "ukr" },
-              "team2": { "type": "team", "id": "bul" }
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_eeca_4" }
             },
             {
               "match_id": "enc_2027_qualifier_eeca_10",
-              "team1": { "type": "team", "id": "uzb" },
-              "team2": { "type": "team", "id": "kaz" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_eeca_5" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_eeca_6" }
             }
           ],
           "column": 2,
@@ -715,13 +708,13 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_eeca_11",
-              "team1": { "type": "team", "id": "kgz" },
-              "team2": { "type": "team", "id": "lva" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_eeca_2" },
+              "team2": { "type": "loser", "match_id": "enc_2027_qualifier_eeca_3" }
             },
             {
               "match_id": "enc_2027_qualifier_eeca_12",
-              "team1": { "type": "team", "id": "gre" },
-              "team2": { "type": "team", "id": "ltu" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_eeca_5" },
+              "team2": { "type": "loser", "match_id": "enc_2027_qualifier_eeca_6" }
             }
           ],
           "column": 1,
@@ -733,13 +726,13 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_eeca_13",
-              "team1": { "type": "team", "id": "pol" },
-              "team2": { "type": "team", "id": "rou" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_eeca_7" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_eeca_8" }
             },
             {
               "match_id": "enc_2027_qualifier_eeca_14",
-              "team1": { "type": "team", "id": "ukr" },
-              "team2": { "type": "team", "id": "kaz" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_eeca_9" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_eeca_10" }
             }
           ],
           "column": 4,
@@ -751,23 +744,23 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_eeca_15",
-              "team1": { "type": "team", "id": "uzb" },
-              "team2": { "type": "team", "id": "isr" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_eeca_10" },
+              "team2": { "type": "loser", "match_id": "enc_2027_qualifier_eeca_1" }
             },
             {
               "match_id": "enc_2027_qualifier_eeca_16",
-              "team1": { "type": "team", "id": "bul" },
-              "team2": { "type": "team", "id": "kgz" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_eeca_9" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_eeca_11" }
             },
             {
               "match_id": "enc_2027_qualifier_eeca_17",
-              "team1": { "type": "team", "id": "mda" },
-              "team2": { "type": "team", "id": "tkm" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_eeca_8" },
+              "team2": { "type": "loser", "match_id": "enc_2027_qualifier_eeca_4" }
             },
             {
               "match_id": "enc_2027_qualifier_eeca_18",
-              "team1": { "type": "team", "id": "hun" },
-              "team2": { "type": "team", "id": "gre" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_eeca_7" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_eeca_12" }
             }
           ],
           "column": 2,
@@ -779,13 +772,13 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_eeca_19",
-              "team1": { "type": "team", "id": "uzb" },
-              "team2": { "type": "team", "id": "kgz" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_eeca_15" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_eeca_16" }
             },
             {
               "match_id": "enc_2027_qualifier_eeca_20",
-              "team1": { "type": "team", "id": "mda" },
-              "team2": { "type": "team", "id": "gre" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_eeca_17" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_eeca_18" }
             }
           ],
           "column": 3,
@@ -797,13 +790,13 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_eeca_21",
-              "team1": { "type": "team", "id": "rou" },
-              "team2": { "type": "team", "id": "kgz" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_eeca_13" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_eeca_19" }
             },
             {
               "match_id": "enc_2027_qualifier_eeca_22",
-              "team1": { "type": "team", "id": "ukr" },
-              "team2": { "type": "team", "id": "gre" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_eeca_14" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_eeca_20" }
             }
           ],
           "column": 4,
@@ -815,8 +808,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_eeca_23",
-              "team1": { "type": "team", "id": "kgz" },
-              "team2": { "type": "team", "id": "ukr" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_eeca_21" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_eeca_22" }
             }
           ],
           "column": 5,
@@ -828,8 +821,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_eeca_24",
-              "team1": { "type": "team", "id": "pol" },
-              "team2": { "type": "team", "id": "kaz" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_eeca_13" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_eeca_14" }
             }
           ],
           "column": 6,
@@ -841,8 +834,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_eeca_25",
-              "team1": { "type": "team", "id": "pol" },
-              "team2": { "type": "team", "id": "ukr" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_eeca_24" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_eeca_23" }
             }
           ],
           "column": 6,
@@ -854,7 +847,6 @@
       "id": "na",
       "name": "North America",
       "type": "double_elimination",
-      "connectors": false,
       "rounds": [
         {
           "id": "upper_quarterfinal",
@@ -890,13 +882,13 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_na_5",
-              "team1": { "type": "team", "id": "ven" },
-              "team2": { "type": "team", "id": "pan" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_na_1" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_na_2" }
             },
             {
               "match_id": "enc_2027_qualifier_na_6",
-              "team1": { "type": "team", "id": "dom" },
-              "team2": { "type": "team", "id": "bah" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_na_3" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_na_4" }
             }
           ],
           "column": 2,
@@ -908,13 +900,13 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_na_7",
-              "team1": { "type": "team", "id": "mex" },
-              "team2": { "type": "team", "id": "hon" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_na_1" },
+              "team2": { "type": "loser", "match_id": "enc_2027_qualifier_na_2" }
             },
             {
               "match_id": "enc_2027_qualifier_na_8",
-              "team1": { "type": "team", "id": "gut" },
-              "team2": { "type": "team", "id": "pur" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_na_3" },
+              "team2": { "type": "loser", "match_id": "enc_2027_qualifier_na_4" }
             }
           ],
           "column": 1,
@@ -926,13 +918,13 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_na_9",
-              "team1": { "type": "team", "id": "bah" },
-              "team2": { "type": "team", "id": "mex" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_na_6" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_na_7" }
             },
             {
               "match_id": "enc_2027_qualifier_na_10",
-              "team1": { "type": "team", "id": "pan" },
-              "team2": { "type": "team", "id": "gut" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_na_5" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_na_8" }
             }
           ],
           "column": 2,
@@ -944,8 +936,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_na_12",
-              "team1": { "type": "team", "id": "mex" },
-              "team2": { "type": "team", "id": "pan" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_na_9" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_na_10" }
             }
           ],
           "column": 3,
@@ -957,8 +949,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_na_11",
-              "team1": { "type": "team", "id": "ven" },
-              "team2": { "type": "team", "id": "dom" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_na_5" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_na_6" }
             }
           ],
           "column": 4,
@@ -970,8 +962,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_na_13",
-              "team1": { "type": "team", "id": "ven" },
-              "team2": { "type": "team", "id": "pan" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_na_11" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_na_12" }
             }
           ],
           "column": 4,
@@ -983,8 +975,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_na_14",
-              "team1": { "type": "team", "id": "dom" },
-              "team2": { "type": "team", "id": "ven" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_na_11" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_na_13" }
             }
           ],
           "column": 5,
@@ -996,7 +988,6 @@
       "id": "sa",
       "name": "South America",
       "type": "double_elimination",
-      "connectors": false,
       "rounds": [
         {
           "id": "upper_semifinal",
@@ -1022,8 +1013,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_sam_4",
-              "team1": { "type": "team", "id": "arg" },
-              "team2": { "type": "team", "id": "per" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_sam_1" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_sam_2" }
             }
           ],
           "column": 2,
@@ -1035,8 +1026,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_sam_3",
-              "team1": { "type": "team", "id": "bol" },
-              "team2": { "type": "team", "id": "par" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_sam_1" },
+              "team2": { "type": "loser", "match_id": "enc_2027_qualifier_sam_2" }
             }
           ],
           "column": 1,
@@ -1048,8 +1039,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_sam_5",
-              "team1": { "type": "team", "id": "per" },
-              "team2": { "type": "team", "id": "bol" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_sam_4" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_sam_3" }
             }
           ],
           "column": 2,
@@ -1061,8 +1052,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_sam_6",
-              "team1": { "type": "team", "id": "arg" },
-              "team2": { "type": "team", "id": "per" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_sam_4" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_sam_5" }
             }
           ],
           "column": 3,
@@ -1074,7 +1065,6 @@
       "id": "cwa",
       "name": "Central and West Africa",
       "type": "double_elimination",
-      "connectors": false,
       "rounds": [
         {
           "id": "upper_round_1",
@@ -1096,7 +1086,7 @@
             {
               "match_id": "enc_2027_qualifier_cwa_2",
               "team1": { "type": "team", "id": "cmr" },
-              "team2": { "type": "team", "id": "sen" }
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_cwa_1" }
             },
             {
               "match_id": "enc_2027_qualifier_cwa_3",
@@ -1123,13 +1113,13 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_cwa_9",
-              "team1": { "type": "team", "id": "sen" },
-              "team2": { "type": "team", "id": "nga" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_cwa_2" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_cwa_3" }
             },
             {
               "match_id": "enc_2027_qualifier_cwa_10",
-              "team1": { "type": "team", "id": "mri" },
-              "team2": { "type": "team", "id": "ben" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_cwa_4" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_cwa_5" }
             }
           ],
           "column": 3,
@@ -1141,8 +1131,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_cwa_6",
-              "team1": { "type": "team", "id": "civ" },
-              "team2": { "type": "team", "id": "drc" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_cwa_5" },
+              "team2": { "type": "loser", "match_id": "enc_2027_qualifier_cwa_1" }
             }
           ],
           "column": 1,
@@ -1154,13 +1144,13 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_cwa_7",
-              "team1": { "type": "team", "id": "gha" },
-              "team2": { "type": "team", "id": "drc" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_cwa_4" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_cwa_6" }
             },
             {
               "match_id": "enc_2027_qualifier_cwa_8",
-              "team1": { "type": "team", "id": "gui" },
-              "team2": { "type": "team", "id": "cmr" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_cwa_3" },
+              "team2": { "type": "loser", "match_id": "enc_2027_qualifier_cwa_2" }
             }
           ],
           "column": 2,
@@ -1172,13 +1162,13 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_cwa_11",
-              "team1": { "type": "team", "id": "sen" },
-              "team2": { "type": "team", "id": "gha" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_cwa_9" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_cwa_7" }
             },
             {
               "match_id": "enc_2027_qualifier_cwa_12",
-              "team1": { "type": "team", "id": "ben" },
-              "team2": { "type": "team", "id": "gui" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_cwa_10" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_cwa_8" }
             }
           ],
           "column": 3,
@@ -1190,8 +1180,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_cwa_14",
-              "team1": { "type": "team", "id": "sen" },
-              "team2": { "type": "team", "id": "gui" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_cwa_11" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_cwa_12" }
             }
           ],
           "column": 4,
@@ -1203,8 +1193,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_cwa_13",
-              "team1": { "type": "team", "id": "nga" },
-              "team2": { "type": "team", "id": "mri" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_cwa_9" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_cwa_10" }
             }
           ],
           "column": 5,
@@ -1216,8 +1206,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_cwa_15",
-              "team1": { "type": "team", "id": "mri" },
-              "team2": { "type": "team", "id": "sen" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_cwa_13" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_cwa_14" }
             }
           ],
           "column": 5,
@@ -1229,8 +1219,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_cwa_16",
-              "team1": { "type": "team", "id": "nga" },
-              "team2": { "type": "team", "id": "mri" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_cwa_13" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_cwa_15" }
             }
           ],
           "column": 6,
@@ -1242,7 +1232,6 @@
       "id": "seaf",
       "name": "Southern and East Africa",
       "type": "double_elimination",
-      "connectors": false,
       "rounds": [
         {
           "id": "upper_quarterfinal",
@@ -1278,13 +1267,13 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_seaf_5",
-              "team1": { "type": "team", "id": "mad" },
-              "team2": { "type": "team", "id": "zaf" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_seaf_1" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_seaf_2" }
             },
             {
               "match_id": "enc_2027_qualifier_seaf_6",
-              "team1": { "type": "team", "id": "ken" },
-              "team2": { "type": "team", "id": "zam" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_seaf_3" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_seaf_4" }
             }
           ],
           "column": 2,
@@ -1296,13 +1285,13 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_seaf_7",
-              "team1": { "type": "team", "id": "som" },
-              "team2": { "type": "team", "id": "dji" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_seaf_1" },
+              "team2": { "type": "loser", "match_id": "enc_2027_qualifier_seaf_2" }
             },
             {
               "match_id": "enc_2027_qualifier_seaf_8",
-              "team1": { "type": "team", "id": "sud" },
-              "team2": { "type": "team", "id": "mal" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_seaf_3" },
+              "team2": { "type": "loser", "match_id": "enc_2027_qualifier_seaf_4" }
             }
           ],
           "column": 1,
@@ -1314,13 +1303,13 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_seaf_10",
-              "team1": { "type": "team", "id": "zam" },
-              "team2": { "type": "team", "id": "som" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_seaf_6" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_seaf_7" }
             },
             {
               "match_id": "enc_2027_qualifier_seaf_11",
-              "team1": { "type": "team", "id": "mad" },
-              "team2": { "type": "team", "id": "sud" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_seaf_5" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_seaf_8" }
             }
           ],
           "column": 2,
@@ -1332,8 +1321,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_seaf_12",
-              "team1": { "type": "team", "id": "som" },
-              "team2": { "type": "team", "id": "mad" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_seaf_10" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_seaf_11" }
             }
           ],
           "column": 3,
@@ -1345,8 +1334,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_seaf_9",
-              "team1": { "type": "team", "id": "zaf" },
-              "team2": { "type": "team", "id": "ken" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_seaf_5" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_seaf_6" }
             }
           ],
           "column": 4,
@@ -1358,8 +1347,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_seaf_13",
-              "team1": { "type": "team", "id": "ken" },
-              "team2": { "type": "team", "id": "som" }
+              "team1": { "type": "loser", "match_id": "enc_2027_qualifier_seaf_9" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_seaf_12" }
             }
           ],
           "column": 4,
@@ -1371,8 +1360,8 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_seaf_14",
-              "team1": { "type": "team", "id": "zaf" },
-              "team2": { "type": "team", "id": "ken" }
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_seaf_9" },
+              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_seaf_13" }
             }
           ],
           "column": 5,

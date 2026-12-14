@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "brackets": [
+    {
+      "id": "playoffs",
+      "name": "Playoffs",
+      "type": "single_elimination",
+      "rounds": [
+        {
+          "id": "quarterfinal",
+          "name": "Quarterfinal",
+          "matches": [
+            {
+              "match_id": "mdl_id_s14_po_1",
+              "team1": {
+                "type": "team",
+                "id": "evos"
+              },
+              "team2": {
+                "type": "team",
+                "id": "kage"
+              }
+            },
+            {
+              "match_id": "mdl_id_s14_po_2",
+              "team1": {
+                "type": "team",
+                "id": "oncp"
+              },
+              "team2": {
+                "type": "team",
+                "id": "vl"
+              }
+            },
+            {
+              "match_id": "mdl_id_s14_po_3",
+              "team1": {
+                "type": "team",
+                "id": "tlid"
+              },
+              "team2": {
+                "type": "team",
+                "id": "nvjr"
+              }
+            },
+            {
+              "match_id": "mdl_id_s14_po_4",
+              "team1": {
+                "type": "team",
+                "id": "btra"
+              },
+              "team2": {
+                "type": "team",
+                "id": "aex"
+              }
+            }
+          ]
+        },
+        {
+          "id": "semifinal",
+          "name": "Semifinal",
+          "matches": [
+            {
+              "match_id": "mdl_id_s14_po_5",
+              "team1": {
+                "type": "winner",
+                "match_id": "mdl_id_s14_po_1"
+              },
+              "team2": {
+                "type": "winner",
+                "match_id": "mdl_id_s14_po_2"
+              }
+            },
+            {
+              "match_id": "mdl_id_s14_po_6",
+              "team1": {
+                "type": "winner",
+                "match_id": "mdl_id_s14_po_3"
+              },
+              "team2": {
+                "type": "winner",
+                "match_id": "mdl_id_s14_po_4"
+              }
+            }
+          ]
+        },
+        {
+          "id": "grand_final",
+          "name": "Grand Final",
+          "matches": [
+            {
+              "match_id": "mdl_id_s14_po_7",
+              "team1": {
+                "type": "winner",
+                "match_id": "mdl_id_s14_po_5"
+              },
+              "team2": {
+                "type": "winner",
+                "match_id": "mdl_id_s14_po_6"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

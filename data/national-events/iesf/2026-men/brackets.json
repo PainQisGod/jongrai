@@ -5,7 +5,6 @@
       "id": "main",
       "name": "Playoffs",
       "type": "single_elimination",
-      "connectors": false,
       "rounds": [
         {
           "id": "semifinals",
