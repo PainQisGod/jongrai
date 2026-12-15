@@ -142,10 +142,16 @@ async function meta() {
  * Does nothing when the server has no sign-in set up, so the site looks the same without it.
  */
 async function initAuth() {
-  const header = document.querySelector('header');
-  if (!header || header.querySelector('.auth')) return;
   const me = await call('/api/me');
   if (me.error || !me.configured) return;
+  // only ever the top bar: pages also have <header class="page-hero"> title blocks, and the bar is built
+  // by shell() a moment after the page loads, so wait for it rather than take the first <header> there is
+  const header = document.querySelector('header.bar') || await new Promise(done => {
+    const seen = new MutationObserver(() => { const bar = document.querySelector('header.bar'); if (bar) { seen.disconnect(); done(bar); } });
+    seen.observe(document.body, {childList: true, subtree: true});
+    setTimeout(() => { seen.disconnect(); done(null); }, 15000);
+  });
+  if (!header || header.querySelector('.auth')) return;
   const box = document.createElement('div');
   box.className = 'auth';
   if (me.loggedIn) {
