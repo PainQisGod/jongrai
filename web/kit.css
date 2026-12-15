@@ -106,7 +106,7 @@ kbd{font:600 11px/1 var(--display);padding:3px 5px;border-radius:4px;border:1px 
   .bar{gap:12px;padding:0 16px}
   .mark .lat{display:none}
   .bar > .sp{display:none}
-  .langsw{margin-left:auto}
+  .bar .langsw{margin-left:auto}   /* beats the base .langsw margin further down */
   /* the engine dot and the patch ticket stay in the bar, right after the logo, in a compact form */
   .bar > .live span{display:none}
   .bar > .ticket{flex:0 1 auto;min-width:0;padding:6px 10px 5px;font-size:10px;letter-spacing:.08em;white-space:nowrap;overflow:hidden}
