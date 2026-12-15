@@ -6,7 +6,7 @@
 match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp,stage,stage_group
 iesf_2026_men_gs_1,iesf_2026_men,2026,1,1,idn,egy,2,0,finished,2026-12-15 - 14:00 WIB,,group,3,
 iesf_2026_men_gs_2,iesf_2026_men,2026,1,1,cam,nep,2,0,finished,2026-12-15 - 16:00 WIB,,group,3,
-iesf_2026_men_gs_3,iesf_2026_men,2026,1,1,mas,dom,1,0,live,2026-12-15 - 18:00 WIB,,group,3,
+iesf_2026_men_gs_3,iesf_2026_men,2026,1,1,mas,dom,2,0,finished,2026-12-15 - 18:00 WIB,,group,3,
 iesf_2026_men_gs_4,iesf_2026_men,2026,1,1,mya,tur,,,scheduled,2026-12-15 - 20:00 WIB,,group,3,
 iesf_2026_men_gs_5,iesf_2026_men,2026,1,2,idn,cam,,,scheduled,2026-12-16 - 18:00 WIB,,group,3,
 iesf_2026_men_gs_6,iesf_2026_men,2026,1,2,TBA,TBA,,,scheduled,2026-12-16 - 18:00 WIB,,group,3,
