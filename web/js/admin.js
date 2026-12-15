@@ -13,7 +13,9 @@ async function adminLoad() {
   admin.data = d;
   $a('adminWho').textContent = `Signed in as ${d.user}. ` + (d.saveTo === 'github'
     ? `Every save is committed to GitHub (${d.repo}), so it stays after the server restarts.`
-    : 'Saves go to the data files on this computer. Push them to GitHub to publish.');
+    : /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)
+      ? 'Saves go to the data files on this computer. Push them to GitHub to publish.'
+      : '⚠ Not connected to GitHub (no JONGRAI_GITHUB_TOKEN): saves only last until this server restarts or sleeps.');
   const tierName = {pro: 'Pro leagues', international: 'International', national: 'National', development: 'Development', third_party: 'Third-party', cambodia: 'Cambodia'};
   const groups = {};
   d.competitions.forEach((c, i) => (groups[c.tier] ||= []).push(`<option value="${i}">${esc(c.name)} · ${esc(c.season)}${liveCount(c) ? ' ● live' : ''}</option>`));
