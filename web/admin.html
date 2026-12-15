@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Admin - Jongrai</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="/kit.css">
+  <link rel="stylesheet" href="/pages.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body class="sub-page">
+
+<main class="wrap admin">
+
+  <header class="page-hero">
+    <p class="eyebrow">ADMIN</p>
+    <h2>Match <em>results</em></h2>
+    <p class="lede" id="adminWho">Checking your access…</p>
+  </header>
+
+  <section class="admin-tools" id="adminTools" hidden>
+    <label>Competition
+      <select id="adminComp"></select>
+    </label>
+    <label>Show
+      <select id="adminShow">
+        <option value="open">Live, upcoming and recent</option>
+        <option value="all">All matches</option>
+      </select>
+    </label>
+    <label class="grow">Search
+      <input id="adminSearch" type="search" placeholder="Team or match id">
+    </label>
+  </section>
+
+  <section id="adminList" class="admin-list" aria-live="polite"></section>
+
+</main>
+
+<script src="/app.js"></script>
+<script src="/kit.js"></script>
+<script src="/js/admin.js"></script>
+
+</body>
+</html>

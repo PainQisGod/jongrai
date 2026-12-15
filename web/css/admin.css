@@ -1,0 +1,47 @@
+/* Admin page: match results editor */
+.admin{max-width:980px;margin:0 auto;padding:0 16px 40px}
+.admin .lede a{color:var(--gold-hi)}
+.admin-tools{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 18px}
+.admin-tools label{flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:6px;font:600 10px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.admin-tools .grow{flex:2 1 200px}
+.admin select,.admin input{font:500 14px var(--body);color:var(--ink);background:var(--stone-1);border:1px solid var(--hair-2);border-radius:var(--r-sm);padding:9px 10px;min-height:40px}
+.admin select:focus,.admin input:focus{outline:2px solid var(--gold-lo);outline-offset:1px}
+.admin-tools select,.admin-tools input{width:100%;min-width:0;text-overflow:ellipsis}
+.admin-list{display:grid;gap:12px}
+.admin-empty{color:var(--ink-3);font-size:13px;text-align:center;margin:8px 0}
+
+.admin-match{display:grid;gap:12px;padding:14px;border:1px solid var(--hair-2);border-radius:var(--r-md);background:var(--stone-1)}
+.admin-match.st-live{border-color:var(--ember);box-shadow:0 0 0 1px var(--ember) inset}
+.am-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:12px;color:var(--ink-3)}
+.am-head b{font:600 12px var(--display);color:var(--ink-2);letter-spacing:.02em}
+.am-pill{margin-left:auto;padding:3px 9px;border-radius:999px;border:1px solid var(--hair-2);font:600 10px/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase}
+.st-live .am-pill{color:var(--ember);border-color:var(--ember)}
+.st-finished .am-pill,.st-forfeit .am-pill{color:var(--jade)}
+
+.am-score{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto minmax(0,1fr);align-items:center;gap:8px}
+.am-score>i{font-style:normal;color:var(--ink-3);font-weight:700}
+.am-num{display:inline-flex;align-items:center;border:1px solid var(--hair-2);border-radius:var(--r-sm);overflow:hidden}
+.am-num input{width:44px;border:0;border-radius:0;text-align:center;font:700 18px var(--display);padding:6px 0;-moz-appearance:textfield;appearance:textfield}
+.am-num input::-webkit-inner-spin-button,.am-num input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.am-num button{width:34px;min-height:40px;border:0;background:var(--stone-2);color:var(--ink);font:700 16px var(--display);cursor:pointer}
+.am-num button:hover{background:var(--stone-3)}
+
+.am-more{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.am-more label{display:flex;flex-direction:column;gap:5px;font:600 10px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.am-more label:nth-child(2){flex:1;min-width:190px}
+.am-more label:nth-child(2) input{width:100%}
+.am-more label:nth-child(3) input{width:140px}
+.am-save{min-height:40px;padding:0 20px}
+.am-save:disabled{opacity:.6;cursor:wait}
+.am-msg{flex-basis:100%;font-size:12px;color:var(--ink-3);min-height:1em}
+.am-msg.ok{color:var(--jade)}
+.am-msg.bad{color:var(--ember)}
+
+@media (max-width:620px){
+  .am-score{grid-template-columns:1fr auto;grid-template-areas:"t1 s1" "t2 s2"}
+  .am-score>select[name=team1_id]{grid-area:t1}.am-score>.am-num:nth-of-type(1){grid-area:s1}
+  .am-score>select[name=team2_id]{grid-area:t2}.am-score>.am-num:nth-of-type(2){grid-area:s2}
+  .am-score>i{display:none}
+  .am-more label:nth-child(3){flex:1}.am-more label:nth-child(3) input{width:100%}
+  .am-save{flex:1}
+}

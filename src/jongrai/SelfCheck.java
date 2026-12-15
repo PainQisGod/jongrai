@@ -9,6 +9,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Plain checks against the real data files, no test framework: java -cp out jongrai.SelfCheck
@@ -73,6 +74,7 @@ public final class SelfCheck {
         });
         section("Nation ELO", () -> nationElo(home));
         section("Professional competitions", () -> pro(home));
+        section("Admin match editor", () -> matchEditor(home));
 
         if (failures.isEmpty()) {
             System.out.println("SelfCheck: " + checks + " checks passed");
@@ -363,7 +365,7 @@ public final class SelfCheck {
     /** Ranks the teams of a hand-made list of series under a points_rule, as "A,B,C". */
     private static String rankOf(List<TableRanker.Game> games, String ruleText) {
         PointsRule rule = PointsRule.parse(ruleText);
-        Map<String, int[]> row = new java.util.LinkedHashMap<>();
+        Map<String, int[]> row = new LinkedHashMap<>();
         for (TableRanker.Game g : games) {
             int[] a = row.computeIfAbsent(g.a(), k -> new int[6]);
             int[] b = row.computeIfAbsent(g.b(), k -> new int[6]);
@@ -1061,5 +1063,58 @@ public final class SelfCheck {
                 .filter(w -> w.contains("unknown team")).toList();
         check(teamWarnings.isEmpty(),
                 "every match names a listed team (or uses an explicit TBD/TBA placeholder): " + teamWarnings);
+    }
+
+    /** The admin page changes exactly one row of a match file and refuses results that cannot happen. */
+    private static void matchEditor(Path home) throws Exception {
+        String file = "match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp\r\n"
+                + "# a comment, kept as it is\r\n"
+                + "m1,lg,S1,1,1,aaa,bbb,,,scheduled,2026-12-20 - 17:00 ICT,,regular,3,\r\n"
+                + "m2,lg,S1,1,1,ccc,bbb,2,1,finished,\"Dec 1, 2026\",,regular,3,\r\n"
+                + "\n"
+                + "m3,lg,S1,6,1,TBD,TBD,,,scheduled,,,playoff,5,";
+        Set<String> teams = Set.of("aaa", "bbb", "ccc");
+        Map<String, String> m1 = MatchEditor.row(file, "m1");
+        check(m1 != null && m1.get("team1_id").equals("aaa") && m1.get("best_of").equals("3"), "admin: a match row is read by column name");
+        check("Dec 1, 2026".equals(MatchEditor.row(file, "m2").get("scheduled_time")), "admin: a quoted field with a comma reads back whole");
+        check(MatchEditor.row(file, "nope") == null, "admin: an unknown match id is not found");
+
+        Map<String, String> live = MatchEditor.clean(m1, Map.of("status", "LIVE", "team1_score", "1", "team2_score", "0"), teams);
+        check(live.equals(Map.of("status", "live", "team1_score", "1", "team2_score", "0")), "admin: only the changed columns are written, status lower-cased");
+        String after = MatchEditor.apply(file, "m1", live);
+        check(after.equals(file.replace("aaa,bbb,,,scheduled,", "aaa,bbb,1,0,live,")), "admin: only the edited row changes, CRLF and comments kept");
+        String quoted = MatchEditor.apply(file, "m2", Map.of("mvp", "Kairi"));
+        check(quoted.contains("m2,lg,S1,1,1,ccc,bbb,2,1,finished,\"Dec 1, 2026\",,regular,3,Kairi\r\n"), "admin: a field with a comma stays quoted after an edit");
+        check(MatchEditor.apply(file, "m3", Map.of("team1_id", "aaa")).endsWith("m3,lg,S1,6,1,aaa,TBD,,,scheduled,,,playoff,5,"), "admin: the last row without a line break is edited in place");
+        check(MatchEditor.clean(m1, Map.of("status", "scheduled", "team1_score", "0", "team2_score", "0"), teams).isEmpty(),
+                "admin: a scheduled 0-0 keeps the file's blank scores, so nothing changes");
+
+        String[][] refused = {
+                {"m1", "status=done"}, {"m1", "status=finished|team1_score=1|team2_score=0"}, {"m1", "status=live|team1_score=3|team2_score=0"},
+                {"m1", "status=live|team1_score=2|team2_score=2"}, {"m1", "team1_id=zzz"}, {"m1", "team2_id=aaa"},
+                {"m3", "status=live"}, {"m1", "team1_score=x"}, {"m1", "mvp=a\nb"}};
+        for (String[] r : refused) {
+            Map<String, String> req = new LinkedHashMap<>();
+            for (String kv : r[1].split("\\|")) req.put(kv.substring(0, kv.indexOf('=')), kv.substring(kv.indexOf('=') + 1));
+            boolean rejected = false;
+            try {
+                MatchEditor.clean(MatchEditor.row(file, r[0]), req, teams);
+            } catch (MatchEditor.Rejected e) {
+                rejected = true;
+            }
+            check(rejected, "admin: refuses " + r[0] + " " + r[1]);
+        }
+        Map<String, String> bo2 = new LinkedHashMap<>(m1);
+        bo2.put("best_of", "2");
+        check(MatchEditor.clean(bo2, Map.of("status", "finished", "team1_score", "1", "team2_score", "1"), teams).get("status").equals("finished"),
+                "admin: a BO2 may finish 1-1");
+        boolean noRow = false;
+        try { MatchEditor.apply(file, "gone", Map.of("status", "live")); } catch (MatchEditor.Rejected e) { noRow = true; }
+        check(noRow, "admin: editing a match that is not in the file is refused");
+
+        List<Path> files = MatchEditor.matchFiles(home);
+        check(files.stream().noneMatch(f -> f.toString().contains("template")), "admin: template seasons are not offered for editing");
+        check(files.stream().anyMatch(f -> MatchEditor.repoPath(home, f).startsWith("data/national-events/")), "admin: national event match files are found");
+        check(files.stream().anyMatch(f -> MatchEditor.repoPath(home, f).startsWith("data/pro-seasons/")), "admin: club match files are found");
     }
 }

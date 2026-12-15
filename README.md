@@ -128,6 +128,29 @@ The coach is told which map is chosen and what it changes. In Khmer mode it answ
 
 With no client id and secret the site runs without sign-in. Signing in never makes anyone an admin on its own.
 
+## Admin page: match results
+
+`/admin` lets an admin set a match's status (scheduled, live, finished, forfeit, postponed, cancelled), score, teams, time and MVP. Each save changes only that match's row in its `pro-matches.csv` or national `matches.csv`, and the site shows it straight away. Impossible results (a BO3 ending 3-2, a finished match with no winner, a team that is not in the season) are refused.
+
+Who can use it:
+
+- **With Google sign-in set up:** only the emails in `JONGRAI_ADMIN_EMAILS`.
+- **Without sign-in, on your own PC:** anyone at `http://localhost:8080/admin` (the server only listens to this computer then).
+- **Without sign-in on a host such as Render:** nobody. Set up sign-in first.
+
+Where saves go:
+
+- **No GitHub token (your PC):** into the data files. Push them yourself as usual.
+- **With a GitHub token (Render):** the change is committed to GitHub too, so it survives Render restarting or sleeping. Every two minutes the hosted server also re-reads the match files from GitHub when the branch has moved, so a restart never brings back an old score. Set these on Render only, never on your PC (the sync would overwrite unpushed local edits):
+
+| Variable | Value |
+|---|---|
+| `JONGRAI_GITHUB_TOKEN` | A fine-grained token with access to this repository only and **Contents: Read and write** |
+| `JONGRAI_GITHUB_REPO` | `PainQisGod/jongrai` (the default) |
+| `JONGRAI_GITHUB_BRANCH` | `main` (the default) |
+
+Each admin save is a commit, so run `git pull` before editing match files on your PC. To stop those commits from redeploying Render (which signs everyone out), add these to Render's **Build Filters → Ignored Paths**: `data/*-seasons/*/pro-matches.csv` and `data/national-events/**/matches.csv`.
+
 ## Pages
 
 | Path | File | What it is |
@@ -138,6 +161,7 @@ With no client id and secret the site runs without sign-in. Signing in never mak
 | `/heroes` | `web/hero-statistics.html` | All heroes, or one hero at `/heroes/<slug>` |
 | `/items` | `web/items.html` | All items, or one item at `/items/<slug>` |
 | `/about` | `web/about.html` | Data sources and credits |
+| `/admin` | `web/admin.html` | Match results editor for admins (not linked in the menu) |
 
 Shared styling lives in `web/kit.css` (the "Dusk at the Temple" design) plus `web/pages.css` for Items, Pro League, About and 404. The shared scripts are `web/app.js` (data loading and the language system) and `web/kit.js` (top bar and language switch). Each page keeps its own styles in `web/css/<page>.css` and its script in `web/js/<page>.js`. Hero, item and map icons go in `web/icons/` (served at `/icons/`), full-size artwork such as the home page background in `web/art/` (`/art/`), team logos in `web/teams/`, league logos in `web/league/`.
 
@@ -234,7 +258,7 @@ docs/          readable overview of every hero's counters and synergies
 - Khmer for the Items and About pages
 - More hero tips in English and Khmer
 - Older seasons, with the hero icons of their time
-- Admin page and per-user hero pools
+- More admin tools (teams, drafts, brackets) and per-user hero pools
 - Head-to-head matchup win rates to weight counters by strength
 
 ## License

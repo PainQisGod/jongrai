@@ -41,8 +41,17 @@ public class WebServer {
     private static final Map<String, Item> itemBySlug = new HashMap<>();
     private static Sessions sessions;
     private static ItemRepository gear;
-    private static ProLeagueRepository pro;
-    private static MapStats mapStats;
+    private static volatile ProLeagueRepository pro;
+    private static volatile MapStats mapStats;
+    private static MapEffects mapEffects;
+    /** Where admin edits are committed; "not configured" without JONGRAI_GITHUB_TOKEN. */
+    private static GitHubStore github;
+    /** True when nobody can sign in and the server only listens on this computer: the admin page is then open to this computer. */
+    private static boolean localAdmin;
+    /** Admin saves and the GitHub sync change data files one at a time. */
+    private static final Object DATA_LOCK = new Object();
+    /** The branch commit the match files were last synced to, so the sync only reads them when something changed. */
+    private static volatile String syncedSha = "";
     private static final Map<String, String> icons = new HashMap<>(); // hero name -> icon file name
     private static final Map<String, String> videos = new HashMap<>(); // hero name -> pick animation in web/video
     private static final SuggestionEngine engine = new SuggestionEngine();
@@ -64,7 +73,7 @@ public class WebServer {
             .withNano(0).toString().replace('T', ' ');
 
     private static final Set<String> MUTATING = Set.of(
-            "/api/pick", "/api/ban", "/api/lane", "/api/remove", "/api/reset", "/api/wisdom", "/auth/logout");
+            "/api/pick", "/api/ban", "/api/lane", "/api/remove", "/api/reset", "/api/wisdom", "/auth/logout", "/api/admin/match");
     private static final DateTimeFormatter HTTP_DATE =
             DateTimeFormatter.ofPattern("EEE, dd MMM yyyy HH:mm:ss 'GMT'", Locale.US).withZone(ZoneOffset.UTC);
 
@@ -87,6 +96,7 @@ public class WebServer {
             Map.entry("/draft", "draft.html"),
             Map.entry("/items", "items.html"),
             Map.entry("/about", "about.html"),
+            Map.entry("/admin", "admin.html"),
             Map.entry("/news", "news.html"),
             Map.entry("/index.html", "draft.html")); // old bookmark
 
@@ -100,7 +110,7 @@ public class WebServer {
         sessions = new Sessions(pool);
         gear = ItemRepository.load(home.resolve("data/items.csv"), home.resolve("data/hero-builds.csv"));
         pro = ProLeagueRepository.load(home.resolve("data"));
-        MapEffects mapEffects = MapEffects.load(home.resolve("data"));
+        mapEffects = MapEffects.load(home.resolve("data"));
         mapStats = new MapStats(pro.currentDrafts(), mapEffects);
         loadIcons(home.resolve("data/hero-icons.csv"));
         findVideos(home.resolve("web/video"));
@@ -125,6 +135,8 @@ public class WebServer {
         warnings.forEach(w -> System.out.println("warning: " + w));
 
         String bind = bindAddress();
+        github = GitHubStore.fromEnvironment();
+        localAdmin = !Auth.configured() && bind.equals("localhost");
         HttpServer server = HttpServer.create(new InetSocketAddress(bind, port), 0);
         server.createContext("/", WebServer::handle);
         server.setExecutor(Executors.newFixedThreadPool(8));
@@ -136,6 +148,9 @@ public class WebServer {
             System.out.println("  To turn it on, copy ai-config.example.txt to ai-config.txt, add your key, and restart.");
         }
         System.out.println("Sign-in " + Auth.summary());
+        System.out.println("Admin page " + (Auth.configured() ? "for the emails in JONGRAI_ADMIN_EMAILS" : localAdmin ? "open on this computer (no sign-in set up)" : "OFF - set up sign-in first")
+                + ", saving to " + (github.configured() ? "GitHub " + github.repo() + " (" + github.branch() + ")" : "the files on this computer"));
+        if (github.configured() && System.getenv("PORT") != null) startGitHubSync();
         if (!Auth.configured()) {
             System.out.println("  To turn it on, follow docs/google-signin-setup.md (auth-config.example.txt -> auth-config.txt).");
         }
@@ -281,6 +296,233 @@ public class WebServer {
         sendJson(ex, 200, "{\"ok\":true}");
     }
 
+    // ---- admin: match results ----------------------------------------------------------------------------------
+
+    /** The admin's email ("this computer" in local mode), or null after a 401/403 has been sent. */
+    private static String adminOrRefuse(HttpExchange ex) throws IOException {
+        ex.getResponseHeaders().set("Cache-Control", "private, no-store");
+        if (localAdmin) return "this computer";
+        if (!Auth.configured()) {
+            sendJson(ex, 403, "{\"error\":\"The admin page needs Google sign-in to be set up on this server.\"}");
+            return null;
+        }
+        Sessions.Session s = existingSession(ex);
+        if (s == null || s.user == null) {
+            sendJson(ex, 401, "{\"error\":\"Sign in with an admin Google account first.\",\"signIn\":true}");
+            return null;
+        }
+        if (!s.user.admin()) {
+            sendJson(ex, 403, "{\"error\":" + Json.str(s.user.email() + " is not an admin. Admins are the emails in JONGRAI_ADMIN_EMAILS.") + "}");
+            return null;
+        }
+        return s.user.email();
+    }
+
+    /** Every competition season with matches, its teams, and its matches, for the admin page. */
+    private static void adminMatches(HttpExchange ex) throws IOException {
+        String who = adminOrRefuse(ex);
+        if (who == null) return;
+        ProLeagueRepository repo = pro;
+        List<String> comps = new ArrayList<>();
+        for (ProLeagueRepository.ProLeague l : repo.allCompetitions()) {
+            List<ProLeagueRepository.ProMatch> ms = repo.matches(l.id(), l.season());
+            if (ms.isEmpty()) continue;
+            List<String> teams = repo.teamsInLeague(l.id(), l.season()).stream()
+                    .map(t -> adminTeamJson(t.id(), t.name().isBlank() ? t.id() : t.name())).toList();
+            comps.add(adminCompetitionJson(l.tier().name().toLowerCase(Locale.ROOT), l.id(), l.season(), l.name(), teams, ms));
+        }
+        try {
+            NationalRepository n = NationalRepository.current(nationalRoot());
+            for (NationalRepository.NationalEvent e : n.events()) {
+                List<ProLeagueRepository.ProMatch> ms = n.matches(e.id());
+                if (ms.isEmpty()) continue;
+                List<String> teams = n.teams(e.id()).stream().map(t -> adminTeamJson(t.id(), t.displayName())).toList();
+                comps.add(adminCompetitionJson("national", e.id(), e.edition(), e.name(), teams, ms));
+            }
+        } catch (IOException e) {
+            System.out.println("warning: admin list skipped national events: " + e.getMessage());
+        }
+        sendJson(ex, 200, "{\"user\":" + Json.str(who) + ",\"saveTo\":" + Json.str(github.configured() ? "github" : "local")
+                + ",\"repo\":" + Json.str(github.configured() ? github.repo() + " (" + github.branch() + ")" : "")
+                + ",\"statuses\":" + Json.list(MatchEditor.STATUSES)
+                + ",\"competitions\":[" + String.join(",", comps) + "]}");
+    }
+
+    private static String adminTeamJson(String id, String name) {
+        return "{\"id\":" + Json.str(id) + ",\"name\":" + Json.str(name) + "}";
+    }
+
+    private static String adminCompetitionJson(String tier, String id, String season, String name, List<String> teams,
+                                               List<ProLeagueRepository.ProMatch> ms) {
+        return "{\"tier\":" + Json.str(tier) + ",\"id\":" + Json.str(id) + ",\"season\":" + Json.str(season)
+                + ",\"name\":" + Json.str(name) + ",\"teams\":[" + String.join(",", teams) + "],\"matches\":["
+                + ms.stream().map(WebServer::adminMatchJson).collect(Collectors.joining(",")) + "]}";
+    }
+
+    private static String adminMatchJson(ProLeagueRepository.ProMatch m) {
+        return "{\"id\":" + Json.str(m.id()) + ",\"week\":" + m.week() + ",\"day\":" + m.day()
+                + ",\"type\":" + Json.str(m.matchType()) + ",\"stage\":" + Json.str(m.stage()) + ",\"group\":" + Json.str(m.stageGroup())
+                + ",\"team1\":" + Json.str(m.team1Id()) + ",\"team2\":" + Json.str(m.team2Id())
+                + ",\"score1\":" + Math.max(0, m.team1Score()) + ",\"score2\":" + Math.max(0, m.team2Score())
+                + ",\"status\":" + Json.str(m.status()) + ",\"time\":" + Json.str(m.scheduledTime())
+                + ",\"bestOf\":" + m.bestOf() + ",\"mvp\":" + Json.str(m.mvp()) + "}";
+    }
+
+    /** The team ids a match row may name: its season's club teams, or its national event's teams. */
+    private static Set<String> adminTeamIds(MatchEditor.Found f) throws IOException {
+        String league = f.cells().getOrDefault("league_id", ""), season = f.cells().getOrDefault("season", "");
+        if (f.repoPath().startsWith("data/national-events/")) {
+            return NationalRepository.current(nationalRoot()).teams(league).stream().map(NationalRepository.NationalTeam::id).collect(Collectors.toSet());
+        }
+        return pro.teamsInLeague(league, season).stream().map(ProLeagueRepository.ProTeam::id).collect(Collectors.toSet());
+    }
+
+    /**
+     * Saves one match's status, score, teams, time or MVP. The change is written to the file here and checked by
+     * reloading the data; only then is it committed to GitHub (when a token is set). If any step fails the file is
+     * put back, so the site never runs on a half-saved change.
+     */
+    private static void adminSave(HttpExchange ex, Map<String, String> q) throws IOException {
+        String who = adminOrRefuse(ex);
+        if (who == null) return;
+        String id = q.getOrDefault("id", "").trim();
+        Map<String, String> requested = new LinkedHashMap<>();
+        for (String col : MatchEditor.EDITABLE) if (q.containsKey(col)) requested.put(col, q.get(col));
+        synchronized (DATA_LOCK) {
+            MatchEditor.Found f = MatchEditor.find(home, id);
+            if (f == null) {
+                sendJson(ex, 404, "{\"error\":" + Json.str("No match with id '" + id + "'.") + "}");
+                return;
+            }
+            String before = Files.readString(f.file());
+            try {
+                Set<String> teamIds = adminTeamIds(f);
+                Map<String, String> changes;
+                GitHubStore.RemoteFile remote = null;
+                if (github.configured()) {
+                    remote = github.read(f.repoPath(), null);
+                    Map<String, String> current = remote == null ? null : MatchEditor.row(remote.text(), id);
+                    if (current == null) throw new MatchEditor.Rejected("Match " + id + " is not in " + f.repoPath() + " on GitHub yet. Push your local changes first.");
+                    changes = MatchEditor.clean(current, requested, teamIds);
+                } else {
+                    changes = MatchEditor.clean(f.cells(), requested, teamIds);
+                }
+                if (changes.isEmpty()) {
+                    sendJson(ex, 200, "{\"ok\":true,\"changed\":[],\"match\":" + adminRowJson(f.cells()) + "}");
+                    return;
+                }
+                String after = MatchEditor.apply(before, id, changes);
+                Files.writeString(f.file(), after);
+                String problem = adminReload(f);
+                if (problem != null) throw new MatchEditor.Rejected("That change would break the data: " + problem);
+
+                String commit = "";
+                if (github.configured()) {
+                    String message = "Admin: " + id + " " + adminSummary(MatchEditor.row(after, id)) + " (" + who + ")";
+                    for (int attempt = 1; ; attempt++) {
+                        try {
+                            commit = github.write(f.repoPath(), MatchEditor.apply(remote.text(), id, changes), remote.sha(), message);
+                            break;
+                        } catch (GitHubStore.Conflict c) {
+                            if (attempt == 3) throw c;
+                            remote = github.read(f.repoPath(), null);
+                            if (remote == null || MatchEditor.row(remote.text(), id) == null) throw new MatchEditor.Rejected("Match " + id + " disappeared from GitHub while saving.");
+                        }
+                    }
+                    syncedSha = commit;
+                }
+                System.out.println("admin: " + who + " saved " + id + " " + changes + (commit.isEmpty() ? "" : " -> commit " + commit));
+                sendJson(ex, 200, "{\"ok\":true,\"changed\":" + Json.list(List.copyOf(changes.keySet())) + ",\"commit\":" + Json.str(commit)
+                        + ",\"match\":" + adminRowJson(MatchEditor.row(after, id)) + "}");
+            } catch (MatchEditor.Rejected r) {
+                restore(f.file(), before);
+                sendJson(ex, 400, "{\"error\":" + Json.str(r.getMessage()) + "}");
+            } catch (IOException | RuntimeException e) {
+                restore(f.file(), before);
+                sendJson(ex, 502, "{\"error\":" + Json.str("Not saved: " + e.getMessage()) + "}");
+            }
+        }
+    }
+
+    private static void restore(Path file, String text) {
+        try {
+            if (!Files.readString(file).equals(text)) {
+                Files.writeString(file, text);
+                adminReload(null);
+            }
+        } catch (IOException e) {
+            System.out.println("warning: could not restore " + file + ": " + e.getMessage());
+        }
+    }
+
+    /** Reloads the club data (national data reloads itself when its files change); the problem, or null when it all loads. */
+    private static String adminReload(MatchEditor.Found f) {
+        try {
+            ProLeagueRepository fresh = ProLeagueRepository.load(home.resolve("data"));
+            MapStats stats = new MapStats(fresh.currentDrafts(), mapEffects);
+            pro = fresh;
+            mapStats = stats;
+            if (f != null && f.repoPath().startsWith("data/national-events/")) {
+                String err = NationalRepository.current(nationalRoot()).eventError(f.cells().getOrDefault("league_id", ""));
+                if (err != null) return err;
+            }
+            return null;
+        } catch (IOException | RuntimeException e) {
+            return e.getMessage();
+        }
+    }
+
+    private static String adminSummary(Map<String, String> r) {
+        return r.getOrDefault("team1_id", "") + " " + r.getOrDefault("team1_score", "") + "-" + r.getOrDefault("team2_score", "")
+                + " " + r.getOrDefault("team2_id", "") + ", " + r.getOrDefault("status", "");
+    }
+
+    private static String adminRowJson(Map<String, String> r) {
+        return "{" + r.entrySet().stream().map(e -> Json.str(e.getKey()) + ":" + Json.str(e.getValue())).collect(Collectors.joining(",")) + "}";
+    }
+
+    /**
+     * On a hosted server the disk resets to the last deployed build whenever it restarts, which may be older than
+     * the admin edits committed since. So at startup, and every two minutes after, the match files are brought up to
+     * date from GitHub when the branch has moved. Only match files are synced; everything else still needs a deploy.
+     */
+    private static void startGitHubSync() {
+        java.util.concurrent.ScheduledExecutorService timer = Executors.newSingleThreadScheduledExecutor(r -> {
+            Thread t = new Thread(r, "github-sync");
+            t.setDaemon(true);
+            return t;
+        });
+        timer.scheduleWithFixedDelay(WebServer::syncFromGitHub, 0, 120, java.util.concurrent.TimeUnit.SECONDS);
+    }
+
+    private static void syncFromGitHub() {
+        try {
+            String head = github.headSha();
+            if (head.equals(syncedSha)) return;
+            int changed = 0;
+            synchronized (DATA_LOCK) {
+                for (Path file : MatchEditor.matchFiles(home)) {
+                    GitHubStore.RemoteFile remote = github.read(MatchEditor.repoPath(home, file), head);
+                    if (remote == null || remote.text().equals(Files.readString(file))) continue;
+                    String before = Files.readString(file);
+                    Files.writeString(file, remote.text());
+                    String problem = adminReload(null);
+                    if (problem != null) {
+                        Files.writeString(file, before);
+                        adminReload(null);
+                        System.out.println("warning: GitHub sync kept the old " + file + " because the new one does not load: " + problem);
+                    } else {
+                        changed++;
+                    }
+                }
+            }
+            syncedSha = head;
+            if (changed > 0) System.out.println("GitHub sync: " + changed + " match file(s) updated to " + head);
+        } catch (IOException | RuntimeException e) {
+            System.out.println("warning: GitHub sync failed: " + e.getMessage());
+        }
+    }
+
     private static void route(HttpExchange ex) throws IOException {
         String host = ex.getRequestHeaders().getFirst("Host");
         if (!hostAllowed(host)) {
@@ -319,7 +561,7 @@ public class WebServer {
         if (DRAFT_PATHS.contains(path)) CURRENT.set(sessionFor(ex).draft);
         switch (path) {
             case "/" -> servePage(ex, "home.html");
-            case "/home", "/heroes", "/league", "/elo", "/league/elo", "/league/elo/nation", "/league/international", "/league/nation", "/league/development", "/league/third-party", "/league/cambodia", "/international", "/nation", "/nation/elo", "/draft", "/about", "/items", "/news", "/index.html" -> servePage(ex, PAGES.get(path));
+            case "/home", "/heroes", "/league", "/elo", "/league/elo", "/league/elo/nation", "/league/international", "/league/nation", "/league/development", "/league/third-party", "/league/cambodia", "/international", "/nation", "/nation/elo", "/draft", "/about", "/admin", "/items", "/news", "/index.html" -> servePage(ex, PAGES.get(path));
             case "/app.js", "/kit.css", "/kit.js", "/pages.css" -> serveFile(ex, "web", path.substring(1), false);
             case "/api/meta" -> sendJson(ex, 200, "{\"patch\":" + Json.str(HeroRepository.PATCH) + ",\"updated\":" + Json.str(HeroRepository.DATA_DATE)
                     + ",\"heroes\":" + pool.size() + ",\"items\":" + gear.items().size() + "}");
@@ -359,6 +601,8 @@ public class WebServer {
             case "/api/mapplan" -> { Draft.Side s = Draft.Side.parse(q.getOrDefault("side", "blue")); String m = q.getOrDefault("map", "");
                 sendJson(ex, 200, locked(() -> mapPlanJson(draft(), s, m))); }
             case "/api/me" -> sendJson(ex, 200, meJson(ex));
+            case "/api/admin/matches" -> adminMatches(ex);
+            case "/api/admin/match" -> adminSave(ex, q);
             case "/auth/login" -> login(ex, q);
             case "/auth/callback" -> callback(ex, q);
             case "/auth/logout" -> logout(ex);
