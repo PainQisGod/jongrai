@@ -2,3 +2,7 @@
 # league_id contains the event_id. Picks and bans are semicolon-separated hero names in lane order: EXP, Jungle, Mid, Roam, Gold.
 # draft_id must equal match_id plus _g<game_number>; duration uses MM:SS or seconds.
 draft_id,match_id,league_id,season,game_number,blue_team_id,red_team_id,blue_bans,red_bans,blue_picks,red_picks,blue_side,winner_team_id,patch,map,duration,mvp
+iesf_2026_men_gs_1_g1,iesf_2026_men_gs_1,iesf_2026_men,2026,1,egy,idn,Paquito;Valir;Carmilla;Selena;Lunox,Freya;Marcel;Atlas;Belerick;Barats,Sora;Aulus;Estes;Hylos;Bruno,Kalea;Hirara;Xavier;Masha;Melissa,,idn,2.2.23,Healing Turtle,08:26,Drichel
+iesf_2026_men_gs_1_g2,iesf_2026_men_gs_1,iesf_2026_men,2026,2,egy,idn,Paquito;Valir;Hirara;Barats;Carmilla,Freya;Atlas;Marcel;Estes;Cici,Uranus;Aulus;Zhuxin;Kalea;Bruno,Alice;Suyou;Selena;Masha;Melissa,,idn,2.2.23,Revealing Wisps,14:29,Jull
+iesf_2026_men_gs_2_g1,iesf_2026_men_gs_2,iesf_2026_men,2026,1,nep,cam,Valir;Paquito;Atlas;Selena;Zhuxin,Masha;Freya;Kalea;Eudora;Lunox,Barats;Fanny;Lylia;Marcel;Bruno,Uranus;Hirara;Cecilion;Carmilla;Brody,,cam,2.2.23,Revealing Wisps,11:00,Linnn
+iesf_2026_men_gs_2_g2,iesf_2026_men_gs_2,iesf_2026_men,2026,2,nep,cam,Valir;Atlas;Carmilla;Eudora;Bruno,Masha;Freya;Kalea;Lunox;Selena,Barats;Hirara;Yve;Marcel;Cici,Uranus;Paquito;Zhuxin;Belerick;Clint,,cam,2.2.23,Healing Turtle,10:59,
