@@ -56,9 +56,9 @@ async function drawNews(){
 let homeLeague=null,homeTeams={},homeLeagueNames={},homeAllMatches=[],homeElo=[];
 // Which page shows each competition: domestic leagues live on /league, international events on /international,
 // national-team events on /nation (linked by event id instead of league and season).
-const homeRoute={},homeSeason={},homeNational=new Set();
-const matchLink=m=>homeNational.has(m.leagueId)
- ?'/nation?event='+encodeURIComponent(m.leagueId||'')+'&match='+encodeURIComponent(m.id||'')
+const homeRoute={},homeSeason={},homeNational={};   // national event id -> {group, edition}
+const matchLink=m=>homeNational[m.leagueId]
+ ?'/nation?league='+encodeURIComponent(homeNational[m.leagueId].group)+'&season='+encodeURIComponent(homeNational[m.leagueId].edition)+'&match='+encodeURIComponent(m.id||'')
  :(homeRoute[m.leagueId]||'/league')+'?league='+encodeURIComponent(m.leagueId||'')+'&season='+encodeURIComponent(m.season||homeSeason[m.leagueId]||'')+'&match='+encodeURIComponent(m.id||'');
 function teamData(id,leagueId){return homeTeams[String(leagueId||'')+'|'+String(id)]||{id,name:id,shortName:id,logo:''}}
 function teamMark(team){if(team.countryCode)return flagSvg(team.countryCode,team.name,'home-flag');return team.logo?'<img src="/teams/'+encodeURIComponent(team.logo)+'" alt="" loading="lazy" onerror="this.remove()">':'<span class="home-team-mark">'+esc((team.shortName||team.name||'?').slice(0,2))+'</span>'}
@@ -167,7 +167,7 @@ async function drawCompetition(){
  // National-team events: every event's matches arrive in one request; teams show their country flag.
  const nationalMatches=national&&!national.error&&Array.isArray(national.matches)?national.matches:[];
  if(nationalMatches.length){
-  (national.events||[]).forEach(e=>{homeNational.add(e.id);homeLeagueNames[e.id]=[e.name,e.edition].filter(Boolean).join(' ')});
+  (national.events||[]).forEach(e=>{homeNational[e.id]={group:e.group,edition:e.edition};homeLeagueNames[e.id]=[e.name,e.edition].filter(Boolean).join(' ')});
   (national.teams||[]).forEach(tm=>homeTeams[tm.eventId+'|'+tm.id]={id:tm.id,name:tm.name,shortName:tm.teamName||tm.countryCode,countryCode:tm.countryCode,logo:''});
  }
  const arr=x=>Array.isArray(x)?x:[];

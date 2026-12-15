@@ -248,6 +248,15 @@ public final class NationalRepository {
         return events.stream().filter(e -> e.id().equals(id)).findFirst().orElse(null);
     }
 
+    /**
+     * The event for a competition and season as the club pages name them: the event group (for example "iesf")
+     * and the edition ("2025 (Men)"). This lets national events answer on the same endpoints as club
+     * competitions; null when no event matches.
+     */
+    public NationalEvent event(String group, String edition) {
+        return events.stream().filter(e -> e.group().equals(group) && e.edition().equals(edition)).findFirst().orElse(null);
+    }
+
     public List<NationalTeam> teams(String eventId) {
         return teams.getOrDefault(eventId, List.of());
     }

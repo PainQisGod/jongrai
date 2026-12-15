@@ -12,6 +12,10 @@ const STATUS_CLS={finished:'completed',completed:'completed',forfeit:'completed'
 // Arena icons live in web/icons as the map name with underscores (Flying Cloud -> Flying_Cloud.png); "Default Map" has none.
 const mapIcon=m=>m&&!/^default/i.test(m)?`<img class="map-ic" src="/icons/${encodeURIComponent(m.trim().replace(/ /g,'_'))}.png" alt="" onerror="this.remove()">`:'';
 let leagues=[], currentLeague=null, currentSeason=null, teamsById={}, heroIcons={};
+// A team's picture: its country flag when it has a country code (national teams), else its logo from web/teams.
+const teamMark=(team,cls,attrs='')=>team?.countryCode
+ ?flagSvg(team.countryCode,team.name||team.countryCode,cls+' is-flag')
+ :team?.logo?`<img class="${cls}" src="/teams/${esc(team.logo)}" alt="" ${attrs} onerror="this.remove()">`:'';
 
 // League bar: one button per league_id. Season bar below it: the seasons of the chosen
 // league, in file order (newest first). The last season picked in each league is remembered.
@@ -32,7 +36,10 @@ async function loadLeagues(){
   leagueOrder=[...new Set(leagues.map(l=>l.id))];
   // A link like /league?league=mpl-kh&season=2026-split-2&match=M123 (used by the home page) opens that exact match.
   const want=new URLSearchParams(location.search);
-  const wantLeague=want.get('league'),wantSeason=want.get('season'),wantMatch=want.get('match');
+  let wantLeague=want.get('league'),wantSeason=want.get('season');const wantMatch=want.get('match');
+  // national event links may name the event id instead (/nation?event=iesf_2025_men&match=...)
+  const byEvent=want.get('event')&&leagues.find(l=>l.eventId===want.get('event'));
+  if(byEvent){wantLeague=byEvent.id;wantSeason=byEvent.season}
   if(wantLeague&&leagues.some(l=>l.id===wantLeague)){
    if(wantSeason&&leagues.some(l=>l.id===wantLeague&&l.season===wantSeason))lastSeason[wantLeague]=wantSeason;
    await selectLeague(wantLeague);
@@ -89,10 +96,11 @@ async function loadBracket(matches,standings=[]){
   if(!config.image&&(!Array.isArray(config.brackets)||!config.brackets.length))throw new Error('Empty bracket configuration');
   tab.hidden=false;
   const rankings={};
-  (standings||[]).forEach(row=>{const group=teamsById[row.teamId]?.group||'';if(group)(rankings[group]??=[]).push(row.teamId)});
+  // group finishing order seeds the playoffs; only the main table counts, never an extra stage's table
+  (standings||[]).filter(row=>!row.stage).forEach(row=>{const group=teamsById[row.teamId]?.group||'';if(group)(rankings[group]??=[]).push(row.teamId)});
   window.JongraiBracket.render($('#bracketContent'),config,matches,
    id=>teamsById[id]?.name||id,
-   id=>{const logo=teamsById[id]?.logo;return logo?'<img class="bracket-team-logo" src="/teams/'+esc(logo)+'" alt="" loading="lazy" onerror="this.remove()">':'';},rankings);
+   id=>teamMark(teamsById[id],'bracket-team-logo','loading="lazy"'),rankings);
  }catch(e){
   tab.hidden=true;panel.hidden=true;
   if(tab.classList.contains('active'))setTab('standings');
@@ -209,7 +217,7 @@ const standTable=rows=>`<div class="stand-wrap"><table class="stand group-table"
      const dim=v=>v===0?' dim':'';
      return `<tr>
       <td class="c-pos"><span class="rank${s.position<=3?' r'+s.position:''}">${s.position}</span></td>
-      <td class="c-team"><div class="team-cell"><img class="team-logo" src="/teams/${esc(team.logo||'')}" alt="" onerror="this.remove()"><div><div class="team-name">${esc(team.name||s.teamId)}</div><div class="team-short">${esc(teamShort(team))}</div>${teamOrigin(team)?`<div class="team-origin">From ${esc(teamOrigin(team))}</div>`:''}</div></div></td>
+      <td class="c-team"><div class="team-cell">${teamMark(team,'team-logo')}<div><div class="team-name">${esc(team.name||s.teamId)}</div><div class="team-short">${esc(teamShort(team))}</div>${teamOrigin(team)?`<div class="team-origin">From ${esc(teamOrigin(team))}</div>`:''}</div></div></td>
       <td>${s.played}</td><td class="win${dim(s.won)}">${s.won}</td>
       <td class="draw${dim(s.draw)}">${s.draw}</td><td class="loss${dim(s.lost)}">${s.lost}</td>
       <td>${s.gf}</td><td>${s.ga}</td>
@@ -276,7 +284,7 @@ function renderMainStandings(data){
   const team=teamsById[s.teamId]||{name:s.teamId,logo:'',shortName:''};
   return `<tr>
    <td class="c-pos"><span class="rank${s.position<=3?' r'+s.position:''}">${s.position}</span></td>
-   <td class="c-team"><div class="team-cell"><img class="team-logo" src="/teams/${esc(team.logo||'')}" alt="" onerror="this.remove()"><div><div class="team-name">${esc(team.name||s.teamId)}</div><div class="team-short">${esc(teamShort(team))}</div>${teamOrigin(team)?`<div class="team-origin">From ${esc(teamOrigin(team))}</div>`:''}</div></div></td>
+   <td class="c-team"><div class="team-cell">${teamMark(team,'team-logo')}<div><div class="team-name">${esc(team.name||s.teamId)}</div><div class="team-short">${esc(teamShort(team))}</div>${teamOrigin(team)?`<div class="team-origin">From ${esc(teamOrigin(team))}</div>`:''}</div></div></td>
    <td>${s.played}</td><td class="win${dim(s.won)}">${s.won}</td><td class="draw${dim(s.draw)}">${s.draw}</td>
    <td class="loss${dim(s.lost)}">${s.lost}</td><td>${s.gf}</td><td>${s.ga}</td>
    <td class="${s.gd>0?'win':s.gd<0?'loss':'dim'}">${s.gd>0?'+':''}${s.gd}</td><td><span class="pts">${s.points}</span></td>
@@ -285,8 +293,8 @@ function renderMainStandings(data){
 }
 function matchTeam(id,state){
  const t=teamsById[id]||{name:id,logo:'',shortName:id};
- const logo=t.logo?`<img src="/teams/${esc(t.logo)}" alt="" loading="lazy" onerror="this.parentElement.classList.add('nologo');this.remove()">`:'';
- return `<div class="match-team ${state}"><div class="match-logo${t.logo?'':' nologo'}" data-s="${esc(teamShort(t)||t.name||id)}">${logo}</div><span class="match-team-tx"><span class="match-team-name">${esc(t.name||id)}</span>${teamOrigin(t)?`<span class="match-team-origin">From ${esc(teamOrigin(t))}</span>`:''}</span></div>`;
+ const logo=t.countryCode?teamMark(t,'match-flag'):t.logo?`<img src="/teams/${esc(t.logo)}" alt="" loading="lazy" onerror="this.parentElement.classList.add('nologo');this.remove()">`:'';
+ return `<div class="match-team ${state}"><div class="match-logo${t.logo||t.countryCode?'':' nologo'}" data-s="${esc(teamShort(t)||t.name||id)}">${logo}</div><span class="match-team-tx"><span class="match-team-name">${esc(t.name||id)}</span>${teamOrigin(t)?`<span class="match-team-origin">From ${esc(teamOrigin(t))}</span>`:''}</span></div>`;
 }
 /* Matches and drafts are listed by day: the date is written once, each match is one quiet row. */
 function whenParts(v){
@@ -363,10 +371,11 @@ function renderTeams(data){
  if(!data.length){grid.innerHTML='';empty.hidden=false;return}
  empty.hidden=true;
  grid.innerHTML=data.map(t=>`<div class="card" style="text-align:center">
-  <img src="/teams/${esc(t.logo||'')}" alt="" style="display:block;width:64px;height:64px;margin:0 auto 8px;border-radius:8px;object-fit:contain" onerror="this.remove()">
+  ${t.countryCode?teamMark(t,'team-card-flag'):`<img src="/teams/${esc(t.logo||'')}" alt="" style="display:block;width:64px;height:64px;margin:0 auto 8px;border-radius:8px;object-fit:contain" onerror="this.remove()">`}
   <div style="font-weight:600">${esc(t.name)}</div>
   <div style="color:var(--mut);font-size:12px">${[teamShort(t),t.city].filter(Boolean).map(esc).join(' · ')}${teamOrigin(t)?`<div class="team-origin">From ${esc(teamOrigin(t))}</div>`:''}</div>
   ${t.coach?`<div style="color:var(--mut);font-size:11px;margin-top:4px">${tr('pl.coach','Coach: {c}',{c:esc(t.coach)})}</div>`:''}
+  ${t.group?`<div style="color:var(--mut);font-size:11px;margin-top:4px">${esc(tr('nt.group','Group'))} ${esc(t.group)}</div>`:''}
   <div style="margin-top:8px"><span class="badge" style="background:${t.status==='active'?'var(--blue)':'var(--mut)'}">${esc(tr('pl.team.'+t.status,t.status))}</span></div>
  </div>`).join('');
 }
@@ -387,7 +396,7 @@ function heroHtml(name,side){
 function teamBox(id,right,state=''){
  const t=teamsById[id]||{name:id,logo:''};
  const full=t.name||id, short=teamShort(t)||full;
- const logo=t.logo?`<img src="/teams/${esc(t.logo)}" alt="" onerror="this.remove()">`:'';
+ const logo=teamMark(t,'mc-logo');
  // collapsed card shows the short name, an opened card shows the full name (switched in CSS)
  const name=`<span class="nm nm-short" title="${esc(full)}">${esc(short)}</span><span class="nm nm-full">${esc(full)}</span>`;
  return `<div class="mc-team${right?' right':''}${state?' '+state:''}">${right?logo+name:name+logo}</div>`;

@@ -456,3 +456,9 @@ details.mc>summary.mrow{list-style:none;padding:14px 4px}
 .stage-bar{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
 .stage-bar[hidden]{display:none}
 #standingsPanel [hidden]{display:none!important}   /* hidden tables stay hidden even where a class sets display */
+
+/* National teams show their country flag (league.js teamMark) wherever club teams show a logo:
+   same box width, a 4:3 flag instead of a square logo. */
+img.is-flag{height:auto!important;aspect-ratio:4/3;object-fit:cover!important;border-radius:3px;box-shadow:0 0 0 1px var(--hair-2)}
+.team-card-flag{display:block;width:64px;margin:6px auto 12px}
+.match-logo img.is-flag{width:100%;max-height:none}

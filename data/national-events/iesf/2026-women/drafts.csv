@@ -2,3 +2,5 @@
 # league_id contains the event_id. Picks and bans are semicolon-separated hero names in lane order: EXP, Jungle, Mid, Roam, Gold.
 # draft_id must equal match_id plus _g<game_number>; duration uses MM:SS or seconds.
 draft_id,match_id,league_id,season,game_number,blue_team_id,red_team_id,blue_bans,red_bans,blue_picks,red_picks,blue_side,winner_team_id,patch,map,duration,mvp
+iesf_2026_women_po_1_g1,iesf_2026_women_po_1,iesf_2026_women,2026,1,tur,idn,Marcel;Atlas;Freya;Zhuxin;Lunox,Masha;Kalea;Carmilla;Alice;Barats,Uranus;Nolan;Selena;Gatotkaca;Bruno,Esmeralda;Paquito;Valentina;Gloo;Cici,,idn,2.2.23,Golden Turret,15:05,Chel
+iesf_2026_women_po_1_g2,iesf_2026_women_po_1,iesf_2026_women,2026,2,idn,tur,Carmilla;Esmeralda;Zhuxin;Hirara;Fanny,Freya;Marcel;Selena;Cici;Moskov,Belerick;Paquito;Lylia;Masha;Claude,Alice;Kalea;Novaria;Gatotkaca;Karrie,,,2.2.23,Golden Turret,,
