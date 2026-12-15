@@ -19,7 +19,7 @@ const teamMark=(team,cls,attrs='')=>team?.countryCode
 
 // League bar: one button per league_id. Season bar below it: the seasons of the chosen
 // league, in file order (newest first). The last season picked in each league is remembered.
-const STATUS_TAG={active:'Live',completed:'Completed',upcoming:'Upcoming'};
+const STATUS_TAG={active:'Ongoing',completed:'Completed',upcoming:'Upcoming'};
 const seasonTag=s=>STATUS_TAG[s]?t('pl.season.'+s,STATUS_TAG[s]):'';
 // match status and round names shown in Khmer when the site is in Khmer; the CSV keeps the English values
 const statusTxt=s=>t('pl.status.'+s,s);
