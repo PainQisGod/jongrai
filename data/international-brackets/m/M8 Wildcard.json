@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "brackets": [
+    {
+      "id": "playoffs",
+      "name": "Playoffs",
+      "type": "single_elimination",
+      "rounds": [
+        {
+          "id": "semifinal",
+          "name": "Semifinal",
+          "matches": [
+            {
+              "match_id": "m8_wc_po_1",
+              "team1": { "type": "team", "id": "TBA" },
+              "team2": { "type": "team", "id": "TBA" }
+            },
+            {
+              "match_id": "m8_wc_po_2",
+              "team1": { "type": "team", "id": "TBA" },
+              "team2": { "type": "team", "id": "TBA" }
+            }
+          ]
+        },
+        {
+          "id": "grand_final",
+          "name": "Grand Final",
+          "matches": [
+            {
+              "match_id": "m8_wc_po_3",
+              "team1": { "type": "winner", "match_id": "m8_wc_po_1" },
+              "team2": { "type": "winner", "match_id": "m8_wc_po_2" }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

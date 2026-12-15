@@ -17,16 +17,16 @@ tba1,m,M8,TBA,TBA (M8 Wildcard),,,,,active,,
 tba2,m,M8,TBA,TBA (M8 Wildcard),,,,,active,,
 tba3,m,M8,TBA,TBA (M8 Wildcard),,,,,active,,
 # M8 Wildcard
-sgp,m,M8 Wildcard,Saigon Phantom,SGP (Vietnam and MCT SEA),Saigon_Phantom.png,,,,active,,saigon_phantom
-ten,m,M8 Wildcard,Tenacity,TEN (MSL Thailand and MCT SEA),Tenacity.png,,,,active,,tenacity
-dfyg,m,M8 Wildcard,DianFengYaoGuai,DFYG (China Masters and MCT EA),DFYG.png,,,,active,,dianfengyaoguai
-gzg,m,M8 Wildcard,Guangzhou Gaming,GZG (China Masters and MCT EA),Guangzhou_Gaming.png,,,,active,,guangzhou_gaming
-lyon,m,M8 Wildcard,LYON,LYON (MCT AMER),LYON.png,,,,active,,lyon
-tec,m,M8 Wildcard,Titan Esports Club,TEC (MPL MENA),Titan_Esports_Club.png,,,,active,,titan_esports_Club
-arv,m,M8 Wildcard,Aurevia Team,ARV (MCC),Aurevia_Team.png,,,,active,,aurevia_team
-yndx,m,M8 Wildcard,Team Yandex,YNDX (MCC),Team_Yandex.png,,,,active,,team_yandex
-fut,m,M8 Wildcard,FUT Esports,FUT (MTC),FUT_Esports.png,,,,active,,fut_esports
-leon,m,M8 Wildcard,Leon Esports TH,LEON (MSL Thailand),Leon_Esports.png,,,,active,,leon_esports
+sgp,m,M8 Wildcard,Saigon Phantom,SGP (Vietnam and MCT SEA),Saigon_Phantom.png,,,,active,A,saigon_phantom
+ten,m,M8 Wildcard,Tenacity,TEN (MSL Thailand and MCT SEA),Tenacity.png,,,,active,B,tenacity
+dfyg,m,M8 Wildcard,DianFengYaoGuai,DFYG (China Masters and MCT EA),DFYG.png,,,,active,B,dianfengyaoguai
+gzg,m,M8 Wildcard,Guangzhou Gaming,GZG (China Masters and MCT EA),Guangzhou_Gaming.png,,,,active,A,guangzhou_gaming
+lyon,m,M8 Wildcard,LYON,LYON (MCT AMER),LYON.png,,,,active,A,lyon
+tec,m,M8 Wildcard,Titan Esports Club,TEC (MPL MENA),Titan_Esports_Club.png,,,,active,A,titan_esports_Club
+arv,m,M8 Wildcard,Aurevia Team,ARV (MCC),Aurevia_Team.png,,,,active,B,aurevia_team
+yndx,m,M8 Wildcard,Team Yandex,YNDX (MCC),Team_Yandex.png,,,,active,A,team_yandex
+fut,m,M8 Wildcard,FUT Esports,FUT (MTC),FUT_Esports.png,,,,active,B,fut_esports
+leon,m,M8 Wildcard,Leon Esports TH,LEON (MSL Thailand),Leon_Esports.png,,,,active,B,leon_esports
 # MCT Southeast Asia 2026
 vgr,mct_sea,2026,Vigor Apex,VGR (MPL Cambodia),Vigor_Apex.png,,,,active,C,vigor_apex
 fcon,mct_sea,2026,Falcon Esports,FCON (MSL Myanmar),Falcon_Esports.png,,,,active,C,falcon_esports
