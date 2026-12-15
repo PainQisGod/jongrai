@@ -406,15 +406,17 @@ function gameBlock(d,leftId,matchMvp){
  const lSide=leftBlue?'blue':'red', rSide=leftBlue?'red':'blue';
  const lPicks=leftBlue?d.bluePicks:d.redPicks, rPicks=leftBlue?d.redPicks:d.bluePicks;
  const lBans=leftBlue?d.blueBans:d.redBans, rBans=leftBlue?d.redBans:d.blueBans;
- const res=(won)=>d.winnerTeamId?`<span class="mc-res ${won?'W':'L'}">${won?t('pl.w','W'):t('pl.l','L')}</span>`:'<span></span>';
  const lWon=d.winnerTeamId===leftId;
  const dur=fmtDur(d.duration);
+ // a play-button arrow beside the game time points at the side that won the game
+ const winner=d.winnerTeamId?(teamsById[d.winnerTeamId]||{}).name||d.winnerTeamId:'';
+ const arrow=winner?`<i class="mc-win ${lWon?'to-left':'to-right'}" role="img" aria-label="${esc(t('pl.gameWon','{team} won',{team:winner}))}" title="${esc(t('pl.gameWon','{team} won',{team:winner}))}"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M10.5 1.6v10.8a1 1 0 0 1-1.5.86L1.7 7.86a1 1 0 0 1 0-1.72L9 .74a1 1 0 0 1 1.5.86z"/></svg></i>`:'';
  return `<div class="mc-game">
-  <div class="mc-row">${res(lWon)}
+  <div class="mc-row"><span></span>
    <div class="mc-picks${d.winnerTeamId?(lWon?' won':' lost'):''}">${lPicks.map(h=>heroHtml(h,lSide)).join('')}</div>
-   <div class="mc-center"><b>${dur||'-'}</b><small>${t('pl.game','Game {n}',{n:d.gameNumber})}</small></div>
+   <div class="mc-center">${arrow}<b>${dur||'-'}</b><small>${t('pl.game','Game {n}',{n:d.gameNumber})}</small></div>
    <div class="mc-picks right${d.winnerTeamId?(lWon?' lost':' won'):''}">${rPicks.map(h=>heroHtml(h,rSide)).join('')}</div>
-   ${res(!lWon)}</div>
+   <span></span></div>
   <div class="mc-row mc-bans"><span></span>
    <div class="mc-picks">${lBans.map(h=>heroHtml(h,lSide)).join('')}</div>
    <div class="mc-center">${t('pl.bans','Bans')}</div>

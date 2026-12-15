@@ -394,8 +394,14 @@ details.mc>summary.mrow{list-style:none;padding:14px 4px}
 .mc-picks.lost .hero-ic{filter:saturate(.45) brightness(.7)}
 .mc-picks.won .hero-ic{box-shadow:0 0 0 1px rgba(228,181,83,.0),0 6px 16px -8px currentColor}
 .hero-ic{border-width:1.5px}
-.mc-res{width:auto;height:auto;background:none!important;font:700 11px/1 var(--display);letter-spacing:.1em}
-.mc-res.W{color:var(--jade)}.mc-res.L{color:var(--ink-3)}
+/* game result: the side columns stay empty and a play-button arrow beside the time points at the game's winner */
+.mc-row{grid-template-columns:0 1fr 104px 1fr 0;gap:8px}
+.mc-center{position:relative}
+.mc-win{position:absolute;top:0;width:11px;height:15px;display:flex;align-items:center;color:var(--gold)}
+.mc-win svg{width:100%;height:100%;fill:currentColor;filter:drop-shadow(0 0 6px rgba(228,181,83,.45))}
+.mc-win.to-left{left:4px}
+.mc-win.to-right{right:4px}
+.mc-win.to-right svg{transform:scaleX(-1)}
 .mc-center b{font:600 15px/1 var(--display);color:var(--ink)}
 .mc-center small{display:block;margin-top:4px;font:500 10.5px/1 var(--display);letter-spacing:.08em;color:var(--ink-3)}
 .mc-bans .mc-center{font:600 9.5px/1 var(--display);letter-spacing:.16em}
@@ -406,6 +412,10 @@ details.mc>summary.mrow{list-style:none;padding:14px 4px}
 .mc-mvp.none{color:var(--ink-3)}
 .mc-mvp.match{margin-top:16px;padding-top:14px;border-top:1px solid var(--hair);text-align:center;font:600 12px/1 var(--display);letter-spacing:.08em}
 
+@media(max-width:640px){
+  .mc-row{grid-template-columns:0 1fr 66px 1fr 0;gap:3px}
+  .mc-win{width:8px;height:11px}
+  .mc-win.to-left{left:1px}.mc-win.to-right{right:1px}}
 @media(max-width:760px){
   .mrow{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);grid-template-areas:"when when meta" "l score r";row-gap:10px;column-gap:10px;padding:14px 2px}
   .mrow-when{grid-area:when;display:flex;align-items:baseline;gap:6px}
