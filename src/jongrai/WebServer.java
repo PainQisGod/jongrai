@@ -124,11 +124,12 @@ public class WebServer {
         });
         warnings.forEach(w -> System.out.println("warning: " + w));
 
-        HttpServer server = HttpServer.create(new InetSocketAddress("localhost", port), 0);
+        String bind = bindAddress();
+        HttpServer server = HttpServer.create(new InetSocketAddress(bind, port), 0);
         server.createContext("/", WebServer::handle);
         server.setExecutor(Executors.newFixedThreadPool(8));
         server.start();
-        System.out.println("Jongrai draft board running at http://localhost:" + port + "  (Ctrl+C to stop)");
+        System.out.println("Jongrai draft board running at http://localhost:" + port + (bind.equals("localhost") ? "" : " (listening on " + bind + ")") + "  (Ctrl+C to stop)");
         System.out.println("AI coach " + (AiCoach.configured() ? "ON - model " + AiCoach.model() + " via " + AiCoach.baseUrl()
                 : "OFF - no key found (" + AiCoach.keySource() + ")"));
         if (!AiCoach.configured()) {
@@ -142,14 +143,23 @@ public class WebServer {
 
     private static int parsePort(String[] args) {
         try {
-            int p = args.length > 0 ? Integer.parseInt(args[0]) : 8080;
+            String env = System.getenv("PORT");
+            int p = args.length > 0 ? Integer.parseInt(args[0]) : env != null && !env.isBlank() ? Integer.parseInt(env.trim()) : 8080;
             if (p >= 1 && p <= 65535) return p;
         } catch (NumberFormatException e) {
             // falls through to the usage message
         }
-        System.err.println("Usage: java -cp out jongrai.WebServer [port 1-65535]");
+        System.err.println("Usage: java -cp out jongrai.WebServer [port 1-65535]  (or set PORT)");
         System.exit(2);
         return 0;
+    }
+
+    /** JONGRAI_BIND if set; else every address when a host gave us PORT (Render, Docker); else this computer only. */
+    private static String bindAddress() {
+        String bind = System.getenv("JONGRAI_BIND");
+        if (bind != null && !bind.isBlank()) return bind.trim();
+        String env = System.getenv("PORT");
+        return env != null && !env.isBlank() ? "0.0.0.0" : "localhost";
     }
 
     /** -Djongrai.home, else the working directory if it holds data/ and web/, else the folder above out/. */
