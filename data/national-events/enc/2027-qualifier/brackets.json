@@ -260,7 +260,7 @@
             {
               "match_id": "enc_2027_qualifier_ea_3",
               "team1": { "type": "loser", "match_id": "enc_2027_qualifier_ea_2" },
-              "team2": { "type": "winner", "match_id": "enc_2027_qualifier_ea_2" }
+              "team2": { "type": "loser", "match_id": "enc_2027_qualifier_ea_1" }
             }
           ],
           "column": 2,
@@ -272,7 +272,7 @@
           "matches": [
             {
               "match_id": "enc_2027_qualifier_ea_4",
-              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_ea_1" },
+              "team1": { "type": "winner", "match_id": "enc_2027_qualifier_ea_2" },
               "team2": { "type": "winner", "match_id": "enc_2027_qualifier_ea_3" }
             }
           ],

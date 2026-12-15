@@ -27,7 +27,7 @@ enc_2027_qualifier_sa_7,enc_2027_qualifier,2027,1,1,mdv,pak,0,2,finished,2026-08
 enc_2027_qualifier_sa_8,enc_2027_qualifier,2027,1,2,nep,pak,3,1,finished,2026-08-16 - 17:00 ICT,,grand final,5,
 # East Asia
 enc_2027_qualifier_ea_1,enc_2027_qualifier,2027,1,1,kor,hkg,2,1,finished,2026-08-15 - 14:00 ICT,,upper semifinal,3,
-enc_2027_qualifier_ea_2,enc_2027_qualifier,2027,1,1,jpn,hkg,0,2,finished,2026-08-15 - 15:15 ICT,,upper final,3,
+enc_2027_qualifier_ea_2,enc_2027_qualifier,2027,1,1,jpn,kor,0,2,finished,2026-08-15 - 15:15 ICT,,upper final,3,
 enc_2027_qualifier_ea_3,enc_2027_qualifier,2027,1,1,jpn,hkg,0,2,finished,2026-08-15 - 16:30 ICT,,lower final,3,
 enc_2027_qualifier_ea_4,enc_2027_qualifier,2027,1,2,kor,hkg,3,2,finished,2026-08-16 - 12:00 ICT,,grand final,5,
 # Europe
