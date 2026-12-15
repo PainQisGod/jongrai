@@ -909,7 +909,13 @@ public class WebServer {
             NationalRepository national = NationalRepository.load(root.resolve("data/national-events"));
             for (NationalRepository.NationalEvent e : national.events()) {
                 try {
-                    national.loadBracket(e.id());
+                    BracketRepository bracket = national.loadBracket(e.id());
+                    if (bracket != null) {
+                        List<BracketRepository.SourceMatch> source = national.matches(e.id()).stream()
+                                .map(m -> new BracketRepository.SourceMatch(m.id(), m.leagueId(), m.season(),
+                                        m.team1Id(), m.team2Id(), m.team1Score(), m.team2Score(), m.status())).toList();
+                        slotMismatches(bracket, source, "bracket config " + national.bracketFile(e.id()), warnings);
+                    }
                 } catch (IOException | RuntimeException ex) {
                     warnings.add("bracket config " + national.bracketFile(e.id()) + ": " + ex.getMessage());
                 }
@@ -930,7 +936,8 @@ public class WebServer {
                                     m.team1Id(), m.team2Id(), m.team1Score(), m.team2Score(), m.status())).toList();
                     List<BracketRepository.Team> teams = leagues.teamsInLeague(competition.id(), competition.season()).stream()
                             .map(t -> new BracketRepository.Team(t.id(), t.group())).toList();
-                    BracketRepository.load(config, competition.id(), competition.season(), source, teams);
+                    BracketRepository bracket = BracketRepository.load(config, competition.id(), competition.season(), source, teams);
+                    slotMismatches(bracket, source, tier.id() + " bracket config " + config, warnings);
                 } catch (IOException | RuntimeException e) {
                     warnings.add(tier.id() + " bracket config " + config + ": " + e.getMessage());
                 }
@@ -938,6 +945,26 @@ public class WebServer {
         }
 
         return warnings;
+    }
+
+    /**
+     * A bracket slot must name a team that actually played that match: a fixed team, or the winner or loser
+     * of an earlier match once it has a result. Catches a bracket left behind after a result was corrected
+     * (or a result typed against the wrong match). Slots still waiting on a result, or on TBA, are skipped.
+     */
+    private static void slotMismatches(BracketRepository bracket, List<BracketRepository.SourceMatch> source,
+                                       String label, List<String> warnings) {
+        for (BracketRepository.ResolvedMatch rm : bracket.resolve(source, List.of())) {
+            BracketRepository.SourceMatch played = rm.result();
+            if (played == null || BracketRepository.TBA.equals(played.team1Id()) || BracketRepository.TBA.equals(played.team2Id())) continue;
+            for (BracketRepository.Participant p : List.of(rm.team1(), rm.team2())) {
+                if (!p.resolved() || p.bye() || p.teamId().isBlank() || BracketRepository.TBA.equals(p.teamId())) continue;
+                if (!p.teamId().equals(played.team1Id()) && !p.teamId().equals(played.team2Id())) {
+                    warnings.add(label + ": match " + played.id() + " is " + played.team1Id() + " vs " + played.team2Id()
+                            + ", but its bracket slot gives " + p.teamId());
+                }
+            }
+        }
     }
 
     private static void loadIcons(Path file) throws IOException {

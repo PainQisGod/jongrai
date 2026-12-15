@@ -12,25 +12,13 @@
           "matches": [
             {
               "match_id": "mdl_ph_s8_lc_1",
-              "team1": {
-                "type": "team",
-                "id": "mnrv"
-              },
-              "team2": {
-                "type": "team",
-                "id": "rawr"
-              }
+              "team1": { "type": "team", "id": "mnrv" },
+              "team2": { "type": "team", "id": "rawr" }
             },
             {
               "match_id": "mdl_ph_s8_lc_2",
-              "team1": {
-                "type": "team",
-                "id": "tncv"
-              },
-              "team2": {
-                "type": "team",
-                "id": "sxt"
-              }
+              "team1": { "type": "team", "id": "tncv" },
+              "team2": { "type": "team", "id": "sxt" }
             }
           ]
         },
@@ -40,25 +28,13 @@
           "matches": [
             {
               "match_id": "mdl_ph_s8_lc_3",
-              "team1": {
-                "type": "team",
-                "id": "duph"
-              },
-              "team2": {
-                "type": "winner",
-                "match_id": "mdl_ph_s8_lc_1"
-              }
+              "team1": { "type": "team", "id": "duph" },
+              "team2": { "type": "winner", "match_id": "mdl_ph_s8_lc_1" }
             },
             {
               "match_id": "mdl_ph_s8_lc_4",
-              "team1": {
-                "type": "team",
-                "id": "duph"
-              },
-              "team2": {
-                "type": "winner",
-                "match_id": "mdl_ph_s8_lc_2"
-              }
+              "team1": { "type": "team", "id": "flca" },
+              "team2": { "type": "winner", "match_id": "mdl_ph_s8_lc_2" }
             }
           ]
         }
@@ -75,25 +51,13 @@
           "matches": [
             {
               "match_id": "mdl_ph_s8_po_1",
-              "team1": {
-                "type": "team",
-                "id": "mmtm"
-              },
-              "team2": {
-                "type": "team",
-                "id": "fire"
-              }
+              "team1": { "type": "team", "id": "mmtm" },
+              "team2": { "type": "team", "id": "fire" }
             },
             {
               "match_id": "mdl_ph_s8_po_2",
-              "team1": {
-                "type": "team",
-                "id": "oncu"
-              },
-              "team2": {
-                "type": "team",
-                "id": "tmrw"
-              }
+              "team1": { "type": "team", "id": "oncu" },
+              "team2": { "type": "team", "id": "tmrw" }
             }
           ]
         },
@@ -103,25 +67,13 @@
           "matches": [
             {
               "match_id": "mdl_ph_s8_po_3",
-              "team1": {
-                "type": "team",
-                "id": "tlph"
-              },
-              "team2": {
-                "type": "winner",
-                "match_id": "mdl_ph_s8_po_1"
-              }
+              "team1": { "type": "team", "id": "tlph" },
+              "team2": { "type": "winner", "match_id": "mdl_ph_s8_po_1" }
             },
             {
               "match_id": "mdl_ph_s8_po_4",
-              "team1": {
-                "type": "team",
-                "id": "flca"
-              },
-              "team2": {
-                "type": "winner",
-                "match_id": "mdl_ph_s8_po_2"
-              }
+              "team1": { "type": "team", "id": "flca" },
+              "team2": { "type": "winner", "match_id": "mdl_ph_s8_po_2" }
             }
           ]
         },
@@ -131,14 +83,8 @@
           "matches": [
             {
               "match_id": "mdl_ph_s8_po_5",
-              "team1": {
-                "type": "winner",
-                "match_id": "mdl_ph_s8_po_3"
-              },
-              "team2": {
-                "type": "winner",
-                "match_id": "mdl_ph_s8_po_4"
-              }
+              "team1": { "type": "winner", "match_id": "mdl_ph_s8_po_3" },
+              "team2": { "type": "winner", "match_id": "mdl_ph_s8_po_4" }
             }
           ]
         }
