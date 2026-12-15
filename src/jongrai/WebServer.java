@@ -418,7 +418,7 @@ public class WebServer {
 
                 String commit = "";
                 if (github.configured()) {
-                    String message = "Admin: " + id + " " + adminSummary(MatchEditor.row(after, id)) + " (" + who + ")";
+                    String message = "Admin: " + id + " " + adminSummary(MatchEditor.row(after, id));   // no email: the repo is public
                     for (int attempt = 1; ; attempt++) {
                         try {
                             commit = github.write(f.repoPath(), MatchEditor.apply(remote.text(), id, changes), remote.sha(), message);
