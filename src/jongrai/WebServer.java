@@ -152,7 +152,7 @@ public class WebServer {
                 + ", saving to " + (github.configured() ? "GitHub " + github.repo() + " (" + github.branch() + ")" : "the files on this computer"));
         if (github.configured() && System.getenv("PORT") != null) startGitHubSync();
         if (!Auth.configured()) {
-            System.out.println("  To turn it on, follow docs/google-signin-setup.md (auth-config.example.txt -> auth-config.txt).");
+            System.out.println("  To turn it on, see docs/deploy.md (on your PC: auth-config.example.txt -> auth-config.txt).");
         }
     }
 
