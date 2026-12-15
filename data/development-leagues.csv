@@ -4,5 +4,5 @@
 # k_factor: optional Club ELO K per map for this row; blank uses the tier default.
 league_id,name,region,country,season,year,status,logo,points_rule,k_factor
 mdl_id,MDL Indonesia,Southeast Asia,Indonesia,Season 14,2026,completed,MDL_Indonesia.png,tiebreak=md>buchholzwr>h2h>name
-mdl_ph,MDL Philippines,Southeast Asia,Philippines,Season 8,2026,completed,MDL_Philippines.png
+mdl_ph,MDL Philippines,Southeast Asia,Philippines,Season 8,2026,completed,MDL_Philippines.png,tiebreak=md>h2h>gd>buchholzwr
 mal_my,MAL Malaysia,Southeast Asia,Malaysia,Season 6,2026,completed,MAL_Malaysia.png
