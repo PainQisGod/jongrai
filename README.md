@@ -8,7 +8,7 @@ Pick and ban for both sides and Jongrai suggests the next move, scores the draft
 
 > Fan-made, non-commercial project. Not affiliated with or endorsed by Moonton. Game names and artwork belong to their owners.
 
-Hero data is from **patch 2.2.23**.
+Hero data is from **patch 2.2.36** (Season 43).
 
 ## What's inside
 
@@ -27,7 +27,7 @@ Hero data is from **patch 2.2.23**.
 - A home page with live, upcoming and recent matches, and a news feed.
 
 **Heroes and items** (`/heroes`, `/items`)
-- All 133 heroes with tier, rates, ratings, matchups, tips and a page per hero.
+- All 134 heroes with tier, rates, ratings, matchups, tips and a page per hero.
 - 104 shop items and 5 curated builds per hero.
 
 **Admin page** (`/admin`)
@@ -155,7 +155,7 @@ English is written straight into the pages. Khmer lives in `web/lang/km.json`: e
 
 - Hero relations and ratings: Moonton's in-game data via [p3hndrx/MLBB-API](https://github.com/p3hndrx/MLBB-API) (MIT).
 - Power spikes: [Amirul-Hakimi/MLBB-DRAFT-ANALYSIS](https://github.com/Amirul-Hakimi/MLBB-DRAFT-ANALYSIS) (ISC), one author's judgement.
-- Win, pick and ban rates: [mobilelegends.com/rank](https://www.mobilelegends.com/rank), past 30 days, all ranks (2026-11-12).
+- Win, pick and ban rates: [mobilelegends.com/rank](https://www.mobilelegends.com/rank), past 30 days, all ranks (2026-12-16).
 - Tiers: November 2026 lane tier lists, mapped to S-D.
 - Items and builds: [mlbbhub.com](https://mlbbhub.com), reviewed against patch 2.2.16.
 - Match results and drafts: official league broadcasts and sites, and [Liquipedia](https://liquipedia.net/mobilelegends) (CC-BY-SA 3.0), entered and checked by hand.
