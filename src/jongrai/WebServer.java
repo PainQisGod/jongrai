@@ -329,7 +329,8 @@ public class WebServer {
             if (ms.isEmpty()) continue;
             List<String> teams = repo.teamsInLeague(l.id(), l.season()).stream()
                     .map(t -> adminTeamJson(t.id(), t.name().isBlank() ? t.id() : t.name())).toList();
-            comps.add(adminCompetitionJson(l.tier().name().toLowerCase(Locale.ROOT), l.id(), l.season(), l.name(), teams, ms));
+            comps.add(adminCompetitionJson(l.tier().name().toLowerCase(Locale.ROOT), l.id(), l.season(), l.name(), teams, ms,
+                    draftCounts(repo.drafts(l.id(), l.season()))));
         }
         try {
             NationalRepository n = NationalRepository.current(nationalRoot());
@@ -337,7 +338,7 @@ public class WebServer {
                 List<ProLeagueRepository.ProMatch> ms = n.matches(e.id());
                 if (ms.isEmpty()) continue;
                 List<String> teams = n.teams(e.id()).stream().map(t -> adminTeamJson(t.id(), t.displayName())).toList();
-                comps.add(adminCompetitionJson("national", e.id(), e.edition(), e.name(), teams, ms));
+                comps.add(adminCompetitionJson("national", e.id(), e.edition(), e.name(), teams, ms, draftCounts(n.drafts(e.id()))));
             }
         } catch (IOException e) {
             System.out.println("warning: admin list skipped national events: " + e.getMessage());
@@ -352,20 +353,27 @@ public class WebServer {
         return "{\"id\":" + Json.str(id) + ",\"name\":" + Json.str(name) + "}";
     }
 
-    private static String adminCompetitionJson(String tier, String id, String season, String name, List<String> teams,
-                                               List<ProLeagueRepository.ProMatch> ms) {
-        return "{\"tier\":" + Json.str(tier) + ",\"id\":" + Json.str(id) + ",\"season\":" + Json.str(season)
-                + ",\"name\":" + Json.str(name) + ",\"teams\":[" + String.join(",", teams) + "],\"matches\":["
-                + ms.stream().map(WebServer::adminMatchJson).collect(Collectors.joining(",")) + "]}";
+    /** How many game drafts each match has. */
+    private static Map<String, Integer> draftCounts(List<ProLeagueRepository.ProDraft> drafts) {
+        Map<String, Integer> n = new HashMap<>();
+        for (ProLeagueRepository.ProDraft d : drafts) n.merge(d.matchId(), 1, Integer::sum);
+        return n;
     }
 
-    private static String adminMatchJson(ProLeagueRepository.ProMatch m) {
+    private static String adminCompetitionJson(String tier, String id, String season, String name, List<String> teams,
+                                               List<ProLeagueRepository.ProMatch> ms, Map<String, Integer> drafts) {
+        return "{\"tier\":" + Json.str(tier) + ",\"id\":" + Json.str(id) + ",\"season\":" + Json.str(season)
+                + ",\"name\":" + Json.str(name) + ",\"teams\":[" + String.join(",", teams) + "],\"matches\":["
+                + ms.stream().map(m -> adminMatchJson(m, drafts.getOrDefault(m.id(), 0))).collect(Collectors.joining(",")) + "]}";
+    }
+
+    private static String adminMatchJson(ProLeagueRepository.ProMatch m, int drafts) {
         return "{\"id\":" + Json.str(m.id()) + ",\"week\":" + m.week() + ",\"day\":" + m.day()
                 + ",\"type\":" + Json.str(m.matchType()) + ",\"stage\":" + Json.str(m.stage()) + ",\"group\":" + Json.str(m.stageGroup())
                 + ",\"team1\":" + Json.str(m.team1Id()) + ",\"team2\":" + Json.str(m.team2Id())
                 + ",\"score1\":" + Math.max(0, m.team1Score()) + ",\"score2\":" + Math.max(0, m.team2Score())
                 + ",\"status\":" + Json.str(m.status()) + ",\"time\":" + Json.str(m.scheduledTime())
-                + ",\"bestOf\":" + m.bestOf() + ",\"mvp\":" + Json.str(m.mvp()) + "}";
+                + ",\"bestOf\":" + m.bestOf() + ",\"mvp\":" + Json.str(m.mvp()) + ",\"drafts\":" + drafts + "}";
     }
 
     /** The team ids a match row may name: its season's club teams, or its national event's teams. */

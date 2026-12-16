@@ -1,6 +1,6 @@
 // Jongrai admin: edit match status, scores, teams, time and MVP. Saves go to /api/admin/match one match at a time.
 
-const admin = {data: null, comp: null, show: 'open', query: ''};
+const admin = {data: null, comp: null, show: 'open', query: '', open: new Set()};   // open: match ids whose drafts panel is open
 const $a = id => document.getElementById(id);
 const DONE = new Set(['finished', 'forfeit', 'completed', 'cancelled']);
 
@@ -60,6 +60,8 @@ function render() {
   const hidden = c.matches.length - ms.length;
   $a('adminList').innerHTML = (ms.length ? ms.map(m => card(c, m)).join('') : '<p class="admin-empty">No matches to show.</p>')
     + (hidden && admin.show === 'open' ? `<p class="admin-empty">${hidden} older finished matches hidden. Choose "All matches" to see them.</p>` : '');
+  // panels that were open stay open when the list is redrawn (switching competition, filter or search)
+  document.querySelectorAll('#adminList .am-wrap').forEach(w => { if (admin.open.has(w.dataset.match)) openDrafts(w, true); });
 }
 
 function card(c, m) {
@@ -78,7 +80,7 @@ function card(c, m) {
       <label>Time <input name="scheduled_time" value="${esc(m.time)}" placeholder="2026-12-20 - 17:00 ICT"></label>
       <label>MVP <input name="mvp" value="${esc(m.mvp)}" placeholder="optional"></label>
       <button class="btn am-save" type="submit">Save</button>
-      <button class="am-drafts-btn" type="button" data-drafts aria-expanded="false">Drafts</button>
+      <button class="am-drafts-btn" type="button" data-drafts aria-expanded="false">Drafts${m.drafts ? ` (${m.drafts})` : ''}</button>
       <span class="am-msg" role="status"></span>
     </div>
   </form><div class="ad-panel" hidden></div></div>`;
@@ -151,7 +153,8 @@ function teamName(id) {
 
 async function openDrafts(wrap, force) {
   const panel = wrap.querySelector('.ad-panel'), btn = wrap.querySelector('[data-drafts]');
-  if (!panel.hidden && !force) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); return; }
+  if (!panel.hidden && !force) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); admin.open.delete(wrap.dataset.match); return; }
+  admin.open.add(wrap.dataset.match);
   panel.hidden = false;
   btn.setAttribute('aria-expanded', 'true');
   panel.innerHTML = '<p class="ad-note">Loading drafts…</p>';
@@ -159,6 +162,8 @@ async function openDrafts(wrap, force) {
   if (d.error) { panel.innerHTML = `<p class="ad-note bad">${esc(d.error)}</p>`; return; }
   wrap._drafts = d;
   btn.textContent = 'Drafts' + (d.drafts.length ? ` (${d.drafts.length})` : '');
+  const m = admin.data.competitions[admin.comp].matches.find(x => x.id === wrap.dataset.match);
+  if (m) m.drafts = d.drafts.length;          // keeps the count right when the list is redrawn
   renderDrafts(wrap);
 }
 
