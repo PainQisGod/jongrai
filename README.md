@@ -31,7 +31,7 @@ Hero data is from **patch 2.2.36** (Season 43).
 - 104 shop items and 5 curated builds per hero.
 
 **Admin page** (`/admin`)
-- Set a match's status, score, teams, time and MVP from the browser, including live scores on match day. See [Admin page](#admin-page) below.
+- Set a match's status, score, teams, time and MVP from the browser, including live scores on match day, and add, edit or delete each game's draft. See [Admin page](#admin-page) below.
 
 ## Run it on your PC
 
@@ -64,9 +64,9 @@ There is also a console version of the draft engine: `java -cp out jongrai.Main`
 
 Everything is plain CSV (and JSON for brackets) in `data/`. A malformed row stops the server with `file:line: reason`, and startup prints a warning for every other problem it finds.
 
-- **Match results on match day:** use the admin page. It saves straight to GitHub.
+- **Match results and drafts on match day:** use the admin page. It saves straight to GitHub.
 - **Everything else** (new teams, drafts, seasons, brackets, news): edit the files on your PC and push. Render redeploys within a few minutes.
-- **Run `git pull` before editing match files on your PC**, because admin saves commit to GitHub.
+- **Run `git pull` before editing match or draft files on your PC**, because admin saves commit to GitHub.
 
 The full description of every file, column and rule (standings, tiebreaks, stages, ELO, national events, news) is in **[docs/data.md](docs/data.md)**. The bracket format is in [docs/tournament-brackets.md](docs/tournament-brackets.md).
 
@@ -103,7 +103,9 @@ The AI coach has no per-visitor limit, so set a spending limit with your AI prov
 | Render, with sign-in | Only `JONGRAI_ADMIN_EMAILS` | GitHub, as a commit. The admin email is left out because the repo is public. |
 | Render, without sign-in | Nobody | — |
 
-Every two minutes the hosted server re-reads the match files from GitHub if the branch has moved, so a restart or sleep never brings back an old score.
+**Drafts:** each match card has a **Drafts** button that lists the match's games, with an editor to add, change or delete one. Type or pick heroes (their icons show as you type), with picks in lane order EXP, Jungle, Mid, Roam, Gold, then set the winner, map, duration, MVP and patch. To copy a game from the draft bot, paste its exported row into the paste box and the form fills itself. Drafts are refused if a hero is not on the roster, appears twice, the sides are not the match's two teams, or a side has fewer than 5 picks. Deleting needs a second click.
+
+Every two minutes the hosted server re-reads the match and draft files from GitHub if the branch has moved, so a restart or sleep never brings back an old score or draft.
 
 ## Privacy
 
@@ -136,7 +138,7 @@ Dockerfile       how Render builds and runs the site
 | `/items`, `/items/<slug>` | Items and builds |
 | `/news` | News |
 | `/about` | Data sources and credits |
-| `/admin` | Admin match editor |
+| `/admin` | Admin editor for match results and drafts |
 
 All competition pages share `web/js/league.js`, so a feature added there appears everywhere. The design system ("Dusk at the Temple") is `web/kit.css`.
 
@@ -169,7 +171,7 @@ Full third-party notices are in [NOTICE](NOTICE).
 - Khmer for the Items and About pages
 - More hero tips in English and Khmer
 - Older seasons, with the hero icons of their time
-- More admin tools (teams, drafts, brackets) and per-user hero pools
+- More admin tools (teams, brackets) and per-user hero pools
 - Head-to-head matchup win rates to weight counters by strength
 - Sponsors in the footer
 

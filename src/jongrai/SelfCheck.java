@@ -75,6 +75,7 @@ public final class SelfCheck {
         section("Nation ELO", () -> nationElo(home));
         section("Professional competitions", () -> pro(home));
         section("Admin match editor", () -> matchEditor(home));
+        section("Admin draft editor", () -> draftEditor(home));
 
         if (failures.isEmpty()) {
             System.out.println("SelfCheck: " + checks + " checks passed");
@@ -1116,5 +1117,72 @@ public final class SelfCheck {
         check(files.stream().noneMatch(f -> f.toString().contains("template")), "admin: template seasons are not offered for editing");
         check(files.stream().anyMatch(f -> MatchEditor.repoPath(home, f).startsWith("data/national-events/")), "admin: national event match files are found");
         check(files.stream().anyMatch(f -> MatchEditor.repoPath(home, f).startsWith("data/pro-seasons/")), "admin: club match files are found");
+    }
+
+    /** The admin draft editor stores exactly one row and refuses drafts that cannot be right. */
+    private static void draftEditor(Path home) throws Exception {
+        String file = "# drafts\r\n"
+                + "draft_id,match_id,league_id,season,game_number,blue_team_id,red_team_id,blue_bans,red_bans,blue_picks,red_picks,blue_side,winner_team_id,patch,map,duration,mvp\r\n"
+                + "m1_g1,m1,lg,S1,1,aaa,bbb,Fanny,Ling,Alice;Fredrinn;Zhuxin;Atlas;Moskov,Arlott;Nolan;Selena;Gloo;Claude,1,aaa,2.2.36,Flying Cloud,16:31,Kairi\r\n"
+                + "m2_g1,m2,lg,S1,1,ccc,aaa,,,Alice;Fredrinn;Zhuxin;Atlas;Moskov,Arlott;Nolan;Selena;Gloo;Claude,,ccc,2.2.36,,,\r\n";
+        List<String> header = DraftEditor.header(file);
+        Map<String, String> roster = new LinkedHashMap<>();
+        for (String h : List.of("Fanny", "Ling", "Alice", "Fredrinn", "Zhuxin", "Atlas", "Moskov", "Arlott", "Nolan", "Selena", "Gloo",
+                "Claude", "Hayabusa", "Yi Sun-shin", "Lancelot")) roster.put(h.toLowerCase(), h);
+        DraftEditor.Match m = new DraftEditor.Match("m1", "lg", "S1", "aaa", "bbb", 3, roster, Set.of("Flying Cloud", "Broken Walls"));
+        check(DraftEditor.header(file).get(0).equals("draft_id"), "drafts: the header is found after comments");
+        check(DraftEditor.rows(file, "m1").size() == 1 && DraftEditor.rows(file, "m1").get(0).get("mvp").equals("Kairi"), "drafts: a match's drafts are read by column");
+        check(DraftEditor.draftsFile(Path.of("x", "pro-matches.csv")).getFileName().toString().equals("pro-drafts.csv")
+                && DraftEditor.draftsFile(Path.of("x", "matches.csv")).getFileName().toString().equals("drafts.csv"), "drafts: each match file has its drafts file");
+
+        Map<String, String> g2 = new LinkedHashMap<>(Map.of("game_number", "2", "blue_team_id", "bbb", "red_team_id", "aaa",
+                "blue_bans", "hayabusa;LANCELOT", "red_bans", "", "blue_picks", "Alice;Fredrinn;Zhuxin;Atlas;Moskov",
+                "red_picks", "Arlott;Nolan;Selena;Gloo;Claude", "winner_team_id", "aaa", "map", "broken walls"));
+        g2.put("duration", "12:05");
+        g2.put("patch", "2.2.36");
+        g2.put("mvp", "Someone, Jr.");
+        Map<String, String> row = DraftEditor.clean(m, g2, header, null);
+        check(row.get("draft_id").equals("m1_g2") && row.get("blue_bans").equals("Hayabusa;Lancelot") && row.get("map").equals("Broken Walls"),
+                "drafts: the id comes from the match and game, names take the roster's spelling");
+        String added = DraftEditor.upsert(file, row);
+        check(added.equals(file.replace("Kairi\r\n", "Kairi\r\nm1_g2,m1,lg,S1,2,bbb,aaa,Hayabusa;Lancelot,,Alice;Fredrinn;Zhuxin;Atlas;Moskov,Arlott;Nolan;Selena;Gloo;Claude,,aaa,2.2.36,Broken Walls,12:05,\"Someone, Jr.\"\r\n")),
+                "drafts: a new game goes after the match's last draft, CRLF and comments kept, commas quoted");
+        Map<String, String> g1 = new LinkedHashMap<>(DraftEditor.rows(file, "m1").get(0));
+        g1.put("duration", "16:40");
+        String replaced = DraftEditor.upsert(file, DraftEditor.clean(m, g1, header, "1"));
+        check(replaced.equals(file.replace("16:31", "16:40")), "drafts: saving an existing game replaces only its row, blue_side kept");
+        check(DraftEditor.delete(added, "m1_g2").equals(file), "drafts: deleting a game removes only its row");
+        Map<String, String> g3 = new LinkedHashMap<>(g2);
+        g3.put("game_number", "3");
+        String three = DraftEditor.upsert(added, DraftEditor.clean(m, g3, header, null));
+        check(DraftEditor.upsert(DraftEditor.delete(three, "m1_g2"), row).equals(three), "drafts: a game added back goes between its neighbours, in game order");
+        Map<String, String> g1row = DraftEditor.clean(m, new LinkedHashMap<>(DraftEditor.rows(file, "m1").get(0)), header, "1");
+        check(DraftEditor.upsert(DraftEditor.delete(added, "m1_g1"), g1row).equals(added), "drafts: game 1 added back goes before game 2");
+        Map<String, String> other = new LinkedHashMap<>(g2);
+        DraftEditor.Match m3 = new DraftEditor.Match("m3", "lg", "S1", "aaa", "bbb", 3, roster, Set.of());
+        other.put("map", "");
+        check(DraftEditor.upsert(file, DraftEditor.clean(m3, other, header, null)).endsWith(",,aaa,2.2.36,,12:05,\"Someone, Jr.\"\r\n"),
+                "drafts: a match's first draft goes at the end, before the final line break");
+
+        String[][] refused = {{"game_number", "4"}, {"game_number", "x"}, {"blue_team_id", "aaa"}, {"red_team_id", "ccc"},
+                {"blue_picks", "Alice;Fredrinn;Zhuxin;Atlas"}, {"blue_picks", "Alice;Fredrinn;Zhuxin;Atlas;Nobody"},
+                {"red_bans", "Alice"}, {"blue_bans", "Fanny;Fanny"}, {"blue_bans", "Fanny;Ling;Hayabusa;Lancelot;Yi Sun-shin;Gloo"},
+                {"winner_team_id", "ccc"}, {"winner_team_id", ""}, {"map", "Moon Base"}, {"duration", "1:2:3"}, {"duration", "12:75"},
+                {"patch", "new"}, {"mvp", "a\nb"}};
+        for (String[] r : refused) {
+            Map<String, String> req = new LinkedHashMap<>(g2);
+            req.put(r[0], r[1]);
+            boolean rejected = false;
+            try { DraftEditor.clean(m, req, header, null); } catch (MatchEditor.Rejected e) { rejected = true; }
+            check(rejected, "drafts: refuses " + r[0] + "='" + r[1].replace("\n", "\\n") + "'");
+        }
+        boolean open = false;
+        try { DraftEditor.clean(new DraftEditor.Match("m4", "lg", "S1", "aaa", "TBD", 3, roster, Set.of()), g2, header, null); }
+        catch (MatchEditor.Rejected e) { open = true; }
+        check(open, "drafts: a match with a TBD team takes no drafts yet");
+        boolean gone = false;
+        try { DraftEditor.delete(file, "m9_g1"); } catch (MatchEditor.Rejected e) { gone = true; }
+        check(gone, "drafts: deleting a draft that is not there is refused");
+        check(Files.isRegularFile(DraftEditor.draftsFile(MatchEditor.matchFiles(home).get(0))), "drafts: the first match file has a drafts file beside it");
     }
 }

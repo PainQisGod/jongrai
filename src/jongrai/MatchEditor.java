@@ -79,7 +79,7 @@ public final class MatchEditor {
     public static Map<String, String> row(String text, String matchId) {
         List<String> header = null;
         for (String line : text.split("\r?\n", -1)) {
-            String t = line.replace("﻿", "").trim();
+            String t = line.replace("\uFEFF", "").trim();
             if (t.isEmpty() || t.startsWith("#")) continue;
             List<String> cells = Csv.split(t);
             if (header == null) { header = cells.stream().map(String::trim).toList(); continue; }
@@ -108,9 +108,9 @@ public final class MatchEditor {
             String full = text.substring(start, end);
             String eol = full.endsWith("\r\n") ? "\r\n" : full.endsWith("\n") ? "\n" : "";
             String line = full.substring(0, full.length() - eol.length());
-            String t = line.replace("﻿", "").trim();
+            String t = line.replace("\uFEFF", "").trim();
             if (!done && !t.isEmpty() && !t.startsWith("#")) {
-                List<String> cells = new ArrayList<>(Csv.split(line.replace("﻿", "")));
+                List<String> cells = new ArrayList<>(Csv.split(line.replace("\uFEFF", "")));
                 if (header == null) {
                     header = cells.stream().map(String::trim).toList();
                 } else if (cells.get(0).trim().equals(matchId)) {
@@ -120,7 +120,7 @@ public final class MatchEditor {
                         while (cells.size() <= i) cells.add("");
                         cells.set(i, c.getValue());
                     }
-                    String bom = line.startsWith("﻿") ? "﻿" : "";
+                    String bom = line.startsWith("\uFEFF") ? "\uFEFF" : "";
                     out.append(bom).append(String.join(",", cells.stream().map(MatchEditor::cell).toList())).append(eol);
                     done = true;
                     start = end;

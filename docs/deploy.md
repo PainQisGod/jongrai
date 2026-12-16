@@ -45,7 +45,7 @@ Render's disk is wiped on every restart, so the admin page commits each save to 
 2. **Repository access:** only `PainQisGod/jongrai`. **Permissions → Contents:** Read and write.
 3. Add it on Render as `JONGRAI_GITHUB_TOKEN`.
 
-**Never set this token on your PC.** The hosted server re-reads the match files from GitHub every two minutes, and on your PC that would overwrite edits you have not pushed yet.
+**Never set this token on your PC.** The hosted server re-reads the match and draft files from GitHub every two minutes, and on your PC that would overwrite edits you have not pushed yet.
 
 When the token expires, admin saves fail with a token error. Make a new one and replace the value on Render.
 
@@ -55,7 +55,9 @@ Each admin save is a commit, and by default every commit redeploys Render, which
 
 ```
 data/*-seasons/*/pro-matches.csv
+data/*-seasons/*/pro-drafts.csv
 data/national-events/**/matches.csv
+data/national-events/**/drafts.csv
 ```
 
 Leave **Included Paths** empty, or code pushes stop deploying.

@@ -64,7 +64,7 @@ function render() {
 
 function card(c, m) {
   const where = [m.stage || m.type, m.group, m.week ? 'W' + m.week + ' D' + m.day : ''].filter(Boolean).join(' · ');
-  return `<form class="admin-match st-${esc(m.status)}" data-id="${esc(m.id)}">
+  return `<div class="am-wrap" data-match="${esc(m.id)}"><form class="admin-match st-${esc(m.status)}" data-id="${esc(m.id)}">
     <div class="am-head"><b>${esc(m.id)}</b><span>${esc(where)}${m.bestOf ? ' · BO' + m.bestOf : ''}</span><span class="am-pill">${esc(m.status)}</span></div>
     <div class="am-score">
       <select name="team1_id" aria-label="Team 1">${teamOptions(c, m.team1)}</select>
@@ -78,9 +78,10 @@ function card(c, m) {
       <label>Time <input name="scheduled_time" value="${esc(m.time)}" placeholder="2026-12-20 - 17:00 ICT"></label>
       <label>MVP <input name="mvp" value="${esc(m.mvp)}" placeholder="optional"></label>
       <button class="btn am-save" type="submit">Save</button>
+      <button class="am-drafts-btn" type="button" data-drafts aria-expanded="false">Drafts</button>
       <span class="am-msg" role="status"></span>
     </div>
-  </form>`;
+  </form><div class="ad-panel" hidden></div></div>`;
 }
 
 async function save(form) {
@@ -106,8 +107,12 @@ async function save(form) {
   msg.textContent = !r.changed.length ? 'Nothing changed.' : 'Saved' + (r.commit ? ' · commit ' + r.commit.slice(0, 7) : '') + '.';
 }
 
-$a('adminList').addEventListener('submit', e => { e.preventDefault(); save(e.target); });
+$a('adminList').addEventListener('submit', e => {
+  e.preventDefault();
+  if (e.target.classList.contains('ad-form')) saveDraft(e.target); else save(e.target);
+});
 $a('adminList').addEventListener('click', e => {
+  if (draftClick(e)) return;
   const b = e.target.closest('[data-step]');
   if (!b) return;
   const [name, step] = b.dataset.step.split(':'), input = b.closest('form').elements[name];
@@ -118,3 +123,208 @@ $a('adminShow').addEventListener('change', e => { admin.show = e.target.value; r
 $a('adminSearch').addEventListener('input', e => { admin.query = e.target.value; render(); });
 
 i18nReady().then(() => { shell('/admin'); adminLoad(); });
+
+// ---- drafts -------------------------------------------------------------------------------------------------
+// Each match card has a Drafts button that opens its games: a list of the stored drafts, and an editor for adding
+// or changing one. The heroes and their icons come from /api/heroes; everything is checked again on the server.
+
+const drafts = {heroes: null, byName: {}};
+
+async function draftHeroes() {
+  if (drafts.heroes) return drafts.heroes;
+  const list = await call('/api/heroes');
+  drafts.heroes = Array.isArray(list) ? list : [];
+  drafts.heroes.forEach(h => { drafts.byName[h.name.toLowerCase()] = h; });
+  if (!$a('adminHeroes')) {
+    const dl = document.createElement('datalist');
+    dl.id = 'adminHeroes';
+    dl.innerHTML = drafts.heroes.map(h => `<option value="${esc(h.name)}">`).join('');
+    document.body.appendChild(dl);
+  }
+  return drafts.heroes;
+}
+
+function teamName(id) {
+  const c = admin.data.competitions[admin.comp];
+  return (c.teams.find(t => t.id === id) || {}).name || id;
+}
+
+async function openDrafts(wrap, force) {
+  const panel = wrap.querySelector('.ad-panel'), btn = wrap.querySelector('[data-drafts]');
+  if (!panel.hidden && !force) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); return; }
+  panel.hidden = false;
+  btn.setAttribute('aria-expanded', 'true');
+  panel.innerHTML = '<p class="ad-note">Loading drafts…</p>';
+  const [d] = await Promise.all([call('/api/admin/drafts?match=' + encodeURIComponent(wrap.dataset.match)), draftHeroes()]);
+  if (d.error) { panel.innerHTML = `<p class="ad-note bad">${esc(d.error)}</p>`; return; }
+  wrap._drafts = d;
+  btn.textContent = 'Drafts' + (d.drafts.length ? ` (${d.drafts.length})` : '');
+  renderDrafts(wrap);
+}
+
+function renderDrafts(wrap, editing) {
+  const d = wrap._drafts, panel = wrap.querySelector('.ad-panel');
+  const open = /^tb[ad]$/i.test(d.match.team1) || /^tb[ad]$/i.test(d.match.team2);
+  const games = d.drafts.slice().sort((a, b) => (+a.game_number) - (+b.game_number));
+  const next = (games.length ? Math.max(...games.map(g => +g.game_number)) : 0) + 1;
+  const room = !d.match.bestOf || next <= d.match.bestOf;
+  panel.innerHTML = `
+    <div class="ad-list">${games.length ? games.map(g => `
+      <div class="ad-game" data-id="${esc(g.draft_id)}">
+        <b>Game ${esc(g.game_number)}</b>
+        <span class="ad-sides"><i class="b">${esc(teamName(g.blue_team_id))}</i> vs <i class="r">${esc(teamName(g.red_team_id))}</i></span>
+        <span class="ad-meta">${esc(teamName(g.winner_team_id))} won${g.map ? ' · ' + esc(g.map) : ''}${g.duration ? ' · ' + esc(g.duration) : ''}${g.patch ? ' · ' + esc(g.patch) : ''}</span>
+        <span class="ad-acts"><button type="button" data-draft-edit="${esc(g.draft_id)}">Edit</button><button type="button" class="danger" data-draft-del="${esc(g.draft_id)}">Delete</button></span>
+      </div>`).join('') : '<p class="ad-note">No drafts for this match yet.</p>'}</div>
+    ${open ? '<p class="ad-note">Set both teams of the match before adding drafts.</p>'
+      : editing ? draftForm(wrap, editing)
+      : room ? `<button type="button" class="btn ad-add" data-draft-new>Add game ${next}</button>` : ''}
+    <p class="ad-note">Saved to <code>${esc(d.file)}</code>.</p>`;
+  panel.querySelectorAll('.ad-hero input').forEach(showIcon);
+}
+
+function draftForm(wrap, g) {
+  const d = wrap._drafts, m = d.match;
+  const blue = g.blue_team_id || m.team1, red = g.red_team_id || (blue === m.team1 ? m.team2 : m.team1);
+  const list = v => (v || '').split(';').map(x => x.trim()).filter(Boolean);
+  const heroInputs = (side, kind, values, labels) => labels.map((label, i) => `
+      <label class="ad-hero"><span>${esc(label)}</span><input name="${side}_${kind}_${i}" value="${esc(values[i] || '')}" list="adminHeroes" autocomplete="off" spellcheck="false" aria-label="${side} ${kind === 'picks' ? label : 'ban ' + (i + 1)}"></label>`).join('');
+  const team = (side, id) => `<div class="ad-side ${side}">
+      <div class="ad-side-head"><b>${side === 'blue' ? 'Blue' : 'Red'}</b> ${esc(teamName(id))}</div>
+      <div class="ad-row"><em>Bans</em>${heroInputs(side, 'bans', list(g[side + '_bans']), ['1', '2', '3', '4', '5'])}</div>
+      <div class="ad-row"><em>Picks</em>${heroInputs(side, 'picks', list(g[side + '_picks']), d.lanes)}</div>
+    </div>`;
+  const maps = ['', 'Default Map', ...d.maps];
+  return `<form class="ad-form" data-original="${esc(g.draft_id || '')}">
+    <input type="hidden" name="blue_team_id" value="${esc(blue)}"><input type="hidden" name="red_team_id" value="${esc(red)}">
+    <div class="ad-top">
+      <label>Game <input name="game_number" type="number" min="1" max="${m.bestOf || 9}" value="${esc(g.game_number || '')}" required></label>
+      <button type="button" class="ad-swap" data-draft-swap>Swap sides</button>
+      <label class="ad-paste">Paste a row from the draft bot <input data-draft-paste placeholder="…,game,blue team,red team,blue bans,red bans,blue picks,red picks,…" autocomplete="off"></label>
+    </div>
+    <div class="ad-sidesgrid">${team('blue', blue)}${team('red', red)}</div>
+    <div class="ad-bottom">
+      <label>Winner <select name="winner_team_id" required><option value="">Choose…</option>${[blue, red].map(id => `<option value="${esc(id)}"${id === g.winner_team_id ? ' selected' : ''}>${esc(teamName(id))}</option>`).join('')}</select></label>
+      <label>Map <select name="map">${maps.map(x => `<option value="${esc(x)}"${x === (g.map || '') ? ' selected' : ''}>${x ? esc(x) : '—'}</option>`).join('')}</select></label>
+      <label>Duration <input name="duration" value="${esc(g.duration || '')}" placeholder="16:31" inputmode="numeric"></label>
+      <label>MVP <input name="mvp" value="${esc(g.mvp || '')}" placeholder="optional"></label>
+      <label>Patch <input name="patch" value="${esc(g.patch || d.patch)}"></label>
+    </div>
+    <div class="ad-actions">
+      <button class="btn am-save" type="submit">Save draft</button>
+      <button type="button" data-draft-cancel>Cancel</button>
+      <span class="am-msg" role="status"></span>
+    </div>
+  </form>`;
+}
+
+function showIcon(input) {
+  const h = drafts.byName[input.value.trim().toLowerCase()];
+  const label = input.closest('.ad-hero');
+  label.style.setProperty('--hero', h && h.icon ? `url("/icons/${encodeURIComponent(h.icon)}")` : 'none');
+  label.classList.toggle('known', !!h);
+  label.classList.toggle('unknown', !!input.value.trim() && !h);
+}
+
+function draftClick(e) {
+  const t = e.target.closest('[data-drafts],[data-draft-new],[data-draft-edit],[data-draft-del],[data-draft-cancel],[data-draft-swap]');
+  if (!t) return false;
+  const wrap = t.closest('.am-wrap');
+  if (t.hasAttribute('data-drafts')) openDrafts(wrap);
+  else if (t.hasAttribute('data-draft-new')) {
+    const d = wrap._drafts, n = (d.drafts.length ? Math.max(...d.drafts.map(g => +g.game_number)) : 0) + 1;
+    renderDrafts(wrap, {game_number: n});
+  } else if (t.hasAttribute('data-draft-edit')) renderDrafts(wrap, wrap._drafts.drafts.find(g => g.draft_id === t.dataset.draftEdit));
+  else if (t.hasAttribute('data-draft-cancel')) renderDrafts(wrap);
+  else if (t.hasAttribute('data-draft-swap')) swapSides(t.closest('.ad-form'));
+  else if (t.hasAttribute('data-draft-del')) deleteDraft(wrap, t);
+  return true;
+}
+
+// swap which team is blue: the heroes typed so far move with their team
+function swapSides(form) {
+  const wrap = form.closest('.am-wrap'), g = readDraft(form);
+  [g.blue_team_id, g.red_team_id] = [g.red_team_id, g.blue_team_id];
+  [g.blue_bans, g.red_bans] = [g.red_bans, g.blue_bans];
+  [g.blue_picks, g.red_picks] = [g.red_picks, g.blue_picks];
+  g.draft_id = form.dataset.original;
+  const msg = form.querySelector('.am-msg').textContent;
+  renderDrafts(wrap, g);
+  wrap.querySelector('.ad-form').querySelector('.am-msg').textContent = msg;
+}
+
+function readDraft(form) {
+  const f = form.elements, g = {};
+  ['game_number', 'blue_team_id', 'red_team_id', 'winner_team_id', 'map', 'duration', 'mvp', 'patch'].forEach(k => { g[k] = f[k].value.trim(); });
+  for (const side of ['blue', 'red']) for (const kind of ['bans', 'picks']) {
+    g[side + '_' + kind] = [0, 1, 2, 3, 4].map(i => f[`${side}_${kind}_${i}`].value.trim()).filter(Boolean).join(';');
+  }
+  return g;
+}
+
+// a row exported by the draft bot (pro-drafts.csv columns) fills the form; teams may be ids or full names
+function pasteDraft(input) {
+  const form = input.closest('.ad-form'), wrap = form.closest('.am-wrap');
+  const line = input.value.trim().split(/\r?\n/)[0];
+  if ((line.match(/[,\t]/g) || []).length < 15) return;     // wait until a whole row is there
+  const cells = [];
+  let cur = '', q = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (q) { if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; }
+    else if (ch === '"') q = true; else if (ch === ',' || ch === '\t') { cells.push(cur); cur = ''; } else cur += ch;
+  }
+  cells.push(cur);
+  const msg = form.querySelector('.am-msg');
+  if (cells.length < 16) { msg.className = 'am-msg bad'; msg.textContent = 'That does not look like a drafts row (it needs the 17 pro-drafts.csv columns).'; return; }
+  const m = wrap._drafts.match, c = admin.data.competitions[admin.comp];
+  const team = v => { const x = v.trim().toLowerCase(); const t = c.teams.find(t => t.id.toLowerCase() === x || t.name.toLowerCase() === x); return t ? t.id : ''; };
+  const g = {draft_id: form.dataset.original, game_number: cells[4], blue_team_id: team(cells[5]), red_team_id: team(cells[6]),
+    blue_bans: cells[7], red_bans: cells[8], blue_picks: cells[9], red_picks: cells[10], winner_team_id: team(cells[12]),
+    patch: cells[13] || wrap._drafts.patch, map: cells[14], duration: cells[15], mvp: cells[16] || ''};
+  const ok = [g.blue_team_id, g.red_team_id].sort().join() === [m.team1, m.team2].sort().join();
+  if (!ok) { msg.className = 'am-msg bad'; msg.textContent = `The row's teams (${cells[5]} vs ${cells[6]}) are not this match's teams.`; return; }
+  renderDrafts(wrap, g);
+  const f = wrap.querySelector('.ad-form .am-msg');
+  f.className = 'am-msg ok'; f.textContent = 'Filled from the pasted row. Check it, then save.';
+}
+
+async function saveDraft(form) {
+  const wrap = form.closest('.am-wrap'), btn = form.querySelector('.am-save'), msg = form.querySelector('.am-msg');
+  const bad = [...form.querySelectorAll('.ad-hero.unknown input')].map(i => i.value);
+  if (bad.length) { msg.className = 'am-msg bad'; msg.textContent = 'Not a hero: ' + bad.join(', '); return; }
+  const body = {match: wrap.dataset.match, original: form.dataset.original, ...readDraft(form)};
+  btn.disabled = true;
+  msg.className = 'am-msg';
+  msg.textContent = admin.data.saveTo === 'github' ? 'Saving to GitHub…' : 'Saving…';
+  const r = await call('/api/admin/draft', {post: true, body});
+  btn.disabled = false;
+  if (r.error) {
+    msg.className = 'am-msg bad';
+    msg.innerHTML = esc(r.error) + (r.signIn ? ' <a href="/auth/login?next=/admin">Sign in again</a>' : '');
+    return;
+  }
+  await openDrafts(wrap, true);
+  const note = document.createElement('p');
+  note.className = 'ad-note ok';
+  note.textContent = 'Saved game ' + r.draft.game_number + (r.commit ? ' · commit ' + r.commit.slice(0, 7) : '') + '.';
+  wrap.querySelector('.ad-list').after(note);
+}
+
+async function deleteDraft(wrap, btn) {
+  if (btn.dataset.sure !== '1') {          // a second click confirms, so one stray click cannot delete a draft
+    btn.dataset.sure = '1';
+    btn.textContent = 'Really delete?';
+    setTimeout(() => { if (btn.isConnected) { btn.dataset.sure = ''; btn.textContent = 'Delete'; } }, 4000);
+    return;
+  }
+  btn.disabled = true;
+  const r = await call('/api/admin/draft-delete', {post: true, body: {match: wrap.dataset.match, id: btn.dataset.draftDel}});
+  if (r.error) { btn.disabled = false; btn.textContent = 'Delete'; btn.closest('.ad-game').insertAdjacentHTML('afterend', `<p class="ad-note bad">${esc(r.error)}</p>`); return; }
+  await openDrafts(wrap, true);
+}
+
+$a('adminList').addEventListener('input', e => {
+  if (e.target.matches('.ad-hero input')) showIcon(e.target);
+  if (e.target.matches('[data-draft-paste]')) pasteDraft(e.target);
+});

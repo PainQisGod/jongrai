@@ -6,7 +6,7 @@ A malformed row stops the server with `file:line: reason`. Every other problem (
 
 | File type | Picked up by the running server |
 |---|---|
-| Club competition files | After a restart (or instantly, for match rows saved on the admin page) |
+| Club competition files | After a restart (or instantly, for matches and drafts saved on the admin page) |
 | National event files | On the next page load |
 | News articles | On the next page load |
 
@@ -88,6 +88,7 @@ Each folder under `<tier>-seasons/` is one cross-league split (for example `2026
 - `draft_id` is the match id plus `_g<game number>`.
 - Picks are listed in lane order: EXP, Jungle, Mid, Roam, Gold.
 - Every draft must belong to its match: both teams must be the match's teams. The self-check enforces this.
+- The admin page can add, edit and delete drafts one game at a time.
 
 ## Standings
 

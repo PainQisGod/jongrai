@@ -73,7 +73,7 @@ public class WebServer {
             .withNano(0).toString().replace('T', ' ');
 
     private static final Set<String> MUTATING = Set.of(
-            "/api/pick", "/api/ban", "/api/lane", "/api/remove", "/api/reset", "/api/wisdom", "/auth/logout", "/api/admin/match");
+            "/api/pick", "/api/ban", "/api/lane", "/api/remove", "/api/reset", "/api/wisdom", "/auth/logout", "/api/admin/match", "/api/admin/draft", "/api/admin/draft-delete");
     private static final DateTimeFormatter HTTP_DATE =
             DateTimeFormatter.ofPattern("EEE, dd MMM yyyy HH:mm:ss 'GMT'", Locale.US).withZone(ZoneOffset.UTC);
 
@@ -444,6 +444,173 @@ public class WebServer {
         }
     }
 
+    // ---- admin: drafts ---------------------------------------------------------------------------------------
+
+    /** One change to a data file's text; throws Rejected when the change cannot be made. */
+    @FunctionalInterface
+    private interface TextEdit {
+        String apply(String text) throws MatchEditor.Rejected;
+    }
+
+    /**
+     * Makes one change to a data file the same safe way as a match save: the change is checked against GitHub's
+     * copy (when a token is set), written here, checked by reloading the data, and only then committed. Any
+     * failure puts the file back. Returns the commit id, or "" without GitHub.
+     */
+    private static String adminCommit(Path file, String repoPath, String leagueId, TextEdit edit, String message)
+            throws IOException, MatchEditor.Rejected {
+        String before = Files.readString(file);
+        GitHubStore.RemoteFile remote = null;
+        String remoteAfter = null;
+        if (github.configured()) {
+            remote = github.read(repoPath, null);
+            if (remote == null) throw new MatchEditor.Rejected(repoPath + " is not on GitHub yet. Push your local changes first.");
+            remoteAfter = edit.apply(remote.text());
+        }
+        String after = edit.apply(before);
+        try {
+            Files.writeString(file, after);
+            String problem = adminReload(repoPath, leagueId);
+            if (problem != null) throw new MatchEditor.Rejected("That change would break the data: " + problem);
+            String commit = "";
+            if (remote != null) {
+                for (int attempt = 1; ; attempt++) {
+                    try {
+                        commit = github.write(repoPath, remoteAfter, remote.sha(), message);
+                        break;
+                    } catch (GitHubStore.Conflict c) {
+                        if (attempt == 3) throw c;
+                        remote = github.read(repoPath, null);
+                        if (remote == null) throw new MatchEditor.Rejected(repoPath + " disappeared from GitHub while saving.");
+                        remoteAfter = edit.apply(remote.text());
+                    }
+                }
+                syncedSha = commit;
+            }
+            return commit;
+        } catch (MatchEditor.Rejected | IOException | RuntimeException e) {
+            restore(file, before);
+            throw e;
+        }
+    }
+
+    /** The match a draft belongs to, with what its drafts are checked against. */
+    private static DraftEditor.Match adminDraftMatch(MatchEditor.Found f) throws IOException {
+        Map<String, String> c = f.cells();
+        int bo;
+        try { bo = Integer.parseInt(c.getOrDefault("best_of", "").trim()); } catch (NumberFormatException e) { bo = 0; }
+        Map<String, String> heroes = new LinkedHashMap<>();
+        for (Hero h : pool.values()) heroes.put(h.name().toLowerCase(Locale.ROOT), h.name());
+        Set<String> maps = new java.util.LinkedHashSet<>();
+        for (Csv.Row r : Csv.read(home.resolve("data/maps.csv"), 1)) maps.add(r.text(0));
+        return new DraftEditor.Match(c.getOrDefault("match_id", ""), c.getOrDefault("league_id", ""), c.getOrDefault("season", ""),
+                c.getOrDefault("team1_id", ""), c.getOrDefault("team2_id", ""), bo, heroes, maps);
+    }
+
+    /** A match's drafts, plus what the editor needs: the arena maps, the lanes and a default patch. */
+    private static void adminDrafts(HttpExchange ex, Map<String, String> q) throws IOException {
+        String who = adminOrRefuse(ex);
+        if (who == null) return;
+        String id = q.getOrDefault("match", "").trim();
+        MatchEditor.Found f = MatchEditor.find(home, id);
+        if (f == null) {
+            sendJson(ex, 404, "{\"error\":" + Json.str("No match with id '" + id + "'.") + "}");
+            return;
+        }
+        Path file = DraftEditor.draftsFile(f.file());
+        String text = Files.isRegularFile(file) ? Files.readString(file) : "";
+        DraftEditor.Match m = adminDraftMatch(f);
+        // default patch: the newest patch already used in this competition season, else the site's current patch
+        String patch = HeroRepository.PATCH;
+        for (String line : text.split("\r?\n")) {
+            List<String> cells = line.startsWith("#") || line.isBlank() ? List.of() : Csv.split(line);
+            if (cells.size() > 13 && cells.get(2).trim().equals(m.leagueId()) && cells.get(3).trim().equals(m.season()) && !cells.get(13).isBlank()) {
+                patch = cells.get(13).trim();
+            }
+        }
+        sendJson(ex, 200, "{\"match\":{\"id\":" + Json.str(m.id()) + ",\"team1\":" + Json.str(m.team1()) + ",\"team2\":" + Json.str(m.team2())
+                + ",\"bestOf\":" + m.bestOf() + "},\"file\":" + Json.str(MatchEditor.repoPath(home, file))
+                + ",\"exists\":" + Files.isRegularFile(file) + ",\"patch\":" + Json.str(patch)
+                + ",\"maps\":" + Json.list(List.copyOf(m.maps())) + ",\"lanes\":" + Json.list(DraftEditor.LANES)
+                + ",\"drafts\":[" + DraftEditor.rows(text, id).stream().map(WebServer::adminRowJson).collect(Collectors.joining(",")) + "]}");
+    }
+
+    /** Adds a game draft, or replaces one (also when its game number changes: send the old id as "original"). */
+    private static void adminDraftSave(HttpExchange ex, Map<String, String> q) throws IOException {
+        String who = adminOrRefuse(ex);
+        if (who == null) return;
+        String matchId = q.getOrDefault("match", "").trim(), original = q.getOrDefault("original", "").trim();
+        synchronized (DATA_LOCK) {
+            MatchEditor.Found f = MatchEditor.find(home, matchId);
+            if (f == null) {
+                sendJson(ex, 404, "{\"error\":" + Json.str("No match with id '" + matchId + "'.") + "}");
+                return;
+            }
+            Path file = DraftEditor.draftsFile(f.file());
+            if (!Files.isRegularFile(file)) {
+                sendJson(ex, 400, "{\"error\":" + Json.str("There is no " + MatchEditor.repoPath(home, file) + " for this competition yet.") + "}");
+                return;
+            }
+            try {
+                DraftEditor.Match m = adminDraftMatch(f);
+                Map<String, String> req = new LinkedHashMap<>(q);
+                String repoPath = MatchEditor.repoPath(home, file);
+                Map<String, String> row = DraftEditor.clean(m, new LinkedHashMap<>(req), DraftEditor.header(Files.readString(file)), null);
+                String newId = row.get("draft_id");
+                TextEdit edit = text -> {
+                    List<Map<String, String>> existing = DraftEditor.rows(text, matchId);
+                    String keep = existing.stream().filter(r -> r.getOrDefault("draft_id", "").equals(original.isEmpty() ? newId : original))
+                            .map(r -> r.getOrDefault("blue_side", "")).findFirst().orElse(null);
+                    if (!newId.equals(original) && existing.stream().anyMatch(r -> r.getOrDefault("draft_id", "").equals(newId))) {
+                        if (original.isEmpty()) throw new MatchEditor.Rejected("Game " + row.get("game_number") + " already has a draft. Edit that one instead.");
+                        throw new MatchEditor.Rejected("Game " + row.get("game_number") + " already has a draft.");
+                    }
+                    if (!original.isEmpty() && existing.stream().noneMatch(r -> r.getOrDefault("draft_id", "").equals(original))) {
+                        throw new MatchEditor.Rejected("Draft " + original + " is not in the file any more. Reload the page.");
+                    }
+                    String t = original.isEmpty() || original.equals(newId) ? text : DraftEditor.delete(text, original);
+                    return DraftEditor.upsert(t, DraftEditor.clean(m, new LinkedHashMap<>(req), DraftEditor.header(text), keep));
+                };
+                String message = "Admin: draft " + newId + " (" + row.get("blue_team_id") + " vs " + row.get("red_team_id") + ", "
+                        + row.get("winner_team_id") + " won)";
+                String commit = adminCommit(file, repoPath, m.leagueId(), edit, message);
+                System.out.println("admin: " + who + " saved draft " + newId + (commit.isEmpty() ? "" : " -> commit " + commit));
+                Map<String, String> stored = DraftEditor.rows(Files.readString(file), matchId).stream()
+                        .filter(r -> r.getOrDefault("draft_id", "").equals(newId)).findFirst().orElse(row);
+                sendJson(ex, 200, "{\"ok\":true,\"commit\":" + Json.str(commit) + ",\"draft\":" + adminRowJson(stored) + "}");
+            } catch (MatchEditor.Rejected r) {
+                sendJson(ex, 400, "{\"error\":" + Json.str(r.getMessage()) + "}");
+            } catch (IOException | RuntimeException e) {
+                sendJson(ex, 502, "{\"error\":" + Json.str("Not saved: " + e.getMessage()) + "}");
+            }
+        }
+    }
+
+    /** Removes one game draft. */
+    private static void adminDraftDelete(HttpExchange ex, Map<String, String> q) throws IOException {
+        String who = adminOrRefuse(ex);
+        if (who == null) return;
+        String matchId = q.getOrDefault("match", "").trim(), draftId = q.getOrDefault("id", "").trim();
+        synchronized (DATA_LOCK) {
+            MatchEditor.Found f = MatchEditor.find(home, matchId);
+            if (f == null || !draftId.startsWith(matchId + "_g")) {
+                sendJson(ex, 404, "{\"error\":" + Json.str("No draft '" + draftId + "' for match '" + matchId + "'.") + "}");
+                return;
+            }
+            Path file = DraftEditor.draftsFile(f.file());
+            try {
+                String commit = adminCommit(file, MatchEditor.repoPath(home, file), f.cells().getOrDefault("league_id", ""),
+                        text -> DraftEditor.delete(text, draftId), "Admin: remove draft " + draftId);
+                System.out.println("admin: " + who + " removed draft " + draftId + (commit.isEmpty() ? "" : " -> commit " + commit));
+                sendJson(ex, 200, "{\"ok\":true,\"commit\":" + Json.str(commit) + "}");
+            } catch (MatchEditor.Rejected r) {
+                sendJson(ex, 400, "{\"error\":" + Json.str(r.getMessage()) + "}");
+            } catch (IOException | RuntimeException e) {
+                sendJson(ex, 502, "{\"error\":" + Json.str("Not deleted: " + e.getMessage()) + "}");
+            }
+        }
+    }
+
     private static void restore(Path file, String text) {
         try {
             if (!Files.readString(file).equals(text)) {
@@ -457,13 +624,18 @@ public class WebServer {
 
     /** Reloads the club data (national data reloads itself when its files change); the problem, or null when it all loads. */
     private static String adminReload(MatchEditor.Found f) {
+        return f == null ? adminReload(null, null) : adminReload(f.repoPath(), f.cells().getOrDefault("league_id", ""));
+    }
+
+    /** As above, for a change to any data file: repoPath and leagueId say which national event to check, if any. */
+    private static String adminReload(String repoPath, String leagueId) {
         try {
             ProLeagueRepository fresh = ProLeagueRepository.load(home.resolve("data"));
             MapStats stats = new MapStats(fresh.currentDrafts(), mapEffects);
             pro = fresh;
             mapStats = stats;
-            if (f != null && f.repoPath().startsWith("data/national-events/")) {
-                String err = NationalRepository.current(nationalRoot()).eventError(f.cells().getOrDefault("league_id", ""));
+            if (repoPath != null && repoPath.startsWith("data/national-events/")) {
+                String err = NationalRepository.current(nationalRoot()).eventError(leagueId);
                 if (err != null) return err;
             }
             return null;
@@ -483,8 +655,8 @@ public class WebServer {
 
     /**
      * On a hosted server the disk resets to the last deployed build whenever it restarts, which may be older than
-     * the admin edits committed since. So at startup, and every two minutes after, the match files are brought up to
-     * date from GitHub when the branch has moved. Only match files are synced; everything else still needs a deploy.
+     * the admin edits committed since. So at startup, and every two minutes after, the match and draft files are brought
+     * up to date from GitHub when the branch has moved. Only those files are synced; everything else still needs a deploy.
      */
     private static void startGitHubSync() {
         java.util.concurrent.ScheduledExecutorService timer = Executors.newSingleThreadScheduledExecutor(r -> {
@@ -501,7 +673,12 @@ public class WebServer {
             if (head.equals(syncedSha)) return;
             int changed = 0;
             synchronized (DATA_LOCK) {
-                for (Path file : MatchEditor.matchFiles(home)) {
+                List<Path> files = new ArrayList<>();
+                for (Path matches : MatchEditor.matchFiles(home)) {
+                    files.add(matches);
+                    if (Files.isRegularFile(DraftEditor.draftsFile(matches))) files.add(DraftEditor.draftsFile(matches));
+                }
+                for (Path file : files) {
                     GitHubStore.RemoteFile remote = github.read(MatchEditor.repoPath(home, file), head);
                     if (remote == null || remote.text().equals(Files.readString(file))) continue;
                     String before = Files.readString(file);
@@ -517,7 +694,7 @@ public class WebServer {
                 }
             }
             syncedSha = head;
-            if (changed > 0) System.out.println("GitHub sync: " + changed + " match file(s) updated to " + head);
+            if (changed > 0) System.out.println("GitHub sync: " + changed + " match or draft file(s) updated to " + head);
         } catch (IOException | RuntimeException e) {
             System.out.println("warning: GitHub sync failed: " + e.getMessage());
         }
@@ -603,6 +780,9 @@ public class WebServer {
             case "/api/me" -> sendJson(ex, 200, meJson(ex));
             case "/api/admin/matches" -> adminMatches(ex);
             case "/api/admin/match" -> adminSave(ex, q);
+            case "/api/admin/drafts" -> adminDrafts(ex, q);
+            case "/api/admin/draft" -> adminDraftSave(ex, q);
+            case "/api/admin/draft-delete" -> adminDraftDelete(ex, q);
             case "/auth/login" -> login(ex, q);
             case "/auth/callback" -> callback(ex, q);
             case "/auth/logout" -> logout(ex);
