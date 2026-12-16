@@ -8,7 +8,7 @@ Pick and ban for both sides and Jongrai suggests the next move, scores the draft
 
 > Fan-made, non-commercial project. Not affiliated with or endorsed by Moonton. Game names and artwork belong to their owners.
 
-Hero data is from **patch 2.2.36** (Season 43).
+Hero data is from **patch 2.2.38** (Season 43).
 
 ## What's inside
 

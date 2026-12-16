@@ -95,7 +95,7 @@ public final class DraftEditor {
         String duration = text(req, "duration");
         if (!duration.isEmpty() && !DURATION.matcher(duration).matches()) throw new MatchEditor.Rejected("Duration must look like 16:31 (minutes:seconds).");
         String patch = text(req, "patch");
-        if (!patch.isEmpty() && !PATCH.matcher(patch).matches()) throw new MatchEditor.Rejected("Patch must look like 2.2.36.");
+        if (!patch.isEmpty() && !PATCH.matcher(patch).matches()) throw new MatchEditor.Rejected("Patch must look like 2.2.38.");
 
         Map<String, String> values = new LinkedHashMap<>();
         values.put("draft_id", m.id() + "_g" + game);

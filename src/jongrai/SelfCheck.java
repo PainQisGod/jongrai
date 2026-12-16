@@ -1123,8 +1123,8 @@ public final class SelfCheck {
     private static void draftEditor(Path home) throws Exception {
         String file = "# drafts\r\n"
                 + "draft_id,match_id,league_id,season,game_number,blue_team_id,red_team_id,blue_bans,red_bans,blue_picks,red_picks,blue_side,winner_team_id,patch,map,duration,mvp\r\n"
-                + "m1_g1,m1,lg,S1,1,aaa,bbb,Fanny,Ling,Alice;Fredrinn;Zhuxin;Atlas;Moskov,Arlott;Nolan;Selena;Gloo;Claude,1,aaa,2.2.36,Flying Cloud,16:31,Kairi\r\n"
-                + "m2_g1,m2,lg,S1,1,ccc,aaa,,,Alice;Fredrinn;Zhuxin;Atlas;Moskov,Arlott;Nolan;Selena;Gloo;Claude,,ccc,2.2.36,,,\r\n";
+                + "m1_g1,m1,lg,S1,1,aaa,bbb,Fanny,Ling,Alice;Fredrinn;Zhuxin;Atlas;Moskov,Arlott;Nolan;Selena;Gloo;Claude,1,aaa,2.2.38,Flying Cloud,16:31,Kairi\r\n"
+                + "m2_g1,m2,lg,S1,1,ccc,aaa,,,Alice;Fredrinn;Zhuxin;Atlas;Moskov,Arlott;Nolan;Selena;Gloo;Claude,,ccc,2.2.38,,,\r\n";
         List<String> header = DraftEditor.header(file);
         Map<String, String> roster = new LinkedHashMap<>();
         for (String h : List.of("Fanny", "Ling", "Alice", "Fredrinn", "Zhuxin", "Atlas", "Moskov", "Arlott", "Nolan", "Selena", "Gloo",
@@ -1139,13 +1139,13 @@ public final class SelfCheck {
                 "blue_bans", "hayabusa;LANCELOT", "red_bans", "", "blue_picks", "Alice;Fredrinn;Zhuxin;Atlas;Moskov",
                 "red_picks", "Arlott;Nolan;Selena;Gloo;Claude", "winner_team_id", "aaa", "map", "broken walls"));
         g2.put("duration", "12:05");
-        g2.put("patch", "2.2.36");
+        g2.put("patch", "2.2.38");
         g2.put("mvp", "Someone, Jr.");
         Map<String, String> row = DraftEditor.clean(m, g2, header, null);
         check(row.get("draft_id").equals("m1_g2") && row.get("blue_bans").equals("Hayabusa;Lancelot") && row.get("map").equals("Broken Walls"),
                 "drafts: the id comes from the match and game, names take the roster's spelling");
         String added = DraftEditor.upsert(file, row);
-        check(added.equals(file.replace("Kairi\r\n", "Kairi\r\nm1_g2,m1,lg,S1,2,bbb,aaa,Hayabusa;Lancelot,,Alice;Fredrinn;Zhuxin;Atlas;Moskov,Arlott;Nolan;Selena;Gloo;Claude,,aaa,2.2.36,Broken Walls,12:05,\"Someone, Jr.\"\r\n")),
+        check(added.equals(file.replace("Kairi\r\n", "Kairi\r\nm1_g2,m1,lg,S1,2,bbb,aaa,Hayabusa;Lancelot,,Alice;Fredrinn;Zhuxin;Atlas;Moskov,Arlott;Nolan;Selena;Gloo;Claude,,aaa,2.2.38,Broken Walls,12:05,\"Someone, Jr.\"\r\n")),
                 "drafts: a new game goes after the match's last draft, CRLF and comments kept, commas quoted");
         Map<String, String> g1 = new LinkedHashMap<>(DraftEditor.rows(file, "m1").get(0));
         g1.put("duration", "16:40");
@@ -1161,7 +1161,7 @@ public final class SelfCheck {
         Map<String, String> other = new LinkedHashMap<>(g2);
         DraftEditor.Match m3 = new DraftEditor.Match("m3", "lg", "S1", "aaa", "bbb", 3, roster, Set.of());
         other.put("map", "");
-        check(DraftEditor.upsert(file, DraftEditor.clean(m3, other, header, null)).endsWith(",,aaa,2.2.36,,12:05,\"Someone, Jr.\"\r\n"),
+        check(DraftEditor.upsert(file, DraftEditor.clean(m3, other, header, null)).endsWith(",,aaa,2.2.38,,12:05,\"Someone, Jr.\"\r\n"),
                 "drafts: a match's first draft goes at the end, before the final line break");
 
         String[][] refused = {{"game_number", "4"}, {"game_number", "x"}, {"blue_team_id", "aaa"}, {"red_team_id", "ccc"},
