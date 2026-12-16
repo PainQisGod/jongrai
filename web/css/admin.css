@@ -63,6 +63,7 @@
 .gd-sides .b,.gd-side.blue .gd-side-head b{color:#6aa8ff}
 .gd-sides .r,.gd-side.red .gd-side-head b{color:#ff6b6b}
 .gd-meta{color:var(--ink-3);font-size:12px}
+.gd-live{font-style:normal;color:var(--ember);font-weight:600}
 .gd-acts{margin-left:auto;display:flex;gap:6px}
 .gd-acts button,.gd-form button[type=button]{min-height:32px;padding:0 12px;border:1px solid var(--hair-2);border-radius:var(--r-sm);background:transparent;color:var(--ink-2);font:600 12px var(--body);cursor:pointer}
 .gd-acts button:hover,.gd-form button[type=button]:hover{border-color:var(--gold-lo);color:var(--ink)}

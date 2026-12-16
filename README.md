@@ -103,7 +103,7 @@ The AI coach has no per-visitor limit, so set a spending limit with your AI prov
 | Render, with sign-in | Only `JONGRAI_ADMIN_EMAILS` | GitHub, as a commit. The admin email is left out because the repo is public. |
 | Render, without sign-in | Nobody | — |
 
-**Drafts:** each match card has a **Drafts** button that lists the match's games, with an editor to add, change or delete one. Type or pick heroes (their icons show as you type), with picks in lane order EXP, Jungle, Mid, Roam, Gold, then set the winner, map, duration, MVP and patch. To copy a game from the draft bot, paste its exported row into the paste box and the form fills itself. Drafts are refused if a hero is not on the roster, appears twice, the sides are not the match's two teams, or a side has fewer than 5 picks. Deleting needs a second click.
+**Drafts:** each match card has a **Drafts** button that lists the match's games, with an editor to add, change or delete one. Type or pick heroes (their icons show as you type), with picks in lane order EXP, Jungle, Mid, Roam, Gold, then set the winner, map, duration, MVP and patch. To copy a game from the draft bot, paste its exported row into the paste box and the form fills itself. During a game you can leave the winner as **Not decided yet** and save with picks still missing; once a winner is set, both sides need all 5 picks. Drafts are refused if a hero is not on the roster, appears twice, or the sides are not the match's two teams. A game without a winner shows as "In progress" and stays out of the map statistics until it has one. Deleting needs a second click.
 
 Every two minutes the hosted server re-reads the match and draft files from GitHub if the branch has moved, so a restart or sleep never brings back an old score or draft.
 

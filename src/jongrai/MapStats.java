@@ -36,6 +36,7 @@ public class MapStats {
         for (ProLeagueRepository.ProDraft d : drafts) {
             String map = d.map() == null ? "" : d.map().trim();
             if (map.isEmpty() || map.toLowerCase(Locale.ROOT).startsWith("default")) continue;
+            if (d.winnerTeamId() == null || d.winnerTeamId().isBlank()) continue;   // still being played: counts once it has a winner
             games.merge(map, 1, Integer::sum);
             Map<String, int[]> heroes = byMap.computeIfAbsent(map, k -> new LinkedHashMap<>());
             add(heroes, d.bluePicks(), d.blueTeamId().equals(d.winnerTeamId()));

@@ -1167,7 +1167,7 @@ public final class SelfCheck {
         String[][] refused = {{"game_number", "4"}, {"game_number", "x"}, {"blue_team_id", "aaa"}, {"red_team_id", "ccc"},
                 {"blue_picks", "Alice;Fredrinn;Zhuxin;Atlas"}, {"blue_picks", "Alice;Fredrinn;Zhuxin;Atlas;Nobody"},
                 {"red_bans", "Alice"}, {"blue_bans", "Fanny;Fanny"}, {"blue_bans", "Fanny;Ling;Hayabusa;Lancelot;Yi Sun-shin;Gloo"},
-                {"winner_team_id", "ccc"}, {"winner_team_id", ""}, {"map", "Moon Base"}, {"duration", "1:2:3"}, {"duration", "12:75"},
+                {"winner_team_id", "ccc"}, {"map", "Moon Base"}, {"duration", "1:2:3"}, {"duration", "12:75"},
                 {"patch", "new"}, {"mvp", "a\nb"}};
         for (String[] r : refused) {
             Map<String, String> req = new LinkedHashMap<>(g2);
@@ -1176,6 +1176,22 @@ public final class SelfCheck {
             try { DraftEditor.clean(m, req, header, null); } catch (MatchEditor.Rejected e) { rejected = true; }
             check(rejected, "drafts: refuses " + r[0] + "='" + r[1].replace("\n", "\\n") + "'");
         }
+        Map<String, String> live = new LinkedHashMap<>(g2);
+        live.put("winner_team_id", "");
+        live.put("blue_picks", "Alice;Fredrinn");
+        live.put("red_picks", "");
+        Map<String, String> liveRow = DraftEditor.clean(m, live, header, null);
+        check(liveRow.get("winner_team_id").isEmpty() && liveRow.get("blue_picks").equals("Alice;Fredrinn"),
+                "drafts: a game still being played may be saved with no winner and picks missing");
+        Map<String, String> wonEarly = new LinkedHashMap<>(live);
+        wonEarly.put("winner_team_id", "aaa");
+        boolean needsPicks = false;
+        try { DraftEditor.clean(m, wonEarly, header, null); } catch (MatchEditor.Rejected e) { needsPicks = true; }
+        check(needsPicks, "drafts: a game with a winner needs all five picks on both sides");
+        ProLeagueRepository.ProDraft unplayed = new ProLeagueRepository.ProDraft("x_g1", "x", "lg", "S1", 1, "aaa", "bbb", List.of(), List.of(),
+                List.of("Alice"), List.of("Nolan"), false, "", "", "Broken Walls", -1, "");
+        check(new MapStats(List.of(unplayed)).maps().stream().noneMatch(a -> a.games() > 0),
+                "drafts: a game with no winner yet stays out of the map statistics");
         boolean open = false;
         try { DraftEditor.clean(new DraftEditor.Match("m4", "lg", "S1", "aaa", "TBD", 3, roster, Set.of()), g2, header, null); }
         catch (MatchEditor.Rejected e) { open = true; }

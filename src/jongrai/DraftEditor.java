@@ -77,14 +77,16 @@ public final class DraftEditor {
             throw new MatchEditor.Rejected("Blue and red must be the match's two teams (" + m.team1() + " and " + m.team2() + "), one on each side.");
         }
 
+        // No winner yet means the game is still being drafted or played: it may be saved with picks missing.
+        // Once a winner is set, both sides need all five picks.
+        String winner = text(req, "winner_team_id");
+        if (!winner.isEmpty() && !winner.equals(blue) && !winner.equals(red)) throw new MatchEditor.Rejected("The winner must be one of the two teams.");
+        int picks = winner.isEmpty() ? 0 : 5;
         Set<String> used = new HashSet<>();
         List<String> blueBans = heroes(m, req, "blue_bans", "Blue bans", 0, 5, used);
         List<String> redBans = heroes(m, req, "red_bans", "Red bans", 0, 5, used);
-        List<String> bluePicks = heroes(m, req, "blue_picks", "Blue picks", 5, 5, used);
-        List<String> redPicks = heroes(m, req, "red_picks", "Red picks", 5, 5, used);
-
-        String winner = text(req, "winner_team_id");
-        if (!winner.equals(blue) && !winner.equals(red)) throw new MatchEditor.Rejected("Pick the team that won this game.");
+        List<String> bluePicks = heroes(m, req, "blue_picks", "Blue picks", picks, 5, used);
+        List<String> redPicks = heroes(m, req, "red_picks", "Red picks", picks, 5, used);
 
         String asked = text(req, "map");
         String map = asked.isEmpty() ? "" : asked.equalsIgnoreCase("Default Map") ? "Default Map"
@@ -199,7 +201,8 @@ public final class DraftEditor {
             out.add(hero);
         }
         if (out.size() < min || out.size() > max) {
-            throw new MatchEditor.Rejected(what + " need " + (min == max ? "exactly " + min : "at most " + max) + " heroes, found " + out.size() + ".");
+            throw new MatchEditor.Rejected(what + " need " + (min == max ? "exactly " + min : "at most " + max) + " heroes, found " + out.size()
+                    + (min == max ? ". A game with a winner needs all five picks on both sides." : "."));
         }
         return out;
     }

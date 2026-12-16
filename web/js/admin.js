@@ -178,7 +178,7 @@ function renderDrafts(wrap, editing) {
       <div class="gd-game" data-id="${esc(g.draft_id)}">
         <b>Game ${esc(g.game_number)}</b>
         <span class="gd-sides"><i class="b">${esc(teamName(g.blue_team_id))}</i> vs <i class="r">${esc(teamName(g.red_team_id))}</i></span>
-        <span class="gd-meta">${esc(teamName(g.winner_team_id))} won${g.map ? ' · ' + esc(g.map) : ''}${g.duration ? ' · ' + esc(g.duration) : ''}${g.patch ? ' · ' + esc(g.patch) : ''}</span>
+        <span class="gd-meta">${g.winner_team_id ? esc(teamName(g.winner_team_id)) + ' won' : '<em class="gd-live">In progress</em>'}${g.map ? ' · ' + esc(g.map) : ''}${g.duration ? ' · ' + esc(g.duration) : ''}${g.patch ? ' · ' + esc(g.patch) : ''}</span>
         <span class="gd-acts"><button type="button" data-draft-edit="${esc(g.draft_id)}">Edit</button><button type="button" class="danger" data-draft-del="${esc(g.draft_id)}">Delete</button></span>
       </div>`).join('') : '<p class="gd-note">No drafts for this match yet.</p>'}</div>
     ${open ? '<p class="gd-note">Set both teams of the match before adding drafts.</p>'
@@ -209,7 +209,7 @@ function draftForm(wrap, g) {
     </div>
     <div class="gd-sidesgrid">${team('blue', blue)}${team('red', red)}</div>
     <div class="gd-bottom">
-      <label>Winner <select name="winner_team_id" required><option value="">Choose…</option>${[blue, red].map(id => `<option value="${esc(id)}"${id === g.winner_team_id ? ' selected' : ''}>${esc(teamName(id))}</option>`).join('')}</select></label>
+      <label>Winner <select name="winner_team_id"><option value="">Not decided yet</option>${[blue, red].map(id => `<option value="${esc(id)}"${id === g.winner_team_id ? ' selected' : ''}>${esc(teamName(id))}</option>`).join('')}</select></label>
       <label>Map <select name="map">${maps.map(x => `<option value="${esc(x)}"${x === (g.map || '') ? ' selected' : ''}>${x ? esc(x) : '—'}</option>`).join('')}</select></label>
       <label>Duration <input name="duration" value="${esc(g.duration || '')}" placeholder="16:31" inputmode="numeric"></label>
       <label>MVP <input name="mvp" value="${esc(g.mvp || '')}" placeholder="optional"></label>

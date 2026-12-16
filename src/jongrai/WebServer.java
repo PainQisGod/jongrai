@@ -580,7 +580,7 @@ public class WebServer {
                     return DraftEditor.upsert(t, DraftEditor.clean(m, new LinkedHashMap<>(req), DraftEditor.header(text), keep));
                 };
                 String message = "Admin: draft " + newId + " (" + row.get("blue_team_id") + " vs " + row.get("red_team_id") + ", "
-                        + row.get("winner_team_id") + " won)";
+                        + (row.get("winner_team_id").isEmpty() ? "in progress" : row.get("winner_team_id") + " won") + ")";
                 String commit = adminCommit(file, repoPath, m.leagueId(), edit, message);
                 System.out.println("admin: " + who + " saved draft " + newId + (commit.isEmpty() ? "" : " -> commit " + commit));
                 Map<String, String> stored = DraftEditor.rows(Files.readString(file), matchId).stream()
