@@ -5,7 +5,7 @@
 .hero{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;
   min-height:min(820px,calc(100svh - 60px));justify-content:center;padding:clamp(56px,9vh,110px) 24px clamp(70px,10vh,120px)}
 .art{position:absolute;inset:-4%;z-index:-3;background:url("/art/season-43-dori-skin.jpg") 47% 24%/cover;
-  filter:grayscale(.35) saturate(.8) brightness(.22) contrast(1.05);animation:drift 50s ease-in-out infinite alternate;transform-origin:50% 40%}
+  filter:grayscale(.2) saturate(.9) brightness(.32) contrast(1.05);animation:drift 50s ease-in-out infinite alternate;transform-origin:50% 40%}
 @keyframes drift{to{transform:scale(1.07) translate(-1%,1%)}}
 .hero::after{content:"";position:absolute;inset:0;z-index:-2;
   background:radial-gradient(ellipse 70% 60% at 50% 42%,rgba(12,10,15,.35),var(--night) 78%),linear-gradient(transparent 70%,var(--night))}
