@@ -66,19 +66,19 @@ function render() {
 
 function card(c, m) {
   const where = [m.stage || m.type, m.group, m.week ? 'W' + m.week + ' D' + m.day : ''].filter(Boolean).join(' · ');
-  return `<div class="am-wrap" data-match="${esc(m.id)}"><form class="admin-match st-${esc(m.status)}" data-id="${esc(m.id)}">
+  return `<div class="am-wrap" data-match="${esc(m.id)}"><form autocomplete="off" class="admin-match st-${esc(m.status)}" data-id="${esc(m.id)}">
     <div class="am-head"><b>${esc(m.id)}</b><span>${esc(where)}${m.bestOf ? ' · BO' + m.bestOf : ''}</span><span class="am-pill">${esc(m.status)}</span></div>
     <div class="am-score">
       <select name="team1_id" aria-label="Team 1">${teamOptions(c, m.team1)}</select>
-      <span class="am-num"><button type="button" data-step="team1_score:-1" aria-label="Team 1 minus one">−</button><input name="team1_score" type="number" min="0" max="9" value="${m.score1}" aria-label="Team 1 score"><button type="button" data-step="team1_score:1" aria-label="Team 1 plus one">+</button></span>
+      <span class="am-num"><button type="button" data-step="team1_score:-1" aria-label="Team 1 minus one">−</button><input name="team1_score" type="number" min="0" max="9" value="${m.score1}" aria-label="Team 1 score" autocomplete="off"><button type="button" data-step="team1_score:1" aria-label="Team 1 plus one">+</button></span>
       <i>:</i>
-      <span class="am-num"><button type="button" data-step="team2_score:-1" aria-label="Team 2 minus one">−</button><input name="team2_score" type="number" min="0" max="9" value="${m.score2}" aria-label="Team 2 score"><button type="button" data-step="team2_score:1" aria-label="Team 2 plus one">+</button></span>
+      <span class="am-num"><button type="button" data-step="team2_score:-1" aria-label="Team 2 minus one">−</button><input name="team2_score" type="number" min="0" max="9" value="${m.score2}" aria-label="Team 2 score" autocomplete="off"><button type="button" data-step="team2_score:1" aria-label="Team 2 plus one">+</button></span>
       <select name="team2_id" aria-label="Team 2">${teamOptions(c, m.team2)}</select>
     </div>
     <div class="am-more">
       <label>Status <select name="status">${admin.data.statuses.map(s => `<option${s === m.status ? ' selected' : ''}>${s}</option>`).join('')}</select></label>
-      <label>Time <input name="scheduled_time" value="${esc(m.time)}" placeholder="2026-12-20 - 17:00 ICT"></label>
-      <label>MVP <input name="mvp" value="${esc(m.mvp)}" placeholder="optional"></label>
+      <label>Time <input name="scheduled_time" value="${esc(m.time)}" placeholder="2026-12-20 - 17:00 ICT" autocomplete="off"></label>
+      <label>MVP <input name="mvp" value="${esc(m.mvp)}" placeholder="optional" autocomplete="off"></label>
       <button class="btn am-save" type="submit">Save</button>
       <button class="am-drafts-btn" type="button" data-drafts aria-expanded="false">Drafts${m.drafts ? ` (${m.drafts})` : ''}</button>
       <span class="am-msg" role="status"></span>
@@ -200,10 +200,10 @@ function draftForm(wrap, g) {
       <div class="gd-row"><em>Picks</em>${heroInputs(side, 'picks', list(g[side + '_picks']), d.lanes)}</div>
     </div>`;
   const maps = ['', 'Default Map', ...d.maps];
-  return `<form class="gd-form" data-original="${esc(g.draft_id || '')}">
+  return `<form autocomplete="off" class="gd-form" data-original="${esc(g.draft_id || '')}">
     <input type="hidden" name="blue_team_id" value="${esc(blue)}"><input type="hidden" name="red_team_id" value="${esc(red)}">
     <div class="gd-top">
-      <label>Game <input name="game_number" type="number" min="1" max="${m.bestOf || 9}" value="${esc(g.game_number || '')}" required></label>
+      <label>Game <input name="game_number" type="number" min="1" max="${m.bestOf || 9}" value="${esc(g.game_number || '')}" required autocomplete="off"></label>
       <button type="button" class="gd-swap" data-draft-swap>Swap sides</button>
       <label class="gd-paste">Paste a row from the draft bot <input data-draft-paste placeholder="…,game,blue team,red team,blue bans,red bans,blue picks,red picks,…" autocomplete="off"></label>
     </div>
@@ -211,9 +211,9 @@ function draftForm(wrap, g) {
     <div class="gd-bottom">
       <label>Winner <select name="winner_team_id"><option value="">Not decided yet</option>${[blue, red].map(id => `<option value="${esc(id)}"${id === g.winner_team_id ? ' selected' : ''}>${esc(teamName(id))}</option>`).join('')}</select></label>
       <label>Map <select name="map">${maps.map(x => `<option value="${esc(x)}"${x === (g.map || '') ? ' selected' : ''}>${x ? esc(x) : '—'}</option>`).join('')}</select></label>
-      <label>Duration <input name="duration" value="${esc(g.duration || '')}" placeholder="16:31" inputmode="numeric"></label>
-      <label>MVP <input name="mvp" value="${esc(g.mvp || '')}" placeholder="optional"></label>
-      <label>Patch <input name="patch" value="${esc(g.patch || d.patch)}"></label>
+      <label>Duration <input name="duration" value="${esc(g.duration || '')}" placeholder="16:31" inputmode="numeric" autocomplete="off"></label>
+      <label>MVP <input name="mvp" value="${esc(g.mvp || '')}" placeholder="optional" autocomplete="off"></label>
+      <label>Patch <input name="patch" value="${esc(g.patch || d.patch)}" autocomplete="off"></label>
     </div>
     <div class="gd-actions">
       <button class="btn am-save" type="submit">Save draft</button>

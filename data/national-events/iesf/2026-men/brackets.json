@@ -12,13 +12,13 @@
           "matches": [
             {
               "match_id": "iesf_2026_men_po_1",
-              "team1": { "type": "team", "id": "TBA" },
-              "team2": { "type": "team", "id": "TBA" }
+              "team1": { "type": "team", "id": "idn" },
+              "team2": { "type": "team", "id": "mas" }
             },
             {
               "match_id": "iesf_2026_men_po_2",
-              "team1": { "type": "team", "id": "TBA" },
-              "team2": { "type": "team", "id": "TBA" }
+              "team1": { "type": "team", "id": "mya" },
+              "team2": { "type": "team", "id": "cam" }
             }
           ]
         },
