@@ -60,6 +60,8 @@ const homeRoute={},homeSeason={},homeNational={};   // national event id -> {gro
 const matchLink=m=>homeNational[m.leagueId]
  ?'/nation?league='+encodeURIComponent(homeNational[m.leagueId].group)+'&season='+encodeURIComponent(homeNational[m.leagueId].edition)+'&match='+encodeURIComponent(m.id||'')
  :(homeRoute[m.leagueId]||'/league')+'?league='+encodeURIComponent(m.leagueId||'')+'&season='+encodeURIComponent(m.season||homeSeason[m.leagueId]||'')+'&match='+encodeURIComponent(m.id||'');
+// a match's competition name; a competition with two seasons running names the season too (M8 Wildcard)
+const compName=m=>homeLeagueNames[m.leagueId+'|'+m.season]||homeLeagueNames[m.leagueId]||m.leagueId||'';
 function teamData(id,leagueId){return homeTeams[String(leagueId||'')+'|'+String(id)]||{id,name:id,shortName:id,logo:''}}
 function teamMark(team){if(team.countryCode)return flagSvg(team.countryCode,team.name,'home-flag');return team.logo?'<img src="/teams/'+encodeURIComponent(team.logo)+'" alt="" loading="lazy" onerror="this.remove()">':'<span class="home-team-mark">'+esc((team.shortName||team.name||'?').slice(0,2))+'</span>'}
 function dateTimeLabel(value){
@@ -101,7 +103,7 @@ function renderMatches(){
  // Spotlight: every live match first (big score, pulsing LIVE); with nothing live, the next match and its countdown.
  const spotOf=(m,isLive)=>{
   const at=matchEpoch(m.scheduledTime),a=teamData(m.team1Id,m.leagueId),b=teamData(m.team2Id,m.leagueId);
-  const head=`<span class="nm-eyebrow">${isLive?`<b class="nm-live">${esc(t('home.competition.live','LIVE'))}</b>`:esc(t('home.next.title','Next match'))} · ${esc(homeLeagueNames[m.leagueId]||m.leagueId||'')} · ${esc(stageLabel(m))}</span>`;
+  const head=`<span class="nm-eyebrow">${isLive?`<b class="nm-live">${esc(t('home.competition.live','LIVE'))}</b>`:esc(t('home.next.title','Next match'))} · ${esc(compName(m))} · ${esc(stageLabel(m))}</span>`;
   const teams=`<span class="nm-teams"><span class="nm-team">${teamMark(a)}<b>${esc(a.name||a.shortName||m.team1Id)}</b></span><i>${esc(t('pl.vs','vs'))}</i><span class="nm-team r"><b>${esc(b.name||b.shortName||m.team2Id)}</b>${teamMark(b)}</span></span>`;
   let mid,foot;
   if(isLive){
@@ -125,7 +127,7 @@ function renderMatches(){
   // Live fixtures without a real score yet (the feed sends -1 : -1) show LIVE instead of the placeholder.
   const score=live&&!hasScore?t('home.competition.live','LIVE'):done||live?esc(m.team1Score+' : '+m.team2Score):'VS';
   return `<a class="home-match" href="${esc(matchLink(m))}">
-   <span class="home-match-meta"><span class="home-match-date">${esc(dateTimeLabel(m.scheduledTime))} · ${esc(homeLeagueNames[m.leagueId]||m.leagueId||'')}</span><span class="home-match-stage">${esc(stageLabel(m))}</span>${!live&&!done&&!isNaN(matchEpoch(m.scheduledTime))?`<span class="home-match-state cd" data-start="${matchEpoch(m.scheduledTime)}">${esc(countdownShort(matchEpoch(m.scheduledTime)-Date.now()))}</span>`:`<span class="home-match-state ${live?'is-live':''}">${live?t('home.competition.live','LIVE'):done?t('home.competition.final','FINAL'):esc(m.bestOf?'BO'+m.bestOf:t('home.competition.upcoming','UPCOMING'))}</span>`}</span>
+   <span class="home-match-meta"><span class="home-match-date">${esc(dateTimeLabel(m.scheduledTime))} · ${esc(compName(m))}</span><span class="home-match-stage">${esc(stageLabel(m))}</span>${!live&&!done&&!isNaN(matchEpoch(m.scheduledTime))?`<span class="home-match-state cd" data-start="${matchEpoch(m.scheduledTime)}">${esc(countdownShort(matchEpoch(m.scheduledTime)-Date.now()))}</span>`:`<span class="home-match-state ${live?'is-live':''}">${live?t('home.competition.live','LIVE'):done?t('home.competition.final','FINAL'):esc(m.bestOf?'BO'+m.bestOf:t('home.competition.upcoming','UPCOMING'))}</span>`}</span>
    <span class="home-match-team home-match-left">${teamMark(a)}<b>${esc(a.name||a.shortName||m.team1Id)}</b></span>
    <strong class="home-match-vs">${score}</strong>
    <span class="home-match-team home-match-right"><b>${esc(b.name||b.shortName||m.team2Id)}</b>${teamMark(b)}</span>
@@ -182,9 +184,14 @@ async function drawCompetition(){
   host.innerHTML='<p class="leader-empty">'+t('home.competition.unavailable','Competition data is not available yet.')+' <a href="/league">'+t('home.competition.open','Open Pro League ↗')+'</a></p>';
   return;
  }
- const latestByLeague=new Map();
- competitions.forEach(l=>{if(l&&l.id&&!latestByLeague.has(l.id))latestByLeague.set(l.id,l)});
- const latestLeagues=[...latestByLeague.values()];
+ // Per competition: every season that is ongoing or upcoming (a competition can run two at once, such as M8 and
+ // the M8 Wildcard), or else just its newest season.
+ const byLeague=new Map();
+ competitions.forEach(l=>{if(l&&l.id){if(!byLeague.has(l.id))byLeague.set(l.id,[]);byLeague.get(l.id).push(l)}});
+ const latestLeagues=[...byLeague.values()].flatMap(seasons=>{
+  const open=seasons.filter(l=>l.status==='active'||l.status==='upcoming');
+  return open.length?open:seasons.slice(0,1);
+ });
  if(!latestLeagues.length&&!nationalMatches.length){host.innerHTML='<p class="leader-empty">'+t('home.competition.unavailable','Pro League data is not available yet.')+'</p>';return;}
  homeLeague=latestLeagues.find(l=>l.status==='active')||latestLeagues[0]||{};
  $('#match-season').textContent='CLUBS & NATIONS · LATEST';
@@ -205,8 +212,11 @@ async function drawCompetition(){
   }
  }
  await Promise.all(Array.from({length:Math.min(3,latestLeagues.length)},worker));
+ const seasonsOf={};
+ packs.filter(Boolean).forEach(p=>{seasonsOf[p.league.id]=(seasonsOf[p.league.id]||0)+1});
  packs.filter(Boolean).forEach(p=>{
   homeLeagueNames[p.league.id]=p.league.name;
+  if(seasonsOf[p.league.id]>1)homeLeagueNames[p.league.id+'|'+p.league.season]=p.league.name+' '+p.league.season;
   homeSeason[p.league.id]=p.league.season;
   p.teams.forEach(tm=>homeTeams[p.league.id+'|'+tm.id]=tm);
  });
