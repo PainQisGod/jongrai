@@ -983,6 +983,19 @@ public class WebServer {
     }
 
     /** Club status words for an event: scheduled -> upcoming, ongoing/live -> active, completed stays. */
+    /**
+     * A competition season's status for the Ongoing / Upcoming / Completed tags: its registry status in the site's
+     * words, moved on to "active" as soon as one of its matches is live or played. Only the registry can mark a
+     * season completed, so a season whose playoffs are not entered yet never looks finished too early.
+     */
+    private static String seasonStatus(String registry, List<ProLeagueRepository.ProMatch> matches) {
+        String status = clubStatus(registry == null ? "" : registry.trim().toLowerCase(Locale.ROOT));
+        if (status.equals("completed")) return status;
+        boolean started = matches.stream().map(m -> m.status().toLowerCase(Locale.ROOT))
+                .anyMatch(st -> !st.equals("scheduled") && !st.equals("postponed") && !st.equals("cancelled") && !st.isBlank());
+        return started ? "active" : status;
+    }
+
     private static String clubStatus(String status) {
         return switch (status) {
             case "ongoing", "active", "live" -> "active";
@@ -996,7 +1009,7 @@ public class WebServer {
         return data.events().stream().map(e -> String.format(Locale.ROOT,
                 "{\"id\":%s,\"name\":%s,\"region\":%s,\"country\":%s,\"season\":%s,\"year\":0,\"status\":%s,\"logo\":%s,\"tier\":\"national\",\"rated\":false,\"kFactor\":0.0,\"eventId\":%s}",
                 Json.str(e.group()), Json.str(e.name()), Json.str(""), Json.str(e.host()), Json.str(e.edition()),
-                Json.str(clubStatus(e.status())), Json.str(e.logo()), Json.str(e.id())))
+                Json.str(seasonStatus(e.status(), data.matches(e.id()))), Json.str(e.logo()), Json.str(e.id())))
                 .collect(Collectors.joining(",", "[", "]"));
     }
 
@@ -1084,7 +1097,7 @@ public class WebServer {
         return competitions.stream().map(l -> String.format(Locale.ROOT,
                 "{\"id\":%s,\"name\":%s,\"region\":%s,\"country\":%s,\"season\":%s,\"year\":%d,\"status\":%s,\"logo\":%s,\"tier\":%s,\"rated\":%b,\"kFactor\":%.1f}",
                 Json.str(l.id()), Json.str(l.name()), Json.str(l.region()), Json.str(l.country()),
-                Json.str(l.season()), l.year(), Json.str(l.status()), Json.str(l.logo()),
+                Json.str(l.season()), l.year(), Json.str(seasonStatus(l.status(), pro.matches(l.id(), l.season()))), Json.str(l.logo()),
                 Json.str(l.tier().id()), l.tier().rated(), l.effectiveK()))
                 .collect(Collectors.joining(",", "[", "]"));
     }
