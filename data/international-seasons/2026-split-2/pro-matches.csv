@@ -1,6 +1,6 @@
 match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp,stage
 # M8 Wildcard
-m8_wc_gs_d1_m1,m,M8 Wildcard,1,1,sgp,tec,1,0,scheduled,2026-12-17 - 13:10 ICT,,group,1,Joww
+m8_wc_gs_d1_m1,m,M8 Wildcard,1,1,sgp,tec,1,0,finished,2026-12-17 - 13:10 ICT,,group,1,Joww
 m8_wc_gs_d1_m2,m,M8 Wildcard,1,1,gzg,lyon,,,scheduled,2026-12-17 - 14:10 ICT,,group,1,
 m8_wc_gs_d1_m3,m,M8 Wildcard,1,1,sgp,yndx,,,scheduled,2026-12-17 - 15:10 ICT,,group,1,
 m8_wc_gs_d1_m4,m,M8 Wildcard,1,1,tec,gzg,,,scheduled,2026-12-17 - 16:10 ICT,,group,1,
