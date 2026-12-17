@@ -8,7 +8,7 @@ m8_wc_gs_d1_m5,m,M8 Wildcard,1,1,lyon,yndx,0,1,finished,2026-12-17 - 17:10 ICT,,
 m8_wc_gs_d1_m6,m,M8 Wildcard,1,1,sgp,gzg,0,1,finished,2026-12-17 - 18:10 ICT,,group,1,Modi
 m8_wc_gs_d1_m7,m,M8 Wildcard,1,1,tec,yndx,0,1,finished,2026-12-17 - 19:10 ICT,,group,1,Castle
 m8_wc_gs_d1_m8,m,M8 Wildcard,1,1,sgp,lyon,1,0,finished,2026-12-17 - 20:10 ICT,,group,1,Daylight
-m8_wc_gs_d1_m9,m,M8 Wildcard,1,1,gzg,yndx,,,scheduled,2026-12-17 - 21:10 ICT,,group,1,
+m8_wc_gs_d1_m9,m,M8 Wildcard,1,1,gzg,yndx,0,0,live,2026-12-17 - 21:10 ICT,,group,1,
 m8_wc_gs_d1_m10,m,M8 Wildcard,1,1,tec,lyon,,,scheduled,2026-12-17 - 22:10 ICT,,group,1,
 m8_wc_gs_d2_m1,m,M8 Wildcard,1,2,ten,fut,,,scheduled,2026-12-18 - 13:10 ICT,,group,1,
 m8_wc_gs_d2_m2,m,M8 Wildcard,1,2,leon,arv,,,scheduled,2026-12-18 - 14:10 ICT,,group,1,
