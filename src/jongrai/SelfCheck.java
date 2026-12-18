@@ -161,6 +161,24 @@ public final class SelfCheck {
         draft.pick(Draft.Side.BLUE, "Fredrinn");   // FIGHTER/TANK
         DraftAnalyzer.TeamSide blue = analyzer.coordination(draft).blue();
         check(blue.hasTank() && !blue.missingRoles().contains("TANK"), "a FIGHTER/TANK hero counts as a tank everywhere");
+
+        // Pro drafts store picks as EXP, Jungle, Mid, Roam, Gold: the rated board keeps each pick in that lane.
+        List<String> bluePicks = List.of("Yu Zhong", "Ling", "Valentina", "Tigreal", "Claude");
+        List<String> redPicks = List.of("Esmeralda", "Fredrinn", "Xavier", "Chou", "Moskov");
+        Draft board = DraftAnalyzer.proBoard(pool, bluePicks, redPicks).orElse(null);
+        check(board != null && board.isComplete()
+                        && board.team(Draft.Side.BLUE).laneOf(pool.get("ling")) == Lane.JUNGLE
+                        && board.team(Draft.Side.RED).laneOf(pool.get("chou")) == Lane.ROAM
+                        && board.team(Draft.Side.BLUE).coveredLanes().size() == 5,
+                "a recorded pro draft is rated with every pick in its stored lane");
+        DraftAnalyzer.Analysis rated = board == null ? null : analyzer.analyze(board);
+        check(rated != null && rated.categories().size() == 5 && rated.blueEdge() + rated.redEdge() == 100
+                        && rated.categories().get(0).blue() >= 0 && rated.categories().get(1).blue() > 0,
+                "a rated pro draft has an overall edge and the raw numbers behind each category");
+        check(DraftAnalyzer.proBoard(pool, bluePicks, redPicks.subList(0, 4)).isEmpty()
+                        && DraftAnalyzer.proBoard(pool, bluePicks, List.of("Esmeralda", "Fredrinn", "Xavier", "Chou", "Esmeralda")).isEmpty()
+                        && DraftAnalyzer.proBoard(pool, bluePicks, List.of("Esmeralda", "Fredrinn", "Xavier", "Chou", "Nobody")).isEmpty(),
+                "a pro draft missing a pick, repeating a hero or naming an unknown hero is not rated");
     }
 
     private static void sessions(Map<String, Hero> pool) {

@@ -14,8 +14,8 @@ public class DraftAnalyzer {
     static final double W_COUNTERS = 0.25, W_META = 0.20, W_SYNERGY = 0.15, W_LOCKDOWN = 0.15, W_COORDINATION = 0.25;
     static final int HEAVY_CONTROL = 70; // control rating that counts as a lockdown hero
 
-    /** blueShare = blue's share of the bar (0-100); 50 means even. */
-    public record Category(String name, double blueShare, String detail) {}
+    /** blueShare = blue's share of the bar (0-100); 50 means even. blue/red = the raw numbers behind it. */
+    public record Category(String name, double blueShare, String detail, double blue, double red) {}
     public record Axis(String name, double blue, double red) {}   // team scores on a 0-10 scale
     public record Analysis(int blueEdge, int redEdge, String lead, String headline,
                            List<Category> categories, List<Axis> profile) {}
@@ -54,29 +54,30 @@ public class DraftAnalyzer {
         }
         double counterShare = smooth(bc, rc);
         cats.add(new Category("COUNTERS", counterShare, bc == rc ? "Counter matchups are even (" + bc + " vs " + rc + ")"
-                : (bc > rc ? "Blue" : "Red") + " leads the counter matchups (" + bc + " vs " + rc + ")"));
+                : (bc > rc ? "Blue" : "Red") + " leads the counter matchups (" + bc + " vs " + rc + ")", bc, rc));
 
         // Meta power: average overall win rate of the picks
         double bw = avgWinRate(blue), rw = avgWinRate(red);
         double metaShare = Math.max(5, Math.min(95, 50 + (bw - rw) * 10));
-        cats.add(new Category("META POWER", metaShare, String.format(Locale.ROOT, "Avg win rate %.1f%% vs %.1f%%", bw, rw)));
+        cats.add(new Category("META POWER", metaShare, String.format(Locale.ROOT, "Avg win rate %.1f%% vs %.1f%%", bw, rw), bw, rw));
 
         // Synergy: pairs on the same team that work well together
         int bs = synergyPairs(blue), rs = synergyPairs(red);
         double synergyShare = smooth(bs, rs);
-        cats.add(new Category("SYNERGY", synergyShare, bs + " combo pairs vs " + rs));
+        cats.add(new Category("SYNERGY", synergyShare, bs + " combo pairs vs " + rs, bs, rs));
 
         // Lockdown: heroes with a strong control rating
         int bl = heavyControl(blue), rl = heavyControl(red);
         double lockdownShare = smooth(bl, rl);
-        cats.add(new Category("LOCKDOWN", lockdownShare, "Heavy-control heroes " + bl + " vs " + rl));
+        cats.add(new Category("LOCKDOWN", lockdownShare, "Heavy-control heroes " + bl + " vs " + rl, bl, rl));
 
         // Coordination rewards drafts that can execute together, rather than merely filling slots.
         TeamSide blueCoord = coord(blue), redCoord = coord(red);
         double coordinationShare = blueCoord.score() + redCoord.score() == 0 ? 50
                 : blueCoord.score() / (blueCoord.score() + redCoord.score()) * 100;
         cats.add(new Category("TEAM COORDINATION", coordinationShare,
-                String.format(Locale.ROOT, "Coordination %.0f/100 vs %.0f/100", blueCoord.score(), redCoord.score())));
+                String.format(Locale.ROOT, "Coordination %.0f/100 vs %.0f/100", blueCoord.score(), redCoord.score()),
+                blueCoord.score(), redCoord.score()));
 
         boolean empty = blue.picks().isEmpty() && red.picks().isEmpty();
         double edge = empty ? 50 : counterShare * W_COUNTERS + metaShare * W_META
@@ -89,6 +90,29 @@ public class DraftAnalyzer {
         String headline = gap < 4 ? "The draft is even"
                 : side + " has a " + (gap >= 24 ? "commanding" : gap >= 12 ? "clear" : "slight") + " draft edge";
         return new Analysis(blueEdge, 100 - blueEdge, lead, headline, cats, profile(blue, red));
+    }
+
+    /** The lane each pick plays in a recorded pro draft: picks are stored in this order (pro-drafts.csv). */
+    public static final List<Lane> PRO_PICK_LANES = List.of(Lane.EXP, Lane.JUNGLE, Lane.MID, Lane.ROAM, Lane.GOLD);
+
+    /**
+     * A recorded pro game as a finished board, each pick in its stored lane, so the engine can rate it.
+     * Empty unless both sides have five known, distinct heroes (a game still being drafted is not rated).
+     */
+    public static java.util.Optional<Draft> proBoard(java.util.Map<String, Hero> pool, List<String> bluePicks, List<String> redPicks) {
+        if (bluePicks.size() != 5 || redPicks.size() != 5) return java.util.Optional.empty();
+        Draft board = new Draft(pool);
+        try {
+            for (int i = 0; i < 5; i++) {
+                board.pick(Draft.Side.BLUE, bluePicks.get(i));
+                board.setLane(Draft.Side.BLUE, bluePicks.get(i), PRO_PICK_LANES.get(i));
+                board.pick(Draft.Side.RED, redPicks.get(i));
+                board.setLane(Draft.Side.RED, redPicks.get(i), PRO_PICK_LANES.get(i));
+            }
+        } catch (RuntimeException e) {
+            return java.util.Optional.empty();
+        }
+        return java.util.Optional.of(board);
     }
 
     /** Returns team coordination metrics for both sides. */

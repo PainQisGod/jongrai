@@ -1180,12 +1180,31 @@ public class WebServer {
     private static String draftsJson(List<ProLeagueRepository.ProDraft> source) {
         return source.stream()
                 .map(d -> String.format(Locale.ROOT,
-                        "{\"id\":%s,\"matchId\":%s,\"leagueId\":%s,\"season\":%s,\"gameNumber\":%d,\"blueTeamId\":%s,\"redTeamId\":%s,\"blueBans\":%s,\"redBans\":%s,\"bluePicks\":%s,\"redPicks\":%s,\"blueSide\":%b,\"winnerTeamId\":%s,\"patch\":%s,\"map\":%s,\"duration\":%d,\"mvp\":%s}",
+                        "{\"id\":%s,\"matchId\":%s,\"leagueId\":%s,\"season\":%s,\"gameNumber\":%d,\"blueTeamId\":%s,\"redTeamId\":%s,\"blueBans\":%s,\"redBans\":%s,\"bluePicks\":%s,\"redPicks\":%s,\"blueSide\":%b,\"winnerTeamId\":%s,\"patch\":%s,\"map\":%s,\"duration\":%d,\"mvp\":%s,\"rating\":%s}",
                         Json.str(d.id()), Json.str(d.matchId()), Json.str(d.leagueId()), Json.str(d.season()), d.gameNumber(),
                         Json.str(d.blueTeamId()), Json.str(d.redTeamId()), Json.list(d.blueBans()), Json.list(d.redBans()),
                         Json.list(d.bluePicks()), Json.list(d.redPicks()), d.blueSide(), Json.str(d.winnerTeamId()), Json.str(d.patch()),
-                        Json.str(d.map()), d.duration(), Json.str(d.mvp())))
+                        Json.str(d.map()), d.duration(), Json.str(d.mvp()), draftRatingJson(d)))
                 .collect(Collectors.joining(",", "[", "]"));
+    }
+
+    /**
+     * The Draft Analysis engine's rating of a recorded game, with today's hero data (not the patch it was played on):
+     * blue = Blue's overall edge (0-100), cats = [Blue's share, Blue's number, Red's number] for counters, meta power,
+     * synergy, lockdown and coordination, in that order. null until both sides have five picks.
+     */
+    static String draftRatingJson(ProLeagueRepository.ProDraft d) {
+        return DraftAnalyzer.proBoard(pool, d.bluePicks(), d.redPicks()).map(board -> {
+            DraftAnalyzer.Analysis a = new DraftAnalyzer().analyze(board);
+            return "{\"blue\":" + a.blueEdge() + ",\"cats\":" + a.categories().stream()
+                    .map(c -> String.format(Locale.ROOT, "[%.1f,%s,%s]", c.blueShare(), num(c.blue()), num(c.red())))
+                    .collect(Collectors.joining(",", "[", "]")) + "}";
+        }).orElse("null");
+    }
+
+    /** Whole numbers without a decimal point, anything else to one decimal place. */
+    private static String num(double v) {
+        return v == Math.rint(v) ? Long.toString((long) v) : String.format(Locale.ROOT, "%.1f", v);
     }
 
     /** Caller holds the draft's lock. */

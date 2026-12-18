@@ -421,9 +421,47 @@ function gameBlock(d,leftId,matchMvp){
    <div class="mc-picks">${lBans.map(h=>heroHtml(h,lSide)).join('')}</div>
    <div class="mc-center">${t('pl.bans','Bans')}</div>
    <div class="mc-picks right">${rBans.map(h=>heroHtml(h,rSide)).join('')}</div><span></span></div>
+  ${rateBlock(d,leftBlue,lSide,rSide,leftId)}
   <div class="mc-foot">${d.map?`<div class="mc-map"><span><i>${t('pl.map','Map')}</i> ${mapIcon(d.map)}${esc(d.map)}</span></div>`:''}
   ${d.mvp?`<div class="mc-mvp">MVP: <b>${esc(d.mvp)}</b></div>`:matchMvp?'':`<div class="mc-mvp none">${t('pl.mvpNone','MVP: not recorded')}</div>`}</div>
  </div>`;
+}
+// The Draft Analysis engine's rating of a recorded game (rating.blue = Blue's edge, rating.cats = [Blue share, Blue, Red]).
+const RATE_CATS=[['counters','Counters'],['meta','Meta power'],['synergy','Synergy'],['lockdown','Lockdown'],['coord','Team coordination']];
+const EVEN_GAP=4;                      // same line as the Draft Analysis page: under 4 points apart is an even draft
+/** 'left' or 'right' for the side the engine favours, '' when the draft is even. */
+function rateFavours(d,leftBlue){
+ const r=d.rating;if(!r)return null;
+ if(Math.abs(r.blue-50)*2<EVEN_GAP)return '';
+ return (r.blue>50)===leftBlue?'left':'right';
+}
+function rateBlock(d,leftBlue,lSide,rSide,leftId){
+ const r=d.rating;if(!r)return '';
+ const l=leftBlue?r.blue:100-r.blue, fav=rateFavours(d,leftBlue);
+ let verdict='';
+ if(fav&&d.winnerTeamId){const hit=(fav==='left')===(d.winnerTeamId===leftId);
+  verdict=hit?`<em class="hit">✓ ${esc(t('pl.rate.hit','Favoured side won'))}</em>`:`<em class="miss">✕ ${esc(t('pl.rate.miss','Upset'))}</em>`}
+ else if(fav==='')verdict=`<em>${esc(t('pl.rate.even','Even draft'))}</em>`;
+ const val=(v,i)=>i===1?Number(v).toFixed(1)+'%':String(v);
+ const cats=r.cats.map((c,i)=>{const share=leftBlue?c[0]:100-c[0], lv=leftBlue?c[1]:c[2], rv=leftBlue?c[2]:c[1];
+  const[k,en]=RATE_CATS[i];
+  return `<div class="rc-row"><b class="${lSide}">${esc(val(lv,i))}</b><div><span>${esc(t('dr.cat.'+k,en))}</span><div class="rc-bar ${lSide}-${rSide}"><i style="width:${share}%"></i></div></div><b class="${rSide}">${esc(val(rv,i))}</b></div>`}).join('');
+ return `<details class="mc-rate">
+  <summary><b class="${lSide}">${l}</b><div class="rc-bar ${lSide}-${rSide}" role="img" aria-label="${esc(t('pl.rate.label','Draft rating {l} to {r}',{l,r:100-l}))}"><i style="width:${l}%"></i></div><b class="${rSide}">${100-l}</b>
+   <small>${esc(t('pl.rate.title','Draft rating'))}${verdict}</small></summary>
+  <div class="rc-cats">${cats}</div>
+ </details>`;
+}
+/** How often the engine's favoured side won, over the games in the list. */
+function rateSummary(data){
+ let n=0,hit=0,even=0;
+ data.forEach(d=>{if(!d.rating||!d.winnerTeamId)return;
+  const fav=rateFavours(d,true);if(fav===''){even++;return}
+  n++;if((fav==='left')===(d.winnerTeamId===d.blueTeamId))hit++});
+ if(!n&&!even)return '';
+ const pct=n?Math.round(hit*100/n):0;
+ return `<div class="rate-sum"><p><b>${esc(t('pl.rate.sum','The draft rating favoured the winner in {hit} of {n} games ({pct}%).',{hit,n,pct}))}</b>${even?' '+esc(t('pl.rate.sumEven','{e} even drafts are not counted.',{e:even})):''}</p>
+  <small>${t('pl.rate.note','Rated by the Draft Analysis engine with today\'s hero stats (patch {p}), not the patch each game was played on.',{p:'<span data-patch></span>'})}</small></div>`;
 }
 function boOf(m,ls,rs,done){
  if(m&&m.bestOf>0)return 'Bo'+m.bestOf;                 // set best_of in pro-matches.csv
@@ -465,7 +503,8 @@ function renderDrafts(data,matches){
  data.forEach(d=>{if(!groups.has(d.matchId))groups.set(d.matchId,[]);groups.get(d.matchId).push(d)});
  const cards=[...groups].map(([id,g])=>({m:byId[id],g:g.sort((a,b)=>a.gameNumber-b.gameNumber)}))
   .sort((a,b)=>String(a.m&&a.m.scheduledTime||'').localeCompare(String(b.m&&b.m.scheduledTime||'')));
- list.innerHTML=byDay(cards,c=>c.m&&c.m.scheduledTime).map(([day,cs])=>`<div class="mday-group">${dayHead(day,'')}<div class="mrows">${cs.map(c=>matchCard(c.m,c.g)).join('')}</div></div>`).join('');
+ list.innerHTML=rateSummary(data)+byDay(cards,c=>c.m&&c.m.scheduledTime).map(([day,cs])=>`<div class="mday-group">${dayHead(day,'')}<div class="mrows">${cs.map(c=>matchCard(c.m,c.g)).join('')}</div></div>`).join('');
+ meta();
 }
 // load the Khmer strings first so the league and season bars are drawn in the chosen language
 i18nReady().then(()=>{shell(COMPETITION_CONFIG.route||'/league');loadLeagues()});
