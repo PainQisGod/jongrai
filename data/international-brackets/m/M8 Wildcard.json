@@ -12,13 +12,13 @@
           "matches": [
             {
               "match_id": "m8_wc_po_1",
-              "team1": { "type": "team", "id": "TBA" },
-              "team2": { "type": "team", "id": "TBA" }
+              "team1": { "type": "team", "id": "sgp" },
+              "team2": { "type": "team", "id": "leon" }
             },
             {
               "match_id": "m8_wc_po_2",
-              "team1": { "type": "team", "id": "TBA" },
-              "team2": { "type": "team", "id": "TBA" }
+              "team1": { "type": "team", "id": "fut" },
+              "team2": { "type": "team", "id": "tec" }
             }
           ]
         },
