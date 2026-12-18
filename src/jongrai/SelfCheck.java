@@ -437,6 +437,13 @@ public final class SelfCheck {
             check(bHistory.stream().anyMatch(h -> h.leagueId().equals("t1") && h.kFactor() == 12 && h.tier().equals("third-party"))
                             && bHistory.stream().anyMatch(h -> h.leagueId().equals("t2") && h.kFactor() == 20),
                     "third-party series use K 12, or the event's own k_factor");
+            Path proMatches = dir.resolve("pro-seasons").resolve("2026-split-1").resolve("pro-matches.csv");
+            Files.writeString(proMatches, Files.readString(proMatches)
+                    + "p1_2,p1,S1,1,2,a,b,3,5,completed,2026-01-06 - 10:00 ICT,,grand final,9,\n");
+            EloRankingService.Result bo9 = new EloRankingService().calculate(ProLeagueRepository.load(dir),
+                    java.time.Instant.parse("2026-02-01T00:00:00Z"));
+            check(bo9.history().getOrDefault("club::a", List.of()).stream().anyMatch(h -> h.matchId().equals("p1_2")),
+                    "a best-of-9 grand final that goes 3-5 is rated");
             Files.writeString(dir.resolve("cambodia-events.csv"), registryHead + "p1,Copy,Cambodia,KH,S1,2026,completed,,,\n");
             boolean rejected = false;
             try { ProLeagueRepository.load(dir); } catch (java.io.IOException e) { rejected = e.getMessage().contains("one tier"); }

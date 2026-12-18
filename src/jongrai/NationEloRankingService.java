@@ -58,7 +58,7 @@ public final class NationEloRankingService {
                 String status = row.status();
                 boolean valid = (status.equals("finished") || status.equals("completed"))
                         && a != null && b != null && a.nation != b.nation && at != null
-                        && first >= 0 && second >= 0 && first + second > 0 && first + second <= 7
+                        && first >= 0 && second >= 0 && first + second > 0 && first + second <= 9
                         && (bestOf <= 0 ? Math.max(first, second) <= 4
                         : first <= (bestOf == 2 ? 2 : (bestOf + 1) / 2)
                         && second <= (bestOf == 2 ? 2 : (bestOf + 1) / 2) && first + second <= bestOf);

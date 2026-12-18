@@ -982,7 +982,6 @@ public class WebServer {
         }
     }
 
-    /** Club status words for an event: scheduled -> upcoming, ongoing/live -> active, completed stays. */
     /**
      * A competition season's status for the Ongoing / Upcoming / Completed tags: its registry status in the site's
      * words, moved on to "active" as soon as one of its matches is live or played. Only the registry can mark a
@@ -996,6 +995,7 @@ public class WebServer {
         return started ? "active" : status;
     }
 
+    /** Club status words for an event: scheduled -> upcoming, ongoing/live -> active, completed stays. */
     private static String clubStatus(String status) {
         return switch (status) {
             case "ongoing", "active", "live" -> "active";

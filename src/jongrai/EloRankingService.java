@@ -214,7 +214,7 @@ public final class EloRankingService {
                 || match.team1Id().equalsIgnoreCase("TBD") || match.team2Id().equalsIgnoreCase("TBD")
                 || match.team1Id().equals(match.team2Id())) return false;
         int first = match.team1Score(), second = match.team2Score();
-        if (first < 0 || second < 0 || first + second <= 0 || first + second > 7) return false;
+        if (first < 0 || second < 0 || first + second <= 0 || first + second > 9) return false;
         int bestOf = match.bestOf();
         if (bestOf > 0) {
             int maximumWins = bestOf == 2 ? 2 : (bestOf + 1) / 2;
