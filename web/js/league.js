@@ -460,7 +460,7 @@ function rateSummary(data){
   n++;if((fav==='left')===(d.winnerTeamId===d.blueTeamId))hit++});
  if(!n&&!even)return '';
  const pct=n?Math.round(hit*100/n):0;
- return `<div class="rate-sum"><p><b>${esc(t('pl.rate.sum','The draft rating favoured the winner in {hit} of {n} games ({pct}%).',{hit,n,pct}))}</b>${even?' '+esc(t('pl.rate.sumEven','{e} even drafts are not counted.',{e:even})):''}</p>
+ return `<div class="rate-sum"><p><b>${esc(t('pl.rate.sum','The draft rating favoured the winner in {hit} of {n} games ({pct}%).',{hit,n,pct}))}</b>${even?' '+esc(even===1?t('pl.rate.sumEven1','1 more game was an even draft, with no favourite, so it is left out.'):t('pl.rate.sumEven','{e} more games were even drafts, with no favourite, so they are left out.',{e:even})):''}</p>
   <small>${t('pl.rate.note','Rated by the Draft Analysis engine with today\'s hero stats (patch {p}), not the patch each game was played on.',{p:'<span data-patch></span>'})}</small></div>`;
 }
 function boOf(m,ls,rs,done){
