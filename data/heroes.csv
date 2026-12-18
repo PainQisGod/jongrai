@@ -1,149 +1,149 @@
-# Roster + roles: MLBB patch 2.2.38, 134 heroes (names/roles from mlbbhub.com; Dori added for Season 43).
-# Lanes: typical lanes from mlbb.io (Oct 2026): EXP, JUNGLE, MID, GOLD, ROAM. First one = main lane.
-# tier: December 3, 2026 lane tier lists supplied by PainQ (Jungle, Mid, Roam, EXP, Gold); duplicate heroes assigned their highest listed tier.
-#   C and below -> D; a hero in several lanes keeps its highest tier, and a hero in no list is D.
-# winrate / banrate / pickrate: mobilelegends.com/rank, Past 30 days, All ranks, as of 2026-12-16 (in %).
-#   Dori (released 2026-12-16) has no rates yet: blank win rate counts as 50, blank ban and pick rates as 0.
-#   A ban rate of 15% or more counts as a meta ban (red ring, 'Most banned').
-# Counters: Moonton's official in-game relations only (strong against / weak against), via github.com/p3hndrx/MLBB-API (MIT).
-#   'counters' column = heroes THIS hero is good against. No head-to-head win-rate numbers yet.
-# Synergies: Moonton's official in-game synergy lists only (same source). The engine counts a synergy in either direction.
-# durability / offense / control: Moonton's in-game hero ratings (10-100). tags: Moonton's hero speciality tags (Burst, Push, Regen, ...).
-# spike: when the hero's power spikes (EARLY / MID / LATE), from the community dataset github.com/Amirul-Hakimi/MLBB-DRAFT-ANALYSIS (ISC license).
-#   It is that author's own judgement, not official data - edit any hero you disagree with.
-# Dual roles/lanes use '/'. Lists use ';'.
-name,role,lane,tier,winrate,banrate,counters,synergies,durability,offense,control,tags,spike,tip,pickrate
-Aamon,ASSASSIN,JUNGLE,B,49.32,3.22,Cecilion;Diggie;Ixia;Vexana;Xavier,Floryn;Rafaela,30,70,10,Chase;Magic Damage,MID,"Your job is to wait for the backline, then burst the squishies and slip away.",0.82
-Akai,TANK,ROAM/JUNGLE,B,50.33,1.05,Barats;Eudora;Karina;Leomord;Odette,Eudora;Saber,90,30,90,Guard;Crowd Control,MID,,0.33
-Aldous,FIGHTER,EXP,C,53.40,0.77,Leomord;Zilong,Balmond;Bruno,70,30,50,Burst;Support,LATE,,0.56
-Alice,TANK/MAGE,EXP/JUNGLE,S,50.08,13.32,Cecilion;Chang'e,Balmond;Dyrroth,50,50,70,Charge;Regen,LATE,,0.77
-Alpha,FIGHTER,JUNGLE/EXP,A,48.81,0.74,Ixia;Layla,Selena;Vexana,60,40,70,Charge;Damage,EARLY,,1.27
-Alucard,FIGHTER/ASSASSIN,JUNGLE/EXP,B,49.31,0.29,Aamon;Cyclops;Harley,Gatotkaca;Xavier,50,50,10,Chase;Damage,MID,,0.44
-Angela,SUPPORT,ROAM/MID,A,49.82,13.53,Belerick;Uranus,Aamon;Lancelot,30,20,50,Guard;Support,MID,,1.76
-Argus,FIGHTER,EXP,B,57.19,1.14,Aurora;Gord,Angela;Rafaela,70,50,50,Charge;Burst,LATE,,0.58
-Arlott,FIGHTER/ASSASSIN,EXP,A,47.49,0.95,Hanzo;Sora;Sun;Terizla;Zilong,Atlas;Gatotkaca,60,60,50,Charge;Burst,EARLY,,0.54
-Atlas,TANK,ROAM/EXP,A,50.17,7.15,Eudora;Vexana,Ixia;Vale,80,10,90,Crowd Control;Initiator,MID,,0.78
-Aulus,FIGHTER,JUNGLE/EXP,S,53.02,9.77,Gord;Hanabi;Minsitthar;Miya,Angela;Floryn,60,60,10,Damage;Charge,LATE,,0.49
-Aurora,MAGE,MID,B,48.69,0.42,Leomord;Phoveus;Terizla;Thamuz,Freya;Ixia;Karrie,40,70,100,Crowd Control;Poke,MID,,0.68
-Badang,FIGHTER,ROAM/EXP,B,50.09,4.16,Franco;Guinevere;Irithel;Layla;Odette;Suyou;Yin,Luo Yi;Tigreal,40,70,50,Charge;Burst,MID,,1.37
-Balmond,FIGHTER,JUNGLE/EXP,B,46.44,0.39,Aamon;Eudora;Layla,Angela;Rafaela,80,30,20,Damage;Regen,EARLY,,0.61
-Bane,FIGHTER/MAGE,JUNGLE/EXP,B,51.73,0.27,Belerick;Hylos,Luo Yi;Tigreal,50,60,40,Push;Burst,MID,,0.39
-Barats,TANK/FIGHTER,EXP/JUNGLE,S,51.77,2.21,Belerick;Chip;Lolita,Angela;Mathilda,100,30,90,Damage;Crowd Control,MID,,0.55
-Baxia,TANK,JUNGLE/ROAM,B,45.91,0.09,Alice;Chang'e;Silvanna,Alpha;Thamuz,100,30,60,Support;Damage,MID,,0.05
-Beatrix,MARKSMAN,GOLD,A,50.14,0.46,Belerick;Hylos;Kadita,Atlas;Khufra,30,80,10,Finisher;Damage,ALL,,0.66
-Belerick,TANK,ROAM/EXP,A,52.07,56.00,Dyrroth;Helcurt;Lancelot;Ling,Miya;Natan,90,40,100,Crowd Control;Regen,LATE,,1.60
-Benedetta,ASSASSIN/FIGHTER,EXP,B,51.92,0.43,Guinevere;Jawhead;Xavier,Gatotkaca;Johnson,60,50,20,Chase;Burst,MID,,0.42
-Brody,MARKSMAN,GOLD,A,50.04,1.24,Aamon;Yin,Hylos;Minsitthar,40,70,50,Burst;Finisher,EARLY,,0.79
-Bruno,MARKSMAN,GOLD,S,54.32,0.62,Hanabi;Miya;Obsidia,Franco;Khufra,20,60,20,Finisher;Burst,LATE,,0.76
-Carmilla,SUPPORT/TANK,ROAM/EXP,S,52.77,24.00,Dyrroth;Lapu-Lapu,Aurora;Cecilion,90,20,80,Crowd Control;Damage,MID,,1.27
-Cecilion,MAGE,MID,A,50.50,0.19,Balmond;Terizla;Zhask,Carmilla;Minotaur,40,100,50,Poke;Burst,LATE,,0.67
-Chang'e,MAGE,MID,B,48.16,0.30,Eudora;Odette;Tigreal,Gatotkaca;Tigreal,40,80,20,Poke;Burst,MID,,0.56
-Chip,SUPPORT/TANK,ROAM,B,47.95,0.23,Ixia;Layla;Vexana,Alpha;Hanabi;Kadita,80,20,60,Support;Crowd Control,EARLY,,0.04
-Chou,FIGHTER,ROAM/EXP,A,44.82,3.06,Alpha;Guinevere;Khaleed;Terizla,Angela;Rafaela,50,30,80,Chase;Control,ALL,,1.06
-Cici,FIGHTER,EXP/GOLD,A,48.84,1.26,Fredrinn;Minotaur,Angela;Floryn,50,60,30,Damage;Regen,MID,,0.62
-Claude,MARKSMAN,GOLD,S,48.47,0.22,Floryn;Masha;Vexana,Angela;Faramis,30,60,10,Burst;Chase,LATE,"Laning Phase: Claude is a short-range hero, so don't wander far from your tower when your second skill isn't ready to teleport you back. Use your first skill to build up 5 stacks, since they give you extra movement speed and attack speed. Claude is a late-game hero, so focus on farming minions rather than trying to hit your opponent. | Items: Build around the Swift Trinity: Demon Hunter Sword, Corrosion Scythe and Golden Staff. If the enemy has high movement speed, get Corrosion Scythe first. If the enemy has a lot of tanks, get Demon Hunter Sword first and Golden Staff second. After that, buy Malefic Gun for penetration and extra attack range. Winter Crown is a good last item, because it lets you dive the backline without worrying about getting hit. It's optional, so switch to Rose Gold Meteor, Wind of Nature or Immortality if you prefer. | Boots: Claude sometimes dives into the backline to use his ultimate, so Warrior Boots are a good choice for the extra physical defense. Personally, I prefer Rapid Boots so I can rotate faster. | Rotations: If you're winning the early game and have a lot of gold, move with your team to tear the enemy apart. If you're losing, farm as much as you can. You can farm alone, but keep an eye on the map and watch out for enemies. Don't join teamfights until you've finished the Swift Trinity, or at least two and a half of its items. | Positioning: Don't stay too far from your team. Use your ultimate, Blazing Duet, to get into the backline, or stay out of sight on the map and surprise the enemy backline. | Battle Spell: Claude works well with Purify and Vengeance, but I prefer Flicker so I can escape when the enemy is hunting me down. | Skins: This one is mostly psychological. Some skins make his ultimate feel underwhelming (as if it misses enemies or does low damage), while others make it feel overpowered (as if it deals a lot of DPS). They all play the same, so use whichever skin you like.",0.76
-Clint,MARKSMAN,GOLD,S,49.86,0.66,Kadita;Miya;Moskov,Angela;Rafaela,30,70,40,Finisher;Burst,MID,,0.74
-Cyclops,MAGE,MID,C,51.82,0.95,Alpha;Terizla,Belerick;Minsitthar,30,100,70,Damage;Control,MID,,0.83
-Diggie,SUPPORT,ROAM,B,54.98,4.29,Akai;Atlas;Gatotkaca;Kalea;Lolita,Layla;Miya,40,40,20,Guard;Poke,EARLY,,0.21
-Dori,MAGE,MID,B,,,,,,,,Poke;Control,,,
-Dyrroth,FIGHTER,EXP/JUNGLE,A,49.49,1.74,Aldous;Gord;Hanabi;X.Borg,Franco;Kaja,50,50,20,Charge;Burst,EARLY,,1.64
-Edith,TANK/MARKSMAN,EXP/ROAM,B,53.05,0.11,Aulus;Jawhead;Odette;Zilong,Atlas;Minotaur,70,30,100,Control;Burst,MID,,0.25
-Esmeralda,TANK/MAGE,EXP,A,47.21,2.20,Akai;Lolita,Atlas;Tigreal,90,30,60,Regen;Mixed Damage,MID,,0.81
-Estes,SUPPORT,ROAM,A,52.79,48.01,Alice;Saber;Valir,Hanabi;Lesley,70,10,20,Regen;Guard,MID,,0.59
-Eudora,MAGE,MID,S,50.32,38.83,Beatrix;Claude;Estes;Ling;Moskov;Natan;Sora,Diggie;Tigreal,10,80,80,Control;Burst,EARLY,,1.68
-Fanny,ASSASSIN,JUNGLE,A,42.81,2.06,Cecilion;Franco;Gord;Hanzo;Irithel;Karrie;Lukas;Masha;Sora;Valir;Zhuxin,Gatotkaca;Minotaur,60,70,10,Chase;Finisher,EARLY,,0.66
-Faramis,SUPPORT/MAGE,MID/ROAM,B,50.28,0.34,Eudora;Saber,Leomord;Martis,40,60,10,Guard;Charge,MID,,0.09
-Floryn,SUPPORT,ROAM,B,54.09,14.81,Lolita;Uranus,Terizla;Thamuz,60,10,70,Poke;Guard,MID,,0.99
-Franco,TANK,ROAM,B,42.55,3.25,Alucard;Aulus;Claude;Estes;Gusion;Hayabusa;Layla;Leomord;Mathilda;Paquito;Pharsa;Vale;Yi Sun-shin;Zilong,Brody;Karina;Vale,80,10,100,Initiator;Control,EARLY,,1.02
-Fredrinn,FIGHTER/TANK,JUNGLE,A,51.68,1.69,Aamon;Arlott;Bruno;Eudora;Helcurt;Khufra;Luo Yi;Martis;Nolan;Vale;Yin,Angela;Floryn,80,50,60,Damage;Chase,MID,,0.45
-Freya,FIGHTER,EXP/GOLD,S,51.08,12.36,Ixia;Lesley,Belerick;Gatotkaca,60,70,60,Chase;Damage,EARLY,,1.22
-Gatotkaca,TANK/FIGHTER,ROAM/EXP,B,45.56,0.32,Argus;Bruno;Helcurt;Layla;Popol and Kupa,Kagura;Vale,90,30,90,Crowd Control;Burst,MID,,0.55
-Gloo,TANK,ROAM/EXP,A,51.67,36.71,Cecilion;Chang'e;Khufra,Eudora;Saber,100,30,100,Regen;Control,MID,,0.64
-Gord,MAGE,MID,B,52.25,0.57,Barats;Fredrinn;Wanwan,Belerick;Hylos,10,70,80,Poke;Burst,MID,,0.57
-Granger,MARKSMAN,GOLD,A,42.95,1.86,Cecilion;Chang'e,Franco;Kaja,30,70,10,Burst;Finisher,EARLY,"Laning Phase: If your lane opponent is a late-game hero, poke them as much as you can to keep up the pressure, keep their HP low, and make them lose minions when they recall. If they're an early-game hero, play it safe and don't 1v1 them unless you're sure you can finish them off. | Items: If you're snowballing, prioritize Sky Piercer so you can start farming stacks early. If you're struggling, build Hunter Strike before Sky Piercer. My recommendation: Fury Hammer first, then Sky Piercer, then complete Hunter Strike. After that, get boots, Malefic Roar, Blade of Despair, and Sea Halberd, Rose Gold Meteor or Wind of Nature, depending on the enemy. | Boots: You don't need to get close to the enemy to deal damage, so I recommend Rapid Boots. They let you rotate fast to join your team and pick off enemies. | Rotations: After 4:30, during or after the second Turtle, join your team to pick off enemies. This is your window to farm Sky Piercer stacks, which makes the late game easier and helps you snowball. | Positioning: Don't stay too close to your teammates because your skills are long range, or you might get caught in the middle of a big teamfight. | Battle Spell: Granger now fits Flicker better than Purify. Purify still works, it just doesn't suit him as well. | Skins: Avoid heavy skins. A lighter skin makes your gameplay feel smoother.",1.35
-Grock,TANK/FIGHTER,ROAM,B,46.83,0.75,Gord;Layla,Odette;Pharsa,90,40,80,Crowd Control;Initiator,EARLY,,0.34
-Guinevere,FIGHTER,JUNGLE/ROAM,B,51.19,1.83,Aurora;Silvanna;Zilong,Franco;Hylos,40,50,70,Burst;Magic Damage,EARLY,,0.92
-Gusion,ASSASSIN,JUNGLE/MID,B,48.68,3.23,Alpha;Hanabi;Layla;Popol and Kupa,Pharsa;Vexana,30,90,10,Burst;Magic Damage,EARLY,,1.26
-Hanabi,MARKSMAN,GOLD,C,53.01,4.12,Belerick;Carmilla;Edith;Selena;Tigreal,Atlas;Carmilla,20,70,80,Finisher;Damage,LATE,,2.45
-Hanzo,ASSASSIN,JUNGLE,B,49.85,4.30,Chang'e;Ixia;Layla;Valentina;Zhuxin,Aurora;Belerick;Tigreal,70,80,20,Poke;Burst,MID,,0.35
-Harith,MAGE,GOLD,A,47.79,0.06,Belerick;Johnson;Julian,Minotaur;Minsitthar,40,50,10,Chase;Damage,MID,"Laning Phase: Harith peaks in the mid to late game, but he can still win 1v1s against most heroes in the laning phase, so don't be afraid to hit the enemy with your first skill. You don't need to land the center of it: even the tip hits enemies and minions, so you can clear waves easily. Be more careful with your second skill. It's a dash that gives you a shield, but it drains your mana, and if you don't manage your mana well you'll run out and be forced to recall. | Items: Starlium Scythe is Harith's most important item. It gives cooldown reduction and lifesteal, so you can dash around smoothly with your ultimate, Zaman Force. Feather of Heaven is just as important because it increases your attack speed. After that, build Divine Glaive, Concentrated Energy and Holy Crystal. | Boots: Use Magic Boots for the extra cooldown reduction, so you can dash with your ultimate more smoothly and more often. | Rotations: Your dash has a short cooldown, so clear two minion waves at once (a side lane and mid) to earn gold faster and reach your power spike sooner. Move with your team before or after the second Turtle, depending on the situation, to pick off enemies and earn more gold. | Positioning: Your kit depends heavily on your ultimate, so don't stay far from your teammates. Stay with your team and aim your ultimate's carpet at the enemy, so you can dash close to them and hit them with your skills. | Battle Spell: Purify is the best spell because Harith goes into the backline. If the enemy team doesn't have heavy control, Vengeance and Flicker also work. | Skins: Some skins make your dash feel heavy and abrupt, so I suggest a lighter skin to make the dash feel smoother.",0.16
-Harley,ASSASSIN/MAGE,JUNGLE/MID,A,48.32,2.86,Angela;Cecilion;Chang'e;Grock;Ixia,Akai;Khufra,30,90,10,Burst;Poke,EARLY,,0.81
-Hayabusa,ASSASSIN,JUNGLE,B,48.08,1.48,Cecilion;Chang'e;Eudora;Granger;Novaria;Rafaela;Vale;Valentina;Xavier,Alpha;Lapu-Lapu,40,50,10,Chase;Burst,MID,,0.74
-Helcurt,ASSASSIN,ROAM/JUNGLE,B,47.83,4.78,Chang'e;Layla;Vale,Esmeralda;Terizla;Tigreal,30,50,50,Push;Burst,EARLY,,0.63
-Hilda,FIGHTER/TANK,ROAM/EXP,B,51.22,15.63,Layla;Zilong,Franco;Rafaela,90,40,40,Damage;Regen,EARLY,,0.58
-Hirara,ASSASSIN,JUNGLE,S,50.07,67.19,Gusion;Ixia;Pharsa;Yin,Angela;Minotaur,40,70,40,Chase;Finisher,MID,,0.61
-Hylos,TANK,ROAM/EXP,B,48.66,0.22,Gord;Layla,Minsitthar;Terizla,100,20,80,Guard;Initiator,EARLY,,0.27
-Irithel,MARKSMAN,GOLD,B,53.19,0.28,Alpha;Balmond;Miya;Ruby;Thamuz,Hylos;Valir,10,80,10,Finisher;Burst,LATE,,0.46
-Ixia,MARKSMAN,GOLD,B,50.17,0.96,Bane;Fredrinn,Bane;Fredrinn,30,70,50,Finisher;Damage,LATE,,0.84
-Jawhead,FIGHTER,ROAM/EXP,B,47.95,0.38,Eudora;Ling;Saber,Belerick;Odette,60,30,60,Charge;Burst,EARLY,,0.37
-Johnson,TANK/SUPPORT,ROAM,C,49.98,2.06,Alucard;Zilong,Kadita;Odette,80,30,90,Support;Crowd Control,MID,,0.74
-Joy,ASSASSIN,JUNGLE,B,49.57,0.33,Julian;Kagura;Vexana;Xavier,Angela;Hylos,30,70,10,Chase;Damage,MID,,0.19
-Julian,ASSASSIN/FIGHTER,JUNGLE/EXP,B,49.74,0.80,Aldous;Cecilion;Lukas,Angela;Diggie,60,60,70,Chase;Magic Damage,EARLY,,0.69
-Kadita,MAGE/ASSASSIN,MID,B,50.77,2.71,Aurora;Eudora,Atlas;Tigreal,40,80,80,Burst;Charge,EARLY,,0.77
-Kagura,MAGE,MID,B,50.73,1.48,Cyclops;Eudora;Johnson;Kaja;Layla,Atlas;Tigreal,30,90,40,Poke;Finisher,MID,,0.79
-Kaja,SUPPORT,ROAM,A,49.66,18.95,Cici;Fanny;Gusion;Hayabusa;Ixia;Layla;Natalia;Paquito;Vexana;Yi Sun-shin,Ixia;Odette;Pharsa,80,20,70,Initiator;Charge,MID,,0.63
-Kalea,SUPPORT/FIGHTER,ROAM,A,51.38,8.81,Chang'e;Layla,Clint;Eudora;Harley,60,20,90,Control;Regen,MID,,0.67
-Karina,ASSASSIN,JUNGLE,B,49.45,7.93,Aulus;Floryn;Hanabi;Layla;Popol and Kupa;Vexana;Yve,Faramis;Tigreal,50,70,10,Finisher;Magic Damage,MID,,1.00
-Karrie,MARKSMAN,GOLD,A,49.37,0.90,Baxia;Clint;Esmeralda;Fredrinn;Gloo;Hylos;Thamuz;Tigreal;Yu Zhong,Aamon;Saber,30,80,10,Finisher;Damage,MID,,0.60
-Khaleed,FIGHTER,ROAM/EXP,B,50.42,0.09,Cyclops;Xavier,Karina;Roger,80,50,50,Damage;Regen,EARLY,,0.12
-Khufra,TANK,ROAM,B,55.15,2.95,Fanny;Joy;Karina;Lancelot;Roger,Eudora;Pharsa,90,20,100,Initiator;Crowd Control,MID,,0.40
-Kimmy,MARKSMAN/MAGE,MID/GOLD,S,47.89,0.62,Cecilion;Granger;Grock,Badang;Ruby,30,80,50,Damage;Magic Damage,MID,,0.74
-Lancelot,ASSASSIN,JUNGLE,B,42.72,0.46,Cecilion;Cyclops;Gord;Hanabi;Hanzo;Kimmy;Lesley;Moskov;Pharsa;Valir;Wanwan,Atlas;Tigreal,40,50,10,Chase;Burst,EARLY,,0.47
-Lapu-Lapu,FIGHTER,EXP,A,47.70,0.28,Eudora;Layla,Atlas;Tigreal,80,40,40,Chase;Burst,MID,,0.34
-Layla,MARKSMAN,GOLD,C,49.39,1.69,Belerick;Karrie;Minotaur;Obsidia;Tigreal;Uranus,Belerick;Minsitthar,10,80,10,Finisher;Damage,LATE,,1.57
-Leomord,FIGHTER,JUNGLE,A,50.05,0.61,Cecilion;Odette;Pharsa;Yve,Pharsa;Vexana,70,50,30,Chase;Burst,MID,,0.25
-Lesley,MARKSMAN/ASSASSIN,GOLD,A,48.39,10.35,Balmond;Baxia;Chou;Esmeralda;Fredrinn;Gatotkaca;Gloo;Hylos;Lapu-Lapu;Minotaur;Terizla;Uranus;Yu Zhong,Baxia;Minotaur,10,70,20,Finisher;Burst,LATE,,2.09
-Ling,ASSASSIN,JUNGLE,A,52.16,0.68,Angela;Aurora;Badang;Beatrix;Cecilion;Diggie;Hanabi;Layla;Lesley;Lolita;Lunox;Lylia;Marcel;Rafaela;Vale,Angela;Khufra,50,60,30,Chase;Burst,LATE,,0.71
-Lolita,SUPPORT/TANK,ROAM,B,53.85,0.21,Cyclops;Harley;Kimmy,Hanabi;Layla,100,10,90,Guard;Crowd Control,MID,,0.08
-Lukas,FIGHTER,EXP/JUNGLE,A,50.81,17.63,Hanabi;Ixia,Atlas;Gatotkaca;Tigreal,70,50,60,Regen;Damage,MID,,0.65
-Lunox,MAGE,MID,B,51.99,1.73,Lylia;Yve,Franco;Minotaur,30,90,20,Burst;Damage,LATE,,0.64
-Luo Yi,MAGE,MID,B,46.80,0.07,Eudora;Gord,Aamon;Karina,20,100,40,Support;Crowd Control,EARLY,,0.15
-Lylia,MAGE,MID,A,48.68,0.42,Carmilla;Hylos,Franco;Minotaur,50,100,20,Push;Damage,EARLY,,0.49
-Marcel,SUPPORT,ROAM,S,56.98,44.86,Layla;Vexana,Hanabi;Ixia,70,30,100,Crowd Control;Support,MID,,0.26
-Martis,FIGHTER,JUNGLE/EXP,B,47.23,0.44,Aldous;Alice;Brody;Kagura;Layla;Odette;Silvanna;X.Borg,Alpha;Khaleed,60,30,50,Finisher;Charge,EARLY,,0.59
-Masha,FIGHTER/TANK,EXP/ROAM,S,58.70,39.96,Eudora;Kadita,Atlas;Minotaur,50,70,30,Push;Damage,LATE,,0.45
-Mathilda,SUPPORT/ASSASSIN,ROAM,B,44.81,0.39,Gord;Vale,Eudora;Saber,80,20,40,Initiator;Guard,EARLY,,0.17
-Melissa,MARKSMAN,GOLD,A,51.07,0.93,Aulus;Clint;Sun;Suyou;Zilong,Minotaur;Tigreal,20,90,40,Finisher;Damage,LATE,,0.43
-Minotaur,TANK/SUPPORT,ROAM/EXP,A,54.08,9.39,Julian;Kalea;Odette;Paquito,Granger;Melissa,100,10,80,Crowd Control,MID,,0.99
-Minsitthar,FIGHTER,EXP/ROAM,B,52.62,3.24,Arlott;Benedetta;Joy;Lancelot;Mathilda;Natalia;Pharsa;Roger,Hanabi;Melissa,60,40,80,Initiator;Crowd Control,MID,,0.60
-Miya,MARKSMAN,GOLD,S,49.54,3.77,Eudora;Saber;Sun,Belerick;Tigreal,10,70,40,Finisher;Damage,LATE,,2.10
-Moskov,MARKSMAN,GOLD,A,50.23,0.28,Atlas;Balmond;Barats;Lapu-Lapu;Thamuz,Fredrinn;Gatotkaca,20,60,60,Finisher;Chase,LATE,,0.91
-Nana,MAGE,MID,B,47.12,3.46,Akai;Eudora;Kadita;Karrie;Leomord;Melissa;Zilong,Franco;Rafaela,50,60,100,Poke;Burst,MID,,1.53
-Natalia,ASSASSIN,ROAM/JUNGLE,B,51.25,2.33,Hirara;Irithel;Moskov;Nana;Novaria;Valentina;Xavier,Vexana;Yi Sun-shin,10,60,60,Chase;Finisher,EARLY,,0.32
-Natan,MARKSMAN,GOLD,B,51.20,0.13,Gatotkaca;Tigreal,Alpha;Johnson,20,60,20,Burst;Magic Damage,LATE,,0.32
-Nolan,ASSASSIN,JUNGLE,S,50.09,34.95,Eudora;Hanabi;Lunox;Lylia,Gatotkaca;Tigreal,30,60,20,Chase;Burst,EARLY,,1.91
-Novaria,MAGE,MID,A,48.72,3.85,Eudora;Faramis;Harith;Odette,Beatrix;Layla,30,90,30,Burst;Poke,LATE,,1.18
-Obsidia,MARKSMAN,GOLD,S,52.84,56.16,Freya;Hayabusa;Lancelot,Angela;Estes,30,80,10,Finisher;Damage,MID,,1.97
-Odette,MAGE,MID,B,50.00,0.26,Irithel;Layla,Jawhead;Johnson,30,100,70,Burst;Poke,MID,,0.54
-Paquito,FIGHTER/ASSASSIN,JUNGLE/EXP,S,49.94,10.21,Gord;Layla;Lolita,Angela;Rafaela,60,50,40,Chase;Damage,MID,,1.13
-Pharsa,MAGE,MID,A,47.05,0.18,Chou;Faramis;Hanabi;Harith;Layla;Miya;Xavier;Zhask,Atlas;Franco,20,90,50,Burst;Poke,MID,,0.29
-Phoveus,FIGHTER,EXP,A,48.46,1.05,Arlott;Benedetta;Chou;Freya;Lancelot;Leomord;Wanwan,Gatotkaca;Minotaur;Tigreal,60,80,50,Regen;Damage,MID,,0.27
-Popol and Kupa,MARKSMAN,JUNGLE/GOLD,B,50.74,0.79,Brody;Lesley,Alpha;Khaleed,30,70,70,Push;Burst,EARLY,,0.36
-Rafaela,SUPPORT,ROAM/MID,A,53.83,8.74,Barats;Masha,Freya;Lapu-Lapu,60,20,70,Regen;Guard,EARLY,,0.71
-Roger,FIGHTER/MARKSMAN,JUNGLE/GOLD,B,48.20,0.09,Hanabi;Odette,Pharsa;Vexana,60,40,10,Finisher;Burst,MID,,0.25
-Ruby,FIGHTER,EXP/ROAM,A,49.21,0.35,Aldous;Guinevere;Sun,Kadita;Pharsa,90,20,90,Crowd Control;Regen,MID,,0.32
-Saber,ASSASSIN,JUNGLE/ROAM,A,51.61,27.66,Cici;Estes;Eudora;Floryn;Granger;Hirara;Ixia;Kimmy;Layla;Natan;Novaria;Vexana;Yve;Zhuxin,Cyclops;Kadita,20,60,60,Charge;Finisher,EARLY,,1.09
-Selena,ASSASSIN/MAGE,MID/ROAM,S,48.67,3.74,Gord;Layla,Beatrix;Xavier,30,70,100,Initiator;Finisher,EARLY,,1.17
-Silvanna,FIGHTER,EXP/JUNGLE,C,51.66,2.41,Irithel;Layla;Valir,Atlas;Tigreal,50,40,70,Initiator;Magic Damage,EARLY,,1.04
-Sora,FIGHTER/ASSASSIN,EXP,A,49.41,4.91,Hanabi;Layla;Miya,Gatotkaca;Minotaur;Tigreal,60,60,50,Charge;Burst,MID,,0.69
-Sun,FIGHTER,EXP/JUNGLE,A,53.94,52.19,Franco;Gatotkaca,Belerick;Tigreal,50,50,10,Push;Damage,LATE,,1.67
-Suyou,ASSASSIN/FIGHTER,JUNGLE,A,49.33,2.82,Ixia;Kaja;Xavier,Rafaela;Tigreal,60,60,50,Chase;Burst,MID,,1.56
-Terizla,FIGHTER/TANK,EXP,A,50.65,0.18,Sun;Zilong,Atlas;Gatotkaca,90,30,40,Burst;Crowd Control,EARLY,,0.34
-Thamuz,FIGHTER,EXP/JUNGLE,B,48.80,1.67,Arlott;Hilda;Jawhead;Martis;Nolan;Sun;Zilong,Angela;Rafaela,70,40,20,Chase;Damage,EARLY,,0.86
-Tigreal,TANK,ROAM,B,45.63,8.33,Argus;Chip;Freya;Zilong,Odette;Vexana,80,10,100,Crowd Control,MID,,2.02
-Uranus,TANK,EXP,A,49.61,0.31,Franco;Harley;Hilda;Luo Yi;Tigreal,Beatrix;Hanabi,100,20,20,Regen,MID,,0.28
-Vale,MAGE,MID,B,50.25,0.21,Bane;Hilda;Terizla,Belerick;Lolita,20,100,70,Burst;Crowd Control,MID,,0.50
-Valentina,MAGE,MID,A,44.00,0.10,Faramis;Hanabi;Zetian,Atlas;Carmilla,50,40,40,Burst;Finisher,MID,,0.12
-Valir,MAGE,MID,A,53.68,5.65,Atlas;Balmond;Belerick;Fredrinn;Lukas;Phoveus;Sora,Khaleed;Yu Zhong,20,70,70,Damage;Guard,EARLY,,1.32
-Vexana,MAGE,MID,B,49.23,1.13,Dyrroth;Irithel;Layla;Phoveus;Xavier,Atlas;Beatrix,20,90,50,Poke;Control,MID,,1.42
-Wanwan,MARKSMAN,GOLD,B,47.17,0.14,Badang;Brody;Carmilla;Edith;Franco;Fredrinn;Gatotkaca;Luo Yi;Ruby;Selena,Belerick;Franco,20,60,30,Finisher;Burst,LATE,,0.15
-X.Borg,FIGHTER,EXP/JUNGLE,B,49.81,1.99,Aulus;Khaleed;Marcel;Terizla,Karina;Martis,80,30,10,Regen;Burst,MID,,0.55
-Xavier,MAGE,MID,B,52.37,1.55,Bane;Belerick;Faramis;Hanabi;Karrie;Melissa,Atlas;Carmilla,20,100,80,Damage;Burst,LATE,,1.54
-Yi Sun-shin,ASSASSIN/MARKSMAN,JUNGLE/GOLD,A,48.61,1.78,Kaja;Terizla;Uranus,Alpha;Khaleed,40,90,40,Finisher;Chase,LATE,,0.91
-Yin,FIGHTER/ASSASSIN,JUNGLE/EXP,C,49.80,1.83,Cecilion;Layla;Yve,Mathilda;Rafaela,50,60,80,Burst;Control,MID,,0.55
-Yu Zhong,FIGHTER,EXP,A,48.77,0.74,Aulus;Zilong,Vexana;Xavier,70,40,70,Regen;Damage,EARLY,,0.66
-Yve,MAGE,MID,A,51.28,0.04,Aulus;Barats;Fredrinn;Miya,Atlas;Gatotkaca;Minotaur,40,80,40,Poke;Burst,MID,,0.05
-Zetian,MAGE,MID,A,50.71,4.79,Balmond;Zilong,Floryn;Rafaela,40,70,50,Damage;Crowd Control,MID,,1.57
-Zhask,MAGE,MID,B,52.60,0.44,Aldous;Paquito;Tigreal,Belerick;Lolita,10,100,40,Chase;Damage,MID,,0.34
-Zhuxin,MAGE,MID,A,49.35,0.39,Cyclops;Popol and Kupa,Belerick;Cici;Kimmy,40,80,80,Damage;Crowd Control,MID,,0.20
-Zilong,FIGHTER/ASSASSIN,EXP,D,46.24,0.52,Hanabi;Layla;Lylia;Minsitthar;Nana;Pharsa,Hanabi;Pharsa,20,50,60,Chase;Damage,LATE,,0.72
+# Roster + roles: MLBB patch 2.2.38, 134 heroes (names/roles from mlbbhub.com; Dori added for Season 43).
+# Lanes: typical lanes from mlbb.io (Oct 2026): EXP, JUNGLE, MID, GOLD, ROAM. First one = main lane.
+# tier: December 3, 2026 lane tier lists supplied by PainQ (Jungle, Mid, Roam, EXP, Gold); duplicate heroes assigned their highest listed tier.
+#   C and below -> D; a hero in several lanes keeps its highest tier, and a hero in no list is D.
+# winrate / banrate / pickrate: mobilelegends.com/rank, Past 1 day, All ranks, as of 2026-12-18 (in %).
+#   Dori (released 2026-12-16): Moonton has not published her official counter/synergy lists yet, so those stay blank.
+#   A ban rate of 15% or more counts as a meta ban (red ring, 'Most banned').
+# Counters: Moonton's official in-game relations only (strong against / weak against), via github.com/p3hndrx/MLBB-API (MIT).
+#   'counters' column = heroes THIS hero is good against. No head-to-head win-rate numbers yet.
+# Synergies: Moonton's official in-game synergy lists only (same source). The engine counts a synergy in either direction.
+# durability / offense / control: Moonton's in-game hero ratings (10-100). tags: Moonton's hero speciality tags (Burst, Push, Regen, ...).
+# spike: when the hero's power spikes (EARLY / MID / LATE), from the community dataset github.com/Amirul-Hakimi/MLBB-DRAFT-ANALYSIS (ISC license).
+#   It is that author's own judgement, not official data - edit any hero you disagree with.
+# Dual roles/lanes use '/'. Lists use ';'.
+name,role,lane,tier,winrate,banrate,counters,synergies,durability,offense,control,tags,spike,tip,pickrate
+Aamon,ASSASSIN,JUNGLE,B,47.90,2.04,Cecilion;Diggie;Ixia;Vexana;Xavier,Floryn;Rafaela,30,70,10,Chase;Magic Damage,MID,"Your job is to wait for the backline, then burst the squishies and slip away.",0.73
+Akai,TANK,ROAM/JUNGLE,B,49.71,0.55,Barats;Eudora;Karina;Leomord;Odette,Eudora;Saber,90,30,90,Guard;Crowd Control,MID,,0.25
+Aldous,FIGHTER,EXP,C,52.35,0.82,Leomord;Zilong,Balmond;Bruno,70,30,50,Burst;Support,LATE,,0.60
+Alice,TANK/MAGE,EXP/JUNGLE,S,51.08,11.42,Cecilion;Chang'e,Balmond;Dyrroth,50,50,70,Charge;Regen,LATE,,0.85
+Alpha,FIGHTER,JUNGLE/EXP,A,46.33,0.52,Ixia;Layla,Selena;Vexana,60,40,70,Charge;Damage,EARLY,,1.08
+Alucard,FIGHTER/ASSASSIN,JUNGLE/EXP,B,50.39,0.22,Aamon;Cyclops;Harley,Gatotkaca;Xavier,50,50,10,Chase;Damage,MID,,0.41
+Angela,SUPPORT,ROAM/MID,A,50.81,8.45,Belerick;Uranus,Aamon;Lancelot,30,20,50,Guard;Support,MID,,1.78
+Argus,FIGHTER,EXP,B,56.76,1.74,Aurora;Gord,Angela;Rafaela,70,50,50,Charge;Burst,LATE,,0.71
+Arlott,FIGHTER/ASSASSIN,EXP,A,49.10,0.74,Hanzo;Sora;Sun;Terizla;Zilong,Atlas;Gatotkaca,60,60,50,Charge;Burst,EARLY,,0.58
+Atlas,TANK,ROAM/EXP,A,51.64,2.97,Eudora;Vexana,Ixia;Vale,80,10,90,Crowd Control;Initiator,MID,,0.63
+Aulus,FIGHTER,JUNGLE/EXP,S,53.31,1.94,Gord;Hanabi;Minsitthar;Miya,Angela;Floryn,60,60,10,Damage;Charge,LATE,,0.34
+Aurora,MAGE,MID,B,48.08,0.31,Leomord;Phoveus;Terizla;Thamuz,Freya;Ixia;Karrie,40,70,100,Crowd Control;Poke,MID,,0.67
+Badang,FIGHTER,ROAM/EXP,B,49.95,2.17,Franco;Guinevere;Irithel;Layla;Odette;Suyou;Yin,Luo Yi;Tigreal,40,70,50,Charge;Burst,MID,,1.22
+Balmond,FIGHTER,JUNGLE/EXP,B,43.59,0.30,Aamon;Eudora;Layla,Angela;Rafaela,80,30,20,Damage;Regen,EARLY,,0.52
+Bane,FIGHTER/MAGE,JUNGLE/EXP,B,52.63,0.30,Belerick;Hylos,Luo Yi;Tigreal,50,60,40,Push;Burst,MID,,0.35
+Barats,TANK/FIGHTER,EXP/JUNGLE,S,50.61,0.66,Belerick;Chip;Lolita,Angela;Mathilda,100,30,90,Damage;Crowd Control,MID,,0.33
+Baxia,TANK,JUNGLE/ROAM,B,46.24,0.08,Alice;Chang'e;Silvanna,Alpha;Thamuz,100,30,60,Support;Damage,MID,,0.04
+Beatrix,MARKSMAN,GOLD,A,51.42,0.35,Belerick;Hylos;Kadita,Atlas;Khufra,30,80,10,Finisher;Damage,ALL,,0.63
+Belerick,TANK,ROAM/EXP,A,52.38,37.96,Dyrroth;Helcurt;Lancelot;Ling,Miya;Natan,90,40,100,Crowd Control;Regen,LATE,,1.78
+Benedetta,ASSASSIN/FIGHTER,EXP,B,52.89,0.39,Guinevere;Jawhead;Xavier,Gatotkaca;Johnson,60,50,20,Chase;Burst,MID,,0.52
+Brody,MARKSMAN,GOLD,A,51.16,0.69,Aamon;Yin,Hylos;Minsitthar,40,70,50,Burst;Finisher,EARLY,,0.65
+Bruno,MARKSMAN,GOLD,S,56.43,1.03,Hanabi;Miya;Obsidia,Franco;Khufra,20,60,20,Finisher;Burst,LATE,,0.86
+Carmilla,SUPPORT/TANK,ROAM/EXP,S,53.83,11.20,Dyrroth;Lapu-Lapu,Aurora;Cecilion,90,20,80,Crowd Control;Damage,MID,,1.30
+Cecilion,MAGE,MID,A,50.14,0.12,Balmond;Terizla;Zhask,Carmilla;Minotaur,40,100,50,Poke;Burst,LATE,,0.56
+Chang'e,MAGE,MID,B,47.58,0.20,Eudora;Odette;Tigreal,Gatotkaca;Tigreal,40,80,20,Poke;Burst,MID,,0.53
+Chip,SUPPORT/TANK,ROAM,B,47.86,0.20,Ixia;Layla;Vexana,Alpha;Hanabi;Kadita,80,20,60,Support;Crowd Control,EARLY,,0.04
+Chou,FIGHTER,ROAM/EXP,A,45.07,3.00,Alpha;Guinevere;Khaleed;Terizla,Angela;Rafaela,50,30,80,Chase;Control,ALL,,1.13
+Cici,FIGHTER,EXP/GOLD,A,48.31,0.81,Fredrinn;Minotaur,Angela;Floryn,50,60,30,Damage;Regen,MID,,0.41
+Claude,MARKSMAN,GOLD,S,49.38,0.17,Floryn;Masha;Vexana,Angela;Faramis,30,60,10,Burst;Chase,LATE,"Laning Phase: Claude is a short-range hero, so don't wander far from your tower when your second skill isn't ready to teleport you back. Use your first skill to build up 5 stacks, since they give you extra movement speed and attack speed. Claude is a late-game hero, so focus on farming minions rather than trying to hit your opponent. | Items: Build around the Swift Trinity: Demon Hunter Sword, Corrosion Scythe and Golden Staff. If the enemy has high movement speed, get Corrosion Scythe first. If the enemy has a lot of tanks, get Demon Hunter Sword first and Golden Staff second. After that, buy Malefic Gun for penetration and extra attack range. Winter Crown is a good last item, because it lets you dive the backline without worrying about getting hit. It's optional, so switch to Rose Gold Meteor, Wind of Nature or Immortality if you prefer. | Boots: Claude sometimes dives into the backline to use his ultimate, so Warrior Boots are a good choice for the extra physical defense. Personally, I prefer Rapid Boots so I can rotate faster. | Rotations: If you're winning the early game and have a lot of gold, move with your team to tear the enemy apart. If you're losing, farm as much as you can. You can farm alone, but keep an eye on the map and watch out for enemies. Don't join teamfights until you've finished the Swift Trinity, or at least two and a half of its items. | Positioning: Don't stay too far from your team. Use your ultimate, Blazing Duet, to get into the backline, or stay out of sight on the map and surprise the enemy backline. | Battle Spell: Claude works well with Purify and Vengeance, but I prefer Flicker so I can escape when the enemy is hunting me down. | Skins: This one is mostly psychological. Some skins make his ultimate feel underwhelming (as if it misses enemies or does low damage), while others make it feel overpowered (as if it deals a lot of DPS). They all play the same, so use whichever skin you like.",0.66
+Clint,MARKSMAN,GOLD,S,50.51,0.42,Kadita;Miya;Moskov,Angela;Rafaela,30,70,40,Finisher;Burst,MID,,0.60
+Cyclops,MAGE,MID,C,51.74,0.34,Alpha;Terizla,Belerick;Minsitthar,30,100,70,Damage;Control,MID,,0.64
+Diggie,SUPPORT,ROAM,B,56.60,3.00,Akai;Atlas;Gatotkaca;Kalea;Lolita,Layla;Miya,40,40,20,Guard;Poke,EARLY,,0.19
+Dori,MAGE,MID,B,43.40,22.87,,,20,90,50,Poke;Control,,,0.93
+Dyrroth,FIGHTER,EXP/JUNGLE,A,46.58,1.15,Aldous;Gord;Hanabi;X.Borg,Franco;Kaja,50,50,20,Charge;Burst,EARLY,,1.47
+Edith,TANK/MARKSMAN,EXP/ROAM,B,53.81,0.17,Aulus;Jawhead;Odette;Zilong,Atlas;Minotaur,70,30,100,Control;Burst,MID,,0.26
+Esmeralda,TANK/MAGE,EXP,A,48.41,1.73,Akai;Lolita,Atlas;Tigreal,90,30,60,Regen;Mixed Damage,MID,,0.77
+Estes,SUPPORT,ROAM,A,51.24,35.99,Alice;Saber;Valir,Hanabi;Lesley,70,10,20,Regen;Guard,MID,,0.62
+Eudora,MAGE,MID,S,49.95,22.69,Beatrix;Claude;Estes;Ling;Moskov;Natan;Sora,Diggie;Tigreal,10,80,80,Control;Burst,EARLY,,1.85
+Fanny,ASSASSIN,JUNGLE,A,44.24,1.81,Cecilion;Franco;Gord;Hanzo;Irithel;Karrie;Lukas;Masha;Sora;Valir;Zhuxin,Gatotkaca;Minotaur,60,70,10,Chase;Finisher,EARLY,,0.58
+Faramis,SUPPORT/MAGE,MID/ROAM,B,49.96,0.22,Eudora;Saber,Leomord;Martis,40,60,10,Guard;Charge,MID,,0.07
+Floryn,SUPPORT,ROAM,B,56.89,9.64,Lolita;Uranus,Terizla;Thamuz,60,10,70,Poke;Guard,MID,,1.01
+Franco,TANK,ROAM,B,42.79,3.00,Alucard;Aulus;Claude;Estes;Gusion;Hayabusa;Layla;Leomord;Mathilda;Paquito;Pharsa;Vale;Yi Sun-shin;Zilong,Brody;Karina;Vale,80,10,100,Initiator;Control,EARLY,,1.15
+Fredrinn,FIGHTER/TANK,JUNGLE,A,52.37,1.27,Aamon;Arlott;Bruno;Eudora;Helcurt;Khufra;Luo Yi;Martis;Nolan;Vale;Yin,Angela;Floryn,80,50,60,Damage;Chase,MID,,0.49
+Freya,FIGHTER,EXP/GOLD,S,49.56,9.33,Ixia;Lesley,Belerick;Gatotkaca,60,70,60,Chase;Damage,EARLY,,1.07
+Gatotkaca,TANK/FIGHTER,ROAM/EXP,B,43.67,0.23,Argus;Bruno;Helcurt;Layla;Popol and Kupa,Kagura;Vale,90,30,90,Crowd Control;Burst,MID,,0.45
+Gloo,TANK,ROAM/EXP,A,52.30,18.93,Cecilion;Chang'e;Khufra,Eudora;Saber,100,30,100,Regen;Control,MID,,0.64
+Gord,MAGE,MID,B,51.51,0.36,Barats;Fredrinn;Wanwan,Belerick;Hylos,10,70,80,Poke;Burst,MID,,0.50
+Granger,MARKSMAN,GOLD,A,44.69,1.48,Cecilion;Chang'e,Franco;Kaja,30,70,10,Burst;Finisher,EARLY,"Laning Phase: If your lane opponent is a late-game hero, poke them as much as you can to keep up the pressure, keep their HP low, and make them lose minions when they recall. If they're an early-game hero, play it safe and don't 1v1 them unless you're sure you can finish them off. | Items: If you're snowballing, prioritize Sky Piercer so you can start farming stacks early. If you're struggling, build Hunter Strike before Sky Piercer. My recommendation: Fury Hammer first, then Sky Piercer, then complete Hunter Strike. After that, get boots, Malefic Roar, Blade of Despair, and Sea Halberd, Rose Gold Meteor or Wind of Nature, depending on the enemy. | Boots: You don't need to get close to the enemy to deal damage, so I recommend Rapid Boots. They let you rotate fast to join your team and pick off enemies. | Rotations: After 4:30, during or after the second Turtle, join your team to pick off enemies. This is your window to farm Sky Piercer stacks, which makes the late game easier and helps you snowball. | Positioning: Don't stay too close to your teammates because your skills are long range, or you might get caught in the middle of a big teamfight. | Battle Spell: Granger now fits Flicker better than Purify. Purify still works, it just doesn't suit him as well. | Skins: Avoid heavy skins. A lighter skin makes your gameplay feel smoother.",1.39
+Grock,TANK/FIGHTER,ROAM,B,46.67,0.44,Gord;Layla,Odette;Pharsa,90,40,80,Crowd Control;Initiator,EARLY,,0.30
+Guinevere,FIGHTER,JUNGLE/ROAM,B,53.99,2.34,Aurora;Silvanna;Zilong,Franco;Hylos,40,50,70,Burst;Magic Damage,EARLY,,1.18
+Gusion,ASSASSIN,JUNGLE/MID,B,48.52,2.27,Alpha;Hanabi;Layla;Popol and Kupa,Pharsa;Vexana,30,90,10,Burst;Magic Damage,EARLY,,1.22
+Hanabi,MARKSMAN,GOLD,C,50.88,2.72,Belerick;Carmilla;Edith;Selena;Tigreal,Atlas;Carmilla,20,70,80,Finisher;Damage,LATE,,2.32
+Hanzo,ASSASSIN,JUNGLE,B,49.25,2.26,Chang'e;Ixia;Layla;Valentina;Zhuxin,Aurora;Belerick;Tigreal,70,80,20,Poke;Burst,MID,,0.30
+Harith,MAGE,GOLD,A,50.62,0.05,Belerick;Johnson;Julian,Minotaur;Minsitthar,40,50,10,Chase;Damage,MID,"Laning Phase: Harith peaks in the mid to late game, but he can still win 1v1s against most heroes in the laning phase, so don't be afraid to hit the enemy with your first skill. You don't need to land the center of it: even the tip hits enemies and minions, so you can clear waves easily. Be more careful with your second skill. It's a dash that gives you a shield, but it drains your mana, and if you don't manage your mana well you'll run out and be forced to recall. | Items: Starlium Scythe is Harith's most important item. It gives cooldown reduction and lifesteal, so you can dash around smoothly with your ultimate, Zaman Force. Feather of Heaven is just as important because it increases your attack speed. After that, build Divine Glaive, Concentrated Energy and Holy Crystal. | Boots: Use Magic Boots for the extra cooldown reduction, so you can dash with your ultimate more smoothly and more often. | Rotations: Your dash has a short cooldown, so clear two minion waves at once (a side lane and mid) to earn gold faster and reach your power spike sooner. Move with your team before or after the second Turtle, depending on the situation, to pick off enemies and earn more gold. | Positioning: Your kit depends heavily on your ultimate, so don't stay far from your teammates. Stay with your team and aim your ultimate's carpet at the enemy, so you can dash close to them and hit them with your skills. | Battle Spell: Purify is the best spell because Harith goes into the backline. If the enemy team doesn't have heavy control, Vengeance and Flicker also work. | Skins: Some skins make your dash feel heavy and abrupt, so I suggest a lighter skin to make the dash feel smoother.",0.15
+Harley,ASSASSIN/MAGE,JUNGLE/MID,A,46.34,1.75,Angela;Cecilion;Chang'e;Grock;Ixia,Akai;Khufra,30,90,10,Burst;Poke,EARLY,,0.71
+Hayabusa,ASSASSIN,JUNGLE,B,48.23,1.04,Cecilion;Chang'e;Eudora;Granger;Novaria;Rafaela;Vale;Valentina;Xavier,Alpha;Lapu-Lapu,40,50,10,Chase;Burst,MID,,0.65
+Helcurt,ASSASSIN,ROAM/JUNGLE,B,46.02,2.98,Chang'e;Layla;Vale,Esmeralda;Terizla;Tigreal,30,50,50,Push;Burst,EARLY,,0.65
+Hilda,FIGHTER/TANK,ROAM/EXP,B,49.17,10.92,Layla;Zilong,Franco;Rafaela,90,40,40,Damage;Regen,EARLY,,0.58
+Hirara,ASSASSIN,JUNGLE,S,53.59,53.24,Gusion;Ixia;Pharsa;Yin,Angela;Minotaur,40,70,40,Chase;Finisher,MID,,0.90
+Hylos,TANK,ROAM/EXP,B,49.33,0.15,Gord;Layla,Minsitthar;Terizla,100,20,80,Guard;Initiator,EARLY,,0.21
+Irithel,MARKSMAN,GOLD,B,52.94,0.21,Alpha;Balmond;Miya;Ruby;Thamuz,Hylos;Valir,10,80,10,Finisher;Burst,LATE,,0.39
+Ixia,MARKSMAN,GOLD,B,48.92,0.60,Bane;Fredrinn,Bane;Fredrinn,30,70,50,Finisher;Damage,LATE,,0.81
+Jawhead,FIGHTER,ROAM/EXP,B,49.17,0.44,Eudora;Ling;Saber,Belerick;Odette,60,30,60,Charge;Burst,EARLY,,0.42
+Johnson,TANK/SUPPORT,ROAM,C,48.43,1.41,Alucard;Zilong,Kadita;Odette,80,30,90,Support;Crowd Control,MID,,0.75
+Joy,ASSASSIN,JUNGLE,B,50.79,1.04,Julian;Kagura;Vexana;Xavier,Angela;Hylos,30,70,10,Chase;Damage,MID,,0.31
+Julian,ASSASSIN/FIGHTER,JUNGLE/EXP,B,48.81,0.53,Aldous;Cecilion;Lukas,Angela;Diggie,60,60,70,Chase;Magic Damage,EARLY,,0.61
+Kadita,MAGE/ASSASSIN,MID,B,51.82,1.32,Aurora;Eudora,Atlas;Tigreal,40,80,80,Burst;Charge,EARLY,,0.75
+Kagura,MAGE,MID,B,51.86,0.73,Cyclops;Eudora;Johnson;Kaja;Layla,Atlas;Tigreal,30,90,40,Poke;Finisher,MID,,0.70
+Kaja,SUPPORT,ROAM,A,50.79,7.19,Cici;Fanny;Gusion;Hayabusa;Ixia;Layla;Natalia;Paquito;Vexana;Yi Sun-shin,Ixia;Odette;Pharsa,80,20,70,Initiator;Charge,MID,,0.58
+Kalea,SUPPORT/FIGHTER,ROAM,A,51.09,4.33,Chang'e;Layla,Clint;Eudora;Harley,60,20,90,Control;Regen,MID,,0.57
+Karina,ASSASSIN,JUNGLE,B,48.47,7.25,Aulus;Floryn;Hanabi;Layla;Popol and Kupa;Vexana;Yve,Faramis;Tigreal,50,70,10,Finisher;Magic Damage,MID,,1.05
+Karrie,MARKSMAN,GOLD,A,48.84,0.72,Baxia;Clint;Esmeralda;Fredrinn;Gloo;Hylos;Thamuz;Tigreal;Yu Zhong,Aamon;Saber,30,80,10,Finisher;Damage,MID,,0.53
+Khaleed,FIGHTER,ROAM/EXP,B,51.07,0.10,Cyclops;Xavier,Karina;Roger,80,50,50,Damage;Regen,EARLY,,0.11
+Khufra,TANK,ROAM,B,57.32,2.00,Fanny;Joy;Karina;Lancelot;Roger,Eudora;Pharsa,90,20,100,Initiator;Crowd Control,MID,,0.40
+Kimmy,MARKSMAN/MAGE,MID/GOLD,S,48.48,0.37,Cecilion;Granger;Grock,Badang;Ruby,30,80,50,Damage;Magic Damage,MID,,0.70
+Lancelot,ASSASSIN,JUNGLE,B,48.02,1.56,Cecilion;Cyclops;Gord;Hanabi;Hanzo;Kimmy;Lesley;Moskov;Pharsa;Valir;Wanwan,Atlas;Tigreal,40,50,10,Chase;Burst,EARLY,,1.03
+Lapu-Lapu,FIGHTER,EXP,A,51.97,0.41,Eudora;Layla,Atlas;Tigreal,80,40,40,Chase;Burst,MID,,0.51
+Layla,MARKSMAN,GOLD,C,47.15,1.01,Belerick;Karrie;Minotaur;Obsidia;Tigreal;Uranus,Belerick;Minsitthar,10,80,10,Finisher;Damage,LATE,,1.26
+Leomord,FIGHTER,JUNGLE,A,50.87,0.43,Cecilion;Odette;Pharsa;Yve,Pharsa;Vexana,70,50,30,Chase;Burst,MID,,0.19
+Lesley,MARKSMAN/ASSASSIN,GOLD,A,47.90,7.09,Balmond;Baxia;Chou;Esmeralda;Fredrinn;Gatotkaca;Gloo;Hylos;Lapu-Lapu;Minotaur;Terizla;Uranus;Yu Zhong,Baxia;Minotaur,10,70,20,Finisher;Burst,LATE,,2.05
+Ling,ASSASSIN,JUNGLE,A,53.98,0.47,Angela;Aurora;Badang;Beatrix;Cecilion;Diggie;Hanabi;Layla;Lesley;Lolita;Lunox;Lylia;Marcel;Rafaela;Vale,Angela;Khufra,50,60,30,Chase;Burst,LATE,,0.60
+Lolita,SUPPORT/TANK,ROAM,B,54.87,0.13,Cyclops;Harley;Kimmy,Hanabi;Layla,100,10,90,Guard;Crowd Control,MID,,0.06
+Lukas,FIGHTER,EXP/JUNGLE,A,53.34,12.05,Hanabi;Ixia,Atlas;Gatotkaca;Tigreal,70,50,60,Regen;Damage,MID,,0.91
+Lunox,MAGE,MID,B,53.47,1.08,Lylia;Yve,Franco;Minotaur,30,90,20,Burst;Damage,LATE,,0.59
+Luo Yi,MAGE,MID,B,46.81,0.05,Eudora;Gord,Aamon;Karina,20,100,40,Support;Crowd Control,EARLY,,0.12
+Lylia,MAGE,MID,A,49.48,0.31,Carmilla;Hylos,Franco;Minotaur,50,100,20,Push;Damage,EARLY,,0.53
+Marcel,SUPPORT,ROAM,S,59.37,29.43,Layla;Vexana,Hanabi;Ixia,70,30,100,Crowd Control;Support,MID,,0.35
+Martis,FIGHTER,JUNGLE/EXP,B,46.66,0.31,Aldous;Alice;Brody;Kagura;Layla;Odette;Silvanna;X.Borg,Alpha;Khaleed,60,30,50,Finisher;Charge,EARLY,,0.51
+Masha,FIGHTER/TANK,EXP/ROAM,S,54.29,9.53,Eudora;Kadita,Atlas;Minotaur,50,70,30,Push;Damage,LATE,,0.29
+Mathilda,SUPPORT/ASSASSIN,ROAM,B,47.71,0.83,Gord;Vale,Eudora;Saber,80,20,40,Initiator;Guard,EARLY,,0.23
+Melissa,MARKSMAN,GOLD,A,54.21,0.95,Aulus;Clint;Sun;Suyou;Zilong,Minotaur;Tigreal,20,90,40,Finisher;Damage,LATE,,0.60
+Minotaur,TANK/SUPPORT,ROAM/EXP,A,55.69,4.84,Julian;Kalea;Odette;Paquito,Granger;Melissa,100,10,80,Crowd Control,MID,,0.80
+Minsitthar,FIGHTER,EXP/ROAM,B,53.55,2.29,Arlott;Benedetta;Joy;Lancelot;Mathilda;Natalia;Pharsa;Roger,Hanabi;Melissa,60,40,80,Initiator;Crowd Control,MID,,0.58
+Miya,MARKSMAN,GOLD,S,48.06,2.39,Eudora;Saber;Sun,Belerick;Tigreal,10,70,40,Finisher;Damage,LATE,,2.08
+Moskov,MARKSMAN,GOLD,A,50.65,0.20,Atlas;Balmond;Barats;Lapu-Lapu;Thamuz,Fredrinn;Gatotkaca,20,60,60,Finisher;Chase,LATE,,0.76
+Nana,MAGE,MID,B,46.42,2.30,Akai;Eudora;Kadita;Karrie;Leomord;Melissa;Zilong,Franco;Rafaela,50,60,100,Poke;Burst,MID,,1.46
+Natalia,ASSASSIN,ROAM/JUNGLE,B,49.10,1.50,Hirara;Irithel;Moskov;Nana;Novaria;Valentina;Xavier,Vexana;Yi Sun-shin,10,60,60,Chase;Finisher,EARLY,,0.31
+Natan,MARKSMAN,GOLD,B,55.31,0.56,Gatotkaca;Tigreal,Alpha;Johnson,20,60,20,Burst;Magic Damage,LATE,,0.75
+Nolan,ASSASSIN,JUNGLE,S,47.56,23.51,Eudora;Hanabi;Lunox;Lylia,Gatotkaca;Tigreal,30,60,20,Chase;Burst,EARLY,,1.66
+Novaria,MAGE,MID,A,49.21,1.92,Eudora;Faramis;Harith;Odette,Beatrix;Layla,30,90,30,Burst;Poke,LATE,,1.09
+Obsidia,MARKSMAN,GOLD,S,51.60,36.64,Freya;Hayabusa;Lancelot,Angela;Estes,30,80,10,Finisher;Damage,MID,,2.20
+Odette,MAGE,MID,B,48.72,0.19,Irithel;Layla,Jawhead;Johnson,30,100,70,Burst;Poke,MID,,0.52
+Paquito,FIGHTER/ASSASSIN,JUNGLE/EXP,S,49.92,4.12,Gord;Layla;Lolita,Angela;Rafaela,60,50,40,Chase;Damage,MID,,0.87
+Pharsa,MAGE,MID,A,46.85,0.13,Chou;Faramis;Hanabi;Harith;Layla;Miya;Xavier;Zhask,Atlas;Franco,20,90,50,Burst;Poke,MID,,0.25
+Phoveus,FIGHTER,EXP,A,51.56,1.18,Arlott;Benedetta;Chou;Freya;Lancelot;Leomord;Wanwan,Gatotkaca;Minotaur;Tigreal,60,80,50,Regen;Damage,MID,,0.33
+Popol and Kupa,MARKSMAN,JUNGLE/GOLD,B,52.51,0.58,Brody;Lesley,Alpha;Khaleed,30,70,70,Push;Burst,EARLY,,0.41
+Rafaela,SUPPORT,ROAM/MID,A,55.19,3.61,Barats;Masha,Freya;Lapu-Lapu,60,20,70,Regen;Guard,EARLY,,0.58
+Roger,FIGHTER/MARKSMAN,JUNGLE/GOLD,B,50.02,0.06,Hanabi;Odette,Pharsa;Vexana,60,40,10,Finisher;Burst,MID,,0.18
+Ruby,FIGHTER,EXP/ROAM,A,51.41,0.53,Aldous;Guinevere;Sun,Kadita;Pharsa,90,20,90,Crowd Control;Regen,MID,,0.42
+Saber,ASSASSIN,JUNGLE/ROAM,A,48.85,23.20,Cici;Estes;Eudora;Floryn;Granger;Hirara;Ixia;Kimmy;Layla;Natan;Novaria;Vexana;Yve;Zhuxin,Cyclops;Kadita,20,60,60,Charge;Finisher,EARLY,,1.16
+Selena,ASSASSIN/MAGE,MID/ROAM,S,50.47,1.54,Gord;Layla,Beatrix;Xavier,30,70,100,Initiator;Finisher,EARLY,,1.04
+Silvanna,FIGHTER,EXP/JUNGLE,C,51.55,1.37,Irithel;Layla;Valir,Atlas;Tigreal,50,40,70,Initiator;Magic Damage,EARLY,,0.85
+Sora,FIGHTER/ASSASSIN,EXP,A,50.51,3.96,Hanabi;Layla;Miya,Gatotkaca;Minotaur;Tigreal,60,60,50,Charge;Burst,MID,,0.81
+Sun,FIGHTER,EXP/JUNGLE,A,51.77,34.96,Franco;Gatotkaca,Belerick;Tigreal,50,50,10,Push;Damage,LATE,,1.76
+Suyou,ASSASSIN/FIGHTER,JUNGLE,A,51.88,2.31,Ixia;Kaja;Xavier,Rafaela;Tigreal,60,60,50,Chase;Burst,MID,,1.51
+Terizla,FIGHTER/TANK,EXP,A,51.93,0.19,Sun;Zilong,Atlas;Gatotkaca,90,30,40,Burst;Crowd Control,EARLY,,0.35
+Thamuz,FIGHTER,EXP/JUNGLE,B,48.60,1.99,Arlott;Hilda;Jawhead;Martis;Nolan;Sun;Zilong,Angela;Rafaela,70,40,20,Chase;Damage,EARLY,,1.08
+Tigreal,TANK,ROAM,B,44.57,4.86,Argus;Chip;Freya;Zilong,Odette;Vexana,80,10,100,Crowd Control,MID,,2.00
+Uranus,TANK,EXP,A,52.04,0.38,Franco;Harley;Hilda;Luo Yi;Tigreal,Beatrix;Hanabi,100,20,20,Regen,MID,,0.30
+Vale,MAGE,MID,B,49.08,0.14,Bane;Hilda;Terizla,Belerick;Lolita,20,100,70,Burst;Crowd Control,MID,,0.44
+Valentina,MAGE,MID,A,45.05,0.08,Faramis;Hanabi;Zetian,Atlas;Carmilla,50,40,40,Burst;Finisher,MID,,0.23
+Valir,MAGE,MID,A,53.44,3.66,Atlas;Balmond;Belerick;Fredrinn;Lukas;Phoveus;Sora,Khaleed;Yu Zhong,20,70,70,Damage;Guard,EARLY,,1.17
+Vexana,MAGE,MID,B,48.87,0.66,Dyrroth;Irithel;Layla;Phoveus;Xavier,Atlas;Beatrix,20,90,50,Poke;Control,MID,,1.22
+Wanwan,MARKSMAN,GOLD,B,50.78,0.67,Badang;Brody;Carmilla;Edith;Franco;Fredrinn;Gatotkaca;Luo Yi;Ruby;Selena,Belerick;Franco,20,60,30,Finisher;Burst,LATE,,0.40
+X.Borg,FIGHTER,EXP/JUNGLE,B,50.47,1.30,Aulus;Khaleed;Marcel;Terizla,Karina;Martis,80,30,10,Regen;Burst,MID,,0.52
+Xavier,MAGE,MID,B,53.44,1.23,Bane;Belerick;Faramis;Hanabi;Karrie;Melissa,Atlas;Carmilla,20,100,80,Damage;Burst,LATE,,1.65
+Yi Sun-shin,ASSASSIN/MARKSMAN,JUNGLE/GOLD,A,51.47,1.39,Kaja;Terizla;Uranus,Alpha;Khaleed,40,90,40,Finisher;Chase,LATE,,0.97
+Yin,FIGHTER/ASSASSIN,JUNGLE/EXP,C,47.66,1.46,Cecilion;Layla;Yve,Mathilda;Rafaela,50,60,80,Burst;Control,MID,,0.63
+Yu Zhong,FIGHTER,EXP,A,50.57,1.26,Aulus;Zilong,Vexana;Xavier,70,40,70,Regen;Damage,EARLY,,0.85
+Yve,MAGE,MID,A,52.63,0.03,Aulus;Barats;Fredrinn;Miya,Atlas;Gatotkaca;Minotaur,40,80,40,Poke;Burst,MID,,0.04
+Zetian,MAGE,MID,A,51.99,2.35,Balmond;Zilong,Floryn;Rafaela,40,70,50,Damage;Crowd Control,MID,,1.37
+Zhask,MAGE,MID,B,51.75,0.28,Aldous;Paquito;Tigreal,Belerick;Lolita,10,100,40,Chase;Damage,MID,,0.29
+Zhuxin,MAGE,MID,A,52.30,0.23,Cyclops;Popol and Kupa,Belerick;Cici;Kimmy,40,80,80,Damage;Crowd Control,MID,,0.17
+Zilong,FIGHTER/ASSASSIN,EXP,D,45.27,1.05,Hanabi;Layla;Lylia;Minsitthar;Nana;Pharsa,Hanabi;Pharsa,20,50,60,Chase;Damage,LATE,,1.43
