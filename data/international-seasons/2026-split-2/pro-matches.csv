@@ -12,7 +12,7 @@ m8_wc_gs_d1_m9,m,M8 Wildcard,1,1,gzg,yndx,0,1,finished,2026-12-17 - 21:10 ICT,,g
 m8_wc_gs_d1_m10,m,M8 Wildcard,1,1,tec,lyon,1,0,finished,2026-12-17 - 22:10 ICT,,group,1,Carvi
 m8_wc_gs_d2_m1,m,M8 Wildcard,1,2,ten,fut,0,1,finished,2026-12-18 - 13:10 ICT,,group,1,Blotzfet
 m8_wc_gs_d2_m2,m,M8 Wildcard,1,2,leon,arv,0,1,finished,2026-12-18 - 14:10 ICT,,group,1,Bober
-m8_wc_gs_d2_m3,m,M8 Wildcard,1,2,ten,dfyg,,,scheduled,2026-12-18 - 15:10 ICT,,group,1,
+m8_wc_gs_d2_m3,m,M8 Wildcard,1,2,ten,dfyg,0,0,live,2026-12-18 - 15:10 ICT,,group,1,
 m8_wc_gs_d2_m4,m,M8 Wildcard,1,2,fut,leon,,,scheduled,2026-12-18 - 16:10 ICT,,group,1,
 m8_wc_gs_d2_m5,m,M8 Wildcard,1,2,arv,dfyg,,,scheduled,2026-12-18 - 17:10 ICT,,group,1,
 m8_wc_gs_d2_m6,m,M8 Wildcard,1,2,ten,leon,,,scheduled,2026-12-18 - 18:10 ICT,,group,1,
