@@ -309,7 +309,7 @@ table.hs th.sorted::after{content:" " attr(data-dir);font-size:9px}
 .bracket-rounds.is-double-elimination .bracket-participant b{font-size:12px}
 @media(max-width:700px){
  .bracket-rounds.is-double-elimination{
-  grid-auto-columns:minmax(0,78vw);
+  grid-auto-columns:min(78vw,300px);
   grid-template-rows:minmax(230px,1fr) minmax(230px,1fr);
   min-height:560px;
   gap:28px 18px;
