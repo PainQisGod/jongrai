@@ -92,7 +92,7 @@ mdl_ph_s8_po_4,mdl_ph,Season 8,6,2,flca,tmrw,3,2,finished,2026-10-30 - 12:00 PHT
 mdl_ph_s8_po_5,mdl_ph,Season 8,6,2,fire,flca,1,4,finished,2026-10-30 - 20:30 PHT,,grand final,7,
 # MAL Malaysia Season 6
 mal_my_s6_w1_d1_m1,mal_my,Season 6,1,1,srga,ar,2,0,finished,2026-08-24 - 14:00 MYT,,regular,3
-mal_my_s6_w1_d1_m2,mal_my,Season 6,1,1,arc,pdrn,2,0,finished,2026-08-24 - 16:00 MYT,,regular,3
+mal_my_s6_w1_d1_m2,mal_my,Season 6,1,1,arc,pdrm,2,0,finished,2026-08-24 - 16:00 MYT,,regular,3
 mal_my_s6_w1_d1_m3,mal_my,Season 6,1,1,vlad,op,2,0,finished,2026-08-24 - 18:00 MYT,,regular,3
 mal_my_s6_w1_d1_m4,mal_my,Season 6,1,1,gmxk,oust,1,2,finished,2026-08-24 - 20:00 MYT,,regular,3
 mal_my_s6_w1_d2_m1,mal_my,Season 6,1,2,arc,so,0,2,finished,2026-08-25 - 14:00 MYT,,regular,3
