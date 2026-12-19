@@ -57,7 +57,7 @@
               "team2": { "type": "loser", "match_id": "mal_my_s6_po_4" }
             }
           ],
-          "column": 2,
+          "column": 1,
           "lane": "lower"
         },
         {
@@ -83,7 +83,7 @@
               "team2": { "type": "winner", "match_id": "mal_my_s6_po_6" }
             }
           ],
-          "column": 3,
+          "column": 2,
           "lane": "lower"
         },
         {
@@ -96,7 +96,7 @@
               "team2": { "type": "winner", "match_id": "mal_my_s6_po_8" }
             }
           ],
-          "column": 4,
+          "column": 3,
           "lane": "lower"
         },
         {
@@ -109,7 +109,7 @@
               "team2": { "type": "winner", "match_id": "mal_my_s6_po_9" }
             }
           ],
-          "column": 5,
+          "column": 4,
           "lane": "final"
         }
       ]
