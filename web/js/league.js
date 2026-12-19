@@ -446,11 +446,33 @@ function rateBlock(d,leftBlue,lSide,rSide,leftId){
  const cats=r.cats.map((c,i)=>{const share=leftBlue?c[0]:100-c[0], lv=leftBlue?c[1]:c[2], rv=leftBlue?c[2]:c[1];
   const[k,en]=RATE_CATS[i];
   return `<div class="rc-row"><b class="${lSide}">${esc(val(lv,i))}</b><div><span>${esc(t('dr.cat.'+k,en))}</span><div class="rc-bar ${lSide}-${rSide}"><i style="width:${share}%"></i></div></div><b class="${rSide}">${esc(val(rv,i))}</b></div>`}).join('');
+ const lotus=r.lotus?lotusBlock(r.lotus,leftBlue,lSide,rSide):'';
  return `<details class="mc-rate">
   <summary><b class="${lSide}">${l}</b><div class="rc-bar ${lSide}-${rSide}" role="img" aria-label="${esc(t('pl.rate.label','Draft rating {l} to {r}',{l,r:100-l}))}"><i style="width:${l}%"></i></div><b class="${rSide}">${100-l}</b>
    <small>${esc(t('pl.rate.title','Draft rating'))}${verdict}</small></summary>
-  <div class="rc-cats">${cats}</div>
+  <div class="rc-cats">${cats}</div>${lotus}
  </details>`;
+}
+// The Lotus profile from the Draft Analysis page: nine axes, 0-10, both teams as petals (same drawing as draft.js).
+const LOTUS_AXES=['Control','Damage','Durability','Burst','Engage','Sustain','Push','Early','Late'];
+const SIDE_HEX={blue:'#4d8dff',red:'#ff5062'};
+function lotusPetal(i,n,v,shift){
+ const a=(-90+i*360/n+shift)*Math.PI/180,r=14+v/10*70,w=.2,c=100;
+ const P=(ang,rad)=>[(c+Math.cos(ang)*rad).toFixed(1),(c+Math.sin(ang)*rad).toFixed(1)].join(' ');
+ return`M${c} ${c} Q${P(a-w,r*.8)} ${P(a,r)} Q${P(a+w,r*.8)} ${c} ${c}Z`;
+}
+function lotusBlock(vals,leftBlue,lSide,rSide){
+ const n=LOTUS_AXES.length,axis=k=>t('dr.axis.'+k.toLowerCase(),k);
+ const L=LOTUS_AXES.map((k,i)=>leftBlue?vals[i*2]:vals[i*2+1]),R=LOTUS_AXES.map((k,i)=>leftBlue?vals[i*2+1]:vals[i*2]);
+ const rings=[25,50,75].map(p=>`<circle cx="100" cy="100" r="${14+p*.7}" fill="none" stroke="rgba(241,222,186,.09)" stroke-dasharray="2 3"/>`).join('');
+ const petals=(v,side,shift)=>v.map((x,i)=>`<path d="${lotusPetal(i,n,x,shift)}" fill="${SIDE_HEX[side]}" fill-opacity=".28" stroke="${SIDE_HEX[side]}" stroke-width="1.2"><title>${esc(axis(LOTUS_AXES[i]))} ${x}</title></path>`).join('');
+ const labels=LOTUS_AXES.map((k,i)=>{const g=(-90+i*360/n)*Math.PI/180;
+  const anc=LANG==='km'&&Math.abs(Math.cos(g))>.2?(Math.cos(g)>0?'start':'end'):'middle';
+  return`<text x="${(100+Math.cos(g)*96).toFixed(1)}" y="${(103+Math.sin(g)*96).toFixed(1)}" text-anchor="${anc}">${esc(axis(k))}</text>`}).join('');
+ const rows=LOTUS_AXES.map((k,i)=>`<div class="rl-row"><b class="${lSide}">${L[i]}</b><span>${esc(axis(k))}</span><b class="${rSide}">${R[i]}</b></div>`).join('');
+ return `<div class="rc-lotus"><h4>${esc(t('dr.lotus','Lotus profile'))} <small>${esc(t('dr.lotus.sub','nine axes, 0–10'))}</small></h4>
+  <div class="rl-body"><svg viewBox="${LANG==='km'?'-122 -8 386 216':'-38 -8 276 216'}" role="img" aria-label="${esc(t('dr.lotus','Lotus profile'))}">${rings}${petals(L,lSide,-7)}${petals(R,rSide,7)}<circle cx="100" cy="100" r="5" fill="#e4b553"/>${labels}</svg>
+  <div class="rl-rows">${rows}</div></div></div>`;
 }
 /** How often the engine's favoured side won, over the games in the list. */
 function rateSummary(data){

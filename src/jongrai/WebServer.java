@@ -1191,13 +1191,17 @@ public class WebServer {
     /**
      * The Draft Analysis engine's rating of a recorded game, with today's hero data (not the patch it was played on):
      * blue = Blue's overall edge (0-100), cats = [Blue's share, Blue's number, Red's number] for counters, meta power,
-     * synergy, lockdown and coordination, in that order. null until both sides have five picks.
+     * synergy, lockdown and coordination, in that order, lotus = the nine profile axes (Control ... Late) as Blue, Red
+     * pairs. null until both sides have five picks.
      */
     static String draftRatingJson(ProLeagueRepository.ProDraft d) {
         return DraftAnalyzer.proBoard(pool, d.bluePicks(), d.redPicks()).map(board -> {
             DraftAnalyzer.Analysis a = new DraftAnalyzer().analyze(board);
             return "{\"blue\":" + a.blueEdge() + ",\"cats\":" + a.categories().stream()
                     .map(c -> String.format(Locale.ROOT, "[%.1f,%s,%s]", c.blueShare(), num(c.blue()), num(c.red())))
+                    .collect(Collectors.joining(",", "[", "]"))
+                    + ",\"lotus\":" + a.profile().stream()
+                    .map(x -> num(Math.round(x.blue() * 10) / 10.0) + "," + num(Math.round(x.red() * 10) / 10.0))
                     .collect(Collectors.joining(",", "[", "]")) + "}";
         }).orElse("null");
     }
