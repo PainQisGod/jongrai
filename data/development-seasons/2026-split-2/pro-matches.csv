@@ -169,3 +169,13 @@ mal_my_s6_w6_d2_m1,mal_my,Season 6,6,2,king,arc,0,2,finished,2026-10-07 - 14:00 
 mal_my_s6_w6_d2_m2,mal_my,Season 6,6,2,pix,so,0,2,finished,2026-10-07 - 16:00 MYT,,regular,3,,Phase 2,B
 mal_my_s6_w6_d2_m3,mal_my,Season 6,6,2,srga,oust,2,0,finished,2026-10-07 - 18:00 MYT,,regular,3,,Phase 2,B
 mal_my_s6_w6_d2_m4,mal_my,Season 6,6,2,hgoz,vlad,2,0,finished,2026-10-07 - 20:00 MYT,,regular,3,,Phase 2,A
+mal_my_s6_po_1,mal_my,Season 6,7,1,srga,king,2,0,finished,2026-10-23 - 11:00 MYT,,upper quarterfinal,3,
+mal_my_s6_po_2,mal_my,Season 6,7,1,hgoz,oust,2,0,finished,2026-10-23 - 14:30 MYT,,upper quarterfinal,3,
+mal_my_s6_po_3,mal_my,Season 6,7,1,arc,srga,0,2,finished,2026-10-23 - 16:30 MYT,,upper semifinal,3,
+mal_my_s6_po_4,mal_my,Season 6,7,1,so,hgoz,2,1,finished,2026-10-23 - 18:30 MYT,,upper semifinal,3,
+mal_my_s6_po_5,mal_my,Season 6,7,2,king,arc,0,2,finished,2026-10-24 - 12:00 MYT,,lower quarterfinal,3,
+mal_my_s6_po_6,mal_my,Season 6,7,2,oust,hgoz,0,2,finished,2026-10-24 - 14:00 MYT,,lower quarterfinal,3,
+mal_my_s6_po_7,mal_my,Season 6,7,2,srga,so,3,0,finished,2026-10-24 - 16:00 MYT,,upper final,5,
+mal_my_s6_po_8,mal_my,Season 6,7,2,arc,hgoz,0,2,finished,2026-10-24 - 19:00 MYT,,lower semifinal,3,
+mal_my_s6_po_9,mal_my,Season 6,7,3,so,hgoz,2,3,finished,2026-10-25 - 15:00 MYT,,lower final,5,
+mal_my_s6_po_10,mal_my,Season 6,7,3,srga,hgoz,3,0,finished,2026-10-25 - 18:30 MYT,,grand final,5,
