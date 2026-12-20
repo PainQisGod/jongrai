@@ -248,6 +248,7 @@ mct_amer_2026_sao_paulo_grand_final_g2,mct_amer_2026_sao_paulo_grand_final,mct_a
 mct_amer_2026_sao_paulo_grand_final_g3,mct_amer_2026_sao_paulo_grand_final,mct_amer,2026 Sao Paulo,3,lyon,dmx,Nolan;Carmilla;Estes;Lunox;Yve,Kalea;Marcel;Masha;Yi Sun-shin;Suyou,Freya;Leomord;Valir;Belerick;Harith,Esmeralda;Aulus;Xavier;Hylos;Obsidia,,dmx,2.2.23,Revealing Wisps,24:02,Kiing
 mct_amer_2026_sao_paulo_grand_final_g4,mct_amer_2026_sao_paulo_grand_final,mct_amer,2026 Sao Paulo,4,dmx,lyon,Kalea;Estes;Atlas;Gloo;Lesley,Freya;Marcel;Carmilla;Lunox;Alice,Uranus;Hirara;Valentina;Masha;Claude,Barats;Nolan;Yve;Minotaur;Kimmy,,lyon,2.2.23,Healing Turtle,15:39,Mitsuke
 mct_amer_2026_sao_paulo_grand_final_g5,mct_amer_2026_sao_paulo_grand_final,mct_amer,2026 Sao Paulo,5,lyon,dmx,Freya;Nolan;Carmilla;Estes;Rafaela,Kalea;Masha;Marcel;Cici;Uranus,Sora;Yi Sun-shin;Lylia;Atlas;Esmeralda,Lukas;Alice;Novaria;Minotaur;Moskov,,dmx,2.2.23,Healing Turtle,16:36,Gustalagusta
+# M8 Wildcard
 m8_wc_gs_d1_m1_g1,m8_wc_gs_d1_m1,m,M8 Wildcard,1,sgp,tec,Marcel;Atlas;Fanny;Aulus;Belerick,Freya;Hirara;Carmilla;Alice;Nolan,Sora;Suyou;Lylia;Kalea;Melissa,Uranus;Lancelot;Valir;Minotaur;Bruno,,sgp,2.2.38,Healing Turtle,14:00,
 m8_wc_gs_d1_m2_g1,m8_wc_gs_d1_m2,m,M8 Wildcard,1,gzg,lyon,Fanny;Lancelot;Clint;Harley;Hayabusa,Freya;Marcel;Esmeralda;Lylia;Valir,Lukas;Barats;Yve;Mathilda;Claude,Uranus;Suyou;Zhuxin;Kalea;Melissa,,lyon,2.2.38,Golden Turret,13:41,
 m8_wc_gs_d1_m3_g1,m8_wc_gs_d1_m3,m,M8 Wildcard,1,yndx,sgp,Esmeralda;Hirara;Lylia;Suyou;Harley,Freya;Kalea;Marcel;Alice;Arlott,Lukas;Aulus;Xavier;Belerick;Bruno,Uranus;Paquito;Zhuxin;Carmilla;Melissa,,sgp,2.2.38,Healing Turtle,11:54,
@@ -279,3 +280,4 @@ m8_wc_po_2_g5,m8_wc_po_2,m,M8 Wildcard,5,fut,tec,Carmilla;Lukas;Masha;Belerick;H
 m8_wc_po_3_g1,m8_wc_po_3,m,M8 Wildcard,1,sgp,fut,Selena;Hirara;Marcel;Badang;Mathilda,Kalea;Freya;Lylia;Valentina;Sora,Phoveus;Harley;Zhuxin;Belerick;Claude,Lukas;Aulus;Xavier;Edith;Bruno,,fut,2.2.38,Revealing Wisps,11:00,Rx
 m8_wc_po_3_g2,m8_wc_po_3,m,M8 Wildcard,2,fut,sgp,Carmilla;Lukas;Lylia;Hilda;Mathilda,Selena;Kalea;Marcel;Belerick;Atlas,Freya;Aulus;Pharsa;Edith;Clint,Phoveus;Hirara;Xavier;Badang;Bruno,,fut,2.2.38,Flying Cloud,14:56,Blotzfet
 m8_wc_po_3_g3,m8_wc_po_3,m,M8 Wildcard,3,sgp,fut,Marcel;Selena;Lukas;Edith;Khufra,Kalea;Freya;Lylia;Sora;Ruby,Esmeralda;Aulus;Valir;Belerick;Harith,Uranus;Hirara;Xavier;Badang;Claude,,fut,2.2.38,Revealing Wisps,13:23,Kazue
+# M8
