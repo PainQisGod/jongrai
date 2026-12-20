@@ -1,2 +1,10 @@
 # Same schema as domestic pro-seasons/*/pro-teams.csv
 team_id,league_id,season,name,short_name,logo,founded,city,coach,status,group,club_id
+pro,epl_sea,Season 1,PRO Esports,PRO,PRO_Esports.png,,,,active,,pro_esports
+myth,epl_sea,Season 1,Mythic SEAL,MYTH,Mythic_SEAL.png,,,,active,,mythic_seal
+ts,epl_sea,Season 1,Team Secret,TS,Team_Secret.png,,,,active,,team_secret
+evil,epl_sea,Season 1,Evil,EVIL,Evil_SG.png,,,,active,,evil
+rorh,epl_sea,Season 1,Aurora Hunters,RORH,Aurora_Gaming.png,,,,active,,aurora_hunters
+mmtm,epl_sea,Season 1,Martial Mayhem TM,MMTM,Martial_Mayhem_TM.png,,,,active,,martial_mayhem_tm
+nvjr,epl_sea,Season 1,Natus Vincere Junior,NVJR,Natus_Vincere_Junior.png,,,,active,,natus_vincere_junior
+vlth,epl_sea,Season 1,Valee Thai Esports,VLTH,Valee_Thai_Esports.png,,,,active,,valee_thai_esports

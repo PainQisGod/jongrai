@@ -3,3 +3,4 @@
 # status: active, completed, upcoming. points_rule uses the pro-leagues.csv syntax.
 # k_factor: optional Club ELO K per map for this row; blank uses the tier default.
 league_id,name,region,country,season,year,status,logo,points_rule,k_factor
+epl_sea,EPL World Series: Southeast Asia,Southeast Asia,Southeast Asia,Season 1,2026,scheduled,European_Pro_League.png,,2
