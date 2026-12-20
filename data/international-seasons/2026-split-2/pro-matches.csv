@@ -22,7 +22,7 @@ m8_wc_gs_d2_m9,m,M8 Wildcard,1,2,leon,dfyg,1,0,finished,2026-12-18 - 21:10 ICT,,
 m8_wc_gs_d2_m10,m,M8 Wildcard,1,2,fut,arv,0,1,finished,2026-12-18 - 22:10 ICT,,group,1,Fangor
 m8_wc_po_1,m,M8 Wildcard,1,3,sgp,leon,3,0,finished,2026-12-19 - 15:15 ICT,,semifinal,5,
 m8_wc_po_2,m,M8 Wildcard,1,3,fut,tec,3,2,finished,2026-12-19 - 19:25 ICT,,semifinal,5,
-m8_wc_po_3,m,M8 Wildcard,1,4,sgp,fut,0,0,live,2026-12-20 - 15:15 ICT,,grand final,5,
+m8_wc_po_3,m,M8 Wildcard,1,4,sgp,fut,0,1,live,2026-12-20 - 15:15 ICT,,grand final,5,
 # MCT Southeast Asia 2026
 mct_sea_2026_gs_1,mct_sea,2026,1,1,esb,189,0,1,finished,2026-12-09 - 13:10 ICT,,group,1,SuperJ1nzhi
 mct_sea_2026_gs_2,mct_sea,2026,1,1,ten,evil,0,1,finished,2026-12-09 - 14:10 ICT,,group,1,Brayyy
