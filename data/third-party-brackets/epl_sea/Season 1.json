@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "brackets": [
+    {
+      "id": "playoffs",
+      "name": "Playoffs",
+      "type": "double_elimination",
+      "rounds": [
+        {
+          "id": "upper_semifinal",
+          "name": "Upper Bracket Semifinal",
+          "matches": [
+            {
+              "match_id": "epl_sea_s1_po_m1",
+              "team1": { "type": "team", "id": "To be determined" },
+              "team2": { "type": "team", "id": "To be determined" }
+            },
+            {
+              "match_id": "epl_sea_s1_po_m2",
+              "team1": { "type": "team", "id": "To be determined" },
+              "team2": { "type": "team", "id": "To be determined" }
+            }
+          ],
+          "column": 1,
+          "lane": "upper"
+        },
+        {
+          "id": "upper_final",
+          "name": "Upper Bracket Final",
+          "matches": [
+            {
+              "match_id": "epl_sea_s1_po_m3",
+              "team1": { "type": "winner", "match_id": "epl_sea_s1_po_m1" },
+              "team2": { "type": "winner", "match_id": "epl_sea_s1_po_m2" }
+            }
+          ],
+          "column": 3,
+          "lane": "upper"
+        },
+        {
+          "id": "lower_quarterfinal",
+          "name": "Lower Bracket Quarterfinal",
+          "matches": [
+            {
+              "match_id": "epl_sea_s1_po_m4",
+              "team1": { "type": "loser", "match_id": "epl_sea_s1_po_m1" },
+              "team2": { "type": "team", "id": "To be determined" }
+            },
+            {
+              "match_id": "epl_sea_s1_po_m5",
+              "team1": { "type": "loser", "match_id": "epl_sea_s1_po_m2" },
+              "team2": { "type": "team", "id": "To be determined" }
+            }
+          ],
+          "column": 1,
+          "lane": "lower"
+        },
+        {
+          "id": "lower_semifinal",
+          "name": "Lower Bracket Semifinal",
+          "matches": [
+            {
+              "match_id": "epl_sea_s1_po_m6",
+              "team1": { "type": "winner", "match_id": "epl_sea_s1_po_m4" },
+              "team2": { "type": "winner", "match_id": "epl_sea_s1_po_m5" }
+            }
+          ],
+          "column": 2,
+          "lane": "lower"
+        },
+        {
+          "id": "lower_final",
+          "name": "Lower Final",
+          "matches": [
+            {
+              "match_id": "epl_sea_s1_po_m7",
+              "team1": { "type": "loser", "match_id": "epl_sea_s1_po_m3" },
+              "team2": { "type": "winner", "match_id": "epl_sea_s1_po_m6" }
+            }
+          ],
+          "column": 3,
+          "lane": "lower"
+        },
+        {
+          "id": "grand_final",
+          "name": "Grand Final",
+          "matches": [
+            {
+              "match_id": "epl_sea_s1_po_m8",
+              "team1": { "type": "winner", "match_id": "epl_sea_s1_po_m3" },
+              "team2": { "type": "winner", "match_id": "epl_sea_s1_po_m7" }
+            }
+          ],
+          "column": 4,
+          "lane": "final"
+        }
+      ]
+    }
+  ]
+}

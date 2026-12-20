@@ -12,23 +12,23 @@
           "matches": [
             {
               "match_id": "m8_ko_m1",
-              "team1": { "type": "team", "id": "TBD" },
-              "team2": { "type": "team", "id": "TBD" }
+              "team1": { "type": "team", "id": "To be determined" },
+              "team2": { "type": "team", "id": "To be determined" }
             },
             {
               "match_id": "m8_ko_m2",
-              "team1": { "type": "team", "id": "TBD" },
-              "team2": { "type": "team", "id": "TBD" }
+              "team1": { "type": "team", "id": "To be determined" },
+              "team2": { "type": "team", "id": "To be determined" }
             },
             {
               "match_id": "m8_ko_m3",
-              "team1": { "type": "team", "id": "TBD" },
-              "team2": { "type": "team", "id": "TBD" }
+              "team1": { "type": "team", "id": "To be determined" },
+              "team2": { "type": "team", "id": "To be determined" }
             },
             {
               "match_id": "m8_ko_m4",
-              "team1": { "type": "team", "id": "TBD" },
-              "team2": { "type": "team", "id": "TBD" }
+              "team1": { "type": "team", "id": "To be determined" },
+              "team2": { "type": "team", "id": "To be determined" }
             }
           ],
           "column": 1,
