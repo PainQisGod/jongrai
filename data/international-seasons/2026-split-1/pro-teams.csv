@@ -13,7 +13,16 @@ ts,msc,MSC 2026,Team Spirit,TS (MCC),Team_Spirit.png,,,,active,A,team_spirit
 aur,msc,MSC 2026,Aurora Gaming,AUR (MTC),Aurora_Gaming.png,,,,active,B,aurora_gaming
 gk,msc,MSC 2026,Geekay Esports,GK (MPL MENA),Geekay_Esports.png,,,,active,B,geekay_esports
 tr,msc,MSC 2026,True Rippers,TR (India),True_Rippers.png,,,,active,A,true_rippers
-gzg,msc,MSC 2026,Guangzhou Gaming,GZG (MCT EA),Guangzhou_Gaming.png,,,,active,A,guangzhou_gaming
+gzg,msc,MSC 2026,Guangzhou Gaming,GZG (China Master and MCT EA),Guangzhou_Gaming.png,,,,active,A,guangzhou_gaming
 e7,msc,MSC 2026,Entity7,E7 (MCT AMER),Entity7.png,,,,active,B,entity7
-flcn,msc,MSC 2026,Team Falcons,FLCN (MPL MENA and MSC 2026 Wildacrd),Team_Falcons.png,,,,active,A,team_falcons
+flcn,msc,MSC 2026,Team Falcons,FLCN (MPL MENA and MSC 2026 Wildcard),Team_Falcons.png,,,,active,A,team_falcons
 # MSC 2026 Wildcard
+flcn,msc,MSC 2026 Wildcard,Team Falcons,FLCN (MPL MENA),Team_Falcons.png,,,,active,B,team_falcons
+fut,msc,MSC 2026 Wildcard,FUT Esports,FUT (MTC),FUT_Esports.png,,,,active,A,fut_esports
+nme,msc,MSC 2026 Wildcard,Niightmare Esports,NME (Mekong),Niightmare_Esports.png,,,,active,B,niightmare_esports
+vsg,msc,MSC 2026 Wildcard,Victory Song Gamers,VSG (Europe),Victory_Song_Gamers.png,,,,active,A,victory_song_gamers
+mglz,msc,MSC 2026 Wildcard,The MongolZ,MGLZ (Mongolia and MCT EA),The_MongolZ.png,,,,active,A,the_mongolz
+huns,msc,MSC 2026 Wildcard,The Huns Esports,HUNS (Mongolia and MCT EA),The_Huns_Esports.png,,,,active,B,the_huns_esports
+sr,msc,MSC 2026 Wildcard,Sunset Ravens,SR (Japan and MCT EA),Sunset_Ravens.png,,,,active,B,sunset_ravens
+a7,msc,MSC 2026 Wildcard,Alpha7 Esports,A7 (MCT AMER),Alpha7_Esports.png,,,,active,A,alpha7_esports
+kog,msc,MSC 2026 Wildcard,King of Gamers,KOG (MSL Thailand),King_of_Gamers.png,,,,active,A,king_of_gamers
