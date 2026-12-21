@@ -47,6 +47,7 @@ public final class EloRankingService {
         entry("TRT", ZoneOffset.ofHours(3)),
         entry("AST", ZoneOffset.ofHours(3)),
         entry("CT", ZoneOffset.ofHours(-6)),
+        entry("CEST", ZoneOffset.ofHours(2)),
         entry("MSK", ZoneOffset.ofHours(3)));
 
     public Result calculate(ProLeagueRepository repository, Instant now) {
@@ -280,4 +281,4 @@ public final class EloRankingService {
     public record Result(Instant generatedAt, List<TeamRating> teams,
                          Map<String, List<HistoryEntry>> history,
                          int includedMatches, int skippedMatches, int unratedMatches) {}
-}
+}
