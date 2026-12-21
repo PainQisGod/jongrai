@@ -1,0 +1,19 @@
+team_id,league_id,season,name,short_name,logo,founded,city,coach,status,group,club_id
+# MSC 2026
+vit,msc,MSC 2026,Team Vitality,VIT (MPL Indonesia),Team_Vitality.png,,,,active,A,bigetron
+onic,msc,MSC 2026,ONIC,ONIC (MPL Indonesia),ONIC_Esports.png,,,,active,B,onic
+tlph,msc,MSC 2026,Team Liquid PH,TLPH (MPL Philippines),Team_Liquid.png,,,,active,B,team_liquid_ph
+flcnph,msc,MSC 2026,Team Falcons PH,FLCN (MPL Philippines),Team_Falcons.png,,,,active,A,team_falcons_ph
+srg,msc,MSC 2026,Selangor Red Giants,SRG (MPL Malaysia),Selangor_Red_Giants.png,,,,active,B,selangor_red_giants
+vms,msc,MSC 2026,Team Vamos,VMS (MPL Malaysia),Team_Vamos.png,,,,active,A,team_vamos
+pro,msc,MSC 2026,PRO Esports,PRO (MPL Cambodia),PRO_Esports.png,,,,active,B,pro_esports
+ign,msc,MSC 2026,IGNITE Gaming,IGN (MPL Singapore),IGNITE_Gaming.png,,,,active,A,ignite_gaming
+yg,msc,MSC 2026,Yangon Galacticos,YG (MSL Myanmar),Yangon_Galacticos.png,,,,active,B,yangon_galacticos
+ts,msc,MSC 2026,Team Spirit,TS (MCC),Team_Spirit.png,,,,active,A,team_spirit
+aur,msc,MSC 2026,Aurora Gaming,AUR (MTC),Aurora_Gaming.png,,,,active,B,aurora_gaming
+gk,msc,MSC 2026,Geekay Esports,GK (MPL MENA),Geekay_Esports.png,,,,active,B,geekay_esports
+tr,msc,MSC 2026,True Rippers,TR (India),True_Rippers.png,,,,active,A,true_rippers
+gzg,msc,MSC 2026,Guangzhou Gaming,GZG (MCT EA),Guangzhou_Gaming.png,,,,active,A,guangzhou_gaming
+e7,msc,MSC 2026,Entity7,E7 (MCT AMER),Entity7.png,,,,active,B,entity7
+flcn,msc,MSC 2026,Team Falcons,FLCN (MPL MENA and MSC 2026 Wildacrd),Team_Falcons.png,,,,active,A,team_falcons
+# MSC 2026 Wildcard
