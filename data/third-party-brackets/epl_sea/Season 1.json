@@ -12,13 +12,13 @@
           "matches": [
             {
               "match_id": "epl_sea_s1_po_m1",
-              "team1": { "type": "team", "id": "To be determined" },
-              "team2": { "type": "team", "id": "To be determined" }
+              "team1": { "type": "team", "id": "TBA" },
+              "team2": { "type": "team", "id": "TBA" }
             },
             {
               "match_id": "epl_sea_s1_po_m2",
-              "team1": { "type": "team", "id": "To be determined" },
-              "team2": { "type": "team", "id": "To be determined" }
+              "team1": { "type": "team", "id": "TBA" },
+              "team2": { "type": "team", "id": "TBA" }
             }
           ],
           "column": 1,
@@ -44,12 +44,12 @@
             {
               "match_id": "epl_sea_s1_po_m4",
               "team1": { "type": "loser", "match_id": "epl_sea_s1_po_m1" },
-              "team2": { "type": "team", "id": "To be determined" }
+              "team2": { "type": "team", "id": "TBA" }
             },
             {
               "match_id": "epl_sea_s1_po_m5",
               "team1": { "type": "loser", "match_id": "epl_sea_s1_po_m2" },
-              "team2": { "type": "team", "id": "To be determined" }
+              "team2": { "type": "team", "id": "TBA" }
             }
           ],
           "column": 1,
