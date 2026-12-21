@@ -1,5 +1,6 @@
 # Same schema as domestic pro-seasons/*/pro-teams.csv
 team_id,league_id,season,name,short_name,logo,founded,city,coach,status,group,club_id
+# EPL SEA Season 1
 pro,epl_sea,Season 1,PRO Esports,PRO,PRO_Esports.png,,,,active,,pro_esports
 myth,epl_sea,Season 1,Mythic SEAL,MYTH,Mythic_Seal.png,,,,active,,mythic_seal
 ts,epl_sea,Season 1,Team Secret,TS,Team_Secret.png,,,,active,,team_secret
