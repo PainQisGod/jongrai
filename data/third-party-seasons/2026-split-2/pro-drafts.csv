@@ -3,3 +3,4 @@ draft_id,match_id,league_id,season,game_number,blue_team_id,red_team_id,blue_ban
 # EPL SEA Season 1
 epl_sea_s1_rs_d1_m1_g1,epl_sea_s1_rs_d1_m1,epl_sea,Season 1,1,mmtm,nvjr,Esmeralda;Zhuxin;Fanny;Marcel;Minotaur,Freya;Kalea;Bruno;Carmilla;Barats,Uranus;Aulus;Xavier;Atlas;Clint,Sora;Paquito;Eudora;Rafaela;Chou,,nvjr,2.2.38,Revealing Wisps,16:06,Kell
 epl_sea_s1_rs_d1_m1_g2,epl_sea_s1_rs_d1_m1,epl_sea,Season 1,2,nvjr,mmtm,Esmeralda;Kalea;Atlas;Gloo;Belerick,Freya;Fanny;Marcel;Paquito;Rafaela,Uranus;Suyou;Xavier;Carmilla;Bruno,Sora;Aulus;Selena;Chou;Clint,,nvjr,2.2.38,Healing Turtle,09:44,Pinzz
+epl_sea_s1_rs_d1_m3_g1,epl_sea_s1_rs_d1_m3,epl_sea,Season 1,1,mmtm,evil,Esmeralda;Carmilla;Marcel;Uranus;Lukas,Freya;Kalea;Aulus;Melissa;Mathilda,Sora;Yi Sun-shin;Zhuxin;Chip;Paquito,Valentina;Hirara;Xavier;Atlas;Claude,,evil,2.2.38,Golden Turret,11:37,Stowm
