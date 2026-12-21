@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "brackets": [
+    {
+      "id": "main",
+      "name": "Playoffs",
+      "type": "single_elimination",
+      "rounds": [
+        {
+          "id": "quarterfinals",
+          "name": "Quarterfinals",
+          "matches": [
+            {
+              "match_id": "msc_2026_ko_3",
+              "team1": { "type": "team", "id": "vms" },
+              "team2": { "type": "team", "id": "ts" }
+            },
+            {
+              "match_id": "msc_2026_ko_4",
+              "team1": { "type": "team", "id": "aur" },
+              "team2": { "type": "team", "id": "onic" }
+            },
+            {
+              "match_id": "msc_2026_ko_2",
+              "team1": { "type": "team", "id": "vit" },
+              "team2": { "type": "team", "id": "flcnph" }
+            },
+            {
+              "match_id": "msc_2026_ko_1",
+              "team1": { "type": "team", "id": "yg" },
+              "team2": { "type": "team", "id": "pro" }
+            }
+          ]
+        },
+        {
+          "id": "semifinals",
+          "name": "Semifinals",
+          "matches": [
+            {
+              "match_id": "msc_2026_ko_6",
+              "team1": { "type": "winner", "match_id": "msc_2026_ko_3" },
+              "team2": { "type": "winner", "match_id": "msc_2026_ko_4" }
+            },
+            {
+              "match_id": "msc_2026_ko_5",
+              "team1": { "type": "winner", "match_id": "msc_2026_ko_2" },
+              "team2": { "type": "winner", "match_id": "msc_2026_ko_1" }
+            }
+          ]
+        },
+        {
+          "id": "final",
+          "name": "Finals & Placement",
+          "matches": [
+            {
+              "match_id": "msc_2026_ko_8",
+              "team1": { "type": "winner", "match_id": "msc_2026_ko_6" },
+              "team2": { "type": "winner", "match_id": "msc_2026_ko_5" },
+              "label": "Grand Final"
+            },
+            {
+              "match_id": "msc_2026_ko_7",
+              "team1": { "type": "loser", "match_id": "msc_2026_ko_6" },
+              "team2": { "type": "loser", "match_id": "msc_2026_ko_5" },
+              "label": "Third Place"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

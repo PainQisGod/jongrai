@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "brackets": [
+    {
+      "id": "main",
+      "name": "Playoffs",
+      "type": "single_elimination",
+      "rounds": [
+        {
+          "id": "octafinals",
+          "name": "Octafinals",
+          "matches": [
+            {
+              "match_id": "msc_2026_wc_po_1",
+              "team1": { "type": "team", "id": "nme" },
+              "team2": { "type": "team", "id": "mglz" }
+            },
+            {
+              "match_id": "msc_2026_wc_po_2",
+              "team1": { "type": "team", "id": "kog" },
+              "team2": { "type": "team", "id": "sr" }
+            }
+          ]
+        },
+        {
+          "id": "quarterfinals",
+          "name": "Quarterfinals",
+          "matches": [
+            {
+              "match_id": "msc_2026_wc_po_3",
+              "team1": { "type": "team", "id": "flcn" },
+              "team2": { "type": "winner", "match_id": "msc_2026_wc_po_1" }
+            },
+            {
+              "match_id": "msc_2026_wc_po_4",
+              "team1": { "type": "team", "id": "a7" },
+              "team2": { "type": "winner", "match_id": "msc_2026_wc_po_2" }
+            }
+          ]
+        },
+        {
+          "id": "semifinals",
+          "name": "Semifinals",
+          "matches": [
+            {
+              "match_id": "msc_2026_wc_po_6",
+              "team1": { "type": "team", "id": "fut" },
+              "team2": { "type": "winner", "match_id": "msc_2026_wc_po_3" }
+            },
+            {
+              "match_id": "msc_2026_wc_po_5",
+              "team1": { "type": "team", "id": "huns" },
+              "team2": { "type": "winner", "match_id": "msc_2026_wc_po_4" }
+            }
+          ]
+        },
+        {
+          "id": "finals",
+          "name": "Grand Final",
+          "matches": [
+            {
+              "match_id": "msc_2026_wc_po_7",
+              "team1": { "type": "winner", "match_id": "msc_2026_wc_po_6" },
+              "team2": { "type": "winner", "match_id": "msc_2026_wc_po_5" }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
