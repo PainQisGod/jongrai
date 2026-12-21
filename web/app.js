@@ -240,6 +240,44 @@ function tickCountdowns() {
 }
 setInterval(tickCountdowns, 1000);
 
+/* ---------- ELO rating-history chart: hover (or drag a finger) to read the exact rating at that point ---------- */
+/** The scale the chart draws on: the lowest and highest rating, with 1500 always inside the range. */
+function eloScale(h) {
+  return {max: Math.max(1, ...h.map(x => x.ratingAfter)), min: Math.min(1500, ...h.map(x => x.ratingAfter))};
+}
+/** The chart's markup for a team's or country's history (oldest first), or '' when there is only one match. */
+function eloChart(h) {
+  if (h.length < 2) return '';
+  const {max, min} = eloScale(h);
+  const pts = h.map((x, i) => (i / (h.length - 1) * 100) + ',' + (100 - (x.ratingAfter - min) / (max - min || 1) * 100)).join(' ');
+  return `<div class="elo-chart"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="var(--gold)" stroke-width="1.7" vector-effect="non-scaling-stroke"/></svg>`
+    + '<i class="ec-line"></i><i class="ec-dot"></i><div class="ec-tip"></div></div>';
+}
+/** Makes the chart inside `root` answer to the pointer. `where(x)` names the competition of one history entry. */
+function eloChartBind(root, h, where) {
+  const box = root.querySelector('.elo-chart');
+  if (!box) return;
+  const {max, min} = eloScale(h), line = box.querySelector('.ec-line'), dot = box.querySelector('.ec-dot'), tip = box.querySelector('.ec-tip');
+  const fmt = n => Number(n || 0).toLocaleString(undefined, {maximumFractionDigits: 1});
+  const show = ev => {
+    const r = box.getBoundingClientRect();
+    if (!r.width) return;
+    const i = Math.max(0, Math.min(h.length - 1, Math.round((ev.clientX - r.left) / r.width * (h.length - 1))));
+    const x = h[i], px = i / (h.length - 1) * 100, py = 100 - (x.ratingAfter - min) / (max - min || 1) * 100;
+    line.style.left = dot.style.left = px + '%';
+    dot.style.top = py + '%';
+    tip.className = 'ec-tip show' + (px < 22 ? ' l' : px > 78 ? ' r' : '');
+    tip.style.left = px + '%';
+    tip.innerHTML = `<time>${esc(fmtDate(String(x.date).slice(0, 10)))}</time><strong>${fmt(x.ratingAfter)}</strong>`
+      + `<b class="elo-change ${x.change >= 0 ? 'up' : 'down'}">${x.change >= 0 ? '+' : ''}${fmt(x.change)}</b>`
+      + `<span>${esc(where(x))} · ${esc(t('elo.vs', 'vs'))} ${esc(x.opponent)} · ${esc(x.score)}</span>`;
+    box.classList.add('on');
+  };
+  box.addEventListener('pointerdown', show);
+  box.addEventListener('pointermove', show);
+  box.addEventListener('pointerleave', () => { box.classList.remove('on'); tip.classList.remove('show'); });
+}
+
 /* ---------- ELO tables: the top 10 first, more on request ---------- */
 const ELO_STEP = 10;
 /** Draws "Showing 10 of 48 · Show 10 more · Show all 48" (or "Show top 10") under an ELO table.
