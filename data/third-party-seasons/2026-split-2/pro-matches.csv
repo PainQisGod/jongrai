@@ -6,7 +6,7 @@ epl_sea_s1_rs_d1_m3,epl_sea,Season 1,1,1,evil,mmtm,2,0,finished,2026-12-21 - 15:
 epl_sea_s1_rs_d1_m4,epl_sea,Season 1,1,1,myth,nvjr,2,0,finished,2026-12-21 - 16:30 ICT,,regular,3
 epl_sea_s1_rs_d2_m1,epl_sea,Season 1,1,2,myth,rorh,2,1,finished,2026-12-22 - 12:00 ICT,,regular,3
 epl_sea_s1_rs_d2_m2,epl_sea,Season 1,1,2,mmtm,pro,0,2,finished,2026-12-22 - 13:30 ICT,,regular,3
-epl_sea_s1_rs_d2_m3,epl_sea,Season 1,1,2,nvjr,vlth,1,0,live,2026-12-22 - 15:00 ICT,,regular,3
+epl_sea_s1_rs_d2_m3,epl_sea,Season 1,1,2,nvjr,vlth,2,0,finished,2026-12-22 - 15:00 ICT,,regular,3
 epl_sea_s1_rs_d2_m4,epl_sea,Season 1,1,2,evil,vlth,,,scheduled,2026-12-22 - 16:30 ICT,,regular,3
 epl_sea_s1_rs_d3_m1,epl_sea,Season 1,1,3,ts,mmtm,,,scheduled,2026-12-23 - 12:00 ICT,,regular,3
 epl_sea_s1_rs_d3_m2,epl_sea,Season 1,1,3,nvjr,evil,,,scheduled,2026-12-23 - 13:30 ICT,,regular,3
