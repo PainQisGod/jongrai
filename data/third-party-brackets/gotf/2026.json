@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "brackets": [
+    {
+      "id": "main",
+      "name": "Playoffs",
+      "type": "single_elimination",
+      "rounds": [
+        {
+          "id": "octofinals",
+          "name": "Octofinals",
+          "matches": [
+            {
+              "match_id": "gotf_2026_po_1",
+              "team1": { "type": "team", "id": "fut" },
+              "team2": { "type": "team", "id": "ts" }
+            },
+            {
+              "match_id": "gotf_2026_po_2",
+              "team1": { "type": "team", "id": "dfyg" },
+              "team2": { "type": "team", "id": "vms" }
+            },
+            {
+              "match_id": "gotf_2026_po_3",
+              "team1": { "type": "team", "id": "gk" },
+              "team2": { "type": "team", "id": "aur" }
+            },
+            {
+              "match_id": "gotf_2026_po_4",
+              "team1": { "type": "team", "id": "rune" },
+              "team2": { "type": "team", "id": "pro" }
+            }
+          ]
+        },
+        {
+          "id": "quarterfinals",
+          "name": "Quarterfinals",
+          "matches": [
+            {
+              "match_id": "gotf_2026_po_5",
+              "team1": { "type": "team", "id": "srg" },
+              "team2": { "type": "winner", "match_id": "gotf_2026_po_1" }
+            },
+            {
+              "match_id": "gotf_2026_po_6",
+              "team1": { "type": "team", "id": "onic" },
+              "team2": { "type": "winner", "match_id": "gotf_2026_po_2" }
+            },
+            {
+              "match_id": "gotf_2026_po_7",
+              "team1": { "type": "team", "id": "flcn" },
+              "team2": { "type": "winner", "match_id": "gotf_2026_po_3" }
+            },
+            {
+              "match_id": "gotf_2026_po_8",
+              "team1": { "type": "team", "id": "btr" },
+              "team2": { "type": "winner", "match_id": "gotf_2026_po_4" }
+            }
+          ]
+        },
+        {
+          "id": "semifinals",
+          "name": "Semifinals",
+          "matches": [
+            {
+              "match_id": "gotf_2026_po_9",
+              "team1": { "type": "winner", "match_id": "gotf_2026_po_5" },
+              "team2": { "type": "winner", "match_id": "gotf_2026_po_6" }
+            },
+            {
+              "match_id": "gotf_2026_po_10",
+              "team1": { "type": "winner", "match_id": "gotf_2026_po_7" },
+              "team2": { "type": "winner", "match_id": "gotf_2026_po_8" }
+            }
+          ]
+        },
+        {
+          "id": "final",
+          "name": "Finals & Placement",
+          "matches": [
+            {
+              "match_id": "gotf_2026_po_12",
+              "team1": { "type": "winner", "match_id": "gotf_2026_po_9" },
+              "team2": { "type": "winner", "match_id": "gotf_2026_po_10" },
+              "label": "Grand Final"
+            },
+            {
+              "match_id": "gotf_2026_po_11",
+              "team1": { "type": "loser", "match_id": "gotf_2026_po_9" },
+              "team2": { "type": "loser", "match_id": "gotf_2026_po_10" },
+              "label": "Third Place"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

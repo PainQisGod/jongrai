@@ -7,8 +7,8 @@
       "type": "single_elimination",
       "rounds": [
         {
-          "id": "octafinals",
-          "name": "Octafinals",
+          "id": "octofinals",
+          "name": "Octofinals",
           "matches": [
             {
               "match_id": "msc_2026_wc_po_1",
