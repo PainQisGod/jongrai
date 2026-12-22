@@ -57,6 +57,7 @@ public final class EloRankingService {
         Map<String, ProLeagueRepository.ProTeam> clubs = new LinkedHashMap<>();
         Map<String, Set<String>> clubCompetitions = new LinkedHashMap<>();   // the club's own leagues (any tier but international)
         Map<String, Set<String>> clubEvents = new LinkedHashMap<>();         // international events it entered
+        Map<String, Set<String>> clubThirdParty = new LinkedHashMap<>();
         Map<String, ProLeagueRepository.ProTeam> clubHome = new LinkedHashMap<>(); // its first own-league registration
         Map<String, String> registrationClubs = new LinkedHashMap<>();
         Map<String, CompetitionTier> clubTier = new LinkedHashMap<>();   // the highest tier a club is registered in
@@ -71,9 +72,10 @@ public final class EloRankingService {
             clubs.putIfAbsent(club, team);
             clubTier.merge(club, tier, (a, b) -> a.ordinal() <= b.ordinal() ? a : b);
             String competitionName = league == null ? team.leagueId() : league.name();
-            (tier == CompetitionTier.INTERNATIONAL ? clubEvents : clubCompetitions)
-                    .computeIfAbsent(club, ignored -> new LinkedHashSet<>()).add(competitionName);
-            if (tier != CompetitionTier.INTERNATIONAL) clubHome.putIfAbsent(club, team);
+            Map<String, Set<String>> names = tier == CompetitionTier.INTERNATIONAL ? clubEvents
+                    : tier == CompetitionTier.THIRD_PARTY ? clubThirdParty : clubCompetitions;
+            names.computeIfAbsent(club, ignored -> new LinkedHashSet<>()).add(competitionName);
+            if (names == clubCompetitions) clubHome.putIfAbsent(club, team);
         }
 
         List<TimedMatch> ordered = new ArrayList<>();
@@ -150,9 +152,12 @@ public final class EloRankingService {
                     : Math.max(0, Duration.between(state.lastMatch, now).toDays());
             String status = state.lastMatch == null ? "unranked"
                     : inactiveDays >= INACTIVE_AFTER_DAYS ? "inactive" : "active";
-            // The League column names the club's own leagues; international events only when it has none.
+            // The League column names the club's own leagues; international events only when it has none,
+            // and third-party events only when it has neither.
             Set<String> own = clubCompetitions.getOrDefault(key, Set.of());
-            String competitionNames = String.join(" · ", own.isEmpty() ? clubEvents.getOrDefault(key, Set.of()) : own);
+            if (own.isEmpty()) own = clubEvents.getOrDefault(key, Set.of());
+            if (own.isEmpty()) own = clubThirdParty.getOrDefault(key, Set.of());
+            String competitionNames = String.join(" · ", own);
             ProLeagueRepository.ProTeam home = clubHome.getOrDefault(key, team);
             ProLeagueRepository.ProLeague league = leagues.get(home.leagueId());
             result.add(new TeamRating(key, team.id(), home.leagueId(), competitionNames.isBlank()
