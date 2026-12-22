@@ -48,6 +48,7 @@ public final class EloRankingService {
         entry("AST", ZoneOffset.ofHours(3)),
         entry("CT", ZoneOffset.ofHours(-6)),
         entry("CEST", ZoneOffset.ofHours(2)),
+        entry("KZT", ZoneOffset.ofHours(5)),
         entry("MSK", ZoneOffset.ofHours(3)));
 
     public Result calculate(ProLeagueRepository repository, Instant now) {

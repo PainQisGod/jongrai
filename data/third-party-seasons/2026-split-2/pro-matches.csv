@@ -37,3 +37,20 @@ epl_sea_s1_po_m5,epl_sea,Season 1,2,2,TBD,TBD,,,scheduled,2026-12-28 - 14:00 ICT
 epl_sea_s1_po_m6,epl_sea,Season 1,2,2,TBD,TBD,,,scheduled,2026-12-28 - 16:00 ICT,,lower semifinal,5
 epl_sea_s1_po_m7,epl_sea,Season 1,2,3,TBD,TBD,,,scheduled,2026-12-29 - 12:00 ICT,,lower final,5
 epl_sea_s1_po_m8,epl_sea,Season 1,2,3,TBD,TBD,,,scheduled,2026-12-29 - 14:30 ICT,,grand final,7
+# Games of the Future 2026
+gotf_2026_gs_1,gotf,2026,1,1,flcn,ts,2,0,forfeit,2026-08-04 - 14:00 KZT,,group,3
+gotf_2026_gs_2,gotf,2026,1,1,btr,vms,2,1,finished,2026-08-04 - 14:00 KZT,,group,3
+gotf_2026_gs_3,gotf,2026,1,1,dfyg,e7,2,1,finished,2026-08-04 - 15:55 KZT,,group,3
+gotf_2026_gs_4,gotf,2026,1,1,fut,bw,2,0,finished,2026-08-04 - 15:55 KZT,,group,3
+gotf_2026_gs_5,gotf,2026,1,1,srg,aur,2,0,finished,2026-08-04 - 17:50 KZT,,group,3
+gotf_2026_gs_6,gotf,2026,1,1,onic,pro,2,0,finished,2026-08-04 - 17:50 KZT,,group,3
+gotf_2026_gs_7,gotf,2026,1,1,mglz,rune,0,2,finished,2026-08-04 - 19:45 KZT,,group,3
+gotf_2026_gs_8,gotf,2026,1,1,gk,a7,2,0,finished,2026-08-04 - 19:45 KZT,,group,3
+gotf_2026_gs_9,gotf,2026,1,2,ts,e7,2,0,finished,2026-08-05 - 14:00 KZT,,group,3
+gotf_2026_gs_10,gotf,2026,1,2,vms,bw,2,0,finished,2026-08-05 - 14:00 KZT,,group,3
+gotf_2026_gs_11,gotf,2026,1,2,flcn,dfyg,2,1,finished,2026-08-05 - 15:55 KZT,,group,3
+gotf_2026_gs_12,gotf,2026,1,2,btr,fut,2,0,finished,2026-08-05 - 15:55 KZT,,group,3
+gotf_2026_gs_13,gotf,2026,1,2,aur,mglz,2,0,finished,2026-08-05 - 17:50 KZT,,group,3
+gotf_2026_gs_14,gotf,2026,1,2,pro,a7,2,0,finished,2026-08-05 - 17:50 KZT,,group,3
+gotf_2026_gs_15,gotf,2026,1,2,srg,rune,2,1,finished,2026-08-05 - 19:45 KZT,,group,3
+gotf_2026_gs_16,gotf,2026,1,2,onic,gk,2,0,finished,2026-08-05 - 19:45 KZT,,group,3
