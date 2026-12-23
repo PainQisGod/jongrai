@@ -1,0 +1,19 @@
+match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp,stage,stage_group
+tyac_s5_gs_m1,tyac,Season 5,1,1,rvz,eye,0,2,finished,2026-06-20 - 11:00 ICT,,group,3
+tyac_s5_gs_m2,tyac,Season 5,1,1,eye,axe,2,0,finished,2026-06-20 - 12:30 ICT,,group,3
+tyac_s5_gs_m3,tyac,Season 5,1,1,axe,ggwp,2,0,finished,2026-06-20 - 14:00 ICT,,group,3
+tyac_s5_gs_m4,tyac,Season 5,1,1,ggwp,rvz,0,2,finished,2026-06-20 - 15:30 ICT,,group,3
+tyac_s5_gs_m5,tyac,Season 5,1,1,rvz,axe,2,0,finished,2026-06-20 - 17:00 ICT,,group,3
+tyac_s5_gs_m6,tyac,Season 5,1,1,ggwp,eye,0,2,finished,2026-06-20 - 18:30 ICT,,group,3
+tyac_s5_gs_m7,tyac,Season 5,1,2,iq,tdn,2,1,finished,2026-06-21 - 11:00 ICT,,group,3
+tyac_s5_gs_m8,tyac,Season 5,1,2,tdn,swrd,2,0,finished,2026-06-21 - 12:30 ICT,,group,3
+tyac_s5_gs_m9,tyac,Season 5,1,2,swrd,rg,0,2,finished,2026-06-21 - 14:00 ICT,,group,3
+tyac_s5_gs_m10,tyac,Season 5,1,2,rg,iq,0,2,finished,2026-06-21 - 15:30 ICT,,group,3
+tyac_s5_gs_m11,tyac,Season 5,1,2,iq,swrd,2,0,finished,2026-06-21 - 17:00 ICT,,group,3
+tyac_s5_gs_m12,tyac,Season 5,1,2,rg,tdn,2,0,finished,2026-06-21 - 18:30 ICT,,group,3
+tyac_s5_po_m1,tyac,Season 5,2,1,rg,axe,3,0,finished,2026-06-26 - 13:00 ICT,,quarterfinal,5
+tyac_s5_po_m2,tyac,Season 5,2,1,rvz,tdn,3,2,finished,2026-06-26 - 16:00 ICT,,quarterfinal,5
+tyac_s5_po_m3,tyac,Season 5,2,2,eye,rg,3,0,finished,2026-06-27 - 13:00 ICT,,semifinal,5
+tyac_s5_po_m4,tyac,Season 5,2,2,iq,rvz,1,3,finished,2026-06-27 - 16:00 ICT,,semifinal,5
+tyac_s5_po_m5,tyac,Season 5,2,3,rg,iq,0,3,finished,2026-06-28 - 13:00 ICT,,third place,5
+tyac_s5_po_m6,tyac,Season 5,2,3,eye,rvz,3,2,finished,2026-06-28 - 16:00 ICT,,grand final,5

@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "brackets": [
+    {
+      "id": "main",
+      "name": "Playoffs",
+      "type": "single_elimination",
+      "rounds": [
+        {
+          "id": "quarterfinals",
+          "name": "Quarterfinals",
+          "matches": [
+            {
+              "match_id": "tyac_s5_po_m1",
+              "team1": { "type": "team", "id": "rg" },
+              "team2": { "type": "team", "id": "axe" }
+            },
+            {
+              "match_id": "tyac_s5_po_m2",
+              "team1": { "type": "team", "id": "rvz" },
+              "team2": { "type": "team", "id": "tdn" }
+            }
+          ]
+        },
+        {
+          "id": "semifinals",
+          "name": "Semifinals",
+          "matches": [
+            {
+              "match_id": "tyac_s5_po_m3",
+              "team1": { "type": "team", "id": "eye" },
+              "team2": { "type": "winner", "match_id": "tyac_s5_po_m1" }
+            },
+            {
+              "match_id": "tyac_s5_po_m4",
+              "team1": { "type": "team", "id": "iq" },
+              "team2": { "type": "winner", "match_id": "tyac_s5_po_m2" }
+            }
+          ]
+        },
+        {
+          "id": "finals",
+          "name": "Finals & Placement",
+          "matches": [
+            {
+              "match_id": "tyac_s5_po_m6",
+              "team1": { "type": "winner", "match_id": "tyac_s5_po_m3" },
+              "team2": { "type": "winner", "match_id": "tyac_s5_po_m4" },
+              "label": "Grand Final"
+            },
+            {
+              "match_id": "tyac_s5_po_m5",
+              "team1": { "type": "loser", "match_id": "tyac_s5_po_m3" },
+              "team2": { "type": "loser", "match_id": "tyac_s5_po_m4" },
+              "label": "Third Place"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

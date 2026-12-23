@@ -1,0 +1,9 @@
+team_id,league_id,season,name,short_name,logo,founded,city,coach,status,group,club_id
+rvz,tyac,Season 5,Team RVZ,RVZ,Team_RVZ.png,,,,active,A,team_rvz
+eye,tyac,Season 5,Evil Eye Esports,EYE,Evil_Eye_Esports.png,,,,active,A,evil_eye_esports
+iq,tyac,Season 5,IQ x Shark,IQ,Shark_The_Best.png,,,,active,B,iq_x_shark
+tdn,tyac,Season 5,Team TDN,TDN,Team_TDN.png,,,,active,B,team_tdn
+axe,tyac,Season 5,Anxiety Esports,AXE,TY_Media_Academy.png,,,,active,A,anxiety_esports
+ggwp,tyac,Season 5,GGWP Esports,GGWP,TY_Media_Academy.png,,,,active,A,ggwp_esports
+swrd,tyac,Season 5,Sword Cronicles,SWRD,TY_Media_Academy.png,,,,active,B,sword_cronicles
+rg,tyac,Season 5,Team Revenge,RG,TY_Media_Academy.png,,,,active,B,team_revenge

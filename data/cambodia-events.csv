@@ -3,3 +3,4 @@
 # status: active, completed, upcoming. points_rule uses the pro-leagues.csv syntax.
 # k_factor: ignored here, Cambodian events are unrated.
 league_id,name,region,country,season,year,status,logo,points_rule,k_factor
+tyac,T.Y Media Academy,Southeast Asia,Cambodia,Season 5,2026,completed,TY_Media_Academy.png,2-0=3:0;2-1=2:1
