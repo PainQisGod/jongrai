@@ -1,0 +1,12 @@
+team_id,league_id,season,name,short_name,logo,founded,city,coach,status,group,club_id
+# MPL Cambodia Season 10
+cfu,mpl_kh,Season 10,CFU Gaming,CFU,CFU_Gaming.png,,,,active,,cfu_gaming
+gxl,mpl_kh,Season 10,Galaxy Legends,GXL,Galaxy_Legends.png,,,,active,,galaxy_legends
+pro,mpl_kh,Season 10,PRO Esports,PRO,PRO_Esports.png,,,,active,,pro_esports
+flkh,mpl_kh,Season 10,Team Flash KH,FLKH,Team_Flash.png,,,,active,,team_flash_kh
+val,mpl_kh,Season 10,Valhalla,VAL,Valhalla.png,,,,active,,valhalla
+sys,mpl_kh,Season 10,See You Soon,SYS,See_You_Soon.png,,,,active,,see_you_soon
+duck,mpl_kh,Season 10,Duck Rice Esports,DUCK,Duck_Rice_Esports.png,,,,active,,duck_rice_esports
+vgr,mpl_kh,Season 10,Vigor Apex,VGR,Vigor_Apex.png,,,,active,,vigor_apex
+eye,mpl_kh,Season 10,Evil Eye Esports,EYE,Evil_Eye_Esports.png,,,,active,,evil_eye_esports
+gxp,mpl_kh,Season 10,Queen Phoenix,QP,Galaxy_Phoenix.png,,,,active,,queen_phoenix

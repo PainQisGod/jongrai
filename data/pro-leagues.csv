@@ -20,13 +20,22 @@
 # Sources: mplcambodia.com (official MPL KH site) and Liquipedia, verified 2026-10-11.
 league_id,name,region,country,season,year,status,logo,points_rule
 mpl_kh,MPL Cambodia,Southeast Asia,Cambodia,Season 11,2026,completed,MPL_Cambodia.png
+mpl_kh,MPL Cambodia,Southeast Asia,Cambodia,Season 10,2026,completed,MPL_Cambodia.png
 mpl_ph,MPL Philippines,Southeast Asia,Philippines,Season 18,2026,completed,MPL_Philippines.png
-mpl_my,MPL Malaysia,Southeast Asia,Malaysia,Season 18,2026,completed,MPL_Malaysia.png
+mpl_ph,MPL Philippines,Southeast Asia,Philippines,Season 17,2026,completed,MPL_Philippines.png
 mpl_id,MPL Indonesia,Southeast Asia,Indonesia,Season 18,2026,completed,MPL_Indonesia.png
-msl_mm,MSL Myanmar,Southeast Asia,Myanmar,Season 4,2026,completed,MSL_Myanmar.png
-mtc,MTC Türkiye Championship,Europe,Türkiye,Season 8,2026,completed,MTC.png,2-0=3:0;2-1=2:1
-mcc,MLBB Continental Championship,Europe,EECA,Season 8,2026,completed,MCC.png,2-0=3:0;2-1=2:1
-mpl_mena,MPL MENA,Middle East & North Africa,MENA,Season 10,2026,completed,MPL_MENA.png,2-0=3:0;2-1=2:1;tiebreak=gd>h2h
+mpl_id,MPL Indonesia,Southeast Asia,Indonesia,Season 17,2026,completed,MPL_Indonesia.png
+mpl_my,MPL Malaysia,Southeast Asia,Malaysia,Season 18,2026,completed,MPL_Malaysia.png
+mpl_my,MPL Malaysia,Southeast Asia,Malaysia,Season 17,2026,completed,MPL_Malaysia.png
 mpl_sg,MPL Singapore,Southeast Asia,Singapore,Season 12,2026,completed,MPL_Singapore.png,2-0=3:0;draw=1
+mpl_sg,MPL Singapore,Southeast Asia,Singapore,Season 11,2026,completed,MPL_Singapore.png,
+msl_mm,MSL Myanmar,Southeast Asia,Myanmar,Season 4,2026,completed,MSL_Myanmar.png
+msl_mm,MSL Myanmar,Southeast Asia,Myanmar,Season 3,2026,completed,MSL_Myanmar.png
+mtc,MTC Türkiye Championship,Europe,Türkiye,Season 8,2026,completed,MTC.png,2-0=3:0;2-1=2:1
+mtc,MTC Türkiye Championship,Europe,Türkiye,Season 7,2026,completed,MTC.png,2-0=3:0;draw=1
+mcc,MLBB Continental Championship,Europe,EECA,Season 8,2026,completed,MCC.png,2-0=3:0;2-1=2:1
+mcc,MLBB Continental Championship,Europe,EECA,Season 7,2026,completed,MCC.png,
+mpl_mena,MPL MENA,Middle East & North Africa,MENA,Season 10,2026,completed,MPL_MENA.png,2-0=3:0;2-1=2:1;tiebreak=gd>h2h
+mpl_mena,MPL MENA,Middle East & North Africa,MENA,Season 9,2026,completed,MPL_MENA.png,2-0=3:0;2-1=2:1;tiebreak=gd>h2h
 cnm,China Masters,East Asia,China,Season 3,2026,completed,MLBB_China_Master.png,tiebreak=gd>h2h
 ncl,ESN National Championship,East Asia,Mongolia,Season 1,2026,completed,ESN_National_Championship.png,tiebreak=gd>h2h
