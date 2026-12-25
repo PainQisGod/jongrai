@@ -464,6 +464,8 @@ public final class SelfCheck {
             double[] even = MatchPredictor.series(0.5, 2);
             check(even[0] == 0.25 && even[1] == 0.5 && even[2] == 0.25 && Math.abs(MatchPredictor.series(0.6, 3)[0] - 0.648) < 1e-9,
                     "a map chance turns into the right series chance, with draws in an even best-of");
+            check(new LeagueReputationService().calculate(repo).stream().allMatch(l -> l.score() >= 0),
+                    "league reputation never goes below zero");
             Path proMatches = dir.resolve("pro-seasons").resolve("2026-split-1").resolve("pro-matches.csv");
             Files.writeString(proMatches, Files.readString(proMatches)
                     + "p1_2,p1,S1,1,2,a,b,3,5,completed,2026-01-06 - 10:00 ICT,,grand final,9,\n");

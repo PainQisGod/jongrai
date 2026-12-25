@@ -85,6 +85,7 @@ public class WebServer {
             Map.entry("/elo", "elo.html"),
             Map.entry("/league/elo", "elo.html"),
             Map.entry("/league/elo/nation", "nation-elo.html"),
+            Map.entry("/league/elo/leagues", "league-reputation.html"),
             Map.entry("/league/international", "international.html"),
             Map.entry("/league/nation", "nation.html"),
             Map.entry("/league/development", "development.html"),
@@ -746,7 +747,7 @@ public class WebServer {
         if (DRAFT_PATHS.contains(path)) CURRENT.set(sessionFor(ex).draft);
         switch (path) {
             case "/" -> servePage(ex, "home.html");
-            case "/home", "/heroes", "/league", "/elo", "/league/elo", "/league/elo/nation", "/league/international", "/league/nation", "/league/development", "/league/third-party", "/league/cambodia", "/international", "/nation", "/nation/elo", "/draft", "/about", "/admin", "/items", "/news", "/index.html" -> servePage(ex, PAGES.get(path));
+            case "/home", "/heroes", "/league", "/elo", "/league/elo", "/league/elo/nation", "/league/elo/leagues", "/league/international", "/league/nation", "/league/development", "/league/third-party", "/league/cambodia", "/international", "/nation", "/nation/elo", "/draft", "/about", "/admin", "/items", "/news", "/index.html" -> servePage(ex, PAGES.get(path));
             case "/app.js", "/kit.css", "/kit.js", "/pages.css" -> serveFile(ex, "web", path.substring(1), false);
             case "/api/meta" -> sendJson(ex, 200, "{\"patch\":" + Json.str(HeroRepository.PATCH) + ",\"updated\":" + Json.str(HeroRepository.DATA_DATE)
                     + ",\"heroes\":" + pool.size() + ",\"items\":" + gear.items().size() + "}");
@@ -763,6 +764,7 @@ public class WebServer {
             case "/api/national-competitions" -> sendJson(ex, 200, nationalJson(WebServer::nationalCompetitionsJson));
             case "/api/national-events" -> sendJson(ex, 200, nationalJson(n -> nationalEventsJson(n)));
             case "/api/national-feed" -> sendJson(ex, 200, nationalJson(WebServer::nationalFeedJson));
+            case "/api/league-reputation" -> sendJson(ex, 200, leagueReputationJson());
             case "/api/nation-elo" -> sendJson(ex, 200, nationEloRankingJson());
             case "/api/nation-elo/history" -> sendJson(ex, 200, nationEloHistoryJson(q.getOrDefault("country", "")));
             case "/api/teams" -> sendJson(ex, 200, teamsJson(q.getOrDefault("league", ""), q.getOrDefault("season", "")));
@@ -932,6 +934,22 @@ public class WebServer {
         return eloResult().history().getOrDefault(teamKey,List.of()).stream().map(h -> String.format(Locale.ROOT,
                 "{\"matchId\":%s,\"date\":%s,\"opponent\":%s,\"leagueName\":%s,\"leagueId\":%s,\"score\":%s,\"ratingBefore\":%.2f,\"ratingAfter\":%.2f,\"change\":%.2f,\"mapsWon\":%d,\"mapsLost\":%d,\"tier\":%s,\"kFactor\":%.1f}",
                 Json.str(h.matchId()),Json.str(h.date().toString()),Json.str(h.opponent()),Json.str(h.leagueName()),Json.str(h.leagueId()),Json.str(h.score()),h.ratingBefore(),h.ratingAfter(),h.change(),h.mapsWon(),h.mapsLost(),Json.str(h.tier()),h.kFactor())).collect(Collectors.joining(",", "[", "]"));
+    }
+
+    private static String leagueReputationJson() {
+        return new LeagueReputationService().calculate(pro).stream().map(l -> String.format(Locale.ROOT,
+                "{\"rank\":%d,\"id\":%s,\"name\":%s,\"score\":%.2f,\"wins\":%d,\"draws\":%d,\"losses\":%d,\"titles\":%d,\"years\":%s,\"clubs\":%s}",
+                l.rank(), Json.str(l.id()), Json.str(l.name()), l.score(), l.wins(), l.draws(), l.losses(), l.titles(),
+                l.years().stream().map(y -> String.format(Locale.ROOT, "{\"year\":%d,\"points\":%.2f,\"teams\":%d,\"weight\":%.2f}",
+                        y.year(), y.points(), y.teams(), y.weight())).collect(Collectors.joining(",", "[", "]")),
+                l.clubs().stream().map(c -> String.format(Locale.ROOT, "{\"name\":%s,\"logo\":%s,\"points\":%.2f,\"events\":%s}",
+                        Json.str(c.name()), Json.str(c.logo()), c.points(),
+                        c.events().stream().map(e -> String.format(Locale.ROOT,
+                                "{\"event\":%s,\"year\":%d,\"wins\":%d,\"draws\":%d,\"losses\":%d,\"finish\":%s,\"points\":%.2f}",
+                                Json.str(e.event()), e.year(), e.wins(), e.draws(), e.losses(), Json.str(e.finish()), e.points()))
+                                .collect(Collectors.joining(",", "[", "]"))))
+                        .collect(Collectors.joining(",", "[", "]"))))
+                .collect(Collectors.joining(",", "[", "]"));
     }
 
     private static NationEloRankingService.Result nationEloResult() throws IOException {

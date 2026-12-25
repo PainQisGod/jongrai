@@ -45,12 +45,13 @@ async function shell(current) {
         </nav>
       </div>`);
     if (elo) {
-      const nation = current === '/league/elo/nation';
+      const nation = current === '/league/elo/nation', leagueRep = current === '/league/elo/leagues';
       document.querySelector('.section-nav').insertAdjacentHTML('afterend', `
         <div class="section-nav page" aria-label="ELO ranking sections">
           <nav class="section-nav-inner">
-            <a href="/elo" ${!nation ? 'aria-current="page"' : ''}>${esc(t('subnav.clubElo', 'Club ELO'))}</a>
+            <a href="/elo" ${!nation && !leagueRep ? 'aria-current="page"' : ''}>${esc(t('subnav.clubElo', 'Club ELO'))}</a>
             <a href="/league/elo/nation" ${nation ? 'aria-current="page"' : ''}>${esc(t('subnav.nationElo', 'Nation ELO'))}</a>
+            <a href="/league/elo/leagues" ${leagueRep ? 'aria-current="page"' : ''}>${esc(t('subnav.leagueRep', 'League Reputation'))}</a>
           </nav>
         </div>`);
     }

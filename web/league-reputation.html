@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>League Reputation - Jongrai</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="/kit.css">
+    <link rel="stylesheet" href="/pages.css">
+    <link rel="stylesheet" href="/css/elo.css">
+  </head>
+  <body class="sub-page">
+    <main class="wrap elo-page page">
+      <header class="page-hero"><p class="eyebrow"><span data-i18n="lr.eyebrow">ON THE INTERNATIONAL STAGE</span></p>
+      <div class="elo-heading"><div><h2><span data-i18n="lr.title">League Reputation</span></h2></div></div></header>
+      <section class="elo-section">
+        <div class="elo-section-head"><div>
+          <h3><span data-i18n="elo.leaderboard">Leaderboard</span></h3>
+          <p><span data-i18n="lr.desc">How well each league's clubs do against the rest of the world. Tap a league to see who earned what.</span></p>
+        </div></div>
+        <div id="lrRows" class="lr-rows"><p class="elo-empty" data-i18n="lr.loading">Loading leagues…</p></div>
+      </section>
+      <p class="elo-method"><span data-i18n="lr.method">Series win against another league 2 · level series 1 · playoffs +3 · final +3 more · champion +4 more. Weight: M World ×1.5, MSC ×1.2, other events ×1, wildcards ×0.5. A year's score is the league's points divided by the clubs it sent. Last year counts 60%, the year before 30%. Playoff, final and champion points need a mixed field: a regional qualifier only scores series against other leagues.</span></p>
+    </main>
+    <script src="/app.js"></script>
+    <script src="/kit.js"></script>
+    <script src="/js/league-reputation.js"></script>
+  </body>
+</html>
