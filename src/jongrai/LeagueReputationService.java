@@ -30,10 +30,10 @@ public final class LeagueReputationService {
     public record ClubPoints(String name, String logo, double points, List<EventPoints> events) {}
     /** teams counts the clubs sent in that year; weight is how much the year still counts. */
     public record YearPoints(int year, double points, int teams, double weight) {}
-    public record LeagueRow(int rank, String id, String name, double score, int wins, int draws, int losses, int titles,
+    public record LeagueRow(int rank, String id, String name, String logo, double score, int wins, int draws, int losses, int titles,
                             List<YearPoints> years, List<ClubPoints> clubs) {}
 
-    private record Home(String id, String name) {}
+    private record Home(String id, String name, String logo) {}
 
     private static final class Tally {
         String event, finish = "";
@@ -153,12 +153,12 @@ public final class LeagueReputationService {
                 years.add(new YearPoints(e.getKey(), e.getValue()[0], (int) e.getValue()[1], weight));
             }
             clubRows.sort(Comparator.comparingDouble(ClubPoints::points).reversed().thenComparing(ClubPoints::name));
-            rows.add(new LeagueRow(0, home.id(), home.name(), score, wins, draws, losses, titles, years, clubRows));
+            rows.add(new LeagueRow(0, home.id(), home.name(), home.logo(), score, wins, draws, losses, titles, years, clubRows));
         });
         rows.sort(Comparator.comparingDouble(LeagueRow::score).reversed().thenComparing(LeagueRow::name));
         List<LeagueRow> ranked = new ArrayList<>();
         for (LeagueRow r : rows) {
-            ranked.add(new LeagueRow(ranked.size() + 1, r.id(), r.name(), r.score(), r.wins(), r.draws(), r.losses(),
+            ranked.add(new LeagueRow(ranked.size() + 1, r.id(), r.name(), r.logo(), r.score(), r.wins(), r.draws(), r.losses(),
                     r.titles(), r.years(), r.clubs()));
         }
         return ranked;
@@ -172,13 +172,13 @@ public final class LeagueReputationService {
         Map<String, Home> homes = new HashMap<>();
         for (ProLeagueRepository.ProLeague league : repository.competitions(CompetitionTier.PRO)) {
             for (ProLeagueRepository.ProTeam t : repository.teamsInLeague(league.id(), league.season())) {
-                homes.putIfAbsent(key(t), new Home(league.id(), league.name()));
+                homes.putIfAbsent(key(t), new Home(league.id(), league.name(), league.logo()));
             }
         }
         Map<String, Home> circuits = Map.of(
-                "mct_amer", new Home("region_amer", "Americas"),
-                "mct_sea", new Home("region_sea", "Southeast Asia (no pro league)"),
-                "mct_ea", new Home("region_ea", "East Asia (no pro league)"));
+                "mct_amer", new Home("region_amer", "Americas", "MCT_AMER.png"),
+                "mct_sea", new Home("region_sea", "Southeast Asia (no pro league)", "MCT_SEA.png"),
+                "mct_ea", new Home("region_ea", "East Asia (no pro league)", "MCT_EA.png"));
         for (ProLeagueRepository.ProLeague event : repository.competitions(CompetitionTier.INTERNATIONAL)) {
             Home circuit = circuits.get(event.id());
             if (circuit == null) continue;

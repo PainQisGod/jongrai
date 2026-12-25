@@ -10,7 +10,7 @@ function lrClub(c,i){
 function lrLeague(l){
  const sum=l.years.map(y=>`${y.year}: ${t('lr.sum','{p} points ÷ {n} clubs',{p:lrNum(y.points),n:y.teams})}${y.weight<1?' × '+Math.round(y.weight*100)+'%':''}`).join(' · ');
  const record=`${l.wins}${l.draws?'–'+l.draws:''}–${l.losses}`;
- return `<details class="lr-league"><summary><span class="lr-rank">${l.rank}</span><span class="lr-name"><strong>${esc(l.name)}</strong><small>${esc(t('lr.record','Series against other leagues: {r}',{r:record}))}${l.titles?' · '+'🏆'.repeat(l.titles):''}</small></span><span class="lr-score">${lrNum(l.score)}</span></summary>
+ return `<details class="lr-league"><summary><span class="lr-rank">${l.rank}</span>${l.logo?`<img class="lr-logo" src="/leagues/${encodeURIComponent(l.logo)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:'<span></span>'}<span class="lr-name"><strong>${esc(l.name)}</strong><small>${esc(t('lr.record','Series against other leagues: {r}',{r:record}))}${l.titles?' · '+'🏆'.repeat(l.titles):''}</small></span><span class="lr-score">${lrNum(l.score)}</span></summary>
   <div class="lr-body"><p>${esc(sum)}</p>${l.clubs.map(lrClub).join('')}</div></details>`;
 }
 (async()=>{

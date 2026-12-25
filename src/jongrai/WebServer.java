@@ -938,8 +938,8 @@ public class WebServer {
 
     private static String leagueReputationJson() {
         return new LeagueReputationService().calculate(pro).stream().map(l -> String.format(Locale.ROOT,
-                "{\"rank\":%d,\"id\":%s,\"name\":%s,\"score\":%.2f,\"wins\":%d,\"draws\":%d,\"losses\":%d,\"titles\":%d,\"years\":%s,\"clubs\":%s}",
-                l.rank(), Json.str(l.id()), Json.str(l.name()), l.score(), l.wins(), l.draws(), l.losses(), l.titles(),
+                "{\"rank\":%d,\"id\":%s,\"name\":%s,\"logo\":%s,\"score\":%.2f,\"wins\":%d,\"draws\":%d,\"losses\":%d,\"titles\":%d,\"years\":%s,\"clubs\":%s}",
+                l.rank(), Json.str(l.id()), Json.str(l.name()), Json.str(l.logo()), l.score(), l.wins(), l.draws(), l.losses(), l.titles(),
                 l.years().stream().map(y -> String.format(Locale.ROOT, "{\"year\":%d,\"points\":%.2f,\"teams\":%d,\"weight\":%.2f}",
                         y.year(), y.points(), y.teams(), y.weight())).collect(Collectors.joining(",", "[", "]")),
                 l.clubs().stream().map(c -> String.format(Locale.ROOT, "{\"name\":%s,\"logo\":%s,\"points\":%.2f,\"events\":%s}",
