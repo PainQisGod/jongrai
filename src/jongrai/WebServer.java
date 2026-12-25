@@ -1149,13 +1149,26 @@ public class WebServer {
     }
 
     private static String matchesJson(List<ProLeagueRepository.ProMatch> source) {
+        // Ratings are only worked out when the list has something left to play.
+        MatchPredictor predictor = source.stream().anyMatch(m -> m.status().equalsIgnoreCase("scheduled"))
+                ? new MatchPredictor(pro, eloResult()) : null;
         return source.stream()
                 .map(m -> String.format(Locale.ROOT,
-                        "{\"id\":%s,\"leagueId\":%s,\"season\":%s,\"week\":%d,\"day\":%d,\"team1Id\":%s,\"team2Id\":%s,\"team1Score\":%d,\"team2Score\":%d,\"status\":%s,\"scheduledTime\":%s,\"completedTime\":%s,\"matchType\":%s,\"bestOf\":%d,\"mvp\":%s,\"stage\":%s,\"stageGroup\":%s}",
+                        "{\"id\":%s,\"leagueId\":%s,\"season\":%s,\"week\":%d,\"day\":%d,\"team1Id\":%s,\"team2Id\":%s,\"team1Score\":%d,\"team2Score\":%d,\"status\":%s,\"scheduledTime\":%s,\"completedTime\":%s,\"matchType\":%s,\"bestOf\":%d,\"mvp\":%s,\"stage\":%s,\"stageGroup\":%s%s}",
                         Json.str(m.id()), Json.str(m.leagueId()), Json.str(m.season()), m.week(), m.day(),
                         Json.str(m.team1Id()), Json.str(m.team2Id()), m.team1Score(), m.team2Score(),
-                        Json.str(m.status()), Json.str(m.scheduledTime()), Json.str(m.completedTime()), Json.str(m.matchType()), m.bestOf(), Json.str(m.mvp()), Json.str(m.stage()), Json.str(m.stageGroup())))
+                        Json.str(m.status()), Json.str(m.scheduledTime()), Json.str(m.completedTime()), Json.str(m.matchType()), m.bestOf(), Json.str(m.mvp()), Json.str(m.stage()), Json.str(m.stageGroup()),
+                        predictionJson(predictor == null ? null : predictor.predict(m))))
                 .collect(Collectors.joining(",", "[", "]"));
+    }
+
+    /** The extra ,"prediction":{...} property of an upcoming match, or nothing. */
+    private static String predictionJson(MatchPredictor.Prediction p) {
+        if (p == null) return "";
+        return String.format(Locale.ROOT,
+                ",\"prediction\":{\"team1\":%.4f,\"draw\":%.4f,\"team2\":%.4f,\"rating1\":%.1f,\"rating2\":%.1f,\"form1\":%s,\"form2\":%s,\"h2h\":[%d,%d,%d],\"limited\":%b}",
+                p.team1(), p.draw(), p.team2(), p.rating1(), p.rating2(), Json.str(p.form1()), Json.str(p.form2()),
+                p.h2hWins1(), p.h2hWins2(), p.h2hDraws(), p.limited());
     }
 
     private static String draftsJson(String leagueId, String season, String matchId) {

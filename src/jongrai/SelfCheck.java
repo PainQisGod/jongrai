@@ -455,6 +455,15 @@ public final class SelfCheck {
             check(bHistory.stream().anyMatch(h -> h.leagueId().equals("t1") && h.kFactor() == 12 && h.tier().equals("third-party"))
                             && bHistory.stream().anyMatch(h -> h.leagueId().equals("t2") && h.kFactor() == 20),
                     "third-party series use K 12, or the event's own k_factor");
+            MatchPredictor predictor = new MatchPredictor(repo, elo);
+            MatchPredictor.Prediction odds = predictor.predict(new ProLeagueRepository.ProMatch("p1_9", "p1", "S1", 1, 3,
+                    "a", "b", -1, -1, "scheduled", "2026-02-02 - 10:00 ICT", "", "regular", 3, "", "", ""));
+            check(odds != null && odds.team1() > 0.5 && odds.draw() == 0 && Math.abs(odds.team1() + odds.team2() - 1) < 1e-9
+                            && odds.h2hWins1() >= 1 && odds.form1().contains("W"),
+                    "an upcoming series favours the higher-rated club that won the last meeting");
+            double[] even = MatchPredictor.series(0.5, 2);
+            check(even[0] == 0.25 && even[1] == 0.5 && even[2] == 0.25 && Math.abs(MatchPredictor.series(0.6, 3)[0] - 0.648) < 1e-9,
+                    "a map chance turns into the right series chance, with draws in an even best-of");
             Path proMatches = dir.resolve("pro-seasons").resolve("2026-split-1").resolve("pro-matches.csv");
             Files.writeString(proMatches, Files.readString(proMatches)
                     + "p1_2,p1,S1,1,2,a,b,3,5,completed,2026-01-06 - 10:00 ICT,,grand final,9,\n");

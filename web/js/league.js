@@ -333,9 +333,9 @@ function renderMatches(data,drafts){
   const at=m.status==='scheduled'?matchEpoch(m.scheduledTime):NaN;
   const tag=done?'':!isNaN(at)&&at>Date.now()-6*3600e3?`<span class="mrow-cd" data-start="${at}">${esc(countdownShort(at-Date.now()))}</span>`:`<span class="mrow-status ${STATUS_CLS[m.status]||''}">${esc(statusTxt(m.status))}</span>`;
   const open=draftMatchIds.has(m.id);
-  return `<div class="mrow${open?' has-draft':''}" id="match-${esc(m.id)}"${open?` data-match="${esc(m.id)}" role="button" tabindex="0" title="${esc(t('pl.openDraft','Open the draft'))}"`:''}>
+  return `<div class="mrow${open?' has-draft':''}${m.prediction?' has-odds':''}" id="match-${esc(m.id)}"${open?` data-match="${esc(m.id)}" role="button" tabindex="0" title="${esc(t('pl.openDraft','Open the draft'))}"`:''}>
    ${rowWhen(m.scheduledTime)}${matchTeam(m.team1Id,'l '+s1)}<div class="mrow-score">${score}</div>${matchTeam(m.team2Id,'r '+s2)}
-   <div class="mrow-meta">${round?`<span class="mrow-round">${esc(round)}</span>`:''}${bo?`<span class="mrow-bo">${bo}</span>`:''}${done&&COMPETITION_CONFIG.unrated?`<span class="mrow-unrated" title="${esc(t('pl.unratedT','Cambodian events do not change Club ELO'))}">${esc(t('pl.unrated','Unrated'))}</span>`:''}${tag}${open?'<span class="mrow-go" aria-hidden="true">›</span>':''}</div>
+   <div class="mrow-meta">${round?`<span class="mrow-round">${esc(round)}</span>`:''}${bo?`<span class="mrow-bo">${bo}</span>`:''}${done&&COMPETITION_CONFIG.unrated?`<span class="mrow-unrated" title="${esc(t('pl.unratedT','Cambodian events do not change Club ELO'))}">${esc(t('pl.unrated','Unrated'))}</span>`:''}${tag}${open?'<span class="mrow-go" aria-hidden="true">›</span>':''}</div>${oddsBlock(m.prediction)}
   </div>`;
  };
  const days=(items,sub)=>byDay(items,m=>m.scheduledTime).map(([day,ms])=>`<div class="mday-group">${dayHead(day,sub(ms[0]))}<div class="mrows">${ms.map(row).join('')}</div></div>`).join('');
@@ -344,6 +344,21 @@ function renderMatches(data,drafts){
   +section(t('pl.groupStage','Group Stage'),groupStage,()=>'')
   +extraStages.map(st=>section(st,data.filter(m=>(m.stage||'').trim()===st).sort(byTime),()=>'')).join('')
   +section(t('pl.playoffs','Playoffs'),playoffs,()=>'');
+}
+// Win chance of an upcoming match, worked out by the server: a split bar, then what it rests on.
+function oddsBlock(p){
+ if(!p)return '';
+ let a=Math.round(p.team1*100), d=Math.round(p.draw*100), b=100-a-d;
+ const form=f=>f?[...f].map(c=>`<i class="f${c}">${c}</i>`).join(''):'–';
+ const h=p.h2h, met=h[0]+h[1]+h[2];
+ const part=(label,x,y)=>`<span class="od-x">${x}</span><span class="od-k">${esc(label)}</span><span class="od-y">${y}</span>`;
+ return `<details class="mrow-odds"><summary title="${esc(t('pl.odds.why','What this is based on'))}">
+   <b class="${a>=b?'fav':''}">${a}%</b><span class="od-bar"><i style="width:${a}%"></i><i class="od-d" style="width:${d}%"></i><i style="width:${b}%"></i></span><b class="${b>a?'fav':''}">${b}%</b>
+   <small>${esc(t('pl.odds.title','Win chance'))}${d?` · ${esc(t('pl.odds.draw','Draw {p}%',{p:d}))}`:''}</small></summary>
+  <div class="od-grid">${part(t('pl.odds.elo','Elo rating'),Math.round(p.rating1).toLocaleString(),Math.round(p.rating2).toLocaleString())
+   +part(t('pl.odds.form','Last 5 series'),form(p.form1),form(p.form2))
+   +(met?part(t('pl.odds.h2h','Head to head'),h[0],h[1]):'')}</div>
+  <p>${esc(p.limited?t('pl.odds.limited','One of these teams has very few rated games, so treat this as a rough guess.'):t('pl.odds.note','An estimate from past results. It does not know about roster changes or the draft.'))}</p></details>`;
 }
 // Show one match from a link: open the Matches tab, scroll to its row and let it glow for a moment.
 function focusMatch(id){
