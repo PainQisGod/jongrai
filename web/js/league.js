@@ -443,11 +443,11 @@ function gameBlock(d,leftId,matchMvp){
 }
 // The Draft Analysis engine's rating of a recorded game (rating.blue = Blue's edge, rating.cats = [Blue share, Blue, Red]).
 const RATE_CATS=[['counters','Counters'],['meta','Meta power'],['synergy','Synergy'],['lockdown','Lockdown'],['coord','Team coordination']];
-const EVEN_GAP=4;                      // same line as the Draft Analysis page: under 4 points apart is an even draft
+const EVEN_EDGE=2;                     // 52-48 or closer is an even draft, 53-47 and wider favours a side
 /** 'left' or 'right' for the side the engine favours, '' when the draft is even. */
 function rateFavours(d,leftBlue){
  const r=d.rating;if(!r)return null;
- if(Math.abs(r.blue-50)*2<EVEN_GAP)return '';
+ if(Math.abs(Math.round(r.blue)-50)<=EVEN_EDGE)return '';
  return (r.blue>50)===leftBlue?'left':'right';
 }
 function rateBlock(d,leftBlue,lSide,rSide,leftId){
