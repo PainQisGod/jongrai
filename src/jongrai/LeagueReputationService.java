@@ -51,6 +51,19 @@ public final class LeagueReputationService {
         final Map<String, Tally> events = new LinkedHashMap<>();
     }
 
+    /** The league a club counts for, and that league's score (0 before it has played abroad). */
+    public record Standing(String leagueId, String name, double score) {}
+
+    /** Every club that belongs to a league or circuit, by its ELO key. */
+    public Map<String, Standing> byClub(ProLeagueRepository repository) {
+        Map<String, Double> scores = new HashMap<>();
+        for (LeagueRow row : calculate(repository)) scores.put(row.id(), row.score());
+        Map<String, Standing> standings = new HashMap<>();
+        homes(repository).forEach((club, home) ->
+                standings.put(club, new Standing(home.id(), home.name(), scores.getOrDefault(home.id(), 0.0))));
+        return standings;
+    }
+
     public List<LeagueRow> calculate(ProLeagueRepository repository) {
         Map<String, Home> homes = homes(repository);
         Map<String, Club> clubs = new LinkedHashMap<>();

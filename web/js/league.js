@@ -357,7 +357,9 @@ function oddsBlock(p){
    <small>${esc(t('pl.odds.title','Win chance'))}${d?` · ${esc(t('pl.odds.draw','Draw {p}%',{p:d}))}`:''}</small></summary>
   <div class="od-grid">${part(t('pl.odds.elo','Elo rating'),Math.round(p.rating1).toLocaleString(),Math.round(p.rating2).toLocaleString())
    +part(t('pl.odds.form','Last 5 series'),form(p.form1),form(p.form2))
-   +(met?part(t('pl.odds.h2h','Head to head'),h[0],h[1]):'')}</div>
+   +(met?part(t('pl.odds.h2h','Head to head'),h[0],h[1]):'')
+   +(p.league?part(t('pl.odds.league','League Reputation'),p.league[0].toFixed(1),p.league[1].toFixed(1)):'')}</div>
+  <p>${esc(t('pl.odds.mix','Weighted: form 50%, head to head 25%, Elo 15%, League Reputation 10%. A factor that does not apply is left out.'))}</p>
   <p>${esc(p.limited?t('pl.odds.limited','One of these teams has very few rated games, so treat this as a rough guess.'):t('pl.odds.note','An estimate from past results. It does not know about roster changes or the draft.'))}</p></details>`;
 }
 // Show one match from a link: open the Matches tab, scroll to its row and let it glow for a moment.

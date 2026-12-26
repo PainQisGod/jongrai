@@ -1184,9 +1184,11 @@ public class WebServer {
     private static String predictionJson(MatchPredictor.Prediction p) {
         if (p == null) return "";
         return String.format(Locale.ROOT,
-                ",\"prediction\":{\"team1\":%.4f,\"draw\":%.4f,\"team2\":%.4f,\"rating1\":%.1f,\"rating2\":%.1f,\"form1\":%s,\"form2\":%s,\"h2h\":[%d,%d,%d],\"limited\":%b}",
+                ",\"prediction\":{\"team1\":%.4f,\"draw\":%.4f,\"team2\":%.4f,\"rating1\":%.1f,\"rating2\":%.1f,\"form1\":%s,\"form2\":%s,\"h2h\":[%d,%d,%d],\"limited\":%b%s}",
                 p.team1(), p.draw(), p.team2(), p.rating1(), p.rating2(), Json.str(p.form1()), Json.str(p.form2()),
-                p.h2hWins1(), p.h2hWins2(), p.h2hDraws(), p.limited());
+                p.h2hWins1(), p.h2hWins2(), p.h2hDraws(), p.limited(),
+                p.league1() == null || p.league2() == null || p.league1().leagueId().equals(p.league2().leagueId()) ? ""
+                        : String.format(Locale.ROOT, ",\"league\":[%.2f,%.2f]", p.league1().score(), p.league2().score()));
     }
 
     private static String draftsJson(String leagueId, String season, String matchId) {
