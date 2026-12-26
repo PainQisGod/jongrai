@@ -287,12 +287,19 @@ public final class NationalRepository {
 
     /** One standings stage of an event; "" is the main group table. Same rules as the club tables. */
     public List<ProLeagueRepository.ProStanding> standings(String eventId, String stage) {
+        return standings(eventId, stage, 0);
+    }
+
+    /** One event standings stage as it stood after {@code throughWeek}; a non-positive value includes all weeks. */
+    public List<ProLeagueRepository.ProStanding> standings(String eventId, String stage, int throughWeek) {
         NationalEvent e = event(eventId);
         if (e == null) return List.of();
         String season = matches(eventId).isEmpty() ? "" : matches(eventId).get(0).season();
         List<ProLeagueRepository.Entrant> entrants = teams(eventId).stream()
                 .map(t -> new ProLeagueRepository.Entrant(t.id(), t.displayName(), t.group())).toList();
-        return ProLeagueRepository.table(eventId, season, entrants, matches(eventId), PointsRule.parse(e.pointsRule()), stage);
+        List<ProLeagueRepository.ProMatch> eventMatches = matches(eventId);
+        if (throughWeek > 0) eventMatches = eventMatches.stream().filter(m -> m.week() <= throughWeek).toList();
+        return ProLeagueRepository.table(eventId, season, entrants, eventMatches, PointsRule.parse(e.pointsRule()), stage);
     }
 
     /** The main table plus every stage table, in that order. */

@@ -288,11 +288,20 @@ public final class ProLeagueRepository {
      * {@code stage_group} (for example "A"), the stage is split into those groups instead of one table.
      */
     public List<ProStanding> standings(String leagueId, String season, String stage) {
+        return standings(leagueId, season, stage, 0);
+    }
+
+    /**
+     * One standings stage as it stood after {@code throughWeek}. A non-positive value includes every week.
+     */
+    public List<ProStanding> standings(String leagueId, String season, String stage, int throughWeek) {
         ProLeague league = competition(leagueId, season);
         PointsRule rule = league == null ? PointsRule.DEFAULT : PointsRule.parse(league.pointsRule());
         List<Entrant> entrants = teamsInLeague(leagueId, season).stream()
                 .map(t -> new Entrant(t.id(), t.name(), t.group())).toList();
-        return table(leagueId, season, entrants, matches(leagueId, season), rule, stage);
+        List<ProMatch> seasonMatches = matches(leagueId, season);
+        if (throughWeek > 0) seasonMatches = seasonMatches.stream().filter(m -> m.week() <= throughWeek).toList();
+        return table(leagueId, season, entrants, seasonMatches, rule, stage);
     }
 
     /** A team as a standings table needs it: id, the name used as the last tiebreaker, and its main-table group. */

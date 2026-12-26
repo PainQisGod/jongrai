@@ -67,6 +67,7 @@ function renderSeasonBar(){
 }
 async function selectLeague(id){
  currentLeague=id;
+ standingsWeek=0;
  const seasons=leagues.filter(l=>l.id===id);
  currentSeason=(seasons.find(l=>l.season===lastSeason[id])||seasons[0])?.season||'';
  renderLeagueBar(); renderSeasonBar();
@@ -74,7 +75,7 @@ async function selectLeague(id){
 }
 async function selectSeason(season){
  if(season===currentSeason) return;
- currentSeason=season; lastSeason[currentLeague]=season;
+ currentSeason=season; lastSeason[currentLeague]=season; standingsWeek=0;
  renderSeasonBar();
  await loadData();
 }
@@ -122,7 +123,15 @@ async function loadData(){
   teams.forEach(t=>teamsById[t.id]=t);
   heroIcons={};
   if(Array.isArray(heroes))heroes.forEach(h=>{heroIcons[String(h.name).toLowerCase()]={icon:h.icon||'',slug:h.slug||''}});
-  renderStandings(standings);
+  standingsAll=standings;
+  standingsWeeks=standingsWeeksFor(matches);
+  if(!standingsWeeks.includes(standingsWeek))standingsWeek=standingsWeeks.at(-1)||0;
+  let shownStandings=standings;
+  if(standingsWeek){
+   shownStandings=await call('/api/standings?'+season+'&week='+encodeURIComponent(standingsWeek));
+   if(shownStandings.error)throw new Error(shownStandings.error);
+  }
+  renderStandings(shownStandings);
   renderMatches(matches,drafts);
   renderTeams(teams);
   renderDrafts(drafts,matches);
@@ -228,7 +237,18 @@ const standTable=rows=>`<div class="stand-wrap"><table class="stand group-table"
 
 /* Standings: the main table (split into groups when teams have one), plus any extra stage of the season.
    Extra stages come from the matches' stage column; pills switch between them. */
-let standingsStage='';
+let standingsStage='', standingsWeek=0, standingsWeeks=[], standingsAll=[], standingsWeekRequest=0;
+const standingsWeeksFor=matches=>[...new Set(matches.filter(m=>{
+ const type=String(m.matchType||'').trim().toLowerCase();
+ return !(m.stage||'').trim()&&['regular','group','group stage'].includes(type)&&Number(m.week)>0;
+}).map(m=>Number(m.week)))].sort((a,b)=>a-b);
+async function selectStandingsWeek(week){
+ standingsWeek=week;
+ const league=currentLeague, season=currentSeason, request=++standingsWeekRequest;
+ const data=week?await call('/api/standings?league='+encodeURIComponent(league)+'&season='+encodeURIComponent(season)+'&week='+encodeURIComponent(week)):standingsAll;
+ if(data.error)throw new Error(data.error);
+ if(request===standingsWeekRequest&&league===currentLeague&&season===currentSeason)renderStandings(data);
+}
 function renderStandings(data){
  const main=data.filter(s=>!s.stage), stages=[...new Set(data.filter(s=>s.stage).map(s=>s.stage))];
  let bar=$('#standingsStageBar'), extra=$('#standingsStages');
@@ -238,6 +258,16 @@ function renderStandings(data){
   extra=document.createElement('div');extra.id='standingsStages';extra.className='standings-groups';
   $('#standingsPanel').append(extra);
  }
+ let weekBar=$('#standingsWeekBar');
+ if(!weekBar){
+  weekBar=document.createElement('div');weekBar.id='standingsWeekBar';weekBar.className='standings-week';
+  bar.after(weekBar);
+ }
+ if(standingsWeeks.length){
+  weekBar.hidden=false;
+  weekBar.innerHTML=`<label for="standingsWeekSelect">${esc(t('pl.standingsWeek','Standings after'))}</label><select id="standingsWeekSelect" aria-label="${esc(t('pl.standingsWeek','Standings after'))}">${standingsWeeks.map(week=>`<option value="${week}"${week===standingsWeek?' selected':''}>${esc(t('pl.week','Week {n}',{n:week}))}</option>`).join('')}</select>`;
+  $('#standingsWeekSelect').onchange=e=>selectStandingsWeek(Number(e.target.value)).catch(console.error);
+ }else{weekBar.hidden=true;weekBar.innerHTML=''}
  if(!stages.includes(standingsStage))standingsStage='';
  if(stages.length){
   const mainName=main.some(s=>(teamsById[s.teamId]?.group||'').trim())?t('pl.groupStage','Group Stage'):t('pl.regularStage','Regular Season');

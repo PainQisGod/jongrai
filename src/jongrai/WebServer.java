@@ -768,7 +768,7 @@ public class WebServer {
             case "/api/nation-elo" -> sendJson(ex, 200, nationEloRankingJson());
             case "/api/nation-elo/history" -> sendJson(ex, 200, nationEloHistoryJson(q.getOrDefault("country", "")));
             case "/api/teams" -> sendJson(ex, 200, teamsJson(q.getOrDefault("league", ""), q.getOrDefault("season", "")));
-            case "/api/standings" -> sendJson(ex, 200, standingsJson(q.getOrDefault("league", ""), q.getOrDefault("season", "")));
+            case "/api/standings" -> sendJson(ex, 200, standingsJson(q.getOrDefault("league", ""), q.getOrDefault("season", ""), intValue(q.get("week"))));
             case "/api/matches" -> sendJson(ex, 200, matchesJson(q.getOrDefault("league", ""), q.getOrDefault("season", ""), q.getOrDefault("status", "")));
             case "/api/drafts" -> sendJson(ex, 200, draftsJson(q.getOrDefault("league", ""), q.getOrDefault("season", ""), q.getOrDefault("match", "")));
             case "/api/state" -> sendJson(ex, 200, locked(WebServer::stateJson));
@@ -1137,14 +1137,29 @@ public class WebServer {
                 t.founded(), Json.str(t.city()), Json.str(t.coach()), Json.str(t.status()), Json.str(t.group()));
     }
 
-    private static String standingsJson(String leagueId, String season) {
+    private static String standingsJson(String leagueId, String season, int throughWeek) {
         if (leagueId == null || leagueId.isBlank() || season == null || season.isBlank()) return "[]";
         // the main table first, then each extra stage (for example "Last Chance"); every row names its stage ("" = main)
         NationalRepository.NationalEvent national = nationalEvent(leagueId, season);
-        if (national != null) return nationalJson(n -> standingsJson(n.allStandings(national.id())));
-        List<ProLeagueRepository.ProStanding> rows = new ArrayList<>(pro.standings(leagueId, season));
-        for (String stage : pro.stages(leagueId, season)) rows.addAll(pro.standings(leagueId, season, stage));
+        if (national != null) return nationalJson(n -> standingsJson(nationalStandings(n, national.id(), throughWeek)));
+        List<ProLeagueRepository.ProStanding> rows = new ArrayList<>(pro.standings(leagueId, season, "", throughWeek));
+        for (String stage : pro.stages(leagueId, season)) rows.addAll(pro.standings(leagueId, season, stage, throughWeek));
         return standingsJson(rows);
+    }
+
+    /** A missing, malformed or negative week means the complete table. */
+    private static int intValue(String value) {
+        try {
+            return Math.max(0, Integer.parseInt(value == null ? "" : value));
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
+    private static List<ProLeagueRepository.ProStanding> nationalStandings(NationalRepository national, String eventId, int throughWeek) {
+        List<ProLeagueRepository.ProStanding> rows = new ArrayList<>(national.standings(eventId, "", throughWeek));
+        for (String stage : national.stages(eventId)) rows.addAll(national.standings(eventId, stage, throughWeek));
+        return rows;
     }
 
     private static String standingsJson(List<ProLeagueRepository.ProStanding> rows) {

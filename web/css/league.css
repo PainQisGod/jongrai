@@ -465,6 +465,10 @@ details.mc>summary.mrow{list-style:none;padding:14px 4px}
 /* standings with more than one stage (for example Group Stage + Last Chance): pills switch the table */
 .stage-bar{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
 .stage-bar[hidden]{display:none}
+.standings-week{display:flex;align-items:center;gap:9px;margin:0 0 18px}
+.standings-week[hidden]{display:none}
+.standings-week label{font-size:12px;color:var(--mut)}
+.standings-week select{min-width:150px}
 #standingsPanel [hidden]{display:none!important}   /* hidden tables stay hidden even where a class sets display */
 
 /* National teams show their country flag (league.js teamMark) wherever club teams show a logo:
