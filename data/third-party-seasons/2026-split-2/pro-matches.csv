@@ -29,14 +29,14 @@ epl_sea_s1_rs_d7_m1,epl_sea,Season 1,1,7,pro,rorh,,,scheduled,2026-12-27 - 12:00
 epl_sea_s1_rs_d7_m2,epl_sea,Season 1,1,7,myth,mmtm,,,scheduled,2026-12-27 - 13:30 ICT,,regular,3
 epl_sea_s1_rs_d7_m3,epl_sea,Season 1,1,7,nvjr,pro,,,scheduled,2026-12-27 - 15:00 ICT,,regular,3
 epl_sea_s1_rs_d7_m4,epl_sea,Season 1,1,7,ts,vlth,,,scheduled,2026-12-27 - 16:30 ICT,,regular,3
-epl_sea_s1_po_m1,epl_sea,Season 1,2,1,TBD,TBD,,,scheduled,2026-12-27 - 12:00 ICT,,upper semifinal,5
-epl_sea_s1_po_m2,epl_sea,Season 1,2,1,TBD,TBD,,,scheduled,2026-12-27 - 14:00 ICT,,upper semifinal,5
-epl_sea_s1_po_m3,epl_sea,Season 1,2,1,TBD,TBD,,,scheduled,2026-12-27 - 16:00 ICT,,upper final,5
-epl_sea_s1_po_m4,epl_sea,Season 1,2,2,TBD,TBD,,,scheduled,2026-12-28 - 12:00 ICT,,lower quarterfinal,5
-epl_sea_s1_po_m5,epl_sea,Season 1,2,2,TBD,TBD,,,scheduled,2026-12-28 - 14:00 ICT,,lower quarterfinal,5
-epl_sea_s1_po_m6,epl_sea,Season 1,2,2,TBD,TBD,,,scheduled,2026-12-28 - 16:00 ICT,,lower semifinal,5
-epl_sea_s1_po_m7,epl_sea,Season 1,2,3,TBD,TBD,,,scheduled,2026-12-29 - 12:00 ICT,,lower final,5
-epl_sea_s1_po_m8,epl_sea,Season 1,2,3,TBD,TBD,,,scheduled,2026-12-29 - 14:30 ICT,,grand final,7
+epl_sea_s1_po_m1,epl_sea,Season 1,2,1,TBD,TBD,,,scheduled,2026-12-28 - 12:00 ICT,,upper semifinal,5
+epl_sea_s1_po_m2,epl_sea,Season 1,2,1,TBD,TBD,,,scheduled,2026-12-28 - 14:00 ICT,,upper semifinal,5
+epl_sea_s1_po_m3,epl_sea,Season 1,2,1,TBD,TBD,,,scheduled,2026-12-28 - 16:00 ICT,,upper final,5
+epl_sea_s1_po_m4,epl_sea,Season 1,2,2,TBD,TBD,,,scheduled,2026-12-29 - 12:00 ICT,,lower quarterfinal,5
+epl_sea_s1_po_m5,epl_sea,Season 1,2,2,TBD,TBD,,,scheduled,2026-12-29 - 14:00 ICT,,lower quarterfinal,5
+epl_sea_s1_po_m6,epl_sea,Season 1,2,2,TBD,TBD,,,scheduled,2026-12-29 - 16:00 ICT,,lower semifinal,5
+epl_sea_s1_po_m7,epl_sea,Season 1,2,3,TBD,TBD,,,scheduled,2026-12-30 - 12:00 ICT,,lower final,5
+epl_sea_s1_po_m8,epl_sea,Season 1,2,3,TBD,TBD,,,scheduled,2026-12-30 - 14:30 ICT,,grand final,7
 # Games of the Future 2026
 gotf_2026_gs_1,gotf,2026,1,1,flcn,ts,2,0,forfeit,2026-08-04 - 14:00 KZT,,group,3
 gotf_2026_gs_2,gotf,2026,1,1,btr,vms,2,1,finished,2026-08-04 - 14:00 KZT,,group,3
