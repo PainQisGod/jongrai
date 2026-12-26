@@ -200,67 +200,67 @@ mpl_id_s17_po_6,mpl_id,Season 17,10,3,geek,onic,0,3,finished,2026-06-12 - 18:15 
 mpl_id_s17_po_7,mpl_id,Season 17,10,4,geek,btr,1,4,finished,2026-06-13 - 17:30 WIB,,lower final,7,Nnael
 mpl_id_s17_po_8,mpl_id,Season 17,10,5,onic,btr,1,4,finished,2026-06-14 - 17:30 WIB,,grand final,7,Moreno
 # MPL Malaysia Season 17
-mpl_my_s17_w1_d1_m1,mpl_my,Season 17,1,1,srg,vms,2,0,finished,2026-04-03 - 17:00 MYT,,regular,3,
-mpl_my_s17_w1_d1_m2,mpl_my,Season 17,1,1,rrq,rey,2,0,finished,2026-04-03 - 20:15 MYT,,regular,3,
-mpl_my_s17_w1_d2_m1,mpl_my,Season 17,1,2,ig,btrm,2,0,finished,2026-04-04 - 14:30 MYT,,regular,3,
-mpl_my_s17_w1_d2_m2,mpl_my,Season 17,1,2,ac,fl,1,2,finished,2026-04-04 - 17:00 MYT,,regular,3,
-mpl_my_s17_w1_d2_m3,mpl_my,Season 17,1,2,rey,srg,1,2,finished,2026-04-04 - 20:15 MYT,,regular,3,
-mpl_my_s17_w1_d3_m1,mpl_my,Season 17,1,3,ac,btrm,2,1,finished,2026-04-05 - 14:30 MYT,,regular,3,
-mpl_my_s17_w1_d3_m2,mpl_my,Season 17,1,3,rrq,fl,2,0,finished,2026-04-05 - 17:00 MYT,,regular,3,
-mpl_my_s17_w2_d1_m1,mpl_my,Season 17,2,1,ig,rrq,1,2,finished,2026-04-10 - 17:00 MYT,,regular,3,
-mpl_my_s17_w2_d1_m2,mpl_my,Season 17,2,1,srg,btrm,2,0,finished,2026-04-10 - 20:15 MYT,,regular,3,
-mpl_my_s17_w2_d2_m1,mpl_my,Season 17,2,2,rey,fl,2,1,finished,2026-04-11 - 14:30 MYT,,regular,3,
-mpl_my_s17_w2_d2_m2,mpl_my,Season 17,2,2,ig,vms,2,1,finished,2026-04-11 - 17:00 MYT,,regular,3,
-mpl_my_s17_w2_d2_m3,mpl_my,Season 17,2,2,rrq,ac,2,1,finished,2026-04-11 - 20:15 MYT,,regular,3,
-mpl_my_s17_w2_d3_m1,mpl_my,Season 17,2,3,srg,fl,2,0,finished,2026-04-12 - 14:30 MYT,,regular,3,
-mpl_my_s17_w2_d3_m2,mpl_my,Season 17,2,3,ac,vms,0,2,finished,2026-04-12 - 17:00 MYT,,regular,3,
-mpl_my_s17_w3_d1_m1,mpl_my,Season 17,3,1,fl,btrm,1,2,finished,2026-04-17 - 17:00 MYT,,regular,3,
-mpl_my_s17_w3_d1_m2,mpl_my,Season 17,3,1,vms,rrq,2,0,finished,2026-04-17 - 20:15 MYT,,regular,3,
-mpl_my_s17_w3_d2_m1,mpl_my,Season 17,3,2,btrm,rey,0,2,finished,2026-04-18 - 14:30 MYT,,regular,3,
-mpl_my_s17_w3_d2_m2,mpl_my,Season 17,3,2,ac,ig,0,2,finished,2026-04-18 - 17:00 MYT,,regular,3,
-mpl_my_s17_w3_d2_m3,mpl_my,Season 17,3,2,rrq,srg,0,2,finished,2026-04-18 - 20:15 MYT,,regular,3,
-mpl_my_s17_w3_d3_m1,mpl_my,Season 17,3,3,rey,ig,2,1,finished,2026-04-19 - 14:30 MYT,,regular,3,
-mpl_my_s17_w3_d3_m2,mpl_my,Season 17,3,3,fl,vms,0,2,finished,2026-04-19 - 17:00 MYT,,regular,3,
-mpl_my_s17_w4_d1_m1,mpl_my,Season 17,4,1,btrm,vms,1,2,finished,2026-04-24 - 17:00 MYT,,regular,3,
-mpl_my_s17_w4_d1_m2,mpl_my,Season 17,4,1,srg,ac,2,0,finished,2026-04-24 - 20:15 MYT,,regular,3,
-mpl_my_s17_w4_d2_m1,mpl_my,Season 17,4,2,ig,srg,1,2,finished,2026-04-25 - 14:30 MYT,,regular,3,
-mpl_my_s17_w4_d2_m2,mpl_my,Season 17,4,2,vms,rey,0,2,finished,2026-04-25 - 17:00 MYT,,regular,3,
-mpl_my_s17_w4_d2_m3,mpl_my,Season 17,4,2,btrm,rrq,2,0,finished,2026-04-25 - 20:15 MYT,,regular,3,
-mpl_my_s17_w4_d3_m1,mpl_my,Season 17,4,3,rey,ac,2,1,finished,2026-04-26 - 14:30 MYT,,regular,3,
-mpl_my_s17_w4_d3_m2,mpl_my,Season 17,4,3,fl,ig,0,2,finished,2026-04-26 - 17:00 MYT,,regular,3,
-mpl_my_s17_w5_d1_m1,mpl_my,Season 17,5,1,fl,ac,0,2,finished,2026-05-01 - 17:00 MYT,,regular,3,
-mpl_my_s17_w5_d1_m2,mpl_my,Season 17,5,1,vms,ig,1,2,finished,2026-05-01 - 20:15 MYT,,regular,3,
-mpl_my_s17_w5_d2_m1,mpl_my,Season 17,5,2,vms,btrm,0,2,finished,2026-05-02 - 14:30 MYT,,regular,3,
-mpl_my_s17_w5_d2_m2,mpl_my,Season 17,5,2,fl,rey,0,2,finished,2026-05-02 - 17:00 MYT,,regular,3,
-mpl_my_s17_w5_d2_m3,mpl_my,Season 17,5,2,srg,rrq,2,0,finished,2026-05-02 - 20:15 MYT,,regular,3,
-mpl_my_s17_w5_d3_m1,mpl_my,Season 17,5,3,ac,rey,0,2,finished,2026-05-03 - 14:30 MYT,,regular,3,
-mpl_my_s17_w5_d3_m2,mpl_my,Season 17,5,3,srg,ig,2,0,finished,2026-05-03 - 17:00 MYT,,regular,3,
-mpl_my_s17_w6_d1_m1,mpl_my,Season 17,6,1,rey,vms,0,2,finished,2026-05-08 - 17:00 MYT,,regular,3,
-mpl_my_s17_w6_d1_m2,mpl_my,Season 17,6,1,rrq,btrm,0,2,finished,2026-05-08 - 20:15 MYT,,regular,3,
-mpl_my_s17_w6_d2_m1,mpl_my,Season 17,6,2,ig,fl,2,1,finished,2026-05-09 - 14:30 MYT,,regular,3,
-mpl_my_s17_w6_d2_m2,mpl_my,Season 17,6,2,rrq,vms,0,2,finished,2026-05-09 - 17:00 MYT,,regular,3,
-mpl_my_s17_w6_d2_m3,mpl_my,Season 17,6,2,ac,srg,2,1,finished,2026-05-09 - 20:15 MYT,,regular,3,
-mpl_my_s17_w6_d3_m1,mpl_my,Season 17,6,3,ig,ac,2,0,finished,2026-05-10 - 14:30 MYT,,regular,3,
-mpl_my_s17_w6_d3_m2,mpl_my,Season 17,6,3,btrm,srg,1,2,finished,2026-05-10 - 17:00 MYT,,regular,3,
-mpl_my_s17_w7_d1_m1,mpl_my,Season 17,7,1,fl,srg,0,2,finished,2026-05-15 - 17:00 MYT,,regular,3,
-mpl_my_s17_w7_d1_m2,mpl_my,Season 17,7,1,btrm,ac,1,2,finished,2026-05-15 - 20:15 MYT,,regular,3,
-mpl_my_s17_w7_d2_m1,mpl_my,Season 17,7,2,ig,rey,2,0,finished,2026-05-16 - 14:30 MYT,,regular,3,
-mpl_my_s17_w7_d2_m2,mpl_my,Season 17,7,2,fl,rrq,0,2,finished,2026-05-16 - 17:00 MYT,,regular,3,
-mpl_my_s17_w7_d2_m3,mpl_my,Season 17,7,2,vms,srg,2,0,finished,2026-05-16 - 20:15 MYT,,regular,3,
-mpl_my_s17_w7_d3_m1,mpl_my,Season 17,7,3,rey,btrm,2,1,finished,2026-05-17 - 14:30 MYT,,regular,3,
-mpl_my_s17_w7_d3_m2,mpl_my,Season 17,7,3,rrq,ig,0,2,finished,2026-05-17 - 17:00 MYT,,regular,3,
-mpl_my_s17_w8_d1_m1,mpl_my,Season 17,8,1,btrm,fl,2,0,finished,2026-05-22 - 17:00 MYT,,regular,3,
-mpl_my_s17_w8_d1_m2,mpl_my,Season 17,8,1,rey,rrq,0,2,finished,2026-05-22 - 20:15 MYT,,regular,3,
-mpl_my_s17_w8_d2_m1,mpl_my,Season 17,8,2,vms,ac,2,1,finished,2026-05-23 - 14:30 MYT,,regular,3,
-mpl_my_s17_w8_d2_m2,mpl_my,Season 17,8,2,srg,rey,2,1,finished,2026-05-23 - 17:00 MYT,,regular,3,
-mpl_my_s17_w8_d2_m3,mpl_my,Season 17,8,2,btrm,ig,2,0,finished,2026-05-23 - 20:15 MYT,,regular,3,
-mpl_my_s17_w8_d3_m1,mpl_my,Season 17,8,3,vms,fl,2,0,finished,2026-05-24 - 14:30 MYT,,regular,3,
-mpl_my_s17_w8_d3_m2,mpl_my,Season 17,8,3,ac,rrq,2,0,finished,2026-05-24 - 17:00 MYT,,regular,3,
-mpl_my_s17_po_1,mpl_my,Season 17,9,1,vms,rrq,3,0,finished,2026-06-03 - 15:00 MYT,,play-in,5,
-mpl_my_s17_po_2,mpl_my,Season 17,9,1,rey,btrm,0,3,finished,2026-06-03 - 19:00 MYT,,play-in,5,
-mpl_my_s17_po_3,mpl_my,Season 17,9,2,ig,vms,3,2,finished,2026-06-04 - 15:00 MYT,,upper semifinal,5,
-mpl_my_s17_po_4,mpl_my,Season 17,9,2,srg,btrm,3,2,finished,2026-06-04 - 19:00 MYT,,upper semifinal,5,
-mpl_my_s17_po_5,mpl_my,Season 17,9,3,vms,btrm,3,1,finished,2026-06-05 - 15:00 MYT,,lower semifinal,5,
-mpl_my_s17_po_6,mpl_my,Season 17,9,3,ig,srg,1,3,finished,2026-06-05 - 19:00 MYT,,upper final,5,
-mpl_my_s17_po_7,mpl_my,Season 17,9,4,ig,vms,0,4,finished,2026-06-06 - 17:30 MYT,,lower final,7,
-mpl_my_s17_po_8,mpl_my,Season 17,9,5,srg,vms,4,0,finished,2026-06-07 - 17:30 MYT,,grand final,7,
+mpl_my_s17_w1_d1_m1,mpl_my,Season 17,1,1,srg,vms,2,0,finished,2026-04-03 - 17:00 MYT,,regular,3,Yums
+mpl_my_s17_w1_d1_m2,mpl_my,Season 17,1,1,rrq,rey,2,0,finished,2026-04-03 - 20:15 MYT,,regular,3,Rough
+mpl_my_s17_w1_d2_m1,mpl_my,Season 17,1,2,ig,btrm,2,0,finished,2026-04-04 - 14:30 MYT,,regular,3,Hazle
+mpl_my_s17_w1_d2_m2,mpl_my,Season 17,1,2,ac,fl,1,2,finished,2026-04-04 - 17:00 MYT,,regular,3,KurtTzy
+mpl_my_s17_w1_d2_m3,mpl_my,Season 17,1,2,rey,srg,1,2,finished,2026-04-04 - 20:15 MYT,,regular,3,Kramm
+mpl_my_s17_w1_d3_m1,mpl_my,Season 17,1,3,ac,btrm,2,1,finished,2026-04-05 - 14:30 MYT,,regular,3,Izanami
+mpl_my_s17_w1_d3_m2,mpl_my,Season 17,1,3,rrq,fl,2,0,finished,2026-04-05 - 17:00 MYT,,regular,3,Dyrennn
+mpl_my_s17_w2_d1_m1,mpl_my,Season 17,2,1,ig,rrq,1,2,finished,2026-04-10 - 17:00 MYT,,regular,3,Garyy
+mpl_my_s17_w2_d1_m2,mpl_my,Season 17,2,1,srg,btrm,2,0,finished,2026-04-10 - 20:15 MYT,,regular,3,Yums
+mpl_my_s17_w2_d2_m1,mpl_my,Season 17,2,2,rey,fl,2,1,finished,2026-04-11 - 14:30 MYT,,regular,3,Loleal
+mpl_my_s17_w2_d2_m2,mpl_my,Season 17,2,2,ig,vms,2,1,finished,2026-04-11 - 17:00 MYT,,regular,3,Spencer
+mpl_my_s17_w2_d2_m3,mpl_my,Season 17,2,2,rrq,ac,2,1,finished,2026-04-11 - 20:15 MYT,,regular,3,Dyrennn
+mpl_my_s17_w2_d3_m1,mpl_my,Season 17,2,3,srg,fl,2,0,finished,2026-04-12 - 14:30 MYT,,regular,3,Yums
+mpl_my_s17_w2_d3_m2,mpl_my,Season 17,2,3,ac,vms,0,2,finished,2026-04-12 - 17:00 MYT,,regular,3,Natco
+mpl_my_s17_w3_d1_m1,mpl_my,Season 17,3,1,fl,btrm,1,2,finished,2026-04-17 - 17:00 MYT,,regular,3,CikuGais
+mpl_my_s17_w3_d1_m2,mpl_my,Season 17,3,1,vms,rrq,2,0,finished,2026-04-17 - 20:15 MYT,,regular,3,Zqeef
+mpl_my_s17_w3_d2_m1,mpl_my,Season 17,3,2,btrm,rey,0,2,finished,2026-04-18 - 14:30 MYT,,regular,3,Sizkaa
+mpl_my_s17_w3_d2_m2,mpl_my,Season 17,3,2,ac,ig,0,2,finished,2026-04-18 - 17:00 MYT,,regular,3,Hazle
+mpl_my_s17_w3_d2_m3,mpl_my,Season 17,3,2,rrq,srg,0,2,finished,2026-04-18 - 20:15 MYT,,regular,3,Yums
+mpl_my_s17_w3_d3_m1,mpl_my,Season 17,3,3,rey,ig,2,1,finished,2026-04-19 - 14:30 MYT,,regular,3,Ivann
+mpl_my_s17_w3_d3_m2,mpl_my,Season 17,3,3,fl,vms,0,2,finished,2026-04-19 - 17:00 MYT,,regular,3,Zeno
+mpl_my_s17_w4_d1_m1,mpl_my,Season 17,4,1,btrm,vms,1,2,finished,2026-04-24 - 17:00 MYT,,regular,3,Clawkun
+mpl_my_s17_w4_d1_m2,mpl_my,Season 17,4,1,srg,ac,2,0,finished,2026-04-24 - 20:15 MYT,,regular,3,Yums
+mpl_my_s17_w4_d2_m1,mpl_my,Season 17,4,2,ig,srg,1,2,finished,2026-04-25 - 14:30 MYT,,regular,3,Innocent
+mpl_my_s17_w4_d2_m2,mpl_my,Season 17,4,2,vms,rey,0,2,finished,2026-04-25 - 17:00 MYT,,regular,3,Just Garr
+mpl_my_s17_w4_d2_m3,mpl_my,Season 17,4,2,btrm,rrq,2,0,finished,2026-04-25 - 20:15 MYT,,regular,3,Rasy
+mpl_my_s17_w4_d3_m1,mpl_my,Season 17,4,3,rey,ac,2,1,finished,2026-04-26 - 14:30 MYT,,regular,3,Ivann
+mpl_my_s17_w4_d3_m2,mpl_my,Season 17,4,3,fl,ig,0,2,finished,2026-04-26 - 17:00 MYT,,regular,3,NovaXcobar
+mpl_my_s17_w5_d1_m1,mpl_my,Season 17,5,1,fl,ac,0,2,finished,2026-05-01 - 17:00 MYT,,regular,3,Izanami
+mpl_my_s17_w5_d1_m2,mpl_my,Season 17,5,1,vms,ig,1,2,finished,2026-05-01 - 20:15 MYT,,regular,3,NovaXcobar
+mpl_my_s17_w5_d2_m1,mpl_my,Season 17,5,2,vms,btrm,0,2,finished,2026-05-02 - 14:30 MYT,,regular,3,Rasy
+mpl_my_s17_w5_d2_m2,mpl_my,Season 17,5,2,fl,rey,0,2,finished,2026-05-02 - 17:00 MYT,,regular,3,Zayyy
+mpl_my_s17_w5_d2_m3,mpl_my,Season 17,5,2,srg,rrq,2,0,finished,2026-05-02 - 20:15 MYT,,regular,3,Yums
+mpl_my_s17_w5_d3_m1,mpl_my,Season 17,5,3,ac,rey,0,2,finished,2026-05-03 - 14:30 MYT,,regular,3,Martzy
+mpl_my_s17_w5_d3_m2,mpl_my,Season 17,5,3,srg,ig,2,0,finished,2026-05-03 - 17:00 MYT,,regular,3,Innocent
+mpl_my_s17_w6_d1_m1,mpl_my,Season 17,6,1,rey,vms,0,2,finished,2026-05-08 - 17:00 MYT,,regular,3,Sepat
+mpl_my_s17_w6_d1_m2,mpl_my,Season 17,6,1,rrq,btrm,0,2,finished,2026-05-08 - 20:15 MYT,,regular,3,Zieyy
+mpl_my_s17_w6_d2_m1,mpl_my,Season 17,6,2,ig,fl,2,1,finished,2026-05-09 - 14:30 MYT,,regular,3,Hazle
+mpl_my_s17_w6_d2_m2,mpl_my,Season 17,6,2,rrq,vms,0,2,finished,2026-05-09 - 17:00 MYT,,regular,3,Zeno
+mpl_my_s17_w6_d2_m3,mpl_my,Season 17,6,2,ac,srg,2,1,finished,2026-05-09 - 20:15 MYT,,regular,3,Momo
+mpl_my_s17_w6_d3_m1,mpl_my,Season 17,6,3,ig,ac,2,0,finished,2026-05-10 - 14:30 MYT,,regular,3,Hazle
+mpl_my_s17_w6_d3_m2,mpl_my,Season 17,6,3,btrm,srg,1,2,finished,2026-05-10 - 17:00 MYT,,regular,3,Unii
+mpl_my_s17_w7_d1_m1,mpl_my,Season 17,7,1,fl,srg,0,2,finished,2026-05-15 - 17:00 MYT,,regular,3,Stormie
+mpl_my_s17_w7_d1_m2,mpl_my,Season 17,7,1,btrm,ac,1,2,finished,2026-05-15 - 20:15 MYT,,regular,3,Izanami
+mpl_my_s17_w7_d2_m1,mpl_my,Season 17,7,2,ig,rey,2,0,finished,2026-05-16 - 14:30 MYT,,regular,3,Melqt
+mpl_my_s17_w7_d2_m2,mpl_my,Season 17,7,2,fl,rrq,0,2,finished,2026-05-16 - 17:00 MYT,,regular,3,Rough
+mpl_my_s17_w7_d2_m3,mpl_my,Season 17,7,2,vms,srg,2,0,finished,2026-05-16 - 20:15 MYT,,regular,3,Zqeef
+mpl_my_s17_w7_d3_m1,mpl_my,Season 17,7,3,rey,btrm,2,1,finished,2026-05-17 - 14:30 MYT,,regular,3,Sizkaa
+mpl_my_s17_w7_d3_m2,mpl_my,Season 17,7,3,rrq,ig,0,2,finished,2026-05-17 - 17:00 MYT,,regular,3,NovaXcobar
+mpl_my_s17_w8_d1_m1,mpl_my,Season 17,8,1,btrm,fl,2,0,finished,2026-05-22 - 17:00 MYT,,regular,3,Chibii
+mpl_my_s17_w8_d1_m2,mpl_my,Season 17,8,1,rey,rrq,0,2,finished,2026-05-22 - 20:15 MYT,,regular,3,Rough
+mpl_my_s17_w8_d2_m1,mpl_my,Season 17,8,2,vms,ac,2,1,finished,2026-05-23 - 14:30 MYT,,regular,3,Natco
+mpl_my_s17_w8_d2_m2,mpl_my,Season 17,8,2,srg,rey,2,1,finished,2026-05-23 - 17:00 MYT,,regular,3,Sekys
+mpl_my_s17_w8_d2_m3,mpl_my,Season 17,8,2,btrm,ig,2,0,finished,2026-05-23 - 20:15 MYT,,regular,3,Amzziq
+mpl_my_s17_w8_d3_m1,mpl_my,Season 17,8,3,vms,fl,2,0,finished,2026-05-24 - 14:30 MYT,,regular,3,Error 404
+mpl_my_s17_w8_d3_m2,mpl_my,Season 17,8,3,ac,rrq,2,0,finished,2026-05-24 - 17:00 MYT,,regular,3,AeronnShikii
+mpl_my_s17_po_1,mpl_my,Season 17,9,1,vms,rrq,3,0,finished,2026-06-03 - 15:00 MYT,,play-in,5,Sepat
+mpl_my_s17_po_2,mpl_my,Season 17,9,1,rey,btrm,0,3,finished,2026-06-03 - 19:00 MYT,,play-in,5,CikuGais
+mpl_my_s17_po_3,mpl_my,Season 17,9,2,ig,vms,3,2,finished,2026-06-04 - 15:00 MYT,,upper semifinal,5,Swaylow
+mpl_my_s17_po_4,mpl_my,Season 17,9,2,srg,btrm,3,2,finished,2026-06-04 - 19:00 MYT,,upper semifinal,5,Yums
+mpl_my_s17_po_5,mpl_my,Season 17,9,3,vms,btrm,3,1,finished,2026-06-05 - 15:00 MYT,,lower semifinal,5,Error 404
+mpl_my_s17_po_6,mpl_my,Season 17,9,3,ig,srg,1,3,finished,2026-06-05 - 19:00 MYT,,upper final,5,Kramm
+mpl_my_s17_po_7,mpl_my,Season 17,9,4,ig,vms,0,4,finished,2026-06-06 - 17:30 MYT,,lower final,7,Error 404
+mpl_my_s17_po_8,mpl_my,Season 17,9,5,srg,vms,4,0,finished,2026-06-07 - 17:30 MYT,,grand final,7,Yums
