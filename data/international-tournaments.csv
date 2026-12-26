@@ -1,8 +1,10 @@
 # International tournaments: id, name, region, country, edition, year, status, logo, points_rule
 # One row per edition. Use the same points_rule format as data/pro-leagues.csv.
 tournament_id,name,region,country,season,year,status,logo,points_rule
-m,M World Championship,Global,Turkey,M8,2027,scheduled,M_World.png,
+m,M World Championship,Global,Turkey,M8,2027,scheduled,M_World.png,tiebreak=md>buchholzwr>h2h
 m,M World Championship,Global,Thailand,M8 Wildcard,2026,completed,M_World.png,tiebreak=gd>h2h
+m,M World Championship,Global,Indonesia,M7,2026,completed,M_World.png,tiebreak=md>buchholzwr>h2h
+m,M World Championship,Global,Indonesia,M7 Wildcard,2026,completed,M_World.png,
 msc,Mid Season Cup,Global,France,MSC 2026,2026,completed,MSC.png,tiebreak=md>buchholzwr>h2h
 msc,Mid Season Cup,Global,France,MSC 2026 Wildcard,2026,completed,MSC.png,tiebreak=gd>h2h
 mct_sea,MCT Southeast Asia,Asia,Thailand,2026,2026,completed,MCT_SEA.png,

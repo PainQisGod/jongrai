@@ -1,1 +1,27 @@
 team_id,league_id,season,name,short_name,logo,founded,city,coach,status,group,club_id
+# M7
+onic,m,M7,ONIC,ONIC (MPL Indonesia),ONIC_Esports.png,,,,active,,onic
+ae,m,M7,Alter Ego Esports,AE (MPL Indonesia),Alter_Ego.png,,,,active,,alter_ego
+tlph,m,M7,Team Liquid,TL (MPL Philippines),Team_Liquid.png,,,,active,,team_liquid_ph
+rora,m,M7,Aurora Gaming PH,RORA (MPL Philippines),Aurora_Gaming.png,,,,active,,aurora_gaming_ph
+srg,m,M7,Selangor Red Giants,SRG (MPL Malaysia),Selangor_Red_Giants.png,,,,active,,selangor_red_giants
+cg,m,M7,CG Esports,CG (MPL Malaysia),CG_Esports.png,,,,active,,cg_esports
+cfu,m,M7,CFU Gaming,CFU (MPL Cambodia),CFU_Gaming.png,,,,active,,cfu_gaming
+evil,m,M7,Evil,EVIL (MPL Singapore),Evil_SG.png,,,,active,,evil
+yg,m,M7,Yangon Galacticos,YG (MSL Myanmar),Yangon_Galacticos.png,,,,active,,yangon_galacticos
+flcn,m,M7,Team Falcons,FLCN (MPL MENA),Team_Falcons.png,,,,active,,team_falcons
+bse,m,M7,Black Sentence Esports,BSE (MPL LATAM),Black_Sentence_Esports.png,,,,active,,black_sentence_esports
+ts,m,M7,Team Spirit,TS (MCC),Team_Spirit.png,,,,active,,team_spirit
+aur,m,M7,Aurora Gaming,AUR (MTC),Aurora_Gaming.png,,,,active,,aurora_gaming
+dfyg,m,M7,DianFengYaoGuai,DFYG (China Master),DFYG.png,,,,active,,dianfengyaoguai
+z1,m,M7,Team Zone,Z1 (Mongolia and M7 Wildcard),Team_Zone.png,,,,active,,team_zone
+bgt,m,M7,Boostgate Esports,BGT (MTC and M7 Wildcard),Boostgate_Esports.png,,,,active,,boostgate_esports
+# M7 Wildcard
+axe,m,M7 Wildcard,Axe,AXE (MPL MENA),Axe.png,,,,active,B,axe
+vp,m,M7 Wildcard,Virtus.pro,VP (MCC),Virtus_Pro.png,,,,active,B,virtus.pro
+bgt,m,M7 Wildcard,Boostgate Esports,BGT (MTC),Boostgate_Esports.png,,,,active,A,boostgate_esports
+leon,m,M7 Wildcard,Leon Esports,LEON (Laos and MCCM),Leon_Esports.png,,,,active,A,leon_esports
+rlg,m,M7 Wildcard,Radiance Legend Gaming SE,RLG (Vietnam),RLG.png,,,,active,B,rlg_se
+gzg,m,M7 Wildcard,Guangzhou Gaming,GZG (China Master),Guangzhou_Gaming.png,,,,active,B,guangzhou_gaming
+z1,m,M7 Wildcard,Team Zone,Z1 (Mongolia),Team_Zone.png,,,,active,A,team_zone
+zeta,m,M7 Wildcard,ZETA Division,ZETA (Japan),ZETA_Division.png,,,,active,A,zeta_division

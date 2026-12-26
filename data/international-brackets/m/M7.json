@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "brackets": [
+    {
+      "id": "knockout_stage",
+      "name": "Knockout Stage",
+      "type": "double_elimination",
+      "rounds": [
+        {
+          "id": "upper_quarterfinal",
+          "name": "Upper Bracket Quarterfinal",
+          "matches": [
+            {
+              "match_id": "m7_ko_m4",
+              "team1": { "type": "team", "id": "ae" },
+              "team2": { "type": "team", "id": "onic" }
+            },
+            {
+              "match_id": "m7_ko_m1",
+              "team1": { "type": "team", "id": "tlph" },
+              "team2": { "type": "team", "id": "rora" }
+            },
+            {
+              "match_id": "m7_ko_m3",
+              "team1": { "type": "team", "id": "srg" },
+              "team2": { "type": "team", "id": "ts" }
+            },
+            {
+              "match_id": "m7_ko_m2",
+              "team1": { "type": "team", "id": "aur" },
+              "team2": { "type": "team", "id": "yg" }
+            }
+          ],
+          "column": 1,
+          "lane": "upper"
+        },
+        {
+          "id": "upper_semifinal",
+          "name": "Upper Bracket Semifinal",
+          "matches": [
+            {
+              "match_id": "m7_ko_m6",
+              "team1": { "type": "winner", "match_id": "m7_ko_m4" },
+              "team2": { "type": "winner", "match_id": "m7_ko_m1" }
+            },
+            {
+              "match_id": "m7_ko_m5",
+              "team1": { "type": "winner", "match_id": "m7_ko_m3" },
+              "team2": { "type": "winner", "match_id": "m7_ko_m2" }
+            }
+          ],
+          "column": 2,
+          "lane": "upper"
+        },
+        {
+          "id": "lower_round_1",
+          "name": "Lower Bracket Round 1",
+          "matches": [
+            {
+              "match_id": "m7_ko_m8",
+              "team1": { "type": "loser", "match_id": "m7_ko_m4" },
+              "team2": { "type": "loser", "match_id": "m7_ko_m1" }
+            },
+            {
+              "match_id": "m7_ko_m7",
+              "team1": { "type": "loser", "match_id": "m7_ko_m3" },
+              "team2": { "type": "loser", "match_id": "m7_ko_m2" }
+            }
+          ],
+          "column": 1,
+          "lane": "lower"
+        },
+        {
+          "id": "lower_quarterfinal",
+          "name": "Lower Bracket Quarterfinal",
+          "matches": [
+            {
+              "match_id": "m7_ko_m10",
+              "team1": { "type": "loser", "match_id": "m7_ko_m5" },
+              "team2": { "type": "winner", "match_id": "m7_ko_m8" }
+            },
+            {
+              "match_id": "m7_ko_m11",
+              "team1": { "type": "loser", "match_id": "m7_ko_m6" },
+              "team2": { "type": "winner", "match_id": "m7_ko_m7" }
+            }
+          ],
+          "column": 2,
+          "lane": "lower"
+        },
+        {
+          "id": "lower_semifinal",
+          "name": "Lower Bracket Semifinal",
+          "matches": [
+            {
+              "match_id": "m7_ko_m12",
+              "team1": { "type": "winner", "match_id": "m7_ko_m10" },
+              "team2": { "type": "winner", "match_id": "m7_ko_m11" }
+            }
+          ],
+          "column": 3,
+          "lane": "lower"
+        },
+        {
+          "id": "upper_final",
+          "name": "Upper Bracket Final",
+          "matches": [
+            {
+              "match_id": "m7_ko_m9",
+              "team1": { "type": "winner", "match_id": "m7_ko_m6" },
+              "team2": { "type": "winner", "match_id": "m7_ko_m5" }
+            }
+          ],
+          "column": 4,
+          "lane": "upper"
+        },
+        {
+          "id": "lower_final",
+          "name": "Lower Bracket Final",
+          "matches": [
+            {
+              "match_id": "m7_ko_m13",
+              "team1": { "type": "loser", "match_id": "m7_ko_m9" },
+              "team2": { "type": "winner", "match_id": "m7_ko_m12" }
+            }
+          ],
+          "column": 4,
+          "lane": "lower"
+        },
+        {
+          "id": "grand_final",
+          "name": "Grand Final",
+          "matches": [
+            {
+              "match_id": "m7_ko_m14",
+              "team1": { "type": "winner", "match_id": "m7_ko_m9" },
+              "team2": { "type": "winner", "match_id": "m7_ko_m13" }
+            }
+          ],
+          "column": 5,
+          "lane": "final"
+        }
+      ]
+    }
+  ]
+}
