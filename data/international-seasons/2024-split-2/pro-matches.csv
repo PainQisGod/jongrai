@@ -1,1 +1,63 @@
 match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp
+# M6
+m6_sw_r1_m1,m,M6,1,1,s2g,srg,1,0,finished,2024-11-28 - 14:00 MYT,,group,1
+m6_sw_r1_m2,m,M6,1,1,ulf,btk,0,1,finished,2024-11-28 - 15:00 MYT,,group,1
+m6_sw_r1_m3,m,M6,1,1,npfl,cfu,0,1,finished,2024-11-28 - 16:00 MYT,,group,1
+m6_sw_r1_m4,m,M6,1,1,ts,ev,1,0,finished,2024-11-28 - 17:00 MYT,,group,1
+m6_sw_r1_m5,m,M6,1,1,twis,vms,1,0,finished,2024-11-28 - 18:00 MYT,,group,1
+m6_sw_r1_m6,m,M6,1,1,fcon,rora,1,0,finished,2024-11-28 - 19:00 MYT,,group,1
+m6_sw_r1_m7,m,M6,1,1,kbg,rrq,0,1,finished,2024-11-28 - 20:00 MYT,,group,1
+m6_sw_r1_m8,m,M6,1,1,tlid,fnop,0,1,finished,2024-11-28 - 21:00 MYT,,group,1
+m6_sw_r2_m1,m,M6,1,2,s2g,btk,0,1,finished,2024-11-29 - 14:00 MYT,,group,1
+m6_sw_r2_m2,m,M6,1,2,fcon,twis,0,1,finished,2024-11-29 - 15:00 MYT,,group,1
+m6_sw_r2_m3,m,M6,1,2,ev,vms,0,1,finished,2024-11-29 - 16:00 MYT,,group,1
+m6_sw_r2_m4,m,M6,1,2,npfl,rora,1,0,finished,2024-11-29 - 17:00 MYT,,group,1
+m6_sw_r2_m5,m,M6,1,2,kbg,tlid,0,1,finished,2024-11-29 - 18:00 MYT,,group,1
+m6_sw_r2_m6,m,M6,1,2,ulf,srg,0,1,finished,2024-11-29 - 19:00 MYT,,group,1
+m6_sw_r2_m7,m,M6,1,2,cfu,fnop,0,1,finished,2024-11-29 - 20:00 MYT,,group,1
+m6_sw_r2_m8,m,M6,1,2,rrq,ts,1,0,finished,2024-11-29 - 21:00 MYT,,group,1
+m6_sw_r3_m1,m,M6,1,3,ev,kbg,0,2,finished,2024-11-30 - 14:00 MYT,,group,3
+m6_sw_r3_m2,m,M6,1,3,s2g,npfl,0,1,finished,2024-11-30 - 16:00 MYT,,group,1
+m6_sw_r3_m3,m,M6,1,3,srg,fcon,0,1,finished,2024-11-30 - 17:00 MYT,,group,1
+m6_sw_r3_m4,m,M6,1,3,twis,rrq,1,2,finished,2024-11-30 - 18:00 MYT,,group,3
+m6_sw_r3_m5,m,M6,1,4,rora,ulf,2,0,finished,2024-12-01 - 14:00 MYT,,group,3
+m6_sw_r3_m6,m,M6,1,4,vms,cfu,0,1,finished,2024-12-01 - 16:00 MYT,,group,1
+m6_sw_r3_m7,m,M6,1,4,tlid,ts,0,1,finished,2024-12-01 - 17:00 MYT,,group,1
+m6_sw_r3_m8,m,M6,1,4,btk,fnop,1,2,finished,2024-12-01 - 18:00 MYT,,group,3
+m6_sw_r4_m1,m,M6,1,5,twis,npfl,1,2,finished,2024-12-03 - 15:00 MYT,,group,3
+m6_sw_r4_m2,m,M6,1,5,fcon,btk,2,1,finished,2024-12-03 - 17:00 MYT,,group,3
+m6_sw_r4_m3,m,M6,1,5,cfu,ts,1,2,finished,2024-12-03 - 18:00 MYT,,group,3
+m6_sw_r4_m4,m,M6,1,6,vms,s2g,2,0,finished,2024-12-04 - 15:00 MYT,,group,3
+m6_sw_r4_m5,m,M6,1,6,kbg,srg,0,2,finished,2024-12-04 - 17:00 MYT,,group,3
+m6_sw_r4_m6,m,M6,1,6,rora,tlid,0,2,finished,2024-12-04 - 19:00 MYT,,group,3
+m6_sw_r5_m1,m,M6,1,7,btk,vms,0,2,finished,2024-12-05 - 15:00 MYT,,group,3
+m6_sw_r5_m2,m,M6,1,7,tlid,twis,2,0,finished,2024-12-05 - 17:00 MYT,,group,3
+m6_sw_r5_m3,m,M6,1,7,srg,cfu,2,1,finished,2024-12-05 - 19:00 MYT,,group,3
+m6_ko_m1,m,M6,2,1,fcon,npfl,2,0,finished,2024-12-07 - 14:00 MYT,,upper quarterfinal,3
+m6_ko_m2,m,M6,2,1,fnop,srg,2,0,finished,2024-12-07 - 16:00 MYT,,upper quarterfinal,3
+m6_ko_m3,m,M6,2,1,rrq,vms,2,1,finished,2024-12-07 - 18:00 MYT,,upper quarterfinal,3
+m6_ko_m4,m,M6,2,1,ts,tlid,0,2,finished,2024-12-07 - 20:00 MYT,,upper quarterfinal,3
+m6_ko_m5,m,M6,2,2,fnop,fcon,3,2,finished,2024-12-08 - 15:00 MYT,,upper semifinal,5
+m6_ko_m6,m,M6,2,2,rrq,tlid,2,3,finished,2024-12-08 - 18:00 MYT,,upper semifinal,5
+m6_ko_m7,m,M6,2,3,vms,ts,1,3,finished,2024-12-10 - 15:00 MYT,,lower round 1,5
+m6_ko_m8,m,M6,2,3,srg,npfl,3,0,finished,2024-12-10 - 18:00 MYT,,lower round 1,5
+m6_ko_m9,m,M6,2,4,fcon,ts,1,3,finished,2024-12-11 - 11:00 MYT,,lower quarterfinal,5
+m6_ko_m10,m,M6,2,4,rrq,srg,1,3,finished,2024-12-11 - 15:00 MYT,,lower quarterfinal,5
+m6_ko_m11,m,M6,2,4,fnop,tlid,3,1,finished,2024-12-11 - 19:00 MYT,,upper final,5
+m6_ko_m12,m,M6,2,5,srg,ts,3,0,finished,2024-12-14 - 14:00 MYT,,lower semifinal,5
+m6_ko_m13,m,M6,2,5,tlid,srg,3,0,finished,2024-12-14 - 19:00 MYT,,lower final,5
+m6_ko_m14,m,M6,2,6,fnop,tlid,4,1,finished,2024-12-15 - 17:00 MYT,,grand final,7
+# M6 Wildcard
+m6_wc_gs_d1_m1,m,M6 Wildcard,1,1,dfyg,nme,2,1,finished,2024-11-21 - 14:00 MYT,,group,3
+m6_wc_gs_d1_m2,m,M6 Wildcard,1,1,lge,ins,0,2,finished,2024-11-21 - 16:00 MYT,,group,3
+m6_wc_gs_d1_m3,m,M6 Wildcard,1,1,ulf,gk,2,0,finished,2024-11-21 - 18:00 MYT,,group,3
+m6_wc_gs_d1_m4,m,M6 Wildcard,1,1,rrqa,mglz,2,0,finished,2024-11-21 - 20:00 MYT,,group,3
+m6_wc_gs_d2_m1,m,M6 Wildcard,1,2,mglz,ins,1,2,finished,2024-11-22 - 14:00 MYT,,group,3
+m6_wc_gs_d2_m2,m,M6 Wildcard,1,2,dfyg,gk,2,0,finished,2024-11-22 - 16:00 MYT,,group,3
+m6_wc_gs_d2_m3,m,M6 Wildcard,1,2,ulf,nme,2,0,finished,2024-11-22 - 18:00 MYT,,group,3
+m6_wc_gs_d2_m4,m,M6 Wildcard,1,2,rrqa,lge,0,2,finished,2024-11-22 - 20:00 MYT,,group,3
+m6_wc_gs_d3_m1,m,M6 Wildcard,1,3,nme,gk,1,2,finished,2024-11-23 - 14:00 MYT,,group,3
+m6_wc_gs_d3_m2,m,M6 Wildcard,1,3,mglz,lge,2,1,finished,2024-11-23 - 16:00 MYT,,group,3
+m6_wc_gs_d3_m3,m,M6 Wildcard,1,3,rrqa,ins,2,1,finished,2024-11-23 - 18:00 MYT,,group,3
+m6_wc_gs_d3_m4,m,M6 Wildcard,1,3,ulf,dfyg,2,1,finished,2024-11-23 - 20:00 MYT,,group,3
+m6_wc_gs_po,m,M6 Wildcard,1,4,ulf,ins,3,0,finished,2024-11-24 - 17:00 MYT,,playoff,5

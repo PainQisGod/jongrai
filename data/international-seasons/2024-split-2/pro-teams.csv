@@ -1,1 +1,27 @@
 team_id,league_id,season,name,short_name,logo,founded,city,coach,status,group,club_id
+# M6
+tlid,m,M6,Team Liquid ID,TLID (MPL Indonesia),Team_Liquid.png,,,,active,,team_liquid_id
+rrq,m,M6,RRQ Hoshi,RRQ (MPL Indonesia),RRQ.png,,,,active,,rrq_hoshi
+fnop,m,M6,Fnatic ONIC Philippines,ONIC (MPL Philippines),Fnatic_ONIC_PH.png,,,,active,,onic_philippines
+rora,m,M6,Aurora Gaming,RORA (MPL Philippines),Aurora_Gaming.png,,,,active,,aurora_gaming_ph
+srg,m,M6,Selangor Red Giants,SRG (MPL Malaysia),Selangor_Red_Giants.png,,,,active,,selangor_red_giants
+vms,m,M6,Team Vamos,VMS (MPL Malaysia),Team_Vamos.png,,,,active,,team_vamos
+cfu,m,M6,CFU Gaming,CFU (MPL Cambodia),CFU_Gaming.png,,,,active,,cfu_gaming
+npfl,m,M6,NIP Flash,NIP Flash (MPL Singapore),NIP_Flash.png,,,,active,,team_flash
+twis,m,M6,Twisted Minds,TWIS (MPL MENA),Twisted_Minds.png,,,,active,,twisted_minds
+ev,m,M6,Maycam Evolve,EV (MPL LATAM),Maycam_Evolve.png,,,,active,,maycam_evolve
+ts,m,M6,Team Spirit,TS (MCC),Team_Spirit.png,,,,active,,team_spirit
+s2g,m,M6,S2G Esports,S2G (MTC),S2G_Esports.png,,,,active,,s2g_esports
+btk,m,M6,BloodThirstyBloods,BTK (North America),BloodThirstyKings.png,,,,active,,bloodthirstykings
+fcon,m,M6,Falcon Esports,FCON (Myanmar),Falcon_Esports.png,,,,active,,falcon_esports
+kbg,m,M6,KeepBest Gaming,KBG (China),KeepBest_Gaming.png,,,,active,,keepbest_gaming
+ulf,m,M6,Ulfhednar,ULF (MTC and M6 Wildcard),Ulfhednar.png,,,,active,,ulfhednar
+# M6 Wildcard
+gk,m,M6 Wildcard,Geekay Esports,GK (MPL MENA),Geekay_Esports.png,,,,active,A,geekay_esports
+rrqa,m,M6 Wildcard,RRQ Akira,RRQA (MPL LATAM),RRQ.png,,,,active,B,rrq_akira
+ins,m,M6 Wildcard,Insilio,INS (MCC),Insilio.png,,,,active,B,insilio
+ulf,m,M6 Wildcard,Ulfhednar,ULF (MTC),Ulfhednar.png,,,,active,A,ulfhednar
+lge,m,M6 Wildcard,Legion Esports,LGE (Mekong),Legion_Esports.png,,,,active,B,legion_esports
+nme,m,M6 Wildcard,Niightmare Esports,NME (Mekong),Niightmare_Esports.png,,,,active,A,niightmare_esports
+dfyg,m,M6 Wildcard,DianFengYaoGuai,DFYG (China),DFYG.png,,,,active,A,dianfengyaoguai
+mglz,m,M6 Wildcard,The MongolZ,MGLZ (Mongolia),The_MongolZ.png,,,,active,B,the_mongolz
