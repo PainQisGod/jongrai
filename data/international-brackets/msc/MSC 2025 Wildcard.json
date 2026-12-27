@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "brackets": [
+    {
+      "id": "main",
+      "name": "Playoffs",
+      "type": "single_elimination",
+      "rounds": [
+        {
+          "id": "semifinals",
+          "name": "Semifinals",
+          "matches": [
+            {
+              "match_id": "msc_2025_wc_po_1",
+              "team1": { "type": "team", "id": "vp" },
+              "team2": { "type": "team", "id": "mglz" }
+            },
+            {
+              "match_id": "msc_2025_wc_po_2",
+              "team1": { "type": "team", "id": "ra" },
+              "team2": { "type": "team", "id": "inf" }
+            }
+          ]
+        },
+        {
+          "id": "finals",
+          "name": "Grand Final",
+          "matches": [
+            {
+              "match_id": "msc_2025_wc_po_3",
+              "team1": { "type": "winner", "match_id": "msc_2025_wc_po_1" },
+              "team2": { "type": "winner", "match_id": "msc_2025_wc_po_2" }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

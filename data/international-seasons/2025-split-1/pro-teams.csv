@@ -1,1 +1,27 @@
 team_id,league_id,season,name,short_name,logo,founded,city,coach,status,group,club_id
+# MSC 2025
+onic,msc,MSC 2025,ONIC,ONIC (MPL Indonesia),ONIC_Esports.png,,,,active,A,onic
+rrq,msc,MSC 2025,RRQ Hoshi,RRQ (MPL Indonesia),RRQ.png,,,,active,B,rrq_hoshi
+tlph,msc,MSC 2025,Team Liquid PH,TLPH (MPL Philippines),Team_Liquid.png,,,,active,A,team_liquid_ph
+onicph,msc,MSC 2025,ONIC Philippines,ONIC (MPL Philippines),ONIC_Philippines.png,,,,active,B,onic_philippines
+srg,msc,MSC 2025,Selangor Red Giants,SRG (MPL Malaysia),SRG_OG.png,,,,active,A,selangor_red_giants
+hb,msc,MSC 2025,HomeBois,HB (MPL Malaysia),HomeBois.png,,,,active,B,homebois
+cfu,msc,MSC 2025,CFU Gaming,CFU (MPL Cambodia),CFU_Gaming.png,,,,active,A,cfu_gaming
+fl,msc,MSC 2025,Team Flash,FL (MPL Singapore),Team_Flash.png,,,,active,B,team_flash
+ul,msc,MSC 2025,Ultra Legends,UL (MPL MENA),Ultra_Legends.png,,,,active,A,ultra_legends
+sccp,msc,MSC 2025,Corinthians,SCCP (MPL LATAM),Corinthians.png,,,,active,A,corinthians
+myth,msc,MSC 2025,Mythic SEAL,MYTH (MSL Myanmar),Mythic_Seal.png,,,,active,A,mythic_seal
+ts,msc,MSC 2025,Team Spirit,TS (MCC),Team_Spirit.png,,,,active,B,team_spirit
+aur,msc,MSC 2025,Aurora Gaming,AUR (MTC),Aurora_Gaming.png,,,,active,B,aurora_gaming
+dfyg,msc,MSC 2025,DianFengYaoGuai,DFYG (China),DFYG.png,,,,active,B,dianfengyaoguai
+a77,msc,MSC 2025,Area 77,A77 (North America),Area_77.png,,,,active,B,area_77
+vp,msc,MSC 2025,Virtus.pro,VP (MCC and MSC 2025 Wildcard),Virtus_Pro.png,,,,active,A,virtus.pro
+# MSC 2025 Wildcard
+flcn,msc,MSC 2025 Wildcard,Team Falcons,FLCN (MPL MENA),Team_Falcons.png,,,,active,A,team_falcons
+inf,msc,MSC 2025 Wildcard,Influence Rage,INF (MPL LATAM),Influence_Rage.png,,,,active,B,influence_rage
+vp,msc,MSC 2025 Wildcard,Virtus.pro,VP (MCC),Virtus_Pro.png,,,,active,B,virtus.pro
+nme,msc,MSC 2025 Wildcard,Niightmare Esports,NME (Mekong),Niightmare_Esports.png,,,,active,B,niightmare_esports
+lge,msc,MSC 2025 Wildcard,Legion Esports,LGE (Vietnam),Legion_Esports.png,,,,active,A,legion_esports
+ra,msc,MSC 2025 Wildcard,Rare Atom,RA (China),Rare_Atom.png,,,,active,A,rare_atom
+mglz,msc,MSC 2025 Wildcard,The MongolZ,MGLZ (Mongolia),The_MongolZ.png,,,,active,A,the_mongolz
+zeta,msc,MSC 2025 Wildcard,ZETA Division,ZETA (Japan),ZETA_Division.png,,,,active,B,zeta_division

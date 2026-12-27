@@ -1,1 +1,44 @@
 match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp
+# MSC 2025
+msc_2025_gs_1,msc,MSC 2025,1,1,tlph,ul,2,0,finished,2025-07-23 - 12:00 AST,,group,3
+msc_2025_gs_2,msc,MSC 2025,1,1,onic,cfu,2,1,finished,2025-07-23 - 14:00 AST,,group,3
+msc_2025_gs_3,msc,MSC 2025,1,1,srg,vp,2,1,finished,2025-07-23 - 16:00 AST,,group,3
+msc_2025_gs_4,msc,MSC 2025,1,1,myth,sccp,2,1,finished,2025-07-23 - 18:00 AST,,group,3
+msc_2025_gs_5,msc,MSC 2025,1,2,hb,fl,2,1,finished,2025-07-24 - 12:00 AST,,group,3
+msc_2025_gs_6,msc,MSC 2025,1,2,rrq,a77,2,0,finished,2025-07-24 - 14:00 AST,,group,3
+msc_2025_gs_7,msc,MSC 2025,1,2,onicph,aur,1,2,finished,2025-07-24 - 16:00 AST,,group,3
+msc_2025_gs_8,msc,MSC 2025,1,2,ts,dfyg,2,0,finished,2025-07-24 - 18:00 AST,,group,3
+msc_2025_gs_9,msc,MSC 2025,1,3,srg,myth,1,2,finished,2025-07-25 - 12:00 AST,,group,3
+msc_2025_gs_10,msc,MSC 2025,1,3,tlph,onic,2,1,finished,2025-07-25 - 14:00 AST,,group,3
+msc_2025_gs_11,msc,MSC 2025,1,3,ul,cfu,1,2,finished,2025-07-25 - 16:00 AST,,group,3
+msc_2025_gs_12,msc,MSC 2025,1,3,vp,sccp,2,1,finished,2025-07-25 - 18:00 AST,,group,3
+msc_2025_gs_13,msc,MSC 2025,1,4,fl,dfyg,2,0,finished,2025-07-26 - 12:00 AST,,group,3
+msc_2025_gs_14,msc,MSC 2025,1,4,rrq,aur,2,1,finished,2025-07-26 - 14:00 AST,,group,3
+msc_2025_gs_15,msc,MSC 2025,1,4,a77,onicph,0,2,finished,2025-07-26 - 16:00 AST,,group,3
+msc_2025_gs_16,msc,MSC 2025,1,4,hb,ts,0,2,finished,2025-07-26 - 18:00 AST,,group,3
+msc_2025_gs_17,msc,MSC 2025,1,5,srg,cfu,2,0,finished,2025-07-27 - 12:00 AST,,group,3
+msc_2025_gs_18,msc,MSC 2025,1,5,onic,vp,2,0,finished,2025-07-27 - 14:00 AST,,group,3
+msc_2025_gs_19,msc,MSC 2025,1,5,hb,onicph,0,2,finished,2025-07-27 - 16:00 AST,,group,3
+msc_2025_gs_20,msc,MSC 2025,1,5,aur,fl,2,1,finished,2025-07-27 - 18:00 AST,,group,3
+msc_2025_ko_1,msc,MSC 2025,2,1,tlph,aur,3,0,finished,2025-07-30 - 12:00 AST,,quarterfinal,5
+msc_2025_ko_2,msc,MSC 2025,2,1,myth,onic,0,3,finished,2025-07-30 - 15:00 AST,,quarterfinal,5
+msc_2025_ko_3,msc,MSC 2025,2,2,rrq,srg,2,3,finished,2025-07-31 - 12:00 AST,,quarterfinal,5
+msc_2025_ko_4,msc,MSC 2025,2,2,ts,onicph,1,3,finished,2025-07-31 - 15:00 AST,,quarterfinal,5
+msc_2025_ko_5,msc,MSC 2025,2,3,srg,onicph,3,2,finished,2025-08-01 - 12:00 AST,,semifinal,5
+msc_2025_ko_6,msc,MSC 2025,2,3,tlph,onic,3,1,finished,2025-08-01 - 15:00 AST,,semifinal,5
+msc_2025_ko_7,msc,MSC 2025,2,4,onic,onicph,2,3,finished,2025-08-02 - 11:00 AST,,third place,5
+msc_2025_ko_8,msc,MSC 2025,2,4,tlph,srg,4,1,finished,2025-08-02 - 14:00 AST,,grand final,7
+# MSC 2025 Wildcard
+msc_2025_wc_gs_1,msc,MSC 2025 Wildcard,1,1,flcn,ra,1,2,finished,2025-07-10 - 12:00 AST,,group,3
+msc_2025_wc_gs_2,msc,MSC 2025 Wildcard,1,1,lge,mglz,2,1,finished,2025-07-10 - 14:00 AST,,group,3
+msc_2025_wc_gs_3,msc,MSC 2025 Wildcard,1,1,zeta,inf,1,2,finished,2025-07-10 - 16:00 AST,,group,3
+msc_2025_wc_gs_4,msc,MSC 2025 Wildcard,1,1,vp,nme,2,0,finished,2025-07-10 - 18:00 AST,,group,3
+msc_2025_wc_gs_5,msc,MSC 2025 Wildcard,1,2,ra,lge,2,0,finished,2025-07-11 - 12:00 AST,,group,3
+msc_2025_wc_gs_6,msc,MSC 2025 Wildcard,1,2,flcn,mglz,0,2,finished,2025-07-11 - 14:00 AST,,group,3
+msc_2025_wc_gs_7,msc,MSC 2025 Wildcard,1,2,inf,vp,1,2,finished,2025-07-11 - 16:00 AST,,group,3
+msc_2025_wc_gs_8,msc,MSC 2025 Wildcard,1,2,zeta,nme,2,1,finished,2025-07-11 - 18:00 AST,,group,3
+msc_2025_wc_gs_9,msc,MSC 2025 Wildcard,1,3,lge,mglz,0,2,finished,2025-07-12 - 12:00 AST,,group,3
+msc_2025_wc_gs_10,msc,MSC 2025 Wildcard,1,3,inf,zeta,2,0,finished,2025-07-12 - 14:00 AST,,group,3
+msc_2025_wc_po_1,msc,MSC 2025 Wildcard,1,3,vp,mglz,2,0,finished,2025-07-12 - 16:00 AST,,semifinal,3
+msc_2025_wc_po_2,msc,MSC 2025 Wildcard,1,3,ra,inf,2,0,finished,2025-07-12 - 18:00 AST,,semifinal,3
+msc_2025_wc_po_3,msc,MSC 2025 Wildcard,1,4,vp,ra,3,1,finished,2025-07-13 - 14:00 AST,,grand final,5
