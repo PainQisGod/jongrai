@@ -135,10 +135,10 @@ public final class EloRankingService {
             String competition = matchLeague == null ? match.leagueId() : matchLeague.name();
             String tierId = matchLeague == null ? CompetitionTier.PRO.id() : matchLeague.tier().id();
             history.computeIfAbsent(keyA, ignored -> new ArrayList<>()).add(new HistoryEntry(match.id(), timed.at(), nameB,
-                    competition, match.leagueId(), match.team1Score() + "-" + match.team2Score(), beforeA, afterA, afterA - beforeA,
+                    competition, match.season(), match.leagueId(), match.team1Score() + "-" + match.team2Score(), beforeA, afterA, afterA - beforeA,
                     match.team1Score(), match.team2Score(), tierId, k));
             history.computeIfAbsent(keyB, ignored -> new ArrayList<>()).add(new HistoryEntry(match.id(), timed.at(), nameA,
-                    competition, match.leagueId(), match.team2Score() + "-" + match.team1Score(), beforeB, afterB, afterB - beforeB,
+                    competition, match.season(), match.leagueId(), match.team2Score() + "-" + match.team1Score(), beforeB, afterB, afterB - beforeB,
                     match.team2Score(), match.team1Score(), tierId, k));
         }
 
@@ -279,7 +279,7 @@ public final class EloRankingService {
                              String level) {}
 
     public record HistoryEntry(String matchId, Instant date, String opponent,
-                               String leagueName, String leagueId, String score,
+                               String leagueName, String season, String leagueId, String score,
                                double ratingBefore, double ratingAfter, double change,
                                int mapsWon, int mapsLost, String tier, double kFactor) {}
 
