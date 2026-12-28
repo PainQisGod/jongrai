@@ -3,7 +3,7 @@
   "brackets": [
     {
       "id": "main",
-      "name": "Playoffs",
+      "name": "Knockout Stage",
       "type": "single_elimination",
       "rounds": [
         {
