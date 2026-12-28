@@ -1,1 +1,14 @@
 team_id,league_id,season,name,short_name,logo,founded,city,coach,status,group,club_id
+# MSC 2023
+onic,msc,MSC 2023,ONIC,ONIC (MPL Indonesia),ONIC_Esports.png,,,,active,C,onic
+evos,msc,MSC 2023,EVOS Legends,EVOS (MPL Indonesia),EVOS_Esports.png,,,,active,B,evos
+echo,msc,MSC 2023,ECHO,ECHO (MPL Philippines),ECHO.png,,,,active,A,echo
+blck,msc,MSC 2023,Blacklist International,BLCK (MPL Philippines),Blacklist_International.png,,,,active,D,blacklist_international
+bxf,msc,MSC 2023,Burn X Flash,BXF (MPL Cambodia),BURN_x_FLASH.png,,,,active,C,team_flash_kh
+tdk,msc,MSC 2023,Todak,TDK (MPL Malaysia),Todak.png,,,,active,D,todak
+rsg,msc,MSC 2023,RSG Slate Singapore,RSG (MPL Singapore),RSG_Singapore.png,,,,active,B,rsg_singapore
+opy,msc,MSC 2023,Team Occupy,OPY (MPL MENA),Team_Occupy.png,,,,active,D,team_occupy
+flux,msc,MSC 2023,Fire Flux Impunity,FLUX (MTC),Fire_Flux_Impunity.png,,,,active,A,fire_flux_esports
+op,msc,MSC 2023,Outplay,OP (North America),Outplay.png,,,,active,C,outplay
+fnx,msc,MSC 2023,Fenix Esports,FNX (Myanmar),Fenix_Esports.png,,,,active,B,fenix_esports
+evo,msc,MSC 2023,Team EVO,EVO (Mekong),Team_EVO.png,,,,active,A,team_evo
