@@ -16,14 +16,14 @@ import java.util.stream.Collectors;
  * <p>A series win against a club from another league is worth 2 points and a level series 1. Reaching the
  * playoffs adds 3, reaching the final 3 more, winning the event 4 more. All of it is multiplied by the
  * event's weight. A league's year is its points divided by the number of clubs it sent, and older years
- * fade. The playoff, final and champion bonuses need a mixed field: where one league or region supplies
+ * fade, though they never drop off. The playoff, final and champion bonuses need a mixed field: where one league or region supplies
  * more than half the clubs (a regional qualifier), only series against other leagues score.</p>
  */
 public final class LeagueReputationService {
 
     static final int WIN = 2, DRAW = 1, PLAYOFFS = 3, FINAL = 3, CHAMPION = 4;
-    /** This year, last year, the year before. Anything older is gone. */
-    static final double[] YEAR_WEIGHT = {1.0, 0.6, 0.3};
+    /** This year, last year, the year before, then every older year. */
+    static final double[] YEAR_WEIGHT = {1.0, 0.6, 0.3, 0.15};
 
     /** What one club earned at one event. finish is champion, final, playoffs or "". */
     public record EventPoints(String event, int year, int wins, int draws, int losses, String finish, double points) {}
@@ -67,6 +67,7 @@ public final class LeagueReputationService {
     public List<LeagueRow> calculate(ProLeagueRepository repository) {
         Map<String, Home> homes = homes(repository);
         Map<String, Club> clubs = new LinkedHashMap<>();
+        Map<String, ProLeagueRepository.ProTeam> latest = latestRegistrations(repository);
 
         for (ProLeagueRepository.ProLeague event : repository.competitions(CompetitionTier.INTERNATIONAL)) {
             Map<String, ProLeagueRepository.ProTeam> teams = new HashMap<>();
@@ -103,8 +104,8 @@ public final class LeagueReputationService {
                     int lost = side == 0 ? m.team2Score() : m.team1Score();
                     Club club = clubs.computeIfAbsent(key(team), ignored -> new Club());
                     club.home = home;
-                    club.name = team.name();
-                    club.logo = team.logo();
+                    club.name = latest.getOrDefault(key(team), team).name();
+                    club.logo = latest.getOrDefault(key(team), team).logo();
                     Tally tally = club.events.computeIfAbsent(label + " " + year, ignored -> new Tally());
                     tally.event = label;
                     tally.year = year;
@@ -138,7 +139,6 @@ public final class LeagueReputationService {
                 List<EventPoints> events = new ArrayList<>();
                 double total = 0;
                 for (Tally t : club.events.values()) {
-                    if (now - t.year >= YEAR_WEIGHT.length) continue;
                     wins += t.wins;
                     draws += t.draws;
                     losses += t.losses;
@@ -161,7 +161,7 @@ public final class LeagueReputationService {
             List<YearPoints> years = new ArrayList<>();
             double score = 0;
             for (Map.Entry<Integer, double[]> e : totals.entrySet()) {
-                double weight = YEAR_WEIGHT[now - e.getKey()];
+                double weight = yearWeight(now - e.getKey());
                 score += weight * e.getValue()[0] / e.getValue()[1];
                 years.add(new YearPoints(e.getKey(), e.getValue()[0], (int) e.getValue()[1], weight));
             }
@@ -177,15 +177,77 @@ public final class LeagueReputationService {
         return ranked;
     }
 
+    private static double yearWeight(int age) {
+        return YEAR_WEIGHT[Math.max(0, Math.min(age, YEAR_WEIGHT.length - 1))];
+    }
+
     /**
-     * Each club's league: its professional league, or for a club with none, the regional circuit it plays in
-     * (so the Americas clubs, who have no league here, are ranked together).
+     * Each club as it is registered today, for its current name and logo: its professional league entry,
+     * or else the entry from the most recent international event it played.
+     */
+    private static Map<String, ProLeagueRepository.ProTeam> latestRegistrations(ProLeagueRepository repository) {
+        Map<String, ProLeagueRepository.ProTeam> latest = new HashMap<>();
+        for (ProLeagueRepository.ProLeague league : repository.competitions(CompetitionTier.PRO)) {
+            for (ProLeagueRepository.ProTeam t : repository.teamsInLeague(league.id(), league.season())) {
+                latest.putIfAbsent(key(t), t);
+            }
+        }
+        for (ProLeagueRepository.ProLeague event : newestFirst(repository)) {
+            for (ProLeagueRepository.ProTeam t : repository.teamsInLeague(event.id(), event.season())) {
+                latest.putIfAbsent(key(t), t);
+            }
+        }
+        return latest;
+    }
+
+    /** International events, the most recently played first. */
+    private static List<ProLeagueRepository.ProLeague> newestFirst(ProLeagueRepository repository) {
+        Map<ProLeagueRepository.ProLeague, String> lastMatch = new HashMap<>();
+        for (ProLeagueRepository.ProLeague event : repository.competitions(CompetitionTier.INTERNATIONAL)) {
+            lastMatch.put(event, repository.matches(event.id(), event.season()).stream()
+                    .map(ProLeagueRepository.ProMatch::scheduledTime).max(Comparator.naturalOrder()).orElse(""));
+        }
+        return repository.competitions(CompetitionTier.INTERNATIONAL).stream()
+                .sorted(Comparator.comparing((ProLeagueRepository.ProLeague e) -> lastMatch.get(e)).reversed())
+                .toList();
+    }
+
+    /**
+     * The league written in an old world-event entry, as in "BLCK (MPL Philippines)", for a club that is in
+     * no current league. A country or region without a league here counts as its own group.
+     */
+    private static Home fromLabel(String shortName, List<ProLeagueRepository.ProLeague> leagues) {
+        int open = shortName.indexOf('('), close = shortName.lastIndexOf(')');
+        if (open < 0 || close <= open) return null;
+        String label = shortName.substring(open + 1, close).split(" and ")[0].trim();
+        if (label.isEmpty() || label.startsWith("MCT")) return null;
+        for (ProLeagueRepository.ProLeague l : leagues) {
+            if (label.equalsIgnoreCase(l.name()) || label.equalsIgnoreCase(l.id()) || label.equalsIgnoreCase(l.country())) {
+                return new Home(l.id(), l.name(), l.logo());
+            }
+        }
+        if (label.equals("Laos")) label = "Mekong";
+        if (label.equals("LATAM")) label = "MPL LATAM";
+        return new Home("label_" + label.toLowerCase(Locale.ROOT), label, "");
+    }
+
+    /**
+     * Each club's league: its professional league; else the one named in its latest world-event entry; else
+     * the regional circuit it plays in (so the Americas clubs, who have no league here, are ranked together).
      */
     private static Map<String, Home> homes(ProLeagueRepository repository) {
         Map<String, Home> homes = new HashMap<>();
         for (ProLeagueRepository.ProLeague league : repository.competitions(CompetitionTier.PRO)) {
             for (ProLeagueRepository.ProTeam t : repository.teamsInLeague(league.id(), league.season())) {
                 homes.putIfAbsent(key(t), new Home(league.id(), league.name(), league.logo()));
+            }
+        }
+        List<ProLeagueRepository.ProLeague> leagues = repository.competitions(CompetitionTier.PRO);
+        for (ProLeagueRepository.ProLeague event : newestFirst(repository)) {
+            if (event.id().startsWith("mct")) continue;
+            for (ProLeagueRepository.ProTeam t : repository.teamsInLeague(event.id(), event.season())) {
+                Home home = fromLabel(t.shortName(), leagues);
+                if (home != null) homes.putIfAbsent(key(t), home);
             }
         }
         Map<String, Home> circuits = Map.of(
