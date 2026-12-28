@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "brackets": [
+    {
+      "id": "playoffs",
+      "name": "Playoffs",
+      "type": "double_elimination",
+      "rounds": [
+        {
+          "id": "last_chance",
+          "name": "Last Chance",
+          "matches": [
+            {
+              "match_id": "msl_mm_s3_lc_1",
+              "team1": { "type": "team", "id": "wyv" },
+              "team2": { "type": "team", "id": "ai" }
+            },
+            {
+              "match_id": "msl_mm_s3_lc_2",
+              "team1": { "type": "team", "id": "thrn" },
+              "team2": { "type": "team", "id": "myth" }
+            }
+          ],
+          "column": 1,
+          "lane": "qualifier"
+        },
+        {
+          "id": "play_in_semifinal",
+          "name": "Play-in Semifinal",
+          "matches": [
+            {
+              "match_id": "msl_mm_s3_pi_1",
+              "team1": { "type": "team", "id": "fcon" },
+              "team2": { "type": "winner", "match_id": "msl_mm_s3_lc_1" }
+            },
+            {
+              "match_id": "msl_mm_s3_pi_2",
+              "team1": { "type": "team", "id": "pld" },
+              "team2": { "type": "winner", "match_id": "msl_mm_s3_lc_2" }
+            }
+          ],
+          "column": 2,
+          "lane": "qualifier"
+        },
+        {
+          "id": "play_in_final",
+          "name": "Play-in Final",
+          "matches": [
+            {
+              "match_id": "msl_mm_s3_pi_3",
+              "team1": { "type": "team", "id": "t7" },
+              "team2": { "type": "winner", "match_id": "msl_mm_s3_pi_1" }
+            },
+            {
+              "match_id": "msl_mm_s3_pi_4",
+              "team1": { "type": "team", "id": "yg" },
+              "team2": { "type": "winner", "match_id": "msl_mm_s3_pi_2" }
+            }
+          ],
+          "column": 3,
+          "lane": "qualifier"
+        },
+        {
+          "id": "upper_final",
+          "name": "Upper Bracket Final",
+          "matches": [
+            {
+              "match_id": "msl_mm_s3_po_2",
+              "team1": { "type": "winner", "match_id": "msl_mm_s3_pi_3" },
+              "team2": { "type": "winner", "match_id": "msl_mm_s3_pi_4" }
+            }
+          ],
+          "column": 4,
+          "lane": "upper"
+        },
+        {
+          "id": "lower_semifinal",
+          "name": "Lower Bracket Semifinal",
+          "matches": [
+            {
+              "match_id": "msl_mm_s3_po_1",
+              "team1": { "type": "loser", "match_id": "msl_mm_s3_pi_3" },
+              "team2": { "type": "loser", "match_id": "msl_mm_s3_pi_4" }
+            }
+          ],
+          "column": 3,
+          "lane": "lower"
+        },
+        {
+          "id": "lower_final",
+          "name": "Lower Bracket Final",
+          "matches": [
+            {
+              "match_id": "msl_mm_s3_po_3",
+              "team1": { "type": "loser", "match_id": "msl_mm_s3_po_2" },
+              "team2": { "type": "winner", "match_id": "msl_mm_s3_po_1" }
+            }
+          ],
+          "column": 4,
+          "lane": "lower"
+        },
+        {
+          "id": "grand_final",
+          "name": "Grand Final",
+          "matches": [
+            {
+              "match_id": "msl_mm_s3_po_4",
+              "team1": { "type": "winner", "match_id": "msl_mm_s3_po_2" },
+              "team2": { "type": "winner", "match_id": "msl_mm_s3_po_3" }
+            }
+          ],
+          "column": 5,
+          "lane": "final"
+        }
+      ]
+    }
+  ]
+}

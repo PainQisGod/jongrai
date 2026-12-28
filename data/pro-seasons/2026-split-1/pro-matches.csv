@@ -285,7 +285,7 @@ mpl_sg_s11_pi_2,mpl_sg,Season 11,3,2,lqd,sel,1,2,finished,2026-05-24 - 11:30 SGT
 mpl_sg_s11_pi_3,mpl_sg,Season 11,3,2,az,aur,2,1,finished,2026-05-24 - 13:00 SGT,,last chance,3
 mpl_sg_s11_pi_4,mpl_sg,Season 11,3,2,sin,sel,2,1,finished,2026-05-24 - 14:30 SGT,,last chance,3
 mpl_sg_s11_pi_5,mpl_sg,Season 11,3,2,az,sin,1,2,finished,2026-05-24 - 16:00 SGT,,last chance,3
-mpl_sg_s11_pi_6,mpl_sg,Season 11,3,2,air,sel,0,2,finished,2026-05-24 - 17:30 SGT,,last chance,3
+mpl_sg_s11_pi_6,mpl_sg,Season 11,3,2,aur,sel,0,2,finished,2026-05-24 - 17:30 SGT,,last chance,3
 mpl_sg_s11_pi_7,mpl_sg,Season 11,3,2,az,sel,2,1,finished,2026-05-24 - 19:00 SGT,,last chance,3
 mpl_sg_s11_po_1,mpl_sg,Season 11,4,1,sin,kgdm,2,1,finished,2026-06-05 - 12:00 SGT,,play-in,3
 mpl_sg_s11_po_2,mpl_sg,Season 11,4,1,cg,az,2,1,finished,2026-06-05 - 14:00 SGT,,play-in,3
@@ -295,3 +295,59 @@ mpl_sg_s11_po_5,mpl_sg,Season 11,4,2,sin,cg,0,3,finished,2026-06-06 - 12:00 SGT,
 mpl_sg_s11_po_6,mpl_sg,Season 11,4,2,evil,ign,3,2,finished,2026-06-06 - 16:00 SGT,,upper final,5
 mpl_sg_s11_po_7,mpl_sg,Season 11,4,3,ign,cg,3,1,finished,2026-06-07 - 12:00 SGT,,lower final,5
 mpl_sg_s11_po_8,mpl_sg,Season 11,4,3,evil,ign,3,4,finished,2026-06-07 - 17:00 SGT,,grand final,7
+# MSL Myanmar Season 3
+msl_mm_s3_w1_d1_m1,msl_mm,Season 3,1,1,wyv,t7,0,2,finished,2026-03-20 - 15:00 MMT,,regular,3
+msl_mm_s3_w1_d1_m2,msl_mm,Season 3,1,1,ut,yg,0,2,finished,2026-03-20 - 17:00 MMT,,regular,3
+msl_mm_s3_w1_d1_m3,msl_mm,Season 3,1,1,myth,thrn,1,2,finished,2026-03-20 - 19:00 MMT,,regular,3
+msl_mm_s3_w1_d2_m1,msl_mm,Season 3,1,2,fcon,pld,2,0,finished,2026-03-21 - 15:00 MMT,,regular,3
+msl_mm_s3_w1_d2_m2,msl_mm,Season 3,1,2,wyv,rs,2,0,finished,2026-03-21 - 17:00 MMT,,regular,3
+msl_mm_s3_w1_d2_m3,msl_mm,Season 3,1,2,t7,myth,2,0,finished,2026-03-21 - 19:00 MMT,,regular,3
+msl_mm_s3_w1_d3_m1,msl_mm,Season 3,1,3,rs,ut,0,2,finished,2026-03-22 - 15:00 MMT,,regular,3
+msl_mm_s3_w1_d3_m2,msl_mm,Season 3,1,3,thrn,pld,0,2,finished,2026-03-22 - 17:00 MMT,,regular,3
+msl_mm_s3_w1_d3_m3,msl_mm,Season 3,1,3,ai,yg,0,2,finished,2026-03-22 - 19:00 MMT,,regular,3
+msl_mm_s3_w2_d1_m1,msl_mm,Season 3,2,1,thrn,wyv,2,1,finished,2026-03-27 - 15:00 MMT,,regular,3
+msl_mm_s3_w2_d1_m2,msl_mm,Season 3,2,1,rs,myth,0,2,finished,2026-03-27 - 17:00 MMT,,regular,3
+msl_mm_s3_w2_d1_m3,msl_mm,Season 3,2,1,yg,pld,2,0,finished,2026-03-27 - 19:00 MMT,,regular,3
+msl_mm_s3_w2_d2_m1,msl_mm,Season 3,2,2,fcon,ut,2,0,finished,2026-03-28 - 15:00 MMT,,regular,3
+msl_mm_s3_w2_d2_m2,msl_mm,Season 3,2,2,t7,ai,2,1,finished,2026-03-28 - 17:00 MMT,,regular,3
+msl_mm_s3_w2_d3_m1,msl_mm,Season 3,2,3,ai,rs,0,2,finished,2026-03-29 - 15:00 MMT,,regular,3
+msl_mm_s3_w2_d3_m2,msl_mm,Season 3,2,3,fcon,t7,1,2,finished,2026-03-29 - 17:00 MMT,,regular,3
+msl_mm_s3_w3_d1_m2,msl_mm,Season 3,3,1,ai,ut,2,0,finished,2026-04-02 - 15:00 MMT,,regular,3
+msl_mm_s3_w3_d1_m1,msl_mm,Season 3,3,1,t7,pld,2,1,finished,2026-04-02 - 17:00 MMT,,regular,3
+msl_mm_s3_w3_d2_m1,msl_mm,Season 3,3,2,myth,ut,2,0,finished,2026-04-03 - 15:00 MMT,,regular,3
+msl_mm_s3_w3_d2_m2,msl_mm,Season 3,3,2,yg,rs,2,0,finished,2026-04-03 - 17:00 MMT,,regular,3
+msl_mm_s3_w3_d2_m3,msl_mm,Season 3,3,2,thrn,ai,0,2,finished,2026-04-03 - 19:00 MMT,,regular,3
+msl_mm_s3_w3_d3_m1,msl_mm,Season 3,3,3,thrn,rs,2,0,finished,2026-04-04 - 15:00 MMT,,regular,3
+msl_mm_s3_w3_d3_m2,msl_mm,Season 3,3,3,wyv,pld,1,2,finished,2026-04-04 - 17:00 MMT,,regular,3
+msl_mm_s3_w3_d3_m3,msl_mm,Season 3,3,3,fcon,yg,0,2,finished,2026-04-04 - 19:00 MMT,,regular,3
+msl_mm_s3_w3_d4_m1,msl_mm,Season 3,3,4,myth,pld,0,2,finished,2026-04-05 - 15:00 MMT,,regular,3
+msl_mm_s3_w3_d4_m2,msl_mm,Season 3,3,4,wyv,fcon,2,1,finished,2026-04-05 - 17:00 MMT,,regular,3
+msl_mm_s3_w3_d4_m3,msl_mm,Season 3,3,4,t7,yg,1,2,finished,2026-04-05 - 19:00 MMT,,regular,3
+msl_mm_s3_w4_d1_m1,msl_mm,Season 3,4,1,ut,thrn,0,2,finished,2026-04-24 - 15:00 MMT,,regular,3
+msl_mm_s3_w4_d1_m2,msl_mm,Season 3,4,1,rs,t7,0,2,finished,2026-04-24 - 17:00 MMT,,regular,3
+msl_mm_s3_w4_d1_m3,msl_mm,Season 3,4,1,yg,wyv,2,0,finished,2026-04-24 - 19:00 MMT,,regular,3
+msl_mm_s3_w4_d2_m1,msl_mm,Season 3,4,2,myth,wyv,0,2,finished,2026-04-25 - 15:00 MMT,,regular,3
+msl_mm_s3_w4_d2_m2,msl_mm,Season 3,4,2,t7,ut,2,0,finished,2026-04-25 - 17:00 MMT,,regular,3
+msl_mm_s3_w4_d2_m3,msl_mm,Season 3,4,2,ai,fcon,0,2,finished,2026-04-25 - 19:00 MMT,,regular,3
+msl_mm_s3_w4_d3_m1,msl_mm,Season 3,4,3,pld,rs,2,1,finished,2026-04-26 - 15:00 MMT,,regular,3
+msl_mm_s3_w4_d3_m2,msl_mm,Season 3,4,3,yg,thrn,2,0,finished,2026-04-26 - 17:00 MMT,,regular,3
+msl_mm_s3_w4_d3_m3,msl_mm,Season 3,4,3,ai,myth,0,2,finished,2026-04-26 - 19:00 MMT,,regular,3
+msl_mm_s3_w5_d2_m1,msl_mm,Season 3,5,1,fcon,rs,2,0,finished,2026-04-30 - 15:00 MMT,,regular,3
+msl_mm_s3_w5_d2_m2,msl_mm,Season 3,5,1,ut,pld,0,2,finished,2026-04-30 - 17:00 MMT,,regular,3
+msl_mm_s3_w5_d2_m3,msl_mm,Season 3,5,1,ai,wyv,2,1,finished,2026-04-30 - 19:00 MMT,,regular,3
+msl_mm_s3_w5_d3_m1,msl_mm,Season 3,5,2,pld,ai,2,0,finished,2026-05-01 - 15:00 MMT,,regular,3
+msl_mm_s3_w5_d3_m2,msl_mm,Season 3,5,2,fcon,thrn,2,0,finished,2026-05-01 - 17:00 MMT,,regular,3
+msl_mm_s3_w5_d3_m3,msl_mm,Season 3,5,2,yg,myth,2,1,finished,2026-05-01 - 19:00 MMT,,regular,3
+msl_mm_s3_w5_d4_m1,msl_mm,Season 3,5,3,wyv,ut,2,0,finished,2026-05-02 - 15:00 MMT,,regular,3
+msl_mm_s3_w5_d4_m2,msl_mm,Season 3,5,3,thrn,t7,0,2,finished,2026-05-02 - 17:00 MMT,,regular,3
+msl_mm_s3_w5_d4_m3,msl_mm,Season 3,5,3,myth,fcon,0,2,finished,2026-05-02 - 19:00 MMT,,regular,3
+msl_mm_s3_lc_1,msl_mm,Season 3,5,4,wyv,ai,2,1,finished,2026-05-03 - 15:00 MMT,,last chance,3,
+msl_mm_s3_lc_2,msl_mm,Season 3,5,4,thrn,myth,0,2,finished,2026-05-03 - 17:00 MMT,,last chance,3,
+msl_mm_s3_pi_1,msl_mm,Season 3,6,1,fcon,wyv,3,0,finished,2026-05-16 - 13:00 MMT,,play-in semifinal,5,
+msl_mm_s3_pi_2,msl_mm,Season 3,6,1,pld,myth,0,3,finished,2026-05-16 - 17:00 MMT,,play-in semifinal,5,
+msl_mm_s3_pi_3,msl_mm,Season 3,6,2,t7,fcon,3,2,finished,2026-05-17 - 13:00 MMT,,play-in final,5,
+msl_mm_s3_pi_4,msl_mm,Season 3,6,2,yg,myth,3,2,finished,2026-05-17 - 17:00 MMT,,play-in final,5,
+msl_mm_s3_po_1,msl_mm,Season 3,7,1,fcon,myth,3,2,finished,2026-05-30 - 12:30 MMT,,lower semifinal,5,
+msl_mm_s3_po_2,msl_mm,Season 3,7,1,t7,yg,0,3,finished,2026-05-30 - 17:00 MMT,,upper final,5,
+msl_mm_s3_po_3,msl_mm,Season 3,7,2,t7,fcon,3,0,finished,2026-05-31 - 10:30 MMT,,lower final,5,
+msl_mm_s3_po_4,msl_mm,Season 3,7,2,yg,t7,4,2,finished,2026-05-31 - 15:30 MMT,,grand final,7,
