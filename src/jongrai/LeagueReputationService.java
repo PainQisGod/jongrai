@@ -39,7 +39,7 @@ public final class LeagueReputationService {
         String event, finish = "";
         double weight;
         int year, wins, draws, losses;
-        boolean playoffs, inFinal, champion;
+        boolean playoffs, inFinal, champion, wildcard;
         double points() {
             return weight * (WIN * wins + DRAW * draws + (playoffs ? PLAYOFFS : 0) + (inFinal ? FINAL : 0) + (champion ? CHAMPION : 0));
         }
@@ -110,6 +110,8 @@ public final class LeagueReputationService {
                     tally.event = label;
                     tally.year = year;
                     tally.weight = weight;
+                    tally.wildcard |= event.season().toLowerCase(Locale.ROOT).contains("wildcard")
+                            || event.name().toLowerCase(Locale.ROOT).contains("wildcard");
                     tally.playoffs |= playoffs;
                     tally.inFinal |= isFinal;
                     tally.champion |= isFinal && done && won > lost;
@@ -142,7 +144,7 @@ public final class LeagueReputationService {
                     wins += t.wins;
                     draws += t.draws;
                     losses += t.losses;
-                    if (t.champion) titles++;
+                    if (t.champion && !t.wildcard) titles++;
                     years.merge(t.year, t.points(), Double::sum);
                     total += t.points();
                     events.add(new EventPoints(t.event, t.year, t.wins, t.draws, t.losses,
@@ -242,9 +244,9 @@ public final class LeagueReputationService {
                 homes.putIfAbsent(key(t), new Home(league.id(), league.name(), league.logo()));
             }
         }
-        List<ProLeagueRepository.ProLeague> leagues = repository.competitions(CompetitionTier.PRO);
+        List<ProLeagueRepository.ProLeague> leagues = new ArrayList<>(repository.competitions(CompetitionTier.PRO));
+        leagues.addAll(repository.competitions(CompetitionTier.DEVELOPMENT));
         for (ProLeagueRepository.ProLeague event : newestFirst(repository)) {
-            if (event.id().startsWith("mct")) continue;
             for (ProLeagueRepository.ProTeam t : repository.teamsInLeague(event.id(), event.season())) {
                 Home home = fromLabel(t.shortName(), leagues);
                 if (home != null) homes.putIfAbsent(key(t), home);
