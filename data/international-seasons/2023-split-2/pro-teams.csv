@@ -1,1 +1,27 @@
 team_id,league_id,season,name,short_name,logo,founded,city,coach,status,group,club_id
+# M5
+onic,m,M5,ONIC,ONIC (MPL Indonesia),ONIC_Esports.png,,,,active,A,onic
+geek,m,M5,Geek Fam,GEEK (MPL Indonesia),Geek_Fam.png,,,,active,D,geek_fam
+apbr,m,M5,AP Bren,APBR (MPL Philippines),AP_Bren.png,,,,active,C,ap_bren
+blck,m,M5,Blacklist International,BLCK (MPL Philippines),Blacklist_International.png,,,,active,B,blacklist_international
+rrqa,m,M5,RRQ Akira,RRQA (LATAM),RRQ.png,,,,active,B,rrq_akira
+btrs,m,M5,Bigetron Sons,BTRS (LATAM),Bigetron.png,,,,active,A,bigetron_sons
+sys,m,M5,See You Soon,SYS (MPL Cambodia),See_You_Soon.png,,,,active,A,see_you_soon
+hb,m,M5,HomeBois,HB (MPL Malaysia),HomeBois_before_2024.png,,,,active,D,homebois
+fl,m,M5,Team Flash,FL (MPL Singapore),Team_Flash.png,,,,active,C,team_flash
+te,m,M5,Triple Esports,TE (MPL MENA),Triple_Esports.png,,,,active,A,triple_esports
+devu,m,M5,Deus Vult,DEVU (MCC),Deus_Vult.png,,,,active,D,deus_vult
+flux,m,M5,Fire Flux Esports,FLUX (MTC),Fire_Flux_Esports.png,,,,active,B,fire_flux_esports
+tob,m,M5,TheOhioBrothers,TOB (North America),TheOhioBrothers.png,,,,active,D,theohiobrothers
+bg,m,M5,Burmese Ghouls,BG (Myanmar),Burmese_Ghouls.png,,,,active,C,burmese_ghouls
+smg,m,M5,Team SMG,SMG (MPL Malaysia and M5 Wildcard),Team_SMG.png,,,,active,B,team_smg
+lil,m,M5,Team Lilgun,LIL (Mongolia and M5 Wildcard),Team_Lilgun.png,,,,active,C,team_lilgun
+# M5 Wildcard
+smg,m,M5 Wildcard,Team SMG,SMG (MPL Malaysia),Team_SMG.png,,,,active,A,team_smg
+flcn,m,M5 Wildcard,Team Falcons,FLCN,Team_Falcons.png,,,,active,A,team_falcons
+imp,m,M5 Wildcard,Imperio,IMP (LATAM),Imperio.png,,,,active,B,imperio
+umb,m,M5 Wildcard,Umbrella Squad,UMB (MCC),Umbrella_Squad.png,,,,active,B,umbrella_squad
+nme,m,M5 Wildcard,Niightmare Esports,NME (Mekong),Niightmare_Esports.png,,,,active,A,niightmare_esports
+4me,m,M5 Wildcard,4Merical Esports,4ME (South Asia),4Merical_Esports.png,,,,active,A,4merical_esports
+lil,m,M5 Wildcard,Team Lilgun,LIL (Mongolia),Team_Lilgun.png,,,,active,B,team_lilgun
+kbg,m,M5 Wildcard,KeepBest Gaming,KBG (China),KeepBest_Gaming.png,,,,active,B,keepbest_gaming

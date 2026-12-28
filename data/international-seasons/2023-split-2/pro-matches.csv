@@ -1,1 +1,55 @@
 match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp
+# M5
+m5_gs_d1_m1,m,M5,1,1,apbr,bg,2,0,finished,2023-12-02 - 14:00 PHT,,group,3
+m5_gs_d1_m2,m,M5,1,1,flux,smg,2,0,finished,2023-12-02 - 16:00 PHT,,group,3
+m5_gs_d1_m3,m,M5,1,1,geek,hb,0,2,finished,2023-12-02 - 18:00 PHT,,group,3
+m5_gs_d1_m4,m,M5,1,1,onic,btrs,2,0,finished,2023-12-02 - 20:00 PHT,,group,3
+m5_gs_d2_m1,m,M5,1,2,devu,tob,2,1,finished,2023-12-03 - 14:00 PHT,,group,3
+m5_gs_d2_m2,m,M5,1,2,bg,fl,1,2,finished,2023-12-03 - 16:00 PHT,,group,3
+m5_gs_d2_m3,m,M5,1,2,sys,btrs,2,0,finished,2023-12-03 - 18:00 PHT,,group,3
+m5_gs_d2_m4,m,M5,1,2,blck,rrqa,2,0,finished,2023-12-03 - 20:00 PHT,,group,3
+m5_gs_d3_m1,m,M5,1,3,sys,te,2,0,finished,2023-12-04 - 14:00 PHT,,group,3
+m5_gs_d3_m2,m,M5,1,3,fl,lil,1,2,finished,2023-12-04 - 16:00 PHT,,group,3
+m5_gs_d3_m3,m,M5,1,3,tob,geek,0,2,finished,2023-12-04 - 18:00 PHT,,group,3
+m5_gs_d3_m4,m,M5,1,3,blck,smg,2,1,finished,2023-12-04 - 20:00 PHT,,group,3
+m5_gs_d4_m1,m,M5,1,4,bg,lil,2,0,finished,2023-12-05 - 14:00 PHT,,group,3
+m5_gs_d4_m2,m,M5,1,4,flux,rrqa,1,2,finished,2023-12-05 - 16:00 PHT,,group,3
+m5_gs_d4_m3,m,M5,1,4,geek,devu,2,1,finished,2023-12-05 - 18:00 PHT,,group,3
+m5_gs_d4_m4,m,M5,1,4,onic,te,2,0,finished,2023-12-05 - 20:00 PHT,,group,3
+m5_gs_d5_m1,m,M5,1,5,rrqa,smg,1,2,finished,2023-12-06 - 14:00 PHT,,group,3
+m5_gs_d5_m2,m,M5,1,5,hb,devu,1,2,finished,2023-12-06 - 16:00 PHT,,group,3
+m5_gs_d5_m3,m,M5,1,5,onic,sys,2,0,finished,2023-12-06 - 18:00 PHT,,group,3
+m5_gs_d5_m4,m,M5,1,5,apbr,fl,2,0,finished,2023-12-06 - 20:00 PHT,,group,3
+m5_gs_d6_m1,m,M5,1,6,te,btrs,2,1,finished,2023-12-07 - 14:00 PHT,,group,3
+m5_gs_d6_m2,m,M5,1,6,apbr,lil,2,0,finished,2023-12-07 - 16:00 PHT,,group,3
+m5_gs_d6_m3,m,M5,1,6,tob,hb,2,1,finished,2023-12-07 - 18:00 PHT,,group,3
+m5_gs_d6_m4,m,M5,1,6,blck,flux,0,2,finished,2023-12-07 - 20:00 PHT,,group,3
+m5_ko_m1,m,M5,2,1,flux,devu,1,3,finished,2023-12-09 - 14:00 PHT,,upper quarterfinal,5
+m5_ko_m2,m,M5,2,1,onic,blck,3,2,finished,2023-12-09 - 18:00 PHT,,upper quarterfinal,5
+m5_ko_m3,m,M5,2,2,apbr,sys,3,1,finished,2023-12-10 - 14:00 PHT,,upper quarterfinal,5
+m5_ko_m4,m,M5,2,2,geek,bg,3,2,finished,2023-12-10 - 18:00 PHT,,upper quarterfinal,5
+m5_ko_m5,m,M5,2,3,flux,blck,1,3,finished,2023-12-11 - 14:00 PHT,,lower round 1,5
+m5_ko_m6,m,M5,2,3,sys,bg,3,0,finished,2023-12-11 - 18:00 PHT,,lower round 1,5
+m5_ko_m7,m,M5,2,4,devu,onic,0,3,finished,2023-12-12 - 14:00 PHT,,upper semifinal,5
+m5_ko_m8,m,M5,2,4,apbr,geek,3,1,finished,2023-12-12 - 18:00 PHT,,upper semifinal,5
+m5_ko_m9,m,M5,3,1,geek,blck,1,3,finished,2023-12-15 - 14:00 PHT,,lower quarterfinal,5
+m5_ko_m10,m,M5,3,1,devu,sys,3,2,finished,2023-12-15 - 18:00 PHT,,lower quarterfinal,5
+m5_ko_m11,m,M5,3,2,blck,devu,3,0,finished,2023-12-16 - 11:00 PHT,,lower semifinal,5
+m5_ko_m12,m,M5,3,2,onic,apbr,3,0,finished,2023-12-16 - 15:00 PHT,,upper final,5
+m5_ko_m13,m,M5,3,2,apbr,blck,3,0,finished,2023-12-16 - 19:00 PHT,,lower final,5
+m5_ko_m14,m,M5,3,3,onic,apbr,3,4,finished,2023-12-17 - 19:00 PHT,,grand final,7
+# M5 Wildcard
+m5_wc_gs_d1_m1,m,M5 Wildcard,1,1,smg,nme,2,1,finished,2023-11-23 - 14:00 MYT,,group,3
+m5_wc_gs_d1_m2,m,M5 Wildcard,1,1,kbg,imp,0,2,finished,2023-11-23 - 16:00 MYT,,group,3
+m5_wc_gs_d1_m3,m,M5 Wildcard,1,1,4me,flcn,0,2,finished,2023-11-23 - 18:00 MYT,,group,3
+m5_wc_gs_d1_m4,m,M5 Wildcard,1,1,lil,umb,2,1,finished,2023-11-23 - 20:00 MYT,,group,3
+m5_wc_gs_d2_m1,m,M5 Wildcard,1,2,imp,lil,1,2,finished,2023-11-24 - 14:00 MYT,,group,3
+m5_wc_gs_d2_m2,m,M5 Wildcard,1,2,flcn,nme,1,2,finished,2023-11-24 - 16:00 MYT,,group,3
+m5_wc_gs_d3_m1,m,M5 Wildcard,1,3,kbg,umb,0,2,finished,2023-11-25 - 10:00 MYT,,group,3
+m5_wc_gs_d3_m2,m,M5 Wildcard,1,3,4me,smg,0,2,finished,2023-11-25 - 12:00 MYT,,group,3
+m5_wc_gs_d3_m3,m,M5 Wildcard,1,3,imp,umb,2,0,finished,2023-11-25 - 14:00 MYT,,group,3
+m5_wc_gs_d4_m4,m,M5 Wildcard,1,3,4me,nme,0,2,finished,2023-11-25 - 16:00 MYT,,group,3
+m5_wc_gs_d5_m5,m,M5 Wildcard,1,3,smg,flcn,2,1,finished,2023-11-25 - 18:00 MYT,,group,3
+m5_wc_gs_d6_m6,m,M5 Wildcard,1,3,kbg,lil,1,2,finished,2023-11-25 - 20:00 MYT,,group,3
+m5_wc_gs_po_1,m,M5 Wildcard,1,4,smg,imp,3,1,finished,2023-11-26 - 14:00 MYT,,playoff,5
+m5_wc_gs_po_2,m,M5 Wildcard,1,4,lil,nme,3,0,finished,2023-11-26 - 18:00 MYT,,playoff,5
