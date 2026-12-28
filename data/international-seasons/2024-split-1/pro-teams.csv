@@ -1,1 +1,27 @@
 team_id,league_id,season,name,short_name,logo,founded,city,coach,status,group,club_id
+# MSC 2024
+fnoc,msc,MSC 2024,Fnatic ONIC,FNOC (MPL Indonesia),Fnatic_ONIC_ID.png,,,,active,B,onic
+evos,msc,MSC 2024,EVOS Glory,EVOS (MPL Indonesia),EVOS_Esports.png,,,,active,A,evos
+tlph,msc,MSC 2024,Liquid Echo,TLPH (MPL Philippines),Team_Liquid.png,,,,active,C,team_liquid_ph
+fcap,msc,MSC 2024,Falcons AP.Bren,FCAP (MPL Philippines),Falcons_AP.Bren.png,,,,active,D,ap_bren
+flcn,msc,MSC 2024,Team Falcons,FLCN (MPL MENA),Team_Falcons.png,,,,active,B,team_falcons
+twis,msc,MSC 2024,Twisted Minds,TWIS (MPL MENA),Twisted_Minds.png,,,,active,C,twisted_minds
+sys,msc,MSC 2024,See You Soon,SYS (MPL Cambodia),See_You_Soon.png,,,,active,B,see_you_soon
+srg,msc,MSC 2024,Selangor Red Giants,SRG (MPL Malaysia),Selangor_Red_Giants.png,,,,active,B,selangor_red_giants
+npfl,msc,MSC 2024,NIP Flash,NPFL (MPL Singapore),NIP_Flash.png,,,,active,A,team_flash
+rrqa,msc,MSC 2024,RRQ Akira,RRQA (MPL LATAM),RRQ.png,,,,active,A,rrq_akira
+ts,msc,MSC 2024,Team Spirit,TS (MCC),Team_Spirit.png,,,,active,C,team_spirit
+flux,msc,MSC 2024,Fire Flux Esports,FLUX (MTC),Fire_Flux_Esports.png,,,,active,A,fire_flux_esports
+c9,msc,MSC 2024,Cloud9,C9 (North America),Cloud9.png,,,,active,D,cloud9
+fcon,msc,MSC 2024,Falcon Esports,FCON (Myanmar),Falcon_Esports.png,,,,active,D,falcon_esports
+xyg,msc,MSC 2024,Xianyou Gaming,XYG (China),XYG.png,,,,active,D,dianfengyaoguai
+hb,msc,MSC 2024,HomeBois,HB (MPL Malaysia and MSC 2024 Wildcard),HomeBois_before_2024.png,,,,active,C,homebois
+# MSC 2024 Wildcard
+hb,msc,MSC 2024 Wildcard,HomeBois,HB (MPL Malaysia),HomeBois_before_2024.png,,,,active,B,homebois
+e7,msc,MSC 2024 Wildcard,Entity7,E7 (MPL LATAM),Entity7_before_2025.png,,,,active,A,entity7
+bf,msc,MSC 2024 Wildcard,Brute Force,BF (MCC),Brute_Force.png,,,,active,B,brute_force
+s2g,msc,MSC 2024 Wildcard,S2G Esports,S2G (MTC),S2G_Esports.png,,,,active,A,s2g_esports
+zino,msc,MSC 2024 Wildcard,Zino Zenith,ZINO (Mekong),Zino_Esports.png,,,,active,A,zino_zenith
+t2k,msc,MSC 2024 Wildcard,Trained to Kill,T2K (South Asia),Trained_To_Kill.png,,,,active,B,trained_to_kill
+ihc,msc,MSC 2024 Wildcard,IHC Esports,IHC (Mongolia),IHC_Esports.png,,,,active,B,ihc_esports
+kbg,msc,MSC 2024 Wildcard,KeepBest Gaming,KBG (China),KeepBest_Gaming.png,,,,active,A,keepbest_gaming

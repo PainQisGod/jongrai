@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "brackets": [
+    {
+      "id": "main",
+      "name": "Playoffs",
+      "type": "single_elimination",
+      "rounds": [
+        {
+          "id": "quarterfinals",
+          "name": "Quarterfinals",
+          "matches": [
+            {
+              "match_id": "msc_2024_ko_1",
+              "team1": { "type": "team", "id": "tlph" },
+              "team2": { "type": "team", "id": "fcon" }
+            },
+            {
+              "match_id": "msc_2024_ko_3",
+              "team1": { "type": "team", "id": "fcap" },
+              "team2": { "type": "team", "id": "sys" }
+            },
+            {
+              "match_id": "msc_2024_ko_2",
+              "team1": { "type": "team", "id": "srg" },
+              "team2": { "type": "team", "id": "flux" }
+            },
+            {
+              "match_id": "msc_2024_ko_4",
+              "team1": { "type": "team", "id": "npfl" },
+              "team2": { "type": "team", "id": "hb" }
+            }
+          ]
+        },
+        {
+          "id": "semifinals",
+          "name": "Semifinals",
+          "matches": [
+            {
+              "match_id": "msc_2024_ko_5",
+              "team1": { "type": "winner", "match_id": "msc_2024_ko_1" },
+              "team2": { "type": "winner", "match_id": "msc_2024_ko_3" }
+            },
+            {
+              "match_id": "msc_2024_ko_6",
+              "team1": { "type": "winner", "match_id": "msc_2024_ko_2" },
+              "team2": { "type": "winner", "match_id": "msc_2024_ko_4" }
+            }
+          ]
+        },
+        {
+          "id": "final",
+          "name": "Grand Final",
+          "matches": [
+            {
+              "match_id": "msc_2024_ko_7",
+              "team1": { "type": "winner", "match_id": "msc_2024_ko_5" },
+              "team2": { "type": "winner", "match_id": "msc_2024_ko_6" }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
