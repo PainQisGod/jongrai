@@ -416,3 +416,70 @@ mcc_s7_po_5,mcc,Season 7,8,1,ts,vp,3,0,finished,2026-06-06 - 15:00 MSK,,upper fi
 mcc_s7_po_6,mcc,Season 7,8,1,ty,vrso,2,3,finished,2026-06-06 - 17:30 MSK,,lower semifinal,5
 mcc_s7_po_7,mcc,Season 7,8,2,vp,vrso,1,3,finished,2026-06-07 - 14:00 MSK,,lower final,5
 mcc_s7_po_8,mcc,Season 7,8,2,ts,vrso,4,0,finished,2026-06-07 - 17:30 MSK,,grand final,7
+# MTC Season 7
+mtc_s7_w1_d1_m1,mtc,Season 7,1,1,aur,ef,2,0,finished,2026-04-11 - 13:00 TRT,,regular,2
+mtc_s7_w1_d1_m2,mtc,Season 7,1,1,fut,bw,2,0,finished,2026-04-11 - 14:20 TRT,,regular,2
+mtc_s7_w1_d1_m3,mtc,Season 7,1,1,bjk,reg,1,1,finished,2026-04-11 - 15:40 TRT,,regular,2
+mtc_s7_w1_d1_m4,mtc,Season 7,1,1,pcf,aur,0,2,finished,2026-04-11 - 17:00 TRT,,regular,2
+mtc_s7_w1_d1_m5,mtc,Season 7,1,1,misa,fut,0,2,finished,2026-04-11 - 18:20 TRT,,regular,2
+mtc_s7_w1_d2_m1,mtc,Season 7,1,2,bw,pcf,1,1,finished,2026-04-12 - 13:00 TRT,,regular,2
+mtc_s7_w1_d2_m2,mtc,Season 7,1,2,ef,bjk,2,0,finished,2026-04-12 - 14:20 TRT,,regular,2
+mtc_s7_w1_d2_m3,mtc,Season 7,1,2,aur,misa,1,1,finished,2026-04-12 - 15:40 TRT,,regular,2
+mtc_s7_w1_d2_m4,mtc,Season 7,1,2,reg,bw,0,2,finished,2026-04-12 - 17:00 TRT,,regular,2
+mtc_s7_w1_d2_m5,mtc,Season 7,1,2,fut,ef,1,1,finished,2026-04-12 - 18:20 TRT,,regular,2
+mtc_s7_w2_d1_m1,mtc,Season 7,2,1,misa,bjk,0,2,finished,2026-04-18 - 13:00 TRT,,regular,2
+mtc_s7_w2_d1_m2,mtc,Season 7,2,1,pcf,reg,2,0,finished,2026-04-18 - 14:20 TRT,,regular,2
+mtc_s7_w2_d1_m3,mtc,Season 7,2,1,bw,ef,0,2,finished,2026-04-18 - 15:40 TRT,,regular,2
+mtc_s7_w2_d1_m4,mtc,Season 7,2,1,bjk,aur,0,2,finished,2026-04-18 - 17:00 TRT,,regular,2
+mtc_s7_w2_d1_m5,mtc,Season 7,2,1,pcf,fut,0,2,finished,2026-04-18 - 18:20 TRT,,regular,2
+mtc_s7_w2_d2_m1,mtc,Season 7,2,2,reg,misa,0,2,finished,2026-04-19 - 13:00 TRT,,regular,2
+mtc_s7_w2_d2_m2,mtc,Season 7,2,2,fut,bjk,2,0,finished,2026-04-19 - 14:20 TRT,,regular,2
+mtc_s7_w2_d2_m3,mtc,Season 7,2,2,ef,pcf,2,0,finished,2026-04-19 - 15:40 TRT,,regular,2
+mtc_s7_w2_d2_m4,mtc,Season 7,2,2,misa,bw,0,2,finished,2026-04-19 - 17:00 TRT,,regular,2
+mtc_s7_w2_d2_m5,mtc,Season 7,2,2,aur,reg,2,0,finished,2026-04-19 - 18:20 TRT,,regular,2
+mtc_s7_w3_d1_m1,mtc,Season 7,3,1,fut,reg,2,0,finished,2026-04-25 - 13:00 TRT,,regular,2
+mtc_s7_w3_d1_m2,mtc,Season 7,3,1,bw,aur,0,2,finished,2026-04-25 - 14:20 TRT,,regular,2
+mtc_s7_w3_d1_m3,mtc,Season 7,3,1,pcf,bjk,1,1,finished,2026-04-25 - 15:40 TRT,,regular,2
+mtc_s7_w3_d1_m4,mtc,Season 7,3,1,ef,misa,2,0,finished,2026-04-25 - 17:00 TRT,,regular,2
+mtc_s7_w3_d1_m5,mtc,Season 7,3,1,aur,fut,1,1,finished,2026-04-25 - 18:20 TRT,,regular,2
+mtc_s7_w3_d2_m1,mtc,Season 7,3,2,bjk,bw,1,1,finished,2026-04-26 - 13:00 TRT,,regular,2
+mtc_s7_w3_d2_m2,mtc,Season 7,3,2,reg,ef,0,2,finished,2026-04-26 - 14:20 TRT,,regular,2
+mtc_s7_w3_d2_m3,mtc,Season 7,3,2,misa,pcf,1,1,finished,2026-04-26 - 15:40 TRT,,regular,2
+mtc_s7_w3_d2_m4,mtc,Season 7,3,2,bw,fut,0,2,finished,2026-04-26 - 17:00 TRT,,regular,2
+mtc_s7_w3_d2_m5,mtc,Season 7,3,2,ef,aur,0,2,finished,2026-04-26 - 18:20 TRT,,regular,2
+mtc_s7_w4_d1_m1,mtc,Season 7,4,1,reg,bjk,0,2,finished,2026-05-02 - 13:00 TRT,,regular,2
+mtc_s7_w4_d1_m2,mtc,Season 7,4,1,aur,pcf,2,0,finished,2026-05-02 - 14:20 TRT,,regular,2
+mtc_s7_w4_d1_m3,mtc,Season 7,4,1,fut,misa,2,0,finished,2026-05-02 - 15:40 TRT,,regular,2
+mtc_s7_w4_d1_m4,mtc,Season 7,4,1,bjk,ef,1,1,finished,2026-05-02 - 17:00 TRT,,regular,2
+mtc_s7_w4_d1_m5,mtc,Season 7,4,1,pcf,bw,1,1,finished,2026-05-02 - 18:20 TRT,,regular,2
+mtc_s7_w4_d2_m1,mtc,Season 7,4,2,bw,reg,2,0,finished,2026-05-03 - 13:00 TRT,,regular,2
+mtc_s7_w4_d2_m2,mtc,Season 7,4,2,misa,aur,0,2,finished,2026-05-03 - 14:20 TRT,,regular,2
+mtc_s7_w4_d2_m3,mtc,Season 7,4,2,ef,fut,2,0,finished,2026-05-03 - 15:40 TRT,,regular,2
+mtc_s7_w4_d2_m4,mtc,Season 7,4,2,reg,pcf,0,2,finished,2026-05-03 - 17:00 TRT,,regular,2
+mtc_s7_w4_d2_m5,mtc,Season 7,4,2,bjk,misa,1,1,finished,2026-05-03 - 18:20 TRT,,regular,2
+mtc_s7_w5_d1_m1,mtc,Season 7,5,1,aur,bjk,2,0,finished,2026-05-09 - 14:00 TRT,,regular,2
+mtc_s7_w5_d1_m2,mtc,Season 7,5,1,misa,reg,1,1,finished,2026-05-09 - 15:20 TRT,,regular,2
+mtc_s7_w5_d1_m3,mtc,Season 7,5,1,ef,bw,2,0,finished,2026-05-09 - 16:40 TRT,,regular,2
+mtc_s7_w5_d1_m4,mtc,Season 7,5,1,fut,pcf,2,0,finished,2026-05-09 - 18:00 TRT,,regular,2
+mtc_s7_w5_d2_m1,mtc,Season 7,5,2,pcf,ef,0,2,finished,2026-05-10 - 14:00 TRT,,regular,2
+mtc_s7_w5_d2_m2,mtc,Season 7,5,2,bjk,fut,0,2,finished,2026-05-10 - 15:20 TRT,,regular,2
+mtc_s7_w5_d2_m3,mtc,Season 7,5,2,reg,aur,0,2,finished,2026-05-10 - 16:40 TRT,,regular,2
+mtc_s7_w5_d2_m4,mtc,Season 7,5,2,bw,misa,0,2,finished,2026-05-10 - 18:00 TRT,,regular,2
+mtc_s7_w6_d1_m1,mtc,Season 7,6,1,aur,bw,2,0,finished,2026-05-16 - 14:00 TRT,,regular,2
+mtc_s7_w6_d1_m2,mtc,Season 7,6,1,bjk,pcf,1,1,finished,2026-05-16 - 15:20 TRT,,regular,2
+mtc_s7_w6_d1_m3,mtc,Season 7,6,1,reg,fut,0,2,finished,2026-05-16 - 16:40 TRT,,regular,2
+mtc_s7_w6_d1_m4,mtc,Season 7,6,1,misa,ef,0,2,finished,2026-05-16 - 18:00 TRT,,regular,2
+mtc_s7_w6_d2_m1,mtc,Season 7,6,2,pcf,misa,2,0,finished,2026-05-17 - 14:00 TRT,,regular,2
+mtc_s7_w6_d2_m2,mtc,Season 7,6,2,ef,reg,2,0,finished,2026-05-17 - 15:20 TRT,,regular,2
+mtc_s7_w6_d2_m3,mtc,Season 7,6,2,bw,bjk,2,0,finished,2026-05-17 - 16:40 TRT,,regular,2
+mtc_s7_w6_d2_m4,mtc,Season 7,6,2,fut,aur,0,2,finished,2026-05-17 - 18:00 TRT,,regular,2
+mtc_s7_po_1,mtc,Season 7,7,1,fut,bjk,2,0,finished,2026-05-23 - 13:00 TRT,,upper quarterfinal,3
+mtc_s7_po_2,mtc,Season 7,7,1,bw,pcf,1,2,finished,2026-05-23 - 14:30 TRT,,upper quarterfinal,3
+mtc_s7_po_3,mtc,Season 7,7,1,ef,fut,1,2,finished,2026-05-23 - 16:00 TRT,,upper semifinal,3
+mtc_s7_po_4,mtc,Season 7,7,1,aur,pcf,2,0,finished,2026-05-23 - 17:30 TRT,,upper semifinal,3
+mtc_s7_po_5,mtc,Season 7,7,1,ef,bw,2,0,finished,2026-05-23 - 19:00 TRT,,lower quarterfinal,3
+mtc_s7_po_6,mtc,Season 7,7,2,pcf,bjk,2,0,finished,2026-05-24 - 13:00 TRT,,lower quarterfinal,3
+mtc_s7_po_7,mtc,Season 7,7,2,aur,fut,3,1,finished,2026-05-24 - 14:30 TRT,,upper final,5
+mtc_s7_po_8,mtc,Season 7,7,2,pcf,ef,0,3,finished,2026-05-24 - 17:00 TRT,,lower semifinal,5
+mtc_s7_po_9,mtc,Season 7,7,2,fut,ef,3,0,finished,2026-05-24 - 19:30 TRT,,lower final,5
+mtc_s7_po_10,mtc,Season 7,8,1,aur,fut,4,2,finished,2026-06-07 - 13:00 TRT,,grand final,7

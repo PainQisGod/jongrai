@@ -47,14 +47,14 @@
           "name": "Lower Bracket Quarterfinal",
           "matches": [
             {
-              "match_id": "mtc_s8_po_5",
-              "team1": { "type": "loser", "match_id": "mtc_s8_po_4" },
-              "team2": { "type": "loser", "match_id": "mtc_s8_po_1" }
-            },
-            {
               "match_id": "mtc_s8_po_6",
               "team1": { "type": "loser", "match_id": "mtc_s8_po_3" },
               "team2": { "type": "loser", "match_id": "mtc_s8_po_2" }
+            },
+            {
+              "match_id": "mtc_s8_po_5",
+              "team1": { "type": "loser", "match_id": "mtc_s8_po_4" },
+              "team2": { "type": "loser", "match_id": "mtc_s8_po_1" }
             }
           ],
           "column": 2,
