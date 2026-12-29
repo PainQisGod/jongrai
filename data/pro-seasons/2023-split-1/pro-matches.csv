@@ -1,1 +1,40 @@
 match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp
+# MPL Cambodia Season 4
+mpl_kh_s4_w1_d1_m1,mpl_kh,Season 4,1,1,bxf,zd,1,1,finished,2023-03-04 - 13:00 ICT,,regular,2
+mpl_kh_s4_w1_d1_m2,mpl_kh,Season 4,1,1,max,cfu,0,2,finished,2023-03-04 - 14:30 ICT,,regular,2
+mpl_kh_s4_w1_d1_m3,mpl_kh,Season 4,1,1,lg,sys,0,2,finished,2023-03-04 - 16:00 ICT,,regular,2
+mpl_kh_s4_w1_d1_m4,mpl_kh,Season 4,1,1,imp,pro,2,0,finished,2023-03-04 - 17:30 ICT,,regular,2
+mpl_kh_s4_w1_d2_m1,mpl_kh,Season 4,1,2,sys,max,2,0,finished,2023-03-05 - 13:00 ICT,,regular,2
+mpl_kh_s4_w1_d2_m2,mpl_kh,Season 4,1,2,cfu,imp,2,0,finished,2023-03-05 - 14:30 ICT,,regular,2
+mpl_kh_s4_w1_d2_m3,mpl_kh,Season 4,1,2,bxf,pro,2,0,finished,2023-03-05 - 16:00 ICT,,regular,2
+mpl_kh_s4_w2_d1_m1,mpl_kh,Season 4,2,1,lg,pro,0,2,finished,2023-03-11 - 13:00 ICT,,regular,2
+mpl_kh_s4_w2_d1_m2,mpl_kh,Season 4,2,1,max,zd,2,0,finished,2023-03-11 - 14:30 ICT,,regular,2
+mpl_kh_s4_w2_d1_m3,mpl_kh,Season 4,2,1,sys,cfu,0,2,finished,2023-03-11 - 16:00 ICT,,regular,2
+mpl_kh_s4_w2_d1_m4,mpl_kh,Season 4,2,1,bxf,imp,2,0,finished,2023-03-11 - 17:30 ICT,,regular,2
+mpl_kh_s4_w2_d2_m1,mpl_kh,Season 4,2,2,cfu,bxf,1,1,finished,2023-03-12 - 13:00 ICT,,regular,2
+mpl_kh_s4_w2_d2_m2,mpl_kh,Season 4,2,2,sys,zd,2,0,finished,2023-03-12 - 14:30 ICT,,regular,2
+mpl_kh_s4_w2_d2_m3,mpl_kh,Season 4,2,2,lg,max,1,1,finished,2023-03-12 - 16:00 ICT,,regular,2
+mpl_kh_s4_w3_d1_m1,mpl_kh,Season 4,3,1,max,imp,1,1,finished,2023-03-18 - 13:00 ICT,,regular,2
+mpl_kh_s4_w3_d1_m2,mpl_kh,Season 4,3,1,sys,bxf,1,1,finished,2023-03-18 - 14:30 ICT,,regular,2
+mpl_kh_s4_w3_d1_m3,mpl_kh,Season 4,3,1,lg,zd,2,0,finished,2023-03-18 - 16:00 ICT,,regular,2
+mpl_kh_s4_w3_d1_m4,mpl_kh,Season 4,3,1,cfu,pro,0,2,finished,2023-03-18 - 17:30 ICT,,regular,2
+mpl_kh_s4_w3_d2_m1,mpl_kh,Season 4,3,2,cfu,zd,2,0,finished,2023-03-19 - 13:00 ICT,,regular,2
+mpl_kh_s4_w3_d2_m2,mpl_kh,Season 4,3,2,lg,imp,1,1,finished,2023-03-19 - 14:30 ICT,,regular,2
+mpl_kh_s4_w3_d2_m3,mpl_kh,Season 4,3,2,max,pro,0,2,finished,2023-03-19 - 16:00 ICT,,regular,2
+mpl_kh_s4_w4_d1_m1,mpl_kh,Season 4,4,1,sys,imp,1,1,finished,2023-03-25 - 13:00 ICT,,regular,2
+mpl_kh_s4_w4_d1_m2,mpl_kh,Season 4,4,1,max,bxf,1,1,finished,2023-03-25 - 14:30 ICT,,regular,2
+mpl_kh_s4_w4_d1_m3,mpl_kh,Season 4,4,1,lg,cfu,1,1,finished,2023-03-25 - 16:00 ICT,,regular,2
+mpl_kh_s4_w4_d1_m4,mpl_kh,Season 4,4,1,zd,pro,0,2,finished,2023-03-25 - 17:30 ICT,,regular,2
+mpl_kh_s4_w4_d2_m1,mpl_kh,Season 4,4,2,lg,bxf,0,2,finished,2023-03-26 - 13:00 ICT,,regular,2
+mpl_kh_s4_w4_d2_m2,mpl_kh,Season 4,4,2,pro,sys,0,2,finished,2023-03-26 - 14:30 ICT,,regular,2
+mpl_kh_s4_w4_d2_m3,mpl_kh,Season 4,4,2,zd,imp,1,1,finished,2023-03-26 - 16:00 ICT,,regular,2
+mpl_kh_s4_w4_d2_m4,mpl_kh,Season 4,4,2,lg,max,0,1,finished,2023-03-26 - 18:30 ICT,,regular,1
+mpl_kh_s4_po_1,mpl_kh,Season 4,5,1,bxf,imp,3,1,finished,2023-04-07 - 13:00 ICT,,play-in,5
+mpl_kh_s4_po_2,mpl_kh,Season 4,5,1,pro,max,3,0,finished,2023-04-07 - 17:00 ICT,,play-in,5
+mpl_kh_s4_po_3,mpl_kh,Season 4,5,2,cfu,pro,3,2,finished,2023-04-08 - 13:00 ICT,,upper semifinal,5
+mpl_kh_s4_po_4,mpl_kh,Season 4,5,2,sys,bxf,3,0,finished,2023-04-08 - 17:00 ICT,,upper semifinal,5
+mpl_kh_s4_po_5,mpl_kh,Season 4,5,3,sys,cfu,2,3,finished,2023-04-09 - 17:00 ICT,,upper final,5
+mpl_kh_s4_po_6,mpl_kh,Season 4,6,1,bxf,pro,3,1,finished,2023-04-22 - 13:00 ICT,,lower semifinal,5
+mpl_kh_s4_po_7,mpl_kh,Season 4,6,1,sys,bxf,2,3,finished,2023-04-22 - 17:00 ICT,,lower final,5
+mpl_kh_s4_po_8,mpl_kh,Season 4,6,2,cfu,bxf,1,4,finished,2023-04-23 - 13:00 ICT,,grand final,7
+mpl_kh_s4_fp,mpl_kh,Season 4,5,3,imp,max,3,0,finished,2023-04-09 - 13:00 ICT,,play-in,5

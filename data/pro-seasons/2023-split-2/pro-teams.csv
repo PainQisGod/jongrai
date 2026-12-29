@@ -1,1 +1,10 @@
 team_id,league_id,season,name,short_name,logo,founded,city,coach,status,group,club_id
+# MPL Cambodia Season 5
+bxf,mpl_kh,Season 5,Burn X Flash,FLKH,BURN_x_FLASH.png,,,,active,,team_flash_kh
+cfu,mpl_kh,Season 5,CFU Gaming,CFU,CFU_Gaming.png,,,,active,,cfu_gaming
+sys,mpl_kh,Season 5,See You Soon,SYS,See_You_Soon.png,,,,active,,see_you_soon
+pro,mpl_kh,Season 5,PRO Esports,PRO,PRO_Esports_before_S8.png,,,,active,,pro_esports
+imp,mpl_kh,Season 5,Impunity KH,IMP,Impunity.png,,,,active,,impunity_kh
+max,mpl_kh,Season 5,Team Max,MAX,Team_MAX.png,,,,active,,team_max
+drl,mpl_kh,Season 5,D-Roar Legends,DRL,D_Roar_Legends.png,,,,active,,d_roar_legends
+tsv,mpl_kh,Season 5,Team SV,TSV,Team_SV.png,,,,active,,team_sv

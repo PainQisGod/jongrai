@@ -1,1 +1,39 @@
 match_id,league_id,season,week,day,team1_id,team2_id,team1_score,team2_score,status,scheduled_time,completed_time,match_type,best_of,mvp
+# MPL Cambodia Season 6
+mpl_kh_s6_w1_d1_m1,mpl_kh,Season 6,1,1,sys,drl,1,2,finished,2024-03-23 - 12:00 ICT,,regular,3
+mpl_kh_s6_w1_d1_m2,mpl_kh,Season 6,1,1,cfu,pro,2,0,finished,2024-03-23 - 15:00 ICT,,regular,3
+mpl_kh_s6_w1_d1_m3,mpl_kh,Season 6,1,1,flkh,duck,1,2,finished,2024-03-23 - 18:00 ICT,,regular,3
+mpl_kh_s6_w1_d2_m1,mpl_kh,Season 6,1,2,max,tsv,1,2,finished,2024-03-24 - 12:00 ICT,,regular,3
+mpl_kh_s6_w1_d2_m2,mpl_kh,Season 6,1,2,duck,pro,2,0,finished,2024-03-24 - 15:00 ICT,,regular,3
+mpl_kh_s6_w1_d2_m3,mpl_kh,Season 6,1,2,drl,flkh,2,1,finished,2024-03-24 - 18:00 ICT,,regular,3
+mpl_kh_s6_w2_d1_m1,mpl_kh,Season 6,2,1,drl,max,2,1,finished,2024-03-30 - 12:00 ICT,,regular,3
+mpl_kh_s6_w2_d1_m2,mpl_kh,Season 6,2,1,tsv,pro,0,2,finished,2024-03-30 - 15:00 ICT,,regular,3
+mpl_kh_s6_w2_d1_m3,mpl_kh,Season 6,2,1,sys,cfu,0,2,finished,2024-03-30 - 18:00 ICT,,regular,3
+mpl_kh_s6_w2_d2_m1,mpl_kh,Season 6,2,2,duck,tsv,1,2,finished,2024-03-31 - 12:00 ICT,,regular,3
+mpl_kh_s6_w2_d2_m2,mpl_kh,Season 6,2,2,max,cfu,2,1,finished,2024-03-31 - 15:00 ICT,,regular,3
+mpl_kh_s6_w2_d2_m3,mpl_kh,Season 6,2,2,pro,flkh,0,2,finished,2024-03-31 - 18:00 ICT,,regular,3
+mpl_kh_s6_w3_d1_m1,mpl_kh,Season 6,3,1,cfu,duck,2,0,finished,2024-04-06 - 12:00 ICT,,regular,3
+mpl_kh_s6_w3_d1_m2,mpl_kh,Season 6,3,1,tsv,flkh,0,2,finished,2024-04-06 - 15:00 ICT,,regular,3
+mpl_kh_s6_w3_d1_m3,mpl_kh,Season 6,3,1,max,sys,0,2,finished,2024-04-06 - 18:00 ICT,,regular,3
+mpl_kh_s6_w3_d2_m1,mpl_kh,Season 6,3,2,pro,drl,1,2,finished,2024-04-07 - 12:00 ICT,,regular,3
+mpl_kh_s6_w3_d2_m2,mpl_kh,Season 6,3,2,sys,tsv,0,2,finished,2024-04-07 - 15:00 ICT,,regular,3
+mpl_kh_s6_w3_d2_m3,mpl_kh,Season 6,3,2,duck,max,0,2,finished,2024-04-07 - 18:00 ICT,,regular,3
+mpl_kh_s6_w4_d1_m1,mpl_kh,Season 6,4,1,flkh,sys,2,1,finished,2024-04-20 - 12:00 ICT,,regular,3
+mpl_kh_s6_w4_d1_m2,mpl_kh,Season 6,4,1,drl,cfu,0,2,finished,2024-04-20 - 15:00 ICT,,regular,3
+mpl_kh_s6_w4_d1_m3,mpl_kh,Season 6,4,1,max,pro,1,2,finished,2024-04-20 - 18:00 ICT,,regular,3
+mpl_kh_s6_w4_d2_m1,mpl_kh,Season 6,4,2,cfu,flkh,0,2,finished,2024-04-21 - 12:00 ICT,,regular,3
+mpl_kh_s6_w4_d2_m2,mpl_kh,Season 6,4,2,sys,duck,2,0,finished,2024-04-21 - 15:00 ICT,,regular,3
+mpl_kh_s6_w4_d2_m3,mpl_kh,Season 6,4,2,tsv,drl,0,2,finished,2024-04-21 - 18:00 ICT,,regular,3
+mpl_kh_s6_w5_d1_m1,mpl_kh,Season 6,5,1,pro,sys,2,1,finished,2024-04-27 - 12:00 ICT,,regular,3
+mpl_kh_s6_w5_d1_m2,mpl_kh,Season 6,5,1,flkh,max,2,0,finished,2024-04-27 - 15:00 ICT,,regular,3
+mpl_kh_s6_w5_d2_m1,mpl_kh,Season 6,5,2,drl,duck,1,2,finished,2024-04-28 - 12:00 ICT,,regular,3
+mpl_kh_s6_w5_d2_m2,mpl_kh,Season 6,5,2,cfu,tsv,2,0,finished,2024-04-28 - 15:00 ICT,,regular,3
+mpl_kh_s6_po_1,mpl_kh,Season 6,6,1,drl,duck,3,0,finished,2024-05-16 - 11:00 ICT,,play-in,5
+mpl_kh_s6_po_2,mpl_kh,Season 6,6,1,sys,pro,3,1,finished,2024-05-16 - 15:00 ICT,,play-in,5
+mpl_kh_s6_po_3,mpl_kh,Season 6,6,2,cfu,sys,0,3,finished,2024-05-17 - 11:00 ICT,,upper semifinal,5
+mpl_kh_s6_po_4,mpl_kh,Season 6,6,2,flkh,drl,3,1,finished,2024-05-17 - 15:00 ICT,,upper semifinal,5
+mpl_kh_s6_po_5,mpl_kh,Season 6,6,2,sys,flkh,3,0,finished,2024-05-17 - 19:00 ICT,,upper final,5
+mpl_kh_s6_po_6,mpl_kh,Season 6,6,3,cfu,drl,0,3,finished,2024-05-18 - 13:00 ICT,,lower semifinal,5
+mpl_kh_s6_po_7,mpl_kh,Season 6,6,3,flkh,drl,1,3,finished,2024-05-18 - 17:00 ICT,,lower final,5
+mpl_kh_s6_po_8,mpl_kh,Season 6,6,4,sys,drl,4,2,finished,2024-05-19 - 13:00 ICT,,grand final,7
+mpl_kh_s6_fp,mpl_kh,Season 6,6,1,pro,duck,1,3,finished,2024-05-16 - 19:00 ICT,,fifth place,5

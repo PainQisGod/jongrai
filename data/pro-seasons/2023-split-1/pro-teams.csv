@@ -1,1 +1,10 @@
 team_id,league_id,season,name,short_name,logo,founded,city,coach,status,group,club_id
+# MPL Cambodia Season 4
+bxf,mpl_kh,Season 4,Burn X Flash,FLKH,BURN_x_FLASH.png,,,,active,,team_flash_kh
+cfu,mpl_kh,Season 4,CFU Gaming,CFU,CFU_Gaming.png,,,,active,,cfu_gaming
+sys,mpl_kh,Season 4,See You Soon,SYS,See_You_Soon.png,,,,active,,see_you_soon
+lg,mpl_kh,Season 4,Logic Esports,LG,Logic_Esports.png,,,,active,,logic_esports
+imp,mpl_kh,Season 4,Impunity KH,IMP,Impunity.png,,,,active,,impunity_kh
+max,mpl_kh,Season 4,Team Max,MAX,Team_MAX.png,,,,active,,team_max
+zd,mpl_kh,Season 4,ZD Gaming,ZD,ZD_Gaming.png,,,,active,,zd_gaming
+pro,mpl_kh,Season 4,PRO Esports,PRO,PRO_Esports_before_S5.png,,,,active,,pro_esports

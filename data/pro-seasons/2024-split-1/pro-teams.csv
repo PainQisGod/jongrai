@@ -1,1 +1,10 @@
 team_id,league_id,season,name,short_name,logo,founded,city,coach,status,group,club_id
+# MPL Cambodia Season 6
+sys,mpl_kh,Season 6,See You Soon,SYS,See_You_Soon.png,,,,active,,see_you_soon
+cfu,mpl_kh,Season 6,CFU Gaming,CFU,CFU_Gaming.png,,,,active,,cfu_gaming
+flkh,mpl_kh,Season 6,Team Flash KH,FLKH,Team_Flash.png,,,,active,,team_flash_kh
+max,mpl_kh,Season 6,Team Max,MAX,Team_MAX.png,,,,active,,team_max
+drl,mpl_kh,Season 6,D-Roar Legends,DRL,D_Roar_Legends.png,,,,active,,d_roar_legends
+pro,mpl_kh,Season 6,PRO Esports,PRO,PRO_Esports_before_S8.png,,,,active,,pro_esports
+tsv,mpl_kh,Season 6,Team SV,TSV,Team_SV.png,,,,active,,team_sv
+duck,mpl_kh,Season 6,Duck Rice Esports,DUCK,Duck_Rice_Esports_before_S7.png,,,,active,,duck_rice_esports

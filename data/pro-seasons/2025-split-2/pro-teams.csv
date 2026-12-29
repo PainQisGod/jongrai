@@ -1,1 +1,10 @@
 team_id,league_id,season,name,short_name,logo,founded,city,coach,status,group,club_id
+# MPL Cambodia Season 9
+cfu,mpl_kh,Season 9,CFU Gaming,CFU,CFU_Gaming.png,,,,active,,cfu_gaming
+max,mpl_kh,Season 9,Team Max,MAX,Team_MAX.png,,,,active,,team_max
+gxl,mpl_kh,Season 9,Galaxy Legends,GXL,Galaxy_Legends.png,,,,active,,galaxy_legends
+val,mpl_kh,Season 9,Valhalla,VAL,Valhalla.png,,,,active,,valhalla
+pro,mpl_kh,Season 9,PRO Esports,PRO,PRO_Esports.png,,,,active,,pro_esports
+duck,mpl_kh,Season 9,Duck Rice Esports,DUCK,Duck_Rice_Esports.png,,,,active,,duck_rice_esports
+flkh,mpl_kh,Season 9,Team Flash KH,FLKH,Team_Flash.png,,,,active,,team_flash_kh
+sys,mpl_kh,Season 9,See You Soon,SYS,See_You_Soon.png,,,,active,,see_you_soon

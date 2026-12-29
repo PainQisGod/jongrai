@@ -1,1 +1,10 @@
 team_id,league_id,season,name,short_name,logo,founded,city,coach,status,group,club_id
+# MPL Cambodia Season 8
+cfu,mpl_kh,Season 8,CFU Gaming,CFU,CFU_Gaming.png,,,,active,,cfu_gaming
+gxl,mpl_kh,Season 8,Galaxy Legends,GXL,Galaxy_Legends_before_S9.png,,,,active,,galaxy_legends
+pro,mpl_kh,Season 8,PRO Esports,PRO,PRO_Esports.png,,,,active,,pro_esports
+sys,mpl_kh,Season 8,See You Soon,SYS,See_You_Soon.png,,,,active,,see_you_soon
+duck,mpl_kh,Season 8,Duck Rice Esports,DUCK,Duck_Rice_Esports.png,,,,active,,duck_rice_esports
+flkh,mpl_kh,Season 8,Team Flash KH,FLKH,Team_Flash.png,,,,active,,team_flash_kh
+max,mpl_kh,Season 8,Team Max,MAX,Team_MAX.png,,,,active,,team_max
+val,mpl_kh,Season 8,Valhalla,VAL,Valhalla.png,,,,active,,valhalla
