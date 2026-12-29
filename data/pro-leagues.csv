@@ -21,21 +21,71 @@
 league_id,name,region,country,season,year,status,logo,points_rule
 mpl_kh,MPL Cambodia,Southeast Asia,Cambodia,Season 11,2026,completed,MPL_Cambodia.png
 mpl_kh,MPL Cambodia,Southeast Asia,Cambodia,Season 10,2026,completed,MPL_Cambodia.png
+mpl_kh,MPL Cambodia,Southeast Asia,Cambodia,Season 9,2025,completed,MPL_Cambodia.png
+mpl_kh,MPL Cambodia,Southeast Asia,Cambodia,Season 8,2025,completed,MPL_Cambodia.png
+mpl_kh,MPL Cambodia,Southeast Asia,Cambodia,Season 7,2024,completed,MPL_Cambodia.png
+mpl_kh,MPL Cambodia,Southeast Asia,Cambodia,Season 6,2024,completed,MPL_Cambodia.png
+mpl_kh,MPL Cambodia,Southeast Asia,Cambodia,Season 5,2023,completed,MPL_Cambodia.png
+mpl_kh,MPL Cambodia,Southeast Asia,Cambodia,Season 4,2023,completed,MPL_Cambodia.png
 mpl_ph,MPL Philippines,Southeast Asia,Philippines,Season 18,2026,completed,MPL_Philippines.png
 mpl_ph,MPL Philippines,Southeast Asia,Philippines,Season 17,2026,completed,MPL_Philippines.png
+mpl_ph,MPL Philippines,Southeast Asia,Philippines,Season 16,2025,completed,MPL_Philippines.png
+mpl_ph,MPL Philippines,Southeast Asia,Philippines,Season 15,2025,completed,MPL_Philippines.png
+mpl_ph,MPL Philippines,Southeast Asia,Philippines,Season 14,2024,completed,MPL_Philippines.png
+mpl_ph,MPL Philippines,Southeast Asia,Philippines,Season 13,2024,completed,MPL_Philippines.png
+mpl_ph,MPL Philippines,Southeast Asia,Philippines,Season 12,2023,completed,MPL_Philippines.png
+mpl_ph,MPL Philippines,Southeast Asia,Philippines,Season 11,2023,completed,MPL_Philippines.png
 mpl_id,MPL Indonesia,Southeast Asia,Indonesia,Season 18,2026,completed,MPL_Indonesia.png
 mpl_id,MPL Indonesia,Southeast Asia,Indonesia,Season 17,2026,completed,MPL_Indonesia.png
+mpl_id,MPL Indonesia,Southeast Asia,Indonesia,Season 16,2025,completed,MPL_Indonesia.png
+mpl_id,MPL Indonesia,Southeast Asia,Indonesia,Season 15,2025,completed,MPL_Indonesia.png
+mpl_id,MPL Indonesia,Southeast Asia,Indonesia,Season 14,2024,completed,MPL_Indonesia.png
+mpl_id,MPL Indonesia,Southeast Asia,Indonesia,Season 13,2024,completed,MPL_Indonesia.png
+mpl_id,MPL Indonesia,Southeast Asia,Indonesia,Season 12,2023,completed,MPL_Indonesia.png
+mpl_id,MPL Indonesia,Southeast Asia,Indonesia,Season 11,2023,completed,MPL_Indonesia.png
 mpl_my,MPL Malaysia,Southeast Asia,Malaysia,Season 18,2026,completed,MPL_Malaysia.png
 mpl_my,MPL Malaysia,Southeast Asia,Malaysia,Season 17,2026,completed,MPL_Malaysia.png
+mpl_my,MPL Malaysia,Southeast Asia,Malaysia,Season 16,2025,completed,MPL_Malaysia.png
+mpl_my,MPL Malaysia,Southeast Asia,Malaysia,Season 15,2025,completed,MPL_Malaysia.png
+mpl_my,MPL Malaysia,Southeast Asia,Malaysia,Season 14,2024,completed,MPL_Malaysia.png
+mpl_my,MPL Malaysia,Southeast Asia,Malaysia,Season 13,2024,completed,MPL_Malaysia.png
+mpl_my,MPL Malaysia,Southeast Asia,Malaysia,Season 12,2023,completed,MPL_Malaysia.png
+mpl_my,MPL Malaysia,Southeast Asia,Malaysia,Season 11,2023,completed,MPL_Malaysia.png
 mpl_sg,MPL Singapore,Southeast Asia,Singapore,Season 12,2026,completed,MPL_Singapore.png,2-0=3:0;draw=1
 mpl_sg,MPL Singapore,Southeast Asia,Singapore,Season 11,2026,completed,MPL_Singapore.png,2-0=3:0;2-1=2:1
+mpl_sg,MPL Singapore,Southeast Asia,Singapore,Season 10,2025,completed,MPL_Singapore.png,
+mpl_sg,MPL Singapore,Southeast Asia,Singapore,Season 9,2025,completed,MPL_Singapore.png,
+mpl_sg,MPL Singapore,Southeast Asia,Singapore,Season 8,2024,completed,MPL_Singapore.png,
+mpl_sg,MPL Singapore,Southeast Asia,Singapore,Season 7,2024,completed,MPL_Singapore.png,
+mpl_sg,MPL Singapore,Southeast Asia,Singapore,Season 6,2023,completed,MPL_Singapore.png,
+mpl_sg,MPL Singapore,Southeast Asia,Singapore,Season 5,2023,completed,MPL_Singapore.png,
 msl_mm,MSL Myanmar,Southeast Asia,Myanmar,Season 4,2026,completed,MSL_Myanmar.png
 msl_mm,MSL Myanmar,Southeast Asia,Myanmar,Season 3,2026,completed,MSL_Myanmar.png
+msl_mm,MSL Myanmar,Southeast Asia,Myanmar,Season 2,2025,completed,MSL_Myanmar.png
+msl_mm,MSL Myanmar,Southeast Asia,Myanmar,Season 1,2025,completed,MSL_Myanmar.png
 mtc,MTC Türkiye Championship,Europe,Türkiye,Season 8,2026,completed,MTC.png,2-0=3:0;2-1=2:1
 mtc,MTC Türkiye Championship,Europe,Türkiye,Season 7,2026,completed,MTC.png,2-0=2:0;draw=1
+mtc,MTC Türkiye Championship,Europe,Türkiye,Season 6,2026,completed,MTC.png,
+mtc,MTC Türkiye Championship,Europe,Türkiye,Season 5,2026,completed,MTC.png,
+mtc,MTC Türkiye Championship,Europe,Türkiye,Season 4,2026,completed,MTC.png,
+mtc,MTC Türkiye Championship,Europe,Türkiye,Season 3,2026,completed,MTC.png,
+mtc,MTC Türkiye Championship,Europe,Türkiye,Season 2,2026,completed,MTC.png,
+mtc,MTC Türkiye Championship,Europe,Türkiye,Season 1,2026,completed,MTC.png,
 mcc,MLBB Continental Championship,Europe,EECA,Season 8,2026,completed,MCC.png,2-0=3:0;2-1=2:1
 mcc,MLBB Continental Championship,Europe,EECA,Season 7,2026,completed,MCC.png,
+mcc,MLBB Continental Championship,Europe,EECA,Season 6,2026,completed,MCC.png,
+mcc,MLBB Continental Championship,Europe,EECA,Season 5,2026,completed,MCC.png,
+mcc,MLBB Continental Championship,Europe,EECA,Season 4,2026,completed,MCC.png,
+mcc,MLBB Continental Championship,Europe,EECA,Season 3,2026,completed,MCC.png,
+mcc,MLBB Continental Championship,Europe,EECA,Season 2,2026,completed,MCC.png,
+mcc,MLBB Continental Championship,Europe,EECA,Season 1,2026,completed,MCC.png,
 mpl_mena,MPL MENA,Middle East & North Africa,MENA,Season 10,2026,completed,MPL_MENA.png,2-0=3:0;2-1=2:1;tiebreak=gd>h2h
 mpl_mena,MPL MENA,Middle East & North Africa,MENA,Season 9,2026,completed,MPL_MENA.png,2-0=3:0;2-1=2:1;tiebreak=gd>h2h
+mpl_mena,MPL MENA,Middle East & North Africa,MENA,Season 8,2026,completed,MPL_MENA.png,
+mpl_mena,MPL MENA,Middle East & North Africa,MENA,Season 7,2026,completed,MPL_MENA.png,
+mpl_mena,MPL MENA,Middle East & North Africa,MENA,Season 6,2026,completed,MPL_MENA.png,
+mpl_mena,MPL MENA,Middle East & North Africa,MENA,Season 5,2026,completed,MPL_MENA.png,
+mpl_mena,MPL MENA,Middle East & North Africa,MENA,Season 4,2026,completed,MPL_MENA.png,
+mpl_mena,MPL MENA,Middle East & North Africa,MENA,Season 3,2026,completed,MPL_MENA.png,
 cnm,China Masters,East Asia,China,Season 3,2026,completed,MLBB_China_Master.png,tiebreak=gd>h2h
 ncl,ESN National Championship,East Asia,Mongolia,Season 1,2026,completed,ESN_National_Championship.png,tiebreak=gd>h2h
