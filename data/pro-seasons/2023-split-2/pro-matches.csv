@@ -30,10 +30,10 @@ mpl_kh_s5_w5_d1_m3,mpl_kh,Season 5,5,1,tsv,pro,0,2,finished,2023-09-23 - 18:00 I
 mpl_kh_s5_w5_d2_m1,mpl_kh,Season 5,5,2,max,imp,2,0,finished,2023-09-24 - 12:00 ICT,,regular,3
 mpl_kh_s5_po_1,mpl_kh,Season 5,6,1,sys,pro,3,1,finished,2023-10-05 - 11:00 ICT,,play-in,5
 mpl_kh_s5_po_2,mpl_kh,Season 5,6,1,drl,max,1,3,finished,2023-10-05 - 15:00 ICT,,play-in,5
-mpl_kh_s5_po_3,mpl_kh,Season 5,6,2,cfu,max,3,0,finished,2023-10-06 - 11:00 ICT,,play-in,5
-mpl_kh_s5_po_4,mpl_kh,Season 5,6,2,bxf,sys,0,3,finished,2023-10-06 - 15:00 ICT,,play-in,5
-mpl_kh_s5_po_5,mpl_kh,Season 5,6,2,sys,cfu,3,2,finished,2023-10-06 - 19:00 ICT,,play-in,5
-mpl_kh_s5_po_6,mpl_kh,Season 5,6,3,bxf,max,3,2,finished,2023-10-07 - 13:00 ICT,,play-in,5
-mpl_kh_s5_po_7,mpl_kh,Season 5,6,3,cfu,bxf,3,1,finished,2023-10-07 - 18:00 ICT,,play-in,5
-mpl_kh_s5_po_8,mpl_kh,Season 5,6,4,sys,cfu,4,3,finished,2023-10-08 - 13:00 ICT,,play-in,5
-mpl_kh_s5_fp,mpl_kh,Season 5,6,1,pro,drl,0,3,finished,2023-10-05 - 19:00 ICT,,play-in,5
+mpl_kh_s5_po_3,mpl_kh,Season 5,6,2,cfu,max,3,0,finished,2023-10-06 - 11:00 ICT,,upper semifinal,5
+mpl_kh_s5_po_4,mpl_kh,Season 5,6,2,bxf,sys,0,3,finished,2023-10-06 - 15:00 ICT,,upper semifinal,5
+mpl_kh_s5_po_5,mpl_kh,Season 5,6,2,sys,cfu,3,2,finished,2023-10-06 - 19:00 ICT,,upper final,5
+mpl_kh_s5_po_6,mpl_kh,Season 5,6,3,bxf,max,3,2,finished,2023-10-07 - 13:00 ICT,,lower semifinal,5
+mpl_kh_s5_po_7,mpl_kh,Season 5,6,3,cfu,bxf,3,1,finished,2023-10-07 - 18:00 ICT,,lower final,5
+mpl_kh_s5_po_8,mpl_kh,Season 5,6,4,sys,cfu,4,3,finished,2023-10-08 - 13:00 ICT,,grand final,7
+mpl_kh_s5_fp,mpl_kh,Season 5,6,1,pro,drl,0,3,finished,2023-10-05 - 19:00 ICT,,fifth place,5
