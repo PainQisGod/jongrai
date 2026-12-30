@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "brackets": [
+    {
+      "id": "playoffs",
+      "name": "Playoffs",
+      "type": "double_elimination",
+      "rounds": [
+        {
+          "id": "play_in_round_1",
+          "name": "Play-in Round 1",
+          "matches": [
+            {
+              "match_id": "mpl_ph_s13_po_1",
+              "team1": { "type": "team", "id": "blck" },
+              "team2": { "type": "team", "id": "mnne" }
+            }
+          ],
+          "column": 1,
+          "lane": "qualifier"
+        },
+        {
+          "id": "play_in_round_2",
+          "name": "Play-in Round 2",
+          "matches": [
+            {
+              "match_id": "mpl_ph_s13_po_2",
+              "team1": { "type": "team", "id": "fnop" },
+              "team2": { "type": "winner", "match_id": "mpl_ph_s13_po_1" }
+            }
+          ],
+          "column": 2,
+          "lane": "qualifier"
+        },
+        {
+          "id": "upper_semifinal",
+          "name": "Upper Bracket Semifinal",
+          "matches": [
+            {
+              "match_id": "mpl_ph_s13_po_4",
+              "team1": { "type": "team", "id": "fcap" },
+              "team2": { "type": "winner", "match_id": "mpl_ph_s13_po_2" }
+            },
+            {
+              "match_id": "mpl_ph_s13_po_3",
+              "team1": { "type": "team", "id": "tlph" },
+              "team2": { "type": "team", "id": "rsg" }
+            }
+          ],
+          "column": 3,
+          "lane": "upper"
+        },
+        {
+          "id": "upper_final",
+          "name": "Upper Bracket Final",
+          "matches": [
+            {
+              "match_id": "mpl_ph_s13_po_5",
+              "team1": { "type": "winner", "match_id": "mpl_ph_s13_po_4" },
+              "team2": { "type": "winner", "match_id": "mpl_ph_s13_po_3" }
+            }
+          ],
+          "column": 4,
+          "lane": "upper"
+        },
+        {
+          "id": "lower_semifinal",
+          "name": "Lower Bracket Semifinal",
+          "matches": [
+            {
+              "match_id": "mpl_ph_s13_po_6",
+              "team1": { "type": "loser", "match_id": "mpl_ph_s13_po_4" },
+              "team2": { "type": "loser", "match_id": "mpl_ph_s13_po_3" }
+            }
+          ],
+          "column": 3,
+          "lane": "lower"
+        },
+        {
+          "id": "lower_final",
+          "name": "Lower Bracket Final",
+          "matches": [
+            {
+              "match_id": "mpl_ph_s13_po_7",
+              "team1": { "type": "loser", "match_id": "mpl_ph_s13_po_5" },
+              "team2": { "type": "winner", "match_id": "mpl_ph_s13_po_6" }
+            }
+          ],
+          "column": 4,
+          "lane": "lower"
+        },
+        {
+          "id": "grand_final",
+          "name": "Grand Final",
+          "matches": [
+            {
+              "match_id": "mpl_ph_s13_po_8",
+              "team1": { "type": "winner", "match_id": "mpl_ph_s13_po_5" },
+              "team2": { "type": "winner", "match_id": "mpl_ph_s13_po_7" }
+            }
+          ],
+          "column": 5,
+          "lane": "final"
+        }
+      ]
+    }
+  ]
+}

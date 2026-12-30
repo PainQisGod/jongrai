@@ -2,7 +2,7 @@ team_id,league_id,season,name,short_name,logo,founded,city,coach,status,group,cl
 # M6
 tlid,m,M6,Team Liquid ID,TLID (MPL Indonesia),Team_Liquid.png,,,,active,,team_liquid_id
 rrq,m,M6,RRQ Hoshi,RRQ (MPL Indonesia),RRQ.png,,,,active,,rrq_hoshi
-fnop,m,M6,Fnatic ONIC Philippines,ONIC (MPL Philippines),Fnatic_ONIC_PH.png,,,,active,,onic_philippines
+fnop,m,M6,Fnatic ONIC Philippines,FNOP (MPL Philippines),Fnatic_ONIC_PH.png,,,,active,,onic_philippines
 rora,m,M6,Aurora Gaming,RORA (MPL Philippines),Aurora_Gaming.png,,,,active,,aurora_gaming_ph
 srg,m,M6,Selangor Red Giants,SRG (MPL Malaysia),Selangor_Red_Giants.png,,,,active,,selangor_red_giants
 vms,m,M6,Team Vamos,VMS (MPL Malaysia),Team_Vamos.png,,,,active,,team_vamos
