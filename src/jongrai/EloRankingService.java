@@ -62,6 +62,17 @@ public final class EloRankingService {
         Map<String, ProLeagueRepository.ProTeam> clubHome = new LinkedHashMap<>(); // its first own-league registration
         Map<String, String> registrationClubs = new LinkedHashMap<>();
         Map<String, CompetitionTier> clubTier = new LinkedHashMap<>();   // the highest tier a club is registered in
+        // When each registration last has a match, so a club is shown under its latest name and logo.
+        Map<String, Instant> lastListed = new LinkedHashMap<>();
+        for (ProLeagueRepository.ProMatch match : repository.allMatches()) {
+            Instant at = matchInstant(match);
+            if (at == null) continue;
+            for (String teamId : new String[] {match.team1Id(), match.team2Id()}) {
+                lastListed.merge(registrationKey(match.leagueId(), match.season(), teamId), at,
+                        (a, b) -> a.isAfter(b) ? a : b);
+            }
+        }
+        Map<String, Instant> shownAt = new LinkedHashMap<>();
         for (ProLeagueRepository.ProTeam team : repository.allTeams()) {
             ProLeagueRepository.ProLeague league = leagues.get(team.leagueId());
             CompetitionTier tier = league == null ? CompetitionTier.PRO : league.tier();
@@ -70,7 +81,11 @@ public final class EloRankingService {
             String club = teamKey(team.clubId(), team.leagueId(), team.id());
             registrations.put(registration, team);
             registrationClubs.put(registration, club);
-            clubs.putIfAbsent(club, team);
+            Instant listed = lastListed.getOrDefault(registration, Instant.MIN);
+            if (!clubs.containsKey(club) || listed.isAfter(shownAt.get(club))) {
+                clubs.put(club, team);
+                shownAt.put(club, listed);
+            }
             clubTier.merge(club, tier, (a, b) -> a.ordinal() <= b.ordinal() ? a : b);
             String competitionName = league == null ? team.leagueId() : league.name();
             Map<String, Set<String>> names = tier == CompetitionTier.INTERNATIONAL ? clubEvents
