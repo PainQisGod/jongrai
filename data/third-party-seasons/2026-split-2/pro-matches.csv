@@ -36,7 +36,7 @@ epl_sea_s1_po_m4,epl_sea,Season 1,2,2,ts,myth,3,1,finished,2026-12-29 - 12:00 IC
 epl_sea_s1_po_m5,epl_sea,Season 1,2,2,nvjr,mmtm,3,0,finished,2026-12-29 - 14:00 ICT,,lower quarterfinal,5
 epl_sea_s1_po_m6,epl_sea,Season 1,2,2,ts,nvjr,3,2,finished,2026-12-29 - 16:00 ICT,,lower semifinal,5
 epl_sea_s1_po_m7,epl_sea,Season 1,2,3,pro,ts,3,0,finished,2026-12-30 - 12:00 ICT,,lower final,5
-epl_sea_s1_po_m8,epl_sea,Season 1,2,3,evil,pro,1,0,live,2026-12-30 - 14:30 ICT,,grand final,7
+epl_sea_s1_po_m8,epl_sea,Season 1,2,3,evil,pro,1,1,live,2026-12-30 - 14:30 ICT,,grand final,7
 # Games of the Future 2026
 gotf_2026_gs_1,gotf,2026,1,1,flcn,ts,2,0,forfeit,2026-08-04 - 14:00 KZT,,group,3
 gotf_2026_gs_2,gotf,2026,1,1,btr,vms,2,1,finished,2026-08-04 - 14:00 KZT,,group,3
