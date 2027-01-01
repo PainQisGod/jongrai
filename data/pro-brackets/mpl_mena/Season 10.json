@@ -7,8 +7,8 @@
       "type": "double_elimination",
       "rounds": [
         {
-          "id": "upper_quarterfinal",
-          "name": "Upper Bracket Quarterfinal",
+          "id": "play_in",
+          "name": "Play-in",
           "matches": [
             {
               "match_id": "mpl_mena_s10_po_1",

@@ -74,8 +74,8 @@
           "matches": [
             {
               "match_id": "mpl_my_s18_po_7",
-              "team1": { "type": "winner", "match_id": "mpl_my_s18_po_5" },
-              "team2": { "type": "loser", "match_id": "mpl_my_s18_po_6" }
+              "team1": { "type": "loser", "match_id": "mpl_my_s18_po_6" },
+              "team2": { "type": "winner", "match_id": "mpl_my_s18_po_5" }
             }
           ],
           "column": 3,
