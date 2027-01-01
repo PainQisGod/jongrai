@@ -102,3 +102,84 @@ mpl_ph_s12_po_5,mpl_ph,Season 12,7,3,blck,apbr,0,3,finished,2023-10-27 - 14:00 P
 mpl_ph_s12_po_6,mpl_ph,Season 12,7,3,echo,rsg,3,1,finished,2023-10-27 - 18:00 PHT,,lower semifinal,5,KarlTzy
 mpl_ph_s12_po_7,mpl_ph,Season 12,7,4,blck,echo,3,1,finished,2023-10-28 - 18:00 PHT,,lower final,5,Edward
 mpl_ph_s12_po_8,mpl_ph,Season 12,7,5,apbr,blck,4,1,finished,2023-10-29 - 16:45 PHT,,grand final,7,FlapTzy
+# MPL Indonesia Season 12
+mpl_id_s12_w1_d1_m1,mpl_id,Season 12,1,1,aura,dewa,1,2,finished,2023-07-13 - 16:30 WIB,,regular,3,Watt
+mpl_id_s12_w1_d1_m2,mpl_id,Season 12,1,1,rbl,ae,2,1,finished,2023-07-13 - 19:00 WIB,,regular,3,Swaylow
+mpl_id_s12_w1_d2_m1,mpl_id,Season 12,1,2,btr,geek,2,1,finished,2023-07-14 - 17:30 WIB,,regular,3,Kenn
+mpl_id_s12_w1_d2_m2,mpl_id,Season 12,1,2,aura,rrq,0,2,finished,2023-07-14 - 20:00 WIB,,regular,3,Clay
+mpl_id_s12_w1_d3_m1,mpl_id,Season 12,1,3,ae,btr,0,2,finished,2023-07-15 - 15:00 WIB,,regular,3,Xorizo
+mpl_id_s12_w1_d3_m2,mpl_id,Season 12,1,3,dewa,rbl,2,1,finished,2023-07-15 - 17:30 WIB,,regular,3,Watt
+mpl_id_s12_w1_d3_m3,mpl_id,Season 12,1,3,rrq,onic,2,1,finished,2023-07-15 - 20:00 WIB,,regular,3,Clay
+mpl_id_s12_w1_d4_m1,mpl_id,Season 12,1,4,geek,onic,0,2,finished,2023-07-16 - 16:30 WIB,,regular,3,Alberttt
+mpl_id_s12_w1_d4_m2,mpl_id,Season 12,1,4,rbl,rrq,0,2,finished,2023-07-16 - 19:00 WIB,,regular,3,Ferxiic
+mpl_id_s12_w2_d1_m1,mpl_id,Season 12,2,1,btr,dewa,2,0,finished,2023-07-27 - 16:30 WIB,,regular,3,Vyn
+mpl_id_s12_w2_d1_m2,mpl_id,Season 12,2,1,onic,ae,2,0,finished,2023-07-27 - 19:00 WIB,,regular,3,Alberttt
+mpl_id_s12_w2_d2_m1,mpl_id,Season 12,2,2,evos,geek,2,1,finished,2023-07-28 - 17:30 WIB,,regular,3,Dreams
+mpl_id_s12_w2_d2_m2,mpl_id,Season 12,2,2,dewa,onic,0,2,finished,2023-07-28 - 20:00 WIB,,regular,3,Butss
+mpl_id_s12_w2_d3_m1,mpl_id,Season 12,2,3,aura,rbl,0,2,finished,2023-07-29 - 15:00 WIB,,regular,3,AudyTzy
+mpl_id_s12_w2_d3_m2,mpl_id,Season 12,2,3,geek,ae,2,0,finished,2023-07-29 - 17:30 WIB,,regular,3,Baloyskie
+mpl_id_s12_w2_d3_m3,mpl_id,Season 12,2,3,evos,rrq,1,2,finished,2023-07-29 - 20:00 WIB,,regular,3,Naomi
+mpl_id_s12_w2_d4_m1,mpl_id,Season 12,2,4,ae,evos,0,2,finished,2023-07-30 - 16:30 WIB,,regular,3,Tazz
+mpl_id_s12_w2_d4_m2,mpl_id,Season 12,2,4,rrq,btr,2,0,finished,2023-07-30 - 19:00 WIB,,regular,3,Naomi
+mpl_id_s12_w3_d1_m1,mpl_id,Season 12,3,1,btr,aura,0,2,finished,2023-08-03 - 16:30 WIB,,regular,3,Aran
+mpl_id_s12_w3_d1_m2,mpl_id,Season 12,3,1,evos,dewa,2,0,finished,2023-08-03 - 19:00 WIB,,regular,3,VannStrong
+mpl_id_s12_w3_d2_m1,mpl_id,Season 12,3,2,dewa,geek,2,0,finished,2023-08-04 - 17:30 WIB,,regular,3,Keyz
+mpl_id_s12_w3_d2_m2,mpl_id,Season 12,3,2,aura,onic,2,0,finished,2023-08-04 - 20:00 WIB,,regular,3,Aran
+mpl_id_s12_w3_d3_m1,mpl_id,Season 12,3,3,rbl,btr,0,2,finished,2023-08-05 - 15:00 WIB,,regular,3,Xorizo
+mpl_id_s12_w3_d3_m2,mpl_id,Season 12,3,3,geek,rrq,2,1,finished,2023-08-05 - 17:30 WIB,,regular,3,Caderaa
+mpl_id_s12_w3_d3_m3,mpl_id,Season 12,3,3,onic,evos,2,0,finished,2023-08-05 - 20:00 WIB,,regular,3,Kairi
+mpl_id_s12_w3_d4_m1,mpl_id,Season 12,3,4,onic,rbl,2,1,finished,2023-08-06 - 16:30 WIB,,regular,3,Kairi
+mpl_id_s12_w3_d4_m2,mpl_id,Season 12,3,4,evos,aura,2,1,finished,2023-08-06 - 19:00 WIB,,regular,3,Fluffy
+mpl_id_s12_w4_d1_m1,mpl_id,Season 12,4,1,ae,dewa,2,0,finished,2023-08-10 - 16:30 WIB,,regular,3,Pai
+mpl_id_s12_w4_d1_m2,mpl_id,Season 12,4,1,aura,geek,2,0,finished,2023-08-10 - 19:00 WIB,,regular,3,Van
+mpl_id_s12_w4_d2_m1,mpl_id,Season 12,4,2,rbl,evos,2,0,finished,2023-08-11 - 17:30 WIB,,regular,3,AudyTzy
+mpl_id_s12_w4_d2_m2,mpl_id,Season 12,4,2,btr,onic,0,2,finished,2023-08-11 - 20:00 WIB,,regular,3,Sanz
+mpl_id_s12_w4_d3_m1,mpl_id,Season 12,4,3,evos,btr,1,2,finished,2023-08-12 - 15:00 WIB,,regular,3,Ken
+mpl_id_s12_w4_d3_m2,mpl_id,Season 12,4,3,geek,rbl,2,0,finished,2023-08-12 - 17:30 WIB,,regular,3,Nnael
+mpl_id_s12_w4_d3_m3,mpl_id,Season 12,4,3,rrq,ae,0,2,finished,2023-08-12 - 20:00 WIB,,regular,3,Rasy
+mpl_id_s12_w4_d4_m1,mpl_id,Season 12,4,4,ae,aura,2,0,finished,2023-08-13 - 16:30 WIB,,regular,3,Rasy
+mpl_id_s12_w4_d4_m2,mpl_id,Season 12,4,4,dewa,rrq,0,2,finished,2023-08-13 - 19:00 WIB,,regular,3,Banana
+mpl_id_s12_w5_d1_m1,mpl_id,Season 12,5,1,dewa,aura,0,2,finished,2023-08-17 - 16:30 WIB,,regular,3,Van
+mpl_id_s12_w5_d1_m2,mpl_id,Season 12,5,1,ae,rbl,1,2,finished,2023-08-17 - 19:00 WIB,,regular,3,AudyTzy
+mpl_id_s12_w5_d2_m1,mpl_id,Season 12,5,2,geek,btr,2,0,finished,2023-08-18 - 17:30 WIB,,regular,3,Nnael
+mpl_id_s12_w5_d2_m2,mpl_id,Season 12,5,2,ae,rrq,1,2,finished,2023-08-18 - 20:00 WIB,,regular,3,Clay
+mpl_id_s12_w5_d3_m1,mpl_id,Season 12,5,3,onic,geek,0,2,finished,2023-08-19 - 15:00 WIB,,regular,3,Caderaa
+mpl_id_s12_w5_d3_m2,mpl_id,Season 12,5,3,btr,ae,1,2,finished,2023-08-19 - 17:30 WIB,,regular,3,Nino
+mpl_id_s12_w5_d3_m3,mpl_id,Season 12,5,3,rrq,aura,2,1,finished,2023-08-19 - 20:00 WIB,,regular,3,Naomi
+mpl_id_s12_w5_d4_m1,mpl_id,Season 12,5,4,rbl,dewa,0,2,finished,2023-08-20 - 16:30 WIB,,regular,3,Dyx0n
+mpl_id_s12_w5_d4_m2,mpl_id,Season 12,5,4,ae,onic,0,2,finished,2023-08-20 - 19:00 WIB,,regular,3,Kairi
+mpl_id_s12_w6_d1_m1,mpl_id,Season 12,6,1,rrq,rbl,1,2,finished,2023-09-07 - 16:30 WIB,,regular,3,AudyTzy
+mpl_id_s12_w6_d1_m2,mpl_id,Season 12,6,1,dewa,btr,2,1,finished,2023-09-07 - 19:00 WIB,,regular,3,Shacco
+mpl_id_s12_w6_d2_m1,mpl_id,Season 12,6,2,geek,evos,2,0,finished,2023-09-08 - 17:30 WIB,,regular,3,Baloyskie
+mpl_id_s12_w6_d2_m2,mpl_id,Season 12,6,2,onic,dewa,2,1,finished,2023-09-08 - 20:00 WIB,,regular,3,CW
+mpl_id_s12_w6_d3_m1,mpl_id,Season 12,6,3,evos,ae,1,2,finished,2023-09-09 - 15:00 WIB,,regular,3,Rasy
+mpl_id_s12_w6_d3_m2,mpl_id,Season 12,6,3,rbl,aura,2,0,finished,2023-09-09 - 17:30 WIB,,regular,3,Karss
+mpl_id_s12_w6_d3_m3,mpl_id,Season 12,6,3,onic,rrq,2,0,finished,2023-09-09 - 20:00 WIB,,regular,3,Kiboy
+mpl_id_s12_w6_d4_m1,mpl_id,Season 12,6,4,btr,rrq,1,2,finished,2023-09-10 - 16:30 WIB,,regular,3,Banana
+mpl_id_s12_w6_d4_m2,mpl_id,Season 12,6,4,dewa,evos,2,1,finished,2023-09-10 - 19:00 WIB,,regular,3,Dyx0n
+mpl_id_s12_w7_d1_m1,mpl_id,Season 12,7,1,aura,btr,0,2,finished,2023-09-14 - 16:30 WIB,,regular,3,Kenn
+mpl_id_s12_w7_d1_m2,mpl_id,Season 12,7,1,ae,geek,1,2,finished,2023-09-14 - 19:00 WIB,,regular,3,Luke
+mpl_id_s12_w7_d2_m1,mpl_id,Season 12,7,2,geek,dewa,0,2,finished,2023-09-15 - 17:30 WIB,,regular,3,Watt
+mpl_id_s12_w7_d2_m2,mpl_id,Season 12,7,2,onic,aura,2,0,finished,2023-09-15 - 20:00 WIB,,regular,3,Kairi
+mpl_id_s12_w7_d3_m1,mpl_id,Season 12,7,3,btr,rbl,0,2,finished,2023-09-16 - 15:00 WIB,,regular,3,AudyTzy
+mpl_id_s12_w7_d3_m2,mpl_id,Season 12,7,3,dewa,ae,1,2,finished,2023-09-16 - 17:30 WIB,,regular,3,Udil
+mpl_id_s12_w7_d3_m3,mpl_id,Season 12,7,3,rrq,evos,2,0,finished,2023-09-16 - 20:00 WIB,,regular,3,Dyrennn
+mpl_id_s12_w7_d4_m1,mpl_id,Season 12,7,4,rbl,onic,0,2,finished,2023-09-17 - 16:30 WIB,,regular,3,Butss
+mpl_id_s12_w7_d4_m2,mpl_id,Season 12,7,4,aura,evos,0,2,finished,2023-09-17 - 19:00 WIB,,regular,3,Sutsujin
+mpl_id_s12_w8_d1_m1,mpl_id,Season 12,8,1,rrq,geek,0,2,finished,2023-09-21 - 16:30 WIB,,regular,3,Caderaa
+mpl_id_s12_w8_d1_m2,mpl_id,Season 12,8,1,evos,rbl,2,0,finished,2023-09-21 - 19:00 WIB,,regular,3,VannStrong
+mpl_id_s12_w8_d2_m1,mpl_id,Season 12,8,2,geek,aura,2,1,finished,2023-09-22 - 17:30 WIB,,regular,3,Baloyskie
+mpl_id_s12_w8_d2_m2,mpl_id,Season 12,8,2,onic,btr,2,0,finished,2023-09-22 - 20:00 WIB,,regular,3,Sanz
+mpl_id_s12_w8_d3_m1,mpl_id,Season 12,8,3,rbl,geek,1,2,finished,2023-09-23 - 15:00 WIB,,regular,3,Aboy
+mpl_id_s12_w8_d3_m2,mpl_id,Season 12,8,3,aura,ae,2,1,finished,2023-09-23 - 17:30 WIB,,regular,3,Aran
+mpl_id_s12_w8_d3_m3,mpl_id,Season 12,8,3,evos,onic,1,2,finished,2023-09-23 - 20:00 WIB,,regular,3,Alberttt
+mpl_id_s12_w8_d4_m1,mpl_id,Season 12,8,4,btr,evos,2,0,finished,2023-09-24 - 16:30 WIB,,regular,3,Kenn
+mpl_id_s12_w8_d4_m2,mpl_id,Season 12,8,4,rrq,dewa,2,1,finished,2023-09-24 - 19:00 WIB,,regular,3,Dyrennn
+mpl_id_s12_po_1,mpl_id,Season 12,9,1,geek,dewa,3,1,finished,2023-10-11 - 13:00 WIB,,play-in,5,Baloyskie
+mpl_id_s12_po_2,mpl_id,Season 12,9,1,btr,rbl,3,0,finished,2023-10-11 - 18:15 WIB,,play-in,5,Kenn
+mpl_id_s12_po_3,mpl_id,Season 12,9,2,rrq,geek,2,3,finished,2023-10-12 - 13:00 WIB,,upper semifinal,5,Nnael
+mpl_id_s12_po_4,mpl_id,Season 12,9,2,onic,btr,3,2,finished,2023-10-12 - 18:15 WIB,,upper semifinal,5,Kairi
+mpl_id_s12_po_5,mpl_id,Season 12,9,3,rrq,btr,0,3,finished,2023-10-13 - 12:30 WIB,,lower semifinal,5,Kenn
+mpl_id_s12_po_6,mpl_id,Season 12,9,3,geek,onic,2,3,finished,2023-10-13 - 18:15 WIB,,upper final,5,Kairi
+mpl_id_s12_po_7,mpl_id,Season 12,9,4,geek,btr,3,2,finished,2023-10-14 - 18:15 WIB,,lower final,5,Aboy
+mpl_id_s12_po_8,mpl_id,Season 12,9,5,onic,geek,4,2,finished,2023-10-15 - 17:15 WIB,,grand final,7,Kiboy

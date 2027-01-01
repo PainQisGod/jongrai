@@ -102,3 +102,84 @@ mpl_ph_s13_po_5,mpl_ph,Season 13,8,3,fcap,tlph,2,3,finished,2024-05-24 - 16:00 P
 mpl_ph_s13_po_6,mpl_ph,Season 13,8,3,blck,rsg,1,3,finished,2024-05-24 - 20:00 PHT,,lower semifinal,5
 mpl_ph_s13_po_7,mpl_ph,Season 13,8,4,fcap,rsg,3,1,finished,2024-05-25 - 18:00 PHT,,lower final,5
 mpl_ph_s13_po_8,mpl_ph,Season 13,8,5,tlph,fcap,4,0,finished,2024-05-26 - 18:00 PHT,,grand final,7
+# MPL Indonesia Season 13
+mpl_id_s13_w1_d1_m1,mpl_id,Season 13,1,1,ae,evos,2,0,finished,2024-03-08 - 15:00 WIB,,regular,3,Tazz
+mpl_id_s13_w1_d1_m2,mpl_id,Season 13,1,1,dewa,rbl,2,0,finished,2024-03-08 - 18:30 WIB,,regular,3,Drian
+mpl_id_s13_w1_d2_m1,mpl_id,Season 13,1,2,geek,btr,0,2,finished,2024-03-09 - 15:00 WIB,,regular,3,Emann
+mpl_id_s13_w1_d2_m2,mpl_id,Season 13,1,2,rbl,ae,1,2,finished,2024-03-09 - 18:30 WIB,,regular,3,Tazz
+mpl_id_s13_w1_d2_m3,mpl_id,Season 13,1,2,tlid,dewa,0,2,finished,2024-03-09 - 21:20 WIB,,regular,3,Kimura
+mpl_id_s13_w1_d3_m1,mpl_id,Season 13,1,3,fnoc,geek,2,0,finished,2024-03-10 - 15:00 WIB,,regular,3,CW
+mpl_id_s13_w1_d3_m2,mpl_id,Season 13,1,3,rrq,tlid,2,1,finished,2024-03-10 - 18:30 WIB,,regular,3,Skylar
+mpl_id_s13_w1_d3_m3,mpl_id,Season 13,1,3,btr,evos,2,0,finished,2024-03-10 - 21:20 WIB,,regular,3,Emann
+mpl_id_s13_w2_d1_m1,mpl_id,Season 13,2,1,rbl,rrq,2,0,finished,2024-03-15 - 15:00 WIB,,regular,3,Vincentt
+mpl_id_s13_w2_d1_m2,mpl_id,Season 13,2,1,evos,tlid,0,2,finished,2024-03-15 - 18:30 WIB,,regular,3,Yawi
+mpl_id_s13_w2_d2_m1,mpl_id,Season 13,2,2,btr,ae,1,2,finished,2024-03-16 - 15:00 WIB,,regular,3,Cr1te
+mpl_id_s13_w2_d2_m2,mpl_id,Season 13,2,2,rrq,fnoc,0,2,finished,2024-03-16 - 18:30 WIB,,regular,3,Alberttt
+mpl_id_s13_w2_d2_m3,mpl_id,Season 13,2,2,evos,geek,1,2,finished,2024-03-16 - 21:20 WIB,,regular,3,Aboy
+mpl_id_s13_w2_d3_m1,mpl_id,Season 13,2,3,ae,fnoc,1,2,finished,2024-03-17 - 15:00 WIB,,regular,3,Kiboy
+mpl_id_s13_w2_d3_m2,mpl_id,Season 13,2,3,dewa,btr,0,2,finished,2024-03-17 - 18:30 WIB,,regular,3,Emann
+mpl_id_s13_w2_d3_m3,mpl_id,Season 13,2,3,tlid,rbl,2,0,finished,2024-03-17 - 21:20 WIB,,regular,3,Yawi
+mpl_id_s13_w3_d1_m1,mpl_id,Season 13,3,1,fnoc,tlid,1,2,finished,2024-03-22 - 15:00 WIB,,regular,3,Yehezkiel
+mpl_id_s13_w3_d1_m2,mpl_id,Season 13,3,1,evos,dewa,2,1,finished,2024-03-22 - 18:30 WIB,,regular,3,Clawkun
+mpl_id_s13_w3_d2_m1,mpl_id,Season 13,3,2,tlid,btr,1,2,finished,2024-03-23 - 15:00 WIB,,regular,3,Emann
+mpl_id_s13_w3_d2_m2,mpl_id,Season 13,3,2,rrq,evos,2,1,finished,2024-03-23 - 18:30 WIB,,regular,3,Irrad
+mpl_id_s13_w3_d2_m3,mpl_id,Season 13,3,2,geek,ae,2,1,finished,2024-03-23 - 21:20 WIB,,regular,3,Aboy
+mpl_id_s13_w3_d3_m1,mpl_id,Season 13,3,3,rbl,fnoc,2,1,finished,2024-03-24 - 15:00 WIB,,regular,3,Karss
+mpl_id_s13_w3_d3_m2,mpl_id,Season 13,3,3,btr,rrq,2,1,finished,2024-03-24 - 18:30 WIB,,regular,3,Moreno
+mpl_id_s13_w3_d3_m3,mpl_id,Season 13,3,3,dewa,geek,1,2,finished,2024-03-24 - 21:20 WIB,,regular,3,Hazle
+mpl_id_s13_w4_d1_m1,mpl_id,Season 13,4,1,fnoc,dewa,1,2,finished,2024-03-29 - 15:00 WIB,,regular,3,Keyz
+mpl_id_s13_w4_d1_m2,mpl_id,Season 13,4,1,btr,rbl,2,0,finished,2024-03-29 - 18:30 WIB,,regular,3,Kenn
+mpl_id_s13_w4_d2_m1,mpl_id,Season 13,4,2,tlid,geek,2,0,finished,2024-03-30 - 15:00 WIB,,regular,3,Gugun
+mpl_id_s13_w4_d2_m2,mpl_id,Season 13,4,2,fnoc,btr,2,0,finished,2024-03-30 - 18:30 WIB,,regular,3,Sanz
+mpl_id_s13_w4_d2_m3,mpl_id,Season 13,4,2,rrq,ae,2,0,finished,2024-03-30 - 21:20 WIB,,regular,3,Skylar
+mpl_id_s13_w4_d3_m1,mpl_id,Season 13,4,3,rbl,evos,1,2,finished,2024-03-31 - 15:00 WIB,,regular,3,Anavel
+mpl_id_s13_w4_d3_m2,mpl_id,Season 13,4,3,geek,rrq,2,1,finished,2024-03-31 - 18:30 WIB,,regular,3,Aboy
+mpl_id_s13_w4_d3_m3,mpl_id,Season 13,4,3,ae,dewa,2,0,finished,2024-03-31 - 21:20 WIB,,regular,3,Tazz
+mpl_id_s13_w5_d1_m1,mpl_id,Season 13,5,1,geek,rbl,1,2,finished,2024-04-19 - 15:00 WIB,,regular,3,Deee
+mpl_id_s13_w5_d1_m2,mpl_id,Season 13,5,1,evos,fnoc,2,0,finished,2024-04-19 - 18:00 WIB,,regular,3,Branz
+mpl_id_s13_w5_d2_m1,mpl_id,Season 13,5,2,dewa,rrq,2,1,finished,2024-04-20 - 15:00 WIB,,regular,3,Drian
+mpl_id_s13_w5_d2_m2,mpl_id,Season 13,5,2,ae,tlid,1,2,finished,2024-04-20 - 18:00 WIB,,regular,3,Yehezkiel
+mpl_id_s13_w5_d2_m3,mpl_id,Season 13,5,2,evos,btr,2,1,finished,2024-04-20 - 20:50 WIB,,regular,3,Dreams
+mpl_id_s13_w5_d3_m1,mpl_id,Season 13,5,3,ae,rbl,1,2,finished,2024-04-21 - 15:00 WIB,,regular,3,Karss
+mpl_id_s13_w5_d3_m2,mpl_id,Season 13,5,3,geek,fnoc,1,2,finished,2024-04-21 - 18:00 WIB,,regular,3,Kairi
+mpl_id_s13_w5_d3_m3,mpl_id,Season 13,5,3,dewa,tlid,0,2,finished,2024-04-21 - 20:50 WIB,,regular,3,Gugun
+mpl_id_s13_w6_d1_m1,mpl_id,Season 13,6,1,btr,geek,2,0,finished,2024-04-26 - 15:00 WIB,,regular,3,Emann
+mpl_id_s13_w6_d1_m2,mpl_id,Season 13,6,1,tlid,rrq,1,2,finished,2024-04-26 - 18:00 WIB,,regular,3,Skylar
+mpl_id_s13_w6_d2_m1,mpl_id,Season 13,6,2,geek,evos,2,1,finished,2024-04-27 - 15:00 WIB,,regular,3,Caderaa
+mpl_id_s13_w6_d2_m2,mpl_id,Season 13,6,2,rbl,dewa,2,1,finished,2024-04-27 - 18:00 WIB,,regular,3,Deee
+mpl_id_s13_w6_d2_m3,mpl_id,Season 13,6,2,fnoc,ae,2,1,finished,2024-04-27 - 20:50 WIB,,regular,3,Kairi
+mpl_id_s13_w6_d3_m1,mpl_id,Season 13,6,3,dewa,fnoc,1,2,finished,2024-04-28 - 15:00 WIB,,regular,3,CW
+mpl_id_s13_w6_d3_m2,mpl_id,Season 13,6,3,ae,btr,0,2,finished,2024-04-28 - 18:00 WIB,,regular,3,Emann
+mpl_id_s13_w6_d3_m3,mpl_id,Season 13,6,3,rrq,rbl,2,0,finished,2024-04-28 - 20:50 WIB,,regular,3,Skylar
+mpl_id_s13_w7_d1_m1,mpl_id,Season 13,7,1,rbl,tlid,2,0,finished,2024-05-03 - 15:00 WIB,,regular,3,Karss
+mpl_id_s13_w7_d1_m2,mpl_id,Season 13,7,1,btr,dewa,2,0,finished,2024-05-03 - 18:00 WIB,,regular,3,Kyy
+mpl_id_s13_w7_d2_m1,mpl_id,Season 13,7,2,tlid,fnoc,1,2,finished,2024-05-04 - 15:00 WIB,,regular,3,Sanz
+mpl_id_s13_w7_d2_m2,mpl_id,Season 13,7,2,evos,ae,2,1,finished,2024-05-04 - 18:00 WIB,,regular,3,Anavel
+mpl_id_s13_w7_d2_m3,mpl_id,Season 13,7,2,rrq,btr,0,2,finished,2024-05-04 - 20:50 WIB,,regular,3,Kenn
+mpl_id_s13_w7_d3_m1,mpl_id,Season 13,7,3,dewa,evos,1,2,finished,2024-05-05 - 15:00 WIB,,regular,3,Anavel
+mpl_id_s13_w7_d3_m2,mpl_id,Season 13,7,3,ae,geek,0,2,finished,2024-05-05 - 18:00 WIB,,regular,3,Luke
+mpl_id_s13_w7_d3_m3,mpl_id,Season 13,7,3,fnoc,rrq,2,0,finished,2024-05-05 - 20:50 WIB,,regular,3,CW
+mpl_id_s13_w8_d1_m1,mpl_id,Season 13,8,1,geek,dewa,2,1,finished,2024-05-10 - 15:00 WIB,,regular,3,Baloyskie
+mpl_id_s13_w8_d1_m2,mpl_id,Season 13,8,1,btr,tlid,2,0,finished,2024-05-10 - 18:00 WIB,,regular,3,Kenn
+mpl_id_s13_w8_d2_m1,mpl_id,Season 13,8,2,dewa,ae,0,2,finished,2024-05-11 - 15:00 WIB,,regular,3,Rasy
+mpl_id_s13_w8_d2_m2,mpl_id,Season 13,8,2,evos,rrq,2,1,finished,2024-05-11 - 18:00 WIB,,regular,3,Clawkun
+mpl_id_s13_w8_d2_m3,mpl_id,Season 13,8,2,fnoc,rbl,2,0,finished,2024-05-11 - 20:50 WIB,,regular,3,Sanz
+mpl_id_s13_w8_d3_m1,mpl_id,Season 13,8,3,rrq,geek,0,2,finished,2024-05-12 - 15:00 WIB,,regular,3,Baloyskie
+mpl_id_s13_w8_d3_m2,mpl_id,Season 13,8,3,rbl,btr,1,2,finished,2024-05-12 - 18:00 WIB,,regular,3,Emann
+mpl_id_s13_w8_d3_m3,mpl_id,Season 13,8,3,tlid,evos,2,0,finished,2024-05-12 - 20:50 WIB,,regular,3,Kabuki
+mpl_id_s13_w9_d1_m1,mpl_id,Season 13,9,1,geek,tlid,2,1,finished,2024-05-17 - 15:00 WIB,,regular,3,Baloyskie
+mpl_id_s13_w9_d1_m2,mpl_id,Season 13,9,1,rrq,dewa,2,0,finished,2024-05-17 - 18:00 WIB,,regular,3,Skylar
+mpl_id_s13_w9_d2_m1,mpl_id,Season 13,9,2,evos,rbl,2,1,finished,2024-05-18 - 15:00 WIB,,regular,3,Fluffy
+mpl_id_s13_w9_d2_m2,mpl_id,Season 13,9,2,ae,rrq,1,2,finished,2024-05-18 - 18:00 WIB,,regular,3,Skylar
+mpl_id_s13_w9_d2_m3,mpl_id,Season 13,9,2,btr,fnoc,2,0,finished,2024-05-18 - 20:50 WIB,,regular,3,Emann
+mpl_id_s13_w9_d3_m1,mpl_id,Season 13,9,3,tlid,ae,2,0,finished,2024-05-19 - 15:00 WIB,,regular,3,Yawi
+mpl_id_s13_w9_d3_m2,mpl_id,Season 13,9,3,fnoc,evos,2,1,finished,2024-05-19 - 18:00 WIB,,regular,3,Kiboy
+mpl_id_s13_w9_d3_m3,mpl_id,Season 13,9,3,rbl,geek,1,2,finished,2024-05-19 - 20:50 WIB,,regular,3,Luke
+mpl_id_s13_po_1,mpl_id,Season 13,10,1,geek,rrq,3,2,finished,2024-06-05 - 13:00 WIB,,play-in,5,Baloyskie
+mpl_id_s13_po_2,mpl_id,Season 13,10,1,tlid,evos,0,3,finished,2024-06-05 - 18:15 WIB,,play-in,5,Anavel
+mpl_id_s13_po_3,mpl_id,Season 13,10,2,fnoc,geek,3,2,finished,2024-06-05 - 13:00 WIB,,upper semifinal,5,CW
+mpl_id_s13_po_4,mpl_id,Season 13,10,2,btr,evos,1,3,finished,2024-06-05 - 18:15 WIB,,upper semifinal,5,Branz
+mpl_id_s13_po_5,mpl_id,Season 13,10,3,geek,btr,3,0,finished,2024-06-05 - 13:00 WIB,,lower semifinal,5,Baloyskie
+mpl_id_s13_po_6,mpl_id,Season 13,10,3,fnoc,evos,3,0,finished,2024-06-05 - 18:15 WIB,,upper final,5,Kairi
+mpl_id_s13_po_7,mpl_id,Season 13,10,4,evos,geek,3,2,finished,2024-06-05 - 18:15 WIB,,lower final,5,Clawkun
+mpl_id_s13_po_8,mpl_id,Season 13,10,5,fnoc,evos,4,2,finished,2024-06-05 - 17:00 WIB,,grand final,7,CW
